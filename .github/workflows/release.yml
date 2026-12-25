@@ -1,0 +1,140 @@
+# Every push to main runs CI and, when it is green, releases what the commits ask for.
+#
+# One workflow does both on purpose. A second workflow started by `workflow_run`
+# would run with the newest commit of main in its identity, not the tested one,
+# and the npm provenance would name the wrong commit. Here `github.sha`, the
+# tested commit and the packed commit are the same. npm checks the file name of
+# the workflow that was started, which is this one, so do not rename it.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only plan and pack. Switch it off to make or finish a release from main
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# One at a time. When several runs wait, GitHub keeps the newest, and it
+# releases the commits of the others too.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI
+    if: github.repository == 'Takazudo/zudo-patterns' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || !inputs.dry_run)
+    uses: ./.github/workflows/ci.yml
+
+  plan:
+    name: Plan
+    needs: ci
+    if: "!cancelled() && (needs.ci.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.dry_run))"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      sha: ${{ steps.plan.outputs.sha }}
+      pack: ${{ steps.plan.outputs.pack }}
+      changes: ${{ steps.plan.outputs.changes }}
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NPM_PUBLISH_ENABLED: ${{ vars.NPM_PUBLISH_ENABLED }}
+        run: node scripts/release/check.mjs
+
+  pack:
+    name: Build and pack
+    needs: plan
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.pack == 'true'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          cache: 'false'
+      - env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: node scripts/release/pack.mjs --version "$VERSION" --out "$RUNNER_TEMP/release"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release
+          path: ${{ runner.temp }}/release/*.tgz
+          if-no-files-found: error
+          overwrite: true
+
+  github:
+    name: GitHub release
+    needs: [ci, plan, pack]
+    if: "!cancelled() && needs.ci.result == 'success' && needs.pack.result == 'success'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          SHA: ${{ needs.plan.outputs.sha }}
+          CHANGES: ${{ needs.plan.outputs.changes }}
+        run: node scripts/release/github.mjs --version "$VERSION" --sha "$SHA" --files "$RUNNER_TEMP/release"
+
+  npm:
+    # The files come from the GitHub release, so npm always gets the same bytes, also in a later run.
+    name: npm
+    needs: [ci, plan, pack, github]
+    if: >-
+      !cancelled() && needs.ci.result == 'success' && needs.plan.result == 'success'
+      && needs.plan.outputs.version != ''
+      && (needs.github.result == 'success' || needs.plan.outputs.pack == 'false')
+      && vars.NPM_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern '*.tgz' --dir "$RUNNER_TEMP/release"
+          node scripts/release/npm.mjs --version "$VERSION" --files "$RUNNER_TEMP/release"
