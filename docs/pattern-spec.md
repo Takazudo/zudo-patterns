@@ -1,6 +1,6 @@
 # Pattern specification
 
-What every pattern must do. Tests and guards check most of it. For animated patterns, read [animated-pattern-contract.md](animated-pattern-contract.md) as well.
+What every pattern must do. Tests and guards check most of it. For animated patterns, read [animated-pattern-contract.md](animated-pattern-contract.md) as well, and for pictures of things [illustrated-patterns.md](illustrated-patterns.md).
 
 ## The object
 

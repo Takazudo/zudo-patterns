@@ -34,7 +34,7 @@ Never edit a file whose name or first line says that it is generated.
 
 ## The way of a pattern
 
-1. Read `docs/pattern-spec.md`. The skill `draw-pattern` has the steps.
+1. Read `docs/pattern-spec.md`. The skill `draw-pattern` has the steps, `draw-pattern-set` those for many at once.
 2. Create it, draw it in the lab, look at the sheet, repeat. Passing checks do not make a pattern good. Look at the small pictures above all.
 3. Register it, run `pnpm gen`, and run the tests for it.
 4. Open a pull request to `main`. CI adds the contact sheets of the changed patterns as an artifact.
@@ -52,6 +52,7 @@ Never edit a file whose name or first line says that it is generated.
 | File | Read it when |
 |---|---|
 | `docs/pattern-spec.md` | you draw or change any pattern |
+| `docs/illustrated-patterns.md` | the pattern shows things, or you judge a pattern |
 | `docs/granularity.md` | you add the granularity control or register a pattern |
 | `docs/animated-pattern-contract.md` | the pattern moves |
 | `docs/animated-glsl-pattern-authoring.md` | you write a shader |

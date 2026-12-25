@@ -6,7 +6,7 @@ argument-hint: <patterns per family, default 5> [static|animated]
 
 # Extend every family
 
-This is large: 5 patterns for each of about 40 families are 200 patterns. Say the total before you start. For 20 patterns in all, use `draw-20-patterns`.
+This is large: 5 patterns for each of about 40 families are 200 patterns. Say the total before you start. For a fixed number in all, use `draw-pattern-set`. Splitting, review and integration work as described there. This skill says only what is different.
 
 ## 1. Plan
 
@@ -17,21 +17,8 @@ This is large: 5 patterns for each of about 40 families are 200 patterns. Say th
 
 ## 2. Split
 
-One piece of work is one family. Pieces do not depend on each other. Each one owns its new pattern files and one new registry file, and touches nothing else:
+One family is one batch, so its set name is `extend-<family>` and its registry file `registry/extend-<family>-<number>.ts`. A worker takes two or more whole families.
 
-- new files in `packages/patterns/src/patterns`
-- one `registry/extend-<family>-<number>.ts` that lists them
+## 3. Draw, review, integrate
 
-The shared tables (index, families, dates, granularity, oversample) and all generated files are changed once, at the end, by one hand. That avoids conflicts.
-
-## 3. Draw
-
-Every pattern goes through steps 2 and 3 of the skill `draw-pattern`. Someone who did not draw it looks at the sheets of each family next to its existing patterns and sends back what is weak or too similar.
-
-## 4. Bring together
-
-1. Register all of them as `packages/patterns/CLAUDE.md` says, and run `pnpm gen`.
-2. The number of registered patterns grew by exactly the planned number, and no existing pattern changed.
-3. `pnpm typecheck && pnpm guards && pnpm check:gen`, the tests of the new patterns, then a pull request.
-
-One pull request for about 50 patterns can still be reviewed. Make several for more.
+Steps 4 to 7 of `draw-pattern-set`. The review looks at each new pattern next to all existing ones of its family, because that is where it can be too similar.
