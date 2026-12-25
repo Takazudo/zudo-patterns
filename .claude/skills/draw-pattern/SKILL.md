@@ -23,7 +23,7 @@ pnpm lab <slug>
 
 For hand-made looking pictures, start from the helpers in `@takazudo/zudo-patterns-sdk/illustration`: `tossLayout`, `wobblyPolygon`, `bristleStroke`, `tornEdge`, `paperGrain`, `forkRand`.
 
-An animated pattern starts from the three `_template.animated` files.
+An animated pattern starts from the example in `docs/animated-glsl-pattern-authoring.md`.
 
 ## 3. Look, repair, look again
 

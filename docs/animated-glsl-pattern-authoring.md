@@ -6,7 +6,7 @@ A new animated pattern is three files in `packages/patterns/src/patterns`:
 - `<slug>.frag`, the shader
 - `__tests__/<slug>-animated.test.ts`
 
-Start from the templates `_template.animated.ts.txt`, `_template.animated.frag.txt` and `__tests__/_template.animated.test.ts.txt`. The rules are in [animated-pattern-contract.md](animated-pattern-contract.md).
+Start from the example below, and look at a recent test of an animated pattern for the third file. The rules are in [animated-pattern-contract.md](animated-pattern-contract.md).
 
 ## The pattern file
 
@@ -72,6 +72,7 @@ The app puts the shader library in front of your file. Do not declare these agai
 | `toPolar`, `fromPolar`, `smin`, `hsv2rgb`, `rgb2hsv`, `srgbToLinear`, `linearToSrgb` | helpers |
 
 ```glsl
+// No u_timeSec here: the app works out u_phase for every frame.
 uniform float u_stripeWidth;
 uniform float u_phase;
 
@@ -88,7 +89,7 @@ void main() {
 ```
 
 - Use `patternFragCoord()`, not `v_uv * u_resolution`. `v_uv` starts at the bottom left.
-- No `u_timeSec`. The app has worked out the moving value before the shader runs.
+- Do not calculate with `u_timeSec`. The app has worked out the moving value before the shader runs. Say so in a comment as above: a guard looks for `timeSec` or `frameIndex` in every animated pattern.
 - Declare the uniforms in the order in which `buildUniforms()` returns them. Each one in the file must be returned, or it is silently 0.
 - One pass only. There is no second texture to draw into.
 - For hashes and noise that match on the canvas side, use `@takazudo/zudo-patterns-sdk/gpu-parity`. `createNoise2D` of the SDK gives other numbers than `simplexNoise2D`.
@@ -97,7 +98,7 @@ void main() {
 ## The test file
 
 1. `defaultModulations` moves the phase control, whose default is 0, with a whole `rate`.
-2. The shader declares the phase uniform, has a `u_modActive == 0.0` or `!= 0.0` branch, and does not use `u_timeSec`.
+2. The shader declares the phase uniform, has a `u_modActive == 0.0` or `!= 0.0` branch, and does not use `u_timeSec` outside comments.
 3. `generate()` draws something at 1280×600 and at 400×400.
 4. Granularity 1 and 2 give different pictures.
 5. The picture at the end of the loop equals the first one.
