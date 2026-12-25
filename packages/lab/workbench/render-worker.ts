@@ -103,6 +103,8 @@ scope.onmessage = async ({ data: { id, recipe, mode } }) => {
       };
     }
     const bitmap = canvas.transferToImageBitmap();
+    // The canvas gets new pixels in exchange, and the worker would hold them until it collects garbage.
+    canvas.width = canvas.height = 0;
     scope.postMessage({ id, bitmap, renderMs, check: result }, [bitmap]);
   } catch (error) {
     scope.postMessage({ id, error: describeError(error) });

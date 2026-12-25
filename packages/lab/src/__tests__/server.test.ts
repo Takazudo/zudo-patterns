@@ -29,7 +29,7 @@ const getJson = async <T>(path: string) => JSON.parse((await call(path)).body) a
 
 describe('workbench server', () => {
   it('serves the page and its scripts', async () => {
-    expect((await call('/')).body).toContain('<title>Pattern Lab</title>');
+    expect((await call('/')).body).toContain('<title>zudo-patterns</title>');
     for (const path of ['/app.js', '/render-worker.js', '/theme.js', '/tokens.css', '/styles.css'])
       expect(await call(path), path).toMatchObject({ status: 200 });
   });

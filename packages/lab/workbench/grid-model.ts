@@ -45,22 +45,74 @@ export interface GridLayout {
   cellWidth: number;
   /** Distance from the top of one row to the top of the next. */
   rowStep: number;
+  /** Space left of the first column. Only a very wide window has any. */
+  left: number;
+}
+
+type Rows = Pick<GridLayout, 'columns' | 'rowStep'>;
+
+export interface PictureSize {
+  width: number;
+  height: number;
 }
 
 export const GAP = 14;
-const MIN_CELL_WIDTH = 220;
 const CAPTION_HEIGHT = 46;
-/** The shape of a thumbnail. */
-export const THUMBNAIL = { width: 480, height: 252 } as const;
+/** The thumbnails are at least about this wide, so this decides how many fit in a row. */
+const SMALLEST_WIDTH = 165;
+/** Gives 3 in a row in a window of 1280 px and 4 in one of 1920 px. */
+export const DEFAULT_WIDTH = 380;
 
-export function gridLayout(width: number): GridLayout {
-  const columns = Math.max(1, Math.floor((width + GAP) / (MIN_CELL_WIDTH + GAP)));
-  const cellWidth = (width - GAP * (columns - 1)) / columns;
-  return { columns, cellWidth, rowStep: (cellWidth * THUMBNAIL.height) / THUMBNAIL.width + CAPTION_HEIGHT + GAP };
+/**
+ * The sizes that thumbnails are drawn at. Patterns draw in absolute pixels, so
+ * every size shows another crop. The largest is the default of the pattern page.
+ */
+export const DRAWING_SIZES: readonly PictureSize[] = [
+  { width: 480, height: 252 },
+  { width: 800, height: 420 },
+  { width: 1200, height: 630 },
+];
+const LARGEST = DRAWING_SIZES[DRAWING_SIZES.length - 1];
+
+/** The smallest drawing that is not blown up on this screen, or else the largest one. */
+export function drawingSize(cellWidth: number, pixelRatio: number): PictureSize {
+  return DRAWING_SIZES.find(({ width }) => width >= Math.round(cellWidth * pixelRatio)) ?? LARGEST;
+}
+
+export const mostColumns = (width: number): number => Math.max(1, Math.round(width / SMALLEST_WIDTH));
+
+/** The wanted width that gives this many columns, and still does when the list gets somewhat wider. */
+export const widthForColumns = (width: number, columns: number): number => Math.round(width / (columns - 0.4));
+
+export function gridLayout(width: number, wantedWidth: number): GridLayout {
+  const columns = Math.min(mostColumns(width), Math.max(1, Math.round(width / wantedWidth)));
+  const cellWidth = Math.min(LARGEST.width, (width - GAP * (columns - 1)) / columns);
+  const left = (width - columns * cellWidth - GAP * (columns - 1)) / 2;
+  return { columns, cellWidth, rowStep: (cellWidth * LARGEST.height) / LARGEST.width + CAPTION_HEIGHT + GAP, left };
+}
+
+/** A place in the list that survives another layout. */
+export interface Place {
+  /** The first pattern of the row at the top of the screen. */
+  index: number;
+  /** How far that row is below the top edge, in rows. Negative when it is partly scrolled away. */
+  below: number;
+}
+
+/** What is at `top`, measured from the grid's top. Null above the first row. */
+export function placeAt({ columns, rowStep }: Rows, count: number, top: number): Place | null {
+  if (top <= 0 || count === 0) return null;
+  const row = Math.min(Math.ceil(count / columns) - 1, Math.round(top / rowStep));
+  return { index: row * columns, below: row - top / rowStep };
+}
+
+/** The opposite of `placeAt`, for any layout. */
+export function topOf({ columns, rowStep }: Rows, { index, below }: Place): number {
+  return (Math.floor(index / columns) - below) * rowStep;
 }
 
 /** Indexes of the cells in the rows that `top` to `bottom` touches. Both are measured from the grid's top. */
-export function cellsBetween({ columns, rowStep }: GridLayout, count: number, top: number, bottom: number): [from: number, to: number] {
+export function cellsBetween({ columns, rowStep }: Rows, count: number, top: number, bottom: number): [from: number, to: number] {
   const from = Math.max(0, Math.floor(top / rowStep)) * columns;
   const to = Math.max(0, Math.ceil(bottom / rowStep)) * columns;
   return [Math.min(count, from), Math.min(count, to)];

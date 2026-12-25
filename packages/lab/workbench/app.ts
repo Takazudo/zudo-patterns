@@ -16,6 +16,7 @@ import {
 } from './recipe.ts';
 import type { FrameCheck } from './render-worker.ts';
 import { VIEWS, filterPatterns, parseRoute, patternHref, type Route } from './routes.ts';
+import { bindSidebar, revealSidebar } from './sidebar.ts';
 import { SITE_LABEL } from './site.ts';
 import { Workspace, type Fixture } from './store.ts';
 import { RenderClient, isAbort } from './worker-client.ts';
@@ -692,7 +693,7 @@ async function renderRoute(): Promise<void> {
   if (route.page !== 'grid') grid.hide();
   if (route.page !== 'pattern') {
     renderTree();
-    document.title = 'Pattern Lab';
+    document.title = 'zudo-patterns';
     if (route.page === 'missing') return showMissing('This address does not belong to a pattern.');
     if (route.page === 'grid') {
       showPage('grid');
@@ -717,7 +718,7 @@ async function renderRoute(): Promise<void> {
   renderTree();
   showPage('pattern');
   if (before.page === 'grid') scrollTo(0, 0);
-  document.title = `${slug} · Pattern Lab`;
+  document.title = `${slug} · zudo-patterns`;
   $('title').textContent = info.displayName;
   $('detail-crumb').textContent = slug;
   $('description').textContent = info.description;
@@ -901,7 +902,9 @@ function bindEvents(): void {
     if (event.key !== '/' || typing || event.metaKey || event.ctrlKey || event.altKey) return;
     if ($<HTMLDialogElement>('dialog').open) return;
     event.preventDefault();
-    (route.page === 'grid' ? $('grid-query') : search).focus();
+    if (route.page === 'grid') return $('grid-query').focus();
+    revealSidebar();
+    search.focus();
   });
 }
 
@@ -927,6 +930,7 @@ function followFileChanges(): void {
 }
 
 async function start(): Promise<void> {
+  bindSidebar();
   bindEvents();
   if (SITE_LABEL === undefined) followFileChanges();
   else $('environment').textContent = SITE_LABEL;

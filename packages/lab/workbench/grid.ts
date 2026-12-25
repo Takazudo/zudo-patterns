@@ -1,15 +1,24 @@
 import { DARK, LIGHT, TWO_COLORS, TWO_COLORS_DARK } from '../src/palettes.ts';
 import { $, h } from './dom.ts';
 import {
+  DEFAULT_WIDTH,
   GAP,
-  THUMBNAIL,
   cellsBetween,
+  drawingSize,
   filterGrid,
   gridLayout,
+  mostColumns,
+  placeAt,
+  topOf,
+  widthForColumns,
   type GridEntry,
   type GridFilter,
   type GridLayout,
+  type PictureSize,
+  type Place,
 } from './grid-model.ts';
+import { KeptPictures } from './kept-pictures.ts';
+import { SIZE_KEY, remember, storedSize } from './page-settings.ts';
 import type { Recipe } from './recipe.ts';
 import { patternHref } from './routes.ts';
 import { SITE_LABEL } from './site.ts';
@@ -18,13 +27,15 @@ import { RenderClient } from './worker-client.ts';
 
 const PALETTES = [LIGHT, DARK, TWO_COLORS, TWO_COLORS_DARK];
 const STATE_KEY = 'pattern-lab-grid';
-/** Finished pictures to keep, so scrolling back does not draw them again. About half a megabyte each. */
-const MAX_KEPT = 300;
+/** How long the size must rest before pictures are drawn for it. */
+const REST_MS = 250;
 const WORKERS = Math.max(1, Math.min(4, navigator.hardwareConcurrency - 1));
 
 interface GridState extends GridFilter {
   seed: string;
   palette: string;
+  place: Place | null;
+  /** Used while the first row is still below the toolbar. */
   scrollY: number;
 }
 const INITIAL: GridState = {
@@ -34,6 +45,7 @@ const INITIAL: GridState = {
   changedOnly: false,
   seed: 'lab-one',
   palette: LIGHT.id,
+  place: null,
   scrollY: 0,
 };
 
@@ -51,12 +63,18 @@ export class PatternGrid {
   private readonly state = restored();
   private entries: readonly GridEntry[] = [];
   private shown: readonly GridEntry[] = [];
-  private layout: GridLayout = gridLayout(1);
+  private wantedWidth = storedSize() ?? DEFAULT_WIDTH;
+  private layout: GridLayout = gridLayout(1, 1);
+  private drawing: PictureSize | null = null;
+  /** Runs while the size of the thumbnails changes. Nothing new is drawn until it ends. */
+  private resting: ReturnType<typeof setTimeout> | undefined;
+  /** Where the page scrolled itself to, to tell that from the reader's scrolling. */
+  private scrolledTo = 0;
   private visible = false;
   private readonly cells = new Map<string, HTMLAnchorElement>();
-  /** By slug, the longest unused one first. All belong to the current seed and palette. */
-  private readonly finished = new Map<string, Thumbnail>();
-  /** Goes up with every new seed or palette, so late pictures of the old one can be dropped. */
+  /** All belong to the current seed, palette and drawing size. */
+  private readonly finished = new KeptPictures();
+  /** Goes up with every new seed, palette or drawing size, so late pictures of the old one can be dropped. */
   private look = 0;
   private readonly queue = new ThumbnailQueue(
     Array.from({ length: WORKERS }, () => new RenderClient()),
@@ -68,7 +86,7 @@ export class PatternGrid {
   constructor(onOpen: (slug: string, look: Pick<Recipe, 'seed' | 'palette'>) => void) {
     this.onOpen = onOpen;
     this.bindInputs();
-    addEventListener('scroll', () => this.schedule(), { passive: true });
+    addEventListener('scroll', () => this.scrolled(), { passive: true });
     addEventListener('pagehide', () => this.remember());
     new ResizeObserver(() => this.visible && this.arrange()).observe($('grid'));
   }
@@ -92,15 +110,17 @@ export class PatternGrid {
 
   show(): void {
     this.visible = true;
-    const { scrollY } = this.state;
+    const { place, scrollY } = this.state;
     this.applyFilter();
-    scrollTo(0, scrollY);
+    if (!place) scrollTo(0, scrollY);
   }
 
   hide(): void {
     if (!this.visible) return;
     this.remember();
     this.visible = false;
+    clearTimeout(this.resting);
+    this.resting = undefined;
     this.queue.want(new Map());
   }
 
@@ -117,6 +137,7 @@ export class PatternGrid {
   private bindInputs(): void {
     const { state } = this;
     const refilter = () => {
+      state.place = null;
       scrollTo(0, 0);
       this.applyFilter();
     };
@@ -164,6 +185,14 @@ export class PatternGrid {
       state.palette = palette.value;
       this.redraw();
     };
+    const size = $<HTMLInputElement>('grid-size');
+    size.oninput = () => {
+      const { clientWidth } = $('grid');
+      this.wantedWidth = widthForColumns(clientWidth, mostColumns(clientWidth) + 1 - Number(size.value));
+      this.rest();
+      this.arrange();
+    };
+    size.onchange = () => remember(SIZE_KEY, String(this.wantedWidth));
   }
 
   private colors(): string[] {
@@ -171,16 +200,40 @@ export class PatternGrid {
   }
 
   private recipe(slug: string): Recipe {
-    return { schemaVersion: 1, pattern: slug, seed: this.state.seed, ...THUMBNAIL, palette: this.colors(), params: {}, timeSec: 0 };
+    return { schemaVersion: 1, pattern: slug, seed: this.state.seed, ...(this.drawing ?? this.wantedDrawing()), palette: this.colors(), params: {}, timeSec: 0 };
   }
 
   /** New seed or palette. The old pictures stay on the screen until the new ones arrive. */
   private redraw(): void {
-    this.look++;
-    for (const thumbnail of this.finished.values()) if ('bitmap' in thumbnail) thumbnail.bitmap.close();
-    this.finished.clear();
+    this.forgetPictures();
     for (const cell of this.cells.values()) cell.dataset.state = 'waiting';
     this.update();
+  }
+
+  private forgetPictures(): void {
+    this.look++;
+    this.finished.clear();
+  }
+
+  private wantedDrawing(): PictureSize {
+    return drawingSize(this.layout.cellWidth, devicePixelRatio);
+  }
+
+  /** Until the size rests, the old pictures scale with their cells. */
+  private rest(): void {
+    clearTimeout(this.resting);
+    this.resting = setTimeout(() => {
+      this.resting = undefined;
+      this.useWantedDrawing();
+      this.update();
+    }, REST_MS);
+  }
+
+  private useWantedDrawing(): void {
+    const wanted = this.wantedDrawing();
+    if (wanted === this.drawing) return;
+    this.drawing = wanted;
+    this.forgetPictures();
   }
 
   private applyFilter(): void {
@@ -191,10 +244,49 @@ export class PatternGrid {
 
   private arrange(): void {
     const grid = $('grid');
-    this.layout = gridLayout(grid.clientWidth);
+    this.layout = gridLayout(grid.clientWidth, this.wantedWidth);
     const rows = Math.ceil(this.shown.length / this.layout.columns);
     grid.style.height = `${Math.max(0, rows * this.layout.rowStep - GAP)}px`;
+    this.showSize(grid.clientWidth);
+    this.keepPlace();
+    if (this.cells.size === 0) this.useWantedDrawing();
+    else if (!this.resting && this.wantedDrawing() !== this.drawing) this.rest();
     this.update();
+  }
+
+  private showSize(width: number): void {
+    const size = $<HTMLInputElement>('grid-size');
+    const most = mostColumns(width);
+    size.max = String(most);
+    size.value = String(most + 1 - this.layout.columns);
+    size.disabled = most === 1;
+    size.setAttribute('aria-valuetext', `${this.layout.columns} in a row`);
+  }
+
+  /** The lower edge of what stays at the top of the window. */
+  private coveredHeight(): number {
+    const toolbar = $('grid-toolbar');
+    const sticky = getComputedStyle(toolbar).position === 'sticky';
+    return $('topbar').offsetHeight + (sticky ? toolbar.offsetHeight : 0);
+  }
+
+  private keepPlace(): void {
+    const { place } = this.state;
+    if (!place) return;
+    const gridTop = $('grid').getBoundingClientRect().top + scrollY;
+    scrollTo(0, gridTop + topOf(this.layout, place) - this.coveredHeight());
+    this.scrolledTo = scrollY;
+  }
+
+  private scrolled(): void {
+    if (!this.visible) return;
+    // Reading the place back after every change of the size would let it drift.
+    if (Math.abs(scrollY - this.scrolledTo) > 1) {
+      this.scrolledTo = -Infinity;
+      const top = this.coveredHeight() - $('grid').getBoundingClientRect().top;
+      this.state.place = placeAt(this.layout, this.shown.length, top);
+    }
+    this.schedule();
   }
 
   private schedule(): void {
@@ -217,6 +309,9 @@ export class PatternGrid {
       // Removing the focused cell would throw keyboard users back to the top.
       if (slugs.has(slug) || cell === document.activeElement) continue;
       cell.remove();
+      // Gives the pixels back now, not when the browser collects garbage.
+      const [canvas] = cell.getElementsByTagName('canvas');
+      canvas.width = canvas.height = 0;
       this.cells.delete(slug);
     }
     present.forEach((entry, i) => this.place(entry, from + i));
@@ -225,7 +320,7 @@ export class PatternGrid {
     const nearby = present.filter((entry) => !onScreen.includes(entry));
     this.queue.want(
       new Map(
-        [...onScreen, ...nearby]
+        (this.resting ? [] : [...onScreen, ...nearby])
           .filter(({ slug }) => !this.finished.has(slug))
           .map(({ slug }) => [`${this.look}/${slug}`, this.recipe(slug)]),
       ),
@@ -234,7 +329,7 @@ export class PatternGrid {
   }
 
   private place(entry: GridEntry, index: number): void {
-    const { columns, cellWidth, rowStep } = this.layout;
+    const { columns, cellWidth, rowStep, left } = this.layout;
     let cell = this.cells.get(entry.slug);
     if (!cell) {
       cell = this.createCell(entry);
@@ -244,14 +339,14 @@ export class PatternGrid {
       if (known) this.fill(cell, known);
     }
     cell.style.width = `${cellWidth}px`;
-    cell.style.transform = `translate(${(index % columns) * (cellWidth + GAP)}px, ${Math.floor(index / columns) * rowStep}px)`;
+    cell.style.transform = `translate(${left + (index % columns) * (cellWidth + GAP)}px, ${Math.floor(index / columns) * rowStep}px)`;
   }
 
   private createCell({ slug, displayName, family, animated, changed }: GridEntry): HTMLAnchorElement {
     const cell = h(
       'a',
       { className: 'grid-cell', href: patternHref(slug), title: `${displayName} · ${family || 'No family yet'}`, data: { slug, state: 'waiting' } },
-      h('span', { className: 'grid-picture' }, h('canvas', { ...THUMBNAIL }), h('span', { className: 'grid-error' })),
+      h('span', { className: 'grid-picture' }, h('canvas', { width: 1, height: 1 }), h('span', { className: 'grid-error' })),
       h('span', { className: 'grid-name' }, slug),
       h(
         'span',
@@ -274,15 +369,9 @@ export class PatternGrid {
       if ('bitmap' in thumbnail) thumbnail.bitmap.close();
       return;
     }
-    this.finished.set(slug, thumbnail);
+    this.finished.add(slug, thumbnail, (other) => this.cells.has(other));
     const cell = this.cells.get(slug);
     if (cell) this.fill(cell, thumbnail);
-    for (const [old, picture] of this.finished) {
-      if (this.finished.size <= MAX_KEPT) break;
-      if (this.cells.has(old)) continue;
-      if ('bitmap' in picture) picture.bitmap.close();
-      this.finished.delete(old);
-    }
     this.showCount();
   }
 
@@ -293,6 +382,8 @@ export class PatternGrid {
       cell.querySelector('.grid-error')?.replaceChildren(thumbnail.error.split('\n')[0]);
       return;
     }
+    canvas.width = thumbnail.bitmap.width;
+    canvas.height = thumbnail.bitmap.height;
     canvas.getContext('2d')?.drawImage(thumbnail.bitmap, 0, 0);
     cell.dataset.state = 'drawn';
   }
