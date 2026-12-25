@@ -16,6 +16,7 @@ import {
 } from './recipe.ts';
 import type { FrameCheck } from './render-worker.ts';
 import { VIEWS, filterPatterns, parseRoute, patternHref, type Route } from './routes.ts';
+import { SITE_LABEL } from './site.ts';
 import { Workspace, type Fixture } from './store.ts';
 import { RenderClient, isAbort } from './worker-client.ts';
 
@@ -35,6 +36,8 @@ const infos = new Map<string, PatternInfo>();
 const labRuns = new Map<string, LabRun>();
 const grid = new PatternGrid((slug, look) => (openedFrom = { slug, look }));
 let changedSlugs: string[] = [];
+/** All patterns of the published site. A static host cannot say why it has no file. */
+let publishedSlugs: ReadonlySet<string> | null = null;
 let route: Route = { page: 'index' };
 let info: PatternInfo;
 let recipe: Recipe;
@@ -51,7 +54,8 @@ let saveTimer: ReturnType<typeof setTimeout> | undefined;
 
 async function getJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
-  if (!response.ok) throw new Error(await response.text());
+  if (!response.ok)
+    throw new Error((SITE_LABEL === undefined && (await response.text())) || `Loading ${url} failed (${response.status}).`);
   return (await response.json()) as T;
 }
 
@@ -149,7 +153,7 @@ function renderInventory(): void {
                 item.registered ? 'Registered' : 'Not registered',
               ),
         ),
-        h('td', {}, h('a', { className: `check-state ${lab.tone}`, href: patternHref(item.slug, 'checks') }, lab.text)),
+        h('td', { data: { labOnly: '' } }, h('a', { className: `check-state ${lab.tone}`, href: patternHref(item.slug, 'checks') }, lab.text)),
       );
     }),
   );
@@ -448,7 +452,7 @@ async function renderSource(): Promise<void> {
   $('source-file').replaceChildren();
   $('source-code').textContent = 'Loading…';
   try {
-    const loaded = await getJson<SourceText[]>(`/api/sources/${info.slug}`);
+    const loaded = await getJson<SourceText[]>(`/api/sources/${info.slug}.json`);
     if (current !== visit) return;
     sources = loaded;
     $('source-file').replaceChildren(...sources.map(({ path }) => h('option', { value: path }, path)));
@@ -666,7 +670,8 @@ function showMissing(reason: string): void {
 async function findInfo(slug: string, remember = true): Promise<PatternInfo> {
   const known = infos.get(slug);
   if (known) return known;
-  const found = await getJson<PatternInfo>(`/api/patterns/${slug}`);
+  if (publishedSlugs && !publishedSlugs.has(slug)) throw new Error(`This site has no pattern named "${slug}".`);
+  const found = await getJson<PatternInfo>(`/api/patterns/${slug}.json`);
   infos.set(slug, found);
   if (remember && !workspace.opened.includes(slug)) workspace.open(slug);
   return found;
@@ -923,10 +928,12 @@ function followFileChanges(): void {
 
 async function start(): Promise<void> {
   bindEvents();
-  followFileChanges();
-  const catalog = await getJson<Catalog>('/api/catalog');
+  if (SITE_LABEL === undefined) followFileChanges();
+  else $('environment').textContent = SITE_LABEL;
+  const catalog = await getJson<Catalog>('/api/catalog.json');
   changedSlugs = catalog.patterns.map(({ slug }) => slug);
   for (const pattern of catalog.patterns) infos.set(pattern.slug, pattern);
+  if (SITE_LABEL !== undefined) publishedSlugs = new Set([...catalog.library, ...catalog.patterns].map(({ slug }) => slug));
   $('all-slugs').replaceChildren(...catalog.library.map(({ slug }) => h('option', { value: slug })));
   $('library-count').textContent = String(catalog.library.length);
   for (const id of ['list-error', 'grid-list-error']) {
