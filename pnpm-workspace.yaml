@@ -1,0 +1,25 @@
+packages:
+  - "packages/*"
+
+# Fail the install when a dependency brings an install script that is not
+# listed in allowBuilds. pnpm reads project settings from this file only.
+strictDepBuilds: true
+
+minimumReleaseAge: 0
+blockExoticSubdeps: false
+verifyDepsBeforeRun: false
+optimisticRepeatInstall: false
+
+# Build-script allowlist. Before adding a package, read its install script.
+#   canvas: native Canvas binding for Node.js, used to render in tests
+#   esbuild: selects the binary for this platform
+#   gl: headless WebGL for the shader compile test. It is optional, because a
+#     source build needs X11 and GL headers
+allowBuilds:
+  canvas: true
+  esbuild: true
+  gl: true
+
+overrides:
+  # gl only starts the node-gyp CLI for its source build. This is a security floor.
+  "gl>node-gyp": ^13.2.0

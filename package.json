@@ -1,0 +1,40 @@
+{
+  "name": "zudo-patterns-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Workspace of @takazudo/zudo-patterns and @takazudo/zudo-patterns-sdk",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" run build",
+    "typecheck": "pnpm -r --filter \"./packages/*\" run typecheck",
+    "test": "NODE_OPTIONS=--max-old-space-size=6144 vitest run",
+    "guards": "node scripts/run-guards.mjs",
+    "gen": "node --max-old-space-size=6144 scripts/gen.mjs",
+    "check:gen": "node --max-old-space-size=6144 scripts/gen.mjs --check",
+    "lab": "node packages/lab/src/cli/lab.ts",
+    "sheet": "node packages/lab/src/cli/sheet.ts",
+    "check": "node packages/lab/src/cli/check.ts",
+    "new": "node packages/lab/src/cli/new.ts",
+    "pack:check": "node scripts/pack-check.mjs",
+    "release:check": "node scripts/release/check.mjs",
+    "release:pack": "node scripts/release/pack.mjs",
+    "release:github": "node scripts/release/github.mjs",
+    "release:npm": "node scripts/release/npm.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "canvas": "3.2.2",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
+    "vitest": "5.1.2"
+  },
+  "optionalDependencies": {
+    "gl": "^8.1.6"
+  }
+}
