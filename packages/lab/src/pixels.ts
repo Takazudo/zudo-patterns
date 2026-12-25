@@ -178,3 +178,33 @@ export function measureCalmSpace(pixels: Pixels, width: number, height: number):
     titleContrast: Math.max(1.05 / (light + 0.05), (dark + 0.05) / 0.05),
   };
 }
+
+/** A pixel with less difference between its channels counts as grey. */
+const MIN_CHROMA = 20;
+
+/** Share of pixels with a clear hue outside `hue`, or with any clear hue when it is null. */
+export function foreignShare(
+  pixels: Pixels,
+  hue: readonly [from: number, to: number] | null,
+): { share: number; example: string } {
+  let foreign = 0;
+  let strongest = 0;
+  let example = '';
+  for (let i = 0; i < pixels.length; i += 4) {
+    const [r, g, b] = [pixels[i], pixels[i + 1], pixels[i + 2]];
+    const max = Math.max(r, g, b);
+    const chroma = max - Math.min(r, g, b);
+    if (chroma < MIN_CHROMA) continue;
+    if (hue) {
+      const sector = max === r ? (g - b) / chroma + 6 : max === g ? (b - r) / chroma + 2 : (r - g) / chroma + 4;
+      const degrees = (sector * 60) % 360;
+      if (degrees >= hue[0] && degrees <= hue[1]) continue;
+    }
+    foreign++;
+    if (chroma > strongest) {
+      strongest = chroma;
+      example = `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
+    }
+  }
+  return { share: foreign / (pixels.length / 4), example };
+}

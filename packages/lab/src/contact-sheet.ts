@@ -1,8 +1,8 @@
 import { createCanvas, type Canvas } from 'canvas';
 import type { ParamDef } from '@takazudo/zudo-patterns-sdk';
 import type { LoadedPattern } from './load-pattern.ts';
-import { isGranularityParam } from './checks.ts';
-import { DARK, LIGHT, SHEET_PALETTES, TWO_COLORS_DARK, type LabPalette } from './palettes.ts';
+import { isGranularityParam } from './granularity.ts';
+import { DARK, LIGHT, ONE_HUE_PALETTES, SHEET_PALETTES, TWO_COLORS_DARK, type LabPalette } from './palettes.ts';
 import { defaultParams, renderPattern } from './render-pattern.ts';
 
 export const SHEET_SEEDS = ['lab-one', 'lab-two', 'lab-three'] as const;
@@ -91,6 +91,21 @@ export function renderContactSheet(loaded: LoadedPattern, neighbours: readonly L
     });
   }
   return layOut(`${pattern.displayName} (${pattern.name})`, pattern.description, rows);
+}
+
+/** The default look with one-hue palettes, to judge by eye what the `mono` check measures. */
+export function renderMonoSheet(loaded: LoadedPattern): Canvas {
+  const { pattern } = loaded;
+  const params = defaultParams(pattern.paramDefs);
+  const rows = ONE_HUE_PALETTES.map(({ label, colors }) => ({
+    title: label,
+    tiles: SHEET_SEEDS.map((seed) => ({
+      label: seed,
+      image: renderPattern(loaded, { ...WIDE, seed, palette: colors, params }),
+      width: 612,
+    })),
+  }));
+  return layOut(`${pattern.displayName} (${pattern.name})`, 'Nothing here may have a foreign colour.', rows);
 }
 
 function layOut(title: string, description: string, rows: Row[]): Canvas {

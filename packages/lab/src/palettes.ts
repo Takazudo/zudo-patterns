@@ -30,3 +30,24 @@ export const TWO_COLORS_DARK: LabPalette = {
 };
 
 export const SHEET_PALETTES = [LIGHT, DARK, TWO_COLORS] as const;
+
+export interface OneHuePalette extends LabPalette {
+  /** Range of hues that blends of these colours have, in degrees. Null when they are all grey. */
+  hue: readonly [from: number, to: number] | null;
+}
+
+/** With these, a colour written into a pattern shows up at once. */
+export const ONE_HUE_PALETTES: readonly OneHuePalette[] = [
+  {
+    id: 'blue',
+    label: 'Blue only',
+    colors: ['#eef3fa', '#0f2747', '#1d4a80', '#2f6db5', '#5b93d1', '#8fb8e3', '#b9d3ef', '#16375f'],
+    hue: [190, 235],
+  },
+  {
+    id: 'grey',
+    label: 'Grey only',
+    colors: ['#1a1a1a', '#f2f2f2', '#cfcfcf', '#a8a8a8', '#808080', '#606060', '#484848', '#dcdcdc'],
+    hue: null,
+  },
+];

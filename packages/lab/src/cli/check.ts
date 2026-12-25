@@ -1,13 +1,24 @@
 import { Console } from 'node:console';
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { RENDER_LIMIT_MS, runChecks, type CheckResult } from '../checks.ts';
-import { changedPatternSlugs, loadPattern } from '../load-pattern.ts';
+import { renderMonoSheet } from '../contact-sheet.ts';
+import { EXTRA_LIMIT_MS } from '../extra-checks.ts';
+import { changedPatternSlugs, loadPattern, type LoadedPattern } from '../load-pattern.ts';
+import { REPO_ROOT } from '../series.ts';
 
-const HELP = `Usage: pnpm check [<slug>...] [--calm] [--limit <ms>] [--json]
+const MONO_DIR = path.join(REPO_ROOT, '.pattern-lab/mono');
+
+const HELP = `Usage: pnpm check [<slug>...] [--mono] [--wide] [--fuzz] [--calm] [--limit <ms>] [--json]
 
 Checks patterns from their source files. They do not have to be registered.
 Without a slug it uses the patterns changed since this branch left main.
 
+  --mono        also look for colours from outside the palette, with a grey and a blue
+                palette, and write a picture of both to .pattern-lab/mono/<slug>.png
+  --wide        also time banners and tall frames, at granularity 1 and 4 (limit: ${EXTRA_LIMIT_MS} ms)
+  --fuzz        also try odd sizes and the ends of all sliders (limit: ${EXTRA_LIMIT_MS} ms)
   --calm        also require 40% calm space and a readable title
   --limit <ms>  slowest accepted render at 1200x1200 (default: ${RENDER_LIMIT_MS})
   --json        print the results as JSON`;
@@ -15,6 +26,9 @@ Without a slug it uses the patterns changed since this branch left main.
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
+    mono: { type: 'boolean', default: false },
+    wide: { type: 'boolean', default: false },
+    fuzz: { type: 'boolean', default: false },
     calm: { type: 'boolean', default: false },
     limit: { type: 'string', default: String(RENDER_LIMIT_MS) },
     json: { type: 'boolean', default: false },
@@ -36,11 +50,21 @@ if (slugs.length === 0) {
 // Only the report may go to stdout. A pattern being debugged may print too.
 if (values.json) globalThis.console = new Console(process.stderr);
 
+async function writeMonoSheet(slug: string, loaded: LoadedPattern): Promise<void> {
+  await mkdir(MONO_DIR, { recursive: true });
+  const file = path.join(MONO_DIR, `${slug}.png`);
+  await writeFile(file, renderMonoSheet(loaded).toBuffer('image/png'));
+  console.log(`\n${file}`);
+}
+
 const report: { slug: string; results: CheckResult[] }[] = [];
 for (const slug of slugs) {
   let results: CheckResult[];
   try {
-    results = runChecks(await loadPattern(slug), { calm: values.calm, renderLimitMs });
+    const loaded = await loadPattern(slug);
+    const { mono, wide, fuzz, calm } = values;
+    results = runChecks(loaded, { mono, wide, fuzz, calm, renderLimitMs });
+    if (mono) await writeMonoSheet(slug, loaded);
   } catch (error) {
     results = [{ id: 'load', status: 'fail', detail: error instanceof Error ? error.message : String(error) }];
   }

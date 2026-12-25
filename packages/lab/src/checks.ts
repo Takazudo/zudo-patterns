@@ -1,4 +1,5 @@
-import type { ParamDef } from '@takazudo/zudo-patterns-sdk';
+import { fuzzProblems, monoProblems, wideProblems } from './extra-checks.ts';
+import { isGranularityParam } from './granularity.ts';
 import type { LoadedPattern } from './load-pattern.ts';
 import { DARK, LIGHT, TWO_COLORS, TWO_COLORS_DARK } from './palettes.ts';
 import {
@@ -33,13 +34,17 @@ export interface CheckOptions {
   /** Also require room for a title. For background patterns with a `quietArea` control. */
   calm?: boolean;
   renderLimitMs?: number;
+  /** Also look for colours from outside the palette. */
+  mono?: boolean;
+  /** Also time banners and tall frames. */
+  wide?: boolean;
+  /** Also try odd sizes and the ends of all sliders. */
+  fuzz?: boolean;
+  /** Slowest accepted picture in `wide` and `fuzz`. */
+  extraLimitMs?: number;
 }
 
 const percent = (share: number) => `${(share * 100).toFixed(1)}%`;
-
-export function isGranularityParam(def: ParamDef): boolean {
-  return def.type === 'slider' && (def.granularity === true || /\bgranularity\b/i.test(def.label));
-}
 
 export function runChecks(loaded: LoadedPattern, options: CheckOptions = {}): CheckResult[] {
   const { pattern, sources } = loaded;
@@ -181,6 +186,16 @@ export function runChecks(loaded: LoadedPattern, options: CheckOptions = {}): Ch
     const detail = `${Math.round(best)} ms at 1200x1200 (limit ${limit} ms)`;
     return { status: best > limit ? 'fail' : 'pass', detail };
   });
+
+  if (options.mono) {
+    check('mono', () => verdict(monoProblems(loaded, CHECK_SEEDS), 'only palette hues with grey and one-hue palettes'));
+  }
+  if (options.wide) {
+    check('wide', () => verdict(wideProblems(loaded, options.extraLimitMs), 'banners and tall frames are fast'));
+  }
+  if (options.fuzz) {
+    check('fuzz', () => verdict(fuzzProblems(loaded, options.extraLimitMs), 'odd sizes and slider ends work'));
+  }
 
   if (options.calm) {
     check('calm-space', () => {
