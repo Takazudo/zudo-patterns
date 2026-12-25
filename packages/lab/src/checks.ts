@@ -14,6 +14,15 @@ import {
 import { defaultParams, readPixels, renderPattern, type RenderInput } from './render-pattern.ts';
 
 export const CHECK_SEEDS = ['lab-one', 'lab-two', 'lab-three'] as const;
+/** More seeds for the colours, because a wrong index into the palette shows for some seeds only. */
+export const COLOR_SEEDS = 40;
+/** What every browser and node-canvas read alike. */
+const COLOR_FORMS = [
+  /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i,
+  /^rgba?\([\d.]+(?:, ?[\d.]+){2,3}\)$/i,
+  /^hsla?\(-?[\d.]+(?:(?:, ?| )[\d.]+%){2}(?:, ?[\d.]+)?\)$/i,
+  /^transparent$/i,
+];
 /** Slowest accepted render at 1200x1200 with default settings, best of three runs. */
 export const RENDER_LIMIT_MS = 1000;
 /** A control has to change at least this share of the pixels for one seed. */
@@ -52,17 +61,28 @@ export function runChecks(loaded: LoadedPattern, options: CheckOptions = {}): Ch
   const defaults = defaultParams(paramDefs);
   const results: CheckResult[] = [];
 
-  const pixels = (input: Partial<RenderInput>) =>
-    readPixels(
+  /** What is no colour, and the first picture it was in. A canvas ignores it and keeps the colour before. */
+  const lostColors = new Map<string, string>();
+  const pixels = (input: Partial<RenderInput>) => {
+    const { seed = CHECK_SEEDS[0], params = defaults } = input;
+    const onColor = (color: unknown) => {
+      if (typeof color === 'string' && COLOR_FORMS.some((form) => form.test(color))) return;
+      const pinned = Object.keys(params).filter((key) => params[key] !== defaults[key]);
+      const picture = [`seed ${seed}`, ...pinned.map((key) => `${key}=${params[key]}`)].join(', ');
+      if (!lostColors.has(`${color}`)) lostColors.set(`${color}`, picture);
+    };
+    return readPixels(
       renderPattern(loaded, {
         width: 256,
         height: 256,
-        seed: CHECK_SEEDS[0],
+        seed,
         palette: LIGHT.colors,
         params: defaults,
+        onColor,
         ...input,
       }),
     );
+  };
 
   /** Run one check. A crash inside it is a failure of that check. */
   const check = (id: string, run: () => Omit<CheckResult, 'id'>) => {
@@ -174,6 +194,13 @@ export function runChecks(loaded: LoadedPattern, options: CheckOptions = {}): Ch
       'warn',
     ),
   );
+
+  check('colours', () => {
+    for (let index = 1; index <= COLOR_SEEDS; index++) pixels({ seed: `lab-${index}`, params: undefined });
+    const problems = [...lostColors].map(([color, picture]) => `"${color}" is no plain hex, rgb() or hsl() colour (${picture})`);
+    if (problems.length > 3) problems.splice(3, Infinity, `${problems.length - 3} more`);
+    return verdict(problems, `every colour is readable, ${COLOR_SEEDS} more seeds included`);
+  });
 
   check('speed', () => {
     const limit = options.renderLimitMs ?? RENDER_LIMIT_MS;

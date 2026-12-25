@@ -29,9 +29,19 @@ describe('pattern checks', () => {
     expect((await outcome(slug)).failed).toContain(id);
   });
 
+  it.each([
+    ['lab-lost-colour', /^"undefined" is no plain hex, rgb\(\) or hsl\(\) colour \(seed lab-\d+\)$/],
+    ['lab-lost-stop', /^"rgba\(0, 0, 0, NaN\)" is no plain hex, rgb\(\) or hsl\(\) colour \(seed lab-one\)$/],
+  ])('fails %s on nothing but its colour', async (slug, detail) => {
+    const results = runChecks(await loadPatternFile(fixture('lab-fixtures'), slug));
+    expect(results.filter(({ status }) => status !== 'pass')).toEqual([
+      { id: 'colours', status: 'fail', detail: expect.stringMatching(detail) },
+    ]);
+  });
+
   it('reports a crash as failed checks', async () => {
     const { failed } = await outcome('lab-crash');
-    expect(failed).toEqual(expect.arrayContaining(['painted', 'two-colours', 'control:granularity', 'speed']));
+    expect(failed).toEqual(expect.arrayContaining(['painted', 'two-colours', 'control:granularity', 'colours', 'speed']));
   });
 
   it('finds forbidden calls in code but not in comments', async () => {

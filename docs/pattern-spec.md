@@ -69,6 +69,7 @@ Pictures may change between versions of the package. Inside one version they nev
 
 - Use `bg` and `fgColors` only. No fixed colours, no reading of `palette` past them. `darken`, `lighten` and `withAlpha` of a palette colour are fine.
 - A palette can have as few as two colours. Index with `fgColors[i % fgColors.length]` and make sure the picture still reads with one foreground colour.
+- Rows and columns often start before the canvas, so `i` can be negative. Then use `fgColors[wrapIndex(i, fgColors.length)]` with `wrapIndex` from `./setup`. A negative `%` gives `undefined`, and a canvas ignores that and keeps the colour it had before.
 - `palette[0]` can be light or dark. For shadows on a surface use `reliefShadow` and `reliefEdgeHighlight` from `./setup`.
 - A comment right above the export names how the pattern uses colours:
 

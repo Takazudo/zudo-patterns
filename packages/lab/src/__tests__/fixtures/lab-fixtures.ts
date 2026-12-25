@@ -86,3 +86,19 @@ export const loop = fixture('lab-loop', looping, (ctx, options) => {
   const turn = Math.sin(getParam(options, looping, 'phase') * Math.PI * 2);
   ctx.fillRect(0, options.height * (0.4 + turn * 0.3), options.width, options.height * 0.1);
 });
+
+/** Reads below the first colour of the palette, for a few seeds only. */
+export const lostColor = fixture('lab-lost-colour', [size, granularity], (ctx, options) => {
+  ctx.strokeStyle = options.colorScheme.palette[options.rand() < 0.04 ? -1 : 1];
+  squares([size, granularity])(ctx, options);
+  ctx.strokeRect(0, 0, options.width / 2, options.height / 2);
+});
+
+export const lostStop = fixture('lab-lost-stop', [size, granularity], (ctx, options) => {
+  squares([size, granularity])(ctx, options);
+  const gradient = ctx.createLinearGradient(0, 0, options.width, 0);
+  gradient.addColorStop(0, 'rgba(0, 0, 0, 0.5)');
+  gradient.addColorStop(1, `rgba(0, 0, 0, ${Number.NaN})`);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, options.width, options.height / 10);
+});
