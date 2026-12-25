@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new push to a pull request replaces its older run. Runs on main never cancel each other.
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Types, guards, generated files
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm guards
+      - run: pnpm check:gen
+        if: ${{ !cancelled() }}
+      - run: pnpm typecheck
+        if: ${{ !cancelled() }}
+
+  package:
+    name: Build, packages, shaders
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - run: pnpm pack:check --out "$RUNNER_TEMP/packages"
+      - name: Compile every shader in Chrome
+        if: ${{ !cancelled() }}
+        run: pnpm check:shaders
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  test:
+    name: Tests ${{ matrix.shard }}/${{ strategy.job-total }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm test --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+
+  sheets:
+    name: Contact sheets
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find the changed patterns
+        id: changed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: node .github/scripts/changed-patterns.mjs "$BASE"
+      # The patterns arrive before the lab, which draws the sheets. Remove `lab` here when the lab is in.
+      - id: lab
+        run: if [ -f packages/lab/package.json ]; then echo ready=yes >> "$GITHUB_OUTPUT"; else echo '::notice::No lab yet, so no sheets are drawn.'; fi
+      - uses: ./.github/actions/setup
+        if: steps.changed.outputs.slugs != '' && steps.lab.outputs.ready == 'yes'
+      - name: Draw the sheets
+        if: steps.changed.outputs.slugs != '' && steps.lab.outputs.ready == 'yes'
+        env:
+          SLUGS: ${{ steps.changed.outputs.slugs }}
+        run: |
+          read -ra slugs <<< "$SLUGS"
+          pnpm sheet "${slugs[@]}" --out "$RUNNER_TEMP/sheets"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.changed.outputs.slugs != '' && steps.lab.outputs.ready == 'yes'
+        with:
+          name: contact-sheets
+          path: ${{ runner.temp }}/sheets/*.png
+          if-no-files-found: error
+          retention-days: 14
+
+  ci-ok:
+    # The one check that a branch rule requires. A skipped job counts only for
+    # the sheets, which exist on pull requests alone.
+    name: CI passed
+    if: always()
+    needs: [static, package, test, sheets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ needs.static.result }} ${{ needs.package.result }} ${{ needs.test.result }}
+          SHEETS: ${{ needs.sheets.result }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          echo "static, package, test: $RESULTS; sheets: $SHEETS"
+          test "$RESULTS" = "success success success"
+          if [ "$EVENT" = pull_request ]; then test "$SHEETS" = success; else test "$SHEETS" = skipped; fi
