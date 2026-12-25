@@ -1,0 +1,46 @@
+{
+  "description": "Pre-epic baselines for Wave 4 domain-warp unification. seed=12345, scheme=builtin:test-8, fps=30, durationMs=4000.",
+  "staticNote": "ASSERTED by test (a): pre-epic STATIC domain-warp output hashes (default params, no modulation). The unified domain-warp with no modulation must byte-match these (Convention 1: 3-param randomizeDefaults preserves the noise seed). [Regenerated for Epic #2566 F5: granularity center-root anchoring changed the static field.]",
+  "driftNote": "NOT ASSERTED. Pre-epic domain-warp-drift output hashes, kept for the record. They CANNOT match the unified pattern because the old drift consumed 4 randomizeDefaults() rand() calls (incl. timeRadius) before seeding its noise field, whereas the unified pattern consumes only 3 (Convention 1). A different rand-consumption count => a different noise field => different swirl shapes. This is the intended, unavoidable unification cost. Test (b) instead asserts modulation-engine parity on the SAME unified noise field via CPU-vs-CPU equivalence (manual cos/sin injection == default-preset resolution).",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "static": {
+    "1280x600": "a62b47b3d1026f4ccbe0fae808722d0ff098f0d2c42fb28ab3b96488638080e9",
+    "400x400": "bde98282621cdfb10cea10e34cb1d064dfb4fe609386b0d6dacdb3d9ae72c458"
+  },
+  "drift": {
+    "1280x600": {
+      "frame0": "901f5c7c700d28c7be9fbd24c64d567e96e7f954a4811e10761f5aeb8741104c",
+      "frame30": "957de3327ff230a72796711751e0b72fb71cca8845e1f8e1533bdf2eed691d29",
+      "frame60": "82f16a046285e948cce30865d2ba8a48dc412ab843fcc12d88f1841b7438958c",
+      "frame90": "ac8c2d6ea194ad1993b8b07a38e20c3dee66cb73034f6e17936d420a6c2e7235"
+    },
+    "400x400": {
+      "frame0": "fba191d518710e33039d1d705d79d844daab662dd8742814d789bd70563d6e0d",
+      "frame30": "5c26ff3a135243ee9425b105e1e6c219f3fffb951075e2433703c940e1c4eed0",
+      "frame60": "ddf58a512b95fbe9936ac8a9039df81530673044b912e687ec78481e1415fe15",
+      "frame90": "1924e6ac4f7c0e907c981fd80b483d874c5d7076fc79a00ed3cbd4145fb6ba8e"
+    }
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ]
+}

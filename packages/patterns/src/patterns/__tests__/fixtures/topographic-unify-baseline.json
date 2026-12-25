@@ -1,0 +1,47 @@
+{
+  "description": "Pre-epic baselines for Wave 5 batch1 topographic unification. seed=12345, scheme=builtin:test-8, fps=30, durationMs=4000.",
+  "staticNote": "ASSERTED by test (a): POST-#3592 STATIC output hashes (default params, no modulation) — a within-build byte-stability self-snapshot, NOT a cross-code match against pre-epic output. [Also updated for #2461 (colorRotation + fbmGain params added; rand stream shifted acceptably per pre-release policy) and regenerated for Epic #2566 F5: granularity center-root anchoring changed the static field.] #3592 made generate() seed-randomize fbmGain via getStaticParamKeys(paramDefs) (previously pinned at its defaultValue); fbmGain is an inert scalar (an fbm() gain argument) that doesn't gate any rand()-consuming branch, so the draw count is unchanged — only the WRITTEN value differs.",
+  "driftNote": "NOT ASSERTED. Pre-epic drift output hashes. They CANNOT match the unified pattern because of different rand-consumption counts (Convention 1 corollary). Test (b) asserts modulation-engine parity on the SAME unified noise field via CPU-vs-CPU equivalence.",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "keysetParityNote": "Regenerated for #3592 (Param Parity: pattern-local key-set narrowing BANNED). generate() now seed-randomizes getStaticParamKeys(paramDefs) instead of a hand-written STATIC_PARAM_KEYS list, so these previously-suppressed keys are no longer pinned at defaultValue and now vary with the seed: fbmGain. The rand() DRAW COUNT is unchanged (randomizeDefaults always draws once per slider regardless of the key list) \u2014 only the WRITTEN values changed, per the D1 spec (#3591).",
+  "static": {
+    "1280x600": "ed36907e8d0c0ba5dba7056f68a96d603dde9fa63e941e6fa3f632c5e355fff3",
+    "400x400": "2fbbdea096fca1284171d77133caa2b466c77bbaa37f196501c8abf28ddc8cd6"
+  },
+  "drift": {
+    "1280x600": {
+      "frame0": "15072dfb75f32dd74c6960632b5677cce701a53f4ddc072655ccbd98aaa4eef0",
+      "frame30": "3e238c73c84283daa9963d412a86e4de9c095db6534918b1029ef86374f5d0ff",
+      "frame60": "75d3ba77073351e827b5afa54efabe1d4d6d693adfde2012fd4cfb9aa1db8456",
+      "frame90": "cb70b8eee94c047021c994c1b2ca423fd348f4e6bc076d808994b0d03cdc4d1e"
+    },
+    "400x400": {
+      "frame0": "193a6d422de9a36a4c7ac667ece80a9b6b0571e64b2dc37f75a7a121259fa341",
+      "frame30": "74a0df5d6bdc01e1fa164cd6dadf9a47a6b42bb46089c3365468ba435dd12dc1",
+      "frame60": "0a26b97d353603c87a2024e4b308d0334beac5f5d3dce5055bd560728fd53840",
+      "frame90": "1b2abdf75a542c872f6fe1321737f27ae572f12e857523ab2031ec47e88bb93b"
+    }
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ]
+}

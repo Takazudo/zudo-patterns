@@ -7,11 +7,13 @@
  *
  * It is for the time in which patterns are still added to pgen. A run replaces
  * the imported files, so it can be repeated on a newer commit without edits by
- * hand. Run `pnpm gen` after it.
+ * hand. The generated files are written at the end.
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { importPatterns } from './lib/import-patterns.mjs';
 import { importSdk } from './lib/import-sdk.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -25,7 +27,7 @@ if (!checkout || !existsSync(path.join(checkout, 'packages/generators/src/patter
   process.exit(1);
 }
 
-const parts = { sdk: importSdk };
+const parts = { sdk: importSdk, patterns: importPatterns };
 if (only !== null && !(only in parts)) {
   console.error(`Unknown part "${only}". Known parts: ${Object.keys(parts).join(', ')}`);
   process.exit(1);
@@ -36,3 +38,4 @@ for (const [name, run] of Object.entries(parts)) {
   const report = await run({ pgen: path.resolve(checkout), root });
   console.log(`${name}: ${report}`);
 }
+execFileSync(process.execPath, ['--max-old-space-size=6144', path.join(root, 'scripts/gen.mjs')], { stdio: 'inherit' });

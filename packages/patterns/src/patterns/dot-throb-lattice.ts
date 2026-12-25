@@ -1,0 +1,172 @@
+/**
+ * dot-throb-lattice — square lattice of dots whose radius throbs (all dots grow
+ * and shrink together) driven by a host-resolved phase (animated GLSL pattern).
+ *
+ * Dots & Spots family, batch basic-143 (epic pgen#2934 Basics Wave 1).
+ *
+ * Unlike polka-pulse-grid (a travelling wave), every dot in the lattice throbs
+ * in unison: a single host-resolved `throbPhase` cosine sets one global radius.
+ * The shader contains NO time math — `throbPhase` is host-resolved per frame.
+ *
+ * Contract: docs/animated-glsl-pattern-authoring.md
+ */
+import type {
+  ParamDef,
+  ParamModulation,
+  PatternGenerator,
+  PatternOptions,
+} from '@takazudo/zudo-patterns-sdk';
+import { getParam, paletteAt, hexToRgb } from '@takazudo/zudo-patterns-sdk';
+import { granularityParam, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+
+const PATTERN_NAME = 'dot-throb-lattice';
+
+const PALETTE_SIZE = 8;
+const BASE_CELL = 36;
+
+const paramDefs: ParamDef[] = [
+  // Motion carrier — host-resolved throb phase (radians). Default 0 = static.
+  {
+    type: 'slider',
+    key: 'throbPhase',
+    label: 'Throb Phase',
+    min: -6.2832,
+    max: 6.2832,
+    step: 0.01,
+    defaultValue: 0,
+  },
+  // Maximum dot radius as a fraction of the half-cell. Default 0.8.
+  {
+    type: 'slider',
+    key: 'dotMax',
+    label: 'Max Dot Size',
+    min: 0.3,
+    max: 1,
+    step: 0.01,
+    defaultValue: 0.8,
+  },
+  granularityParam(),
+];
+
+/**
+ * Sine LFO at rate=1 sweeps throbPhase over a full cycle per 4s loop. Integer
+ * rate + 2π depth → the throb returns to its start at the seam (loopable: true).
+ */
+const defaultModulations: Record<string, ParamModulation> = {
+  throbPhase: {
+    paramKey: 'throbPhase',
+    enabled: true,
+    sources: [{ kind: 'lfo', waveform: 'sine', rate: 1, phase: 0 }],
+    depths: [2 * Math.PI],
+  },
+};
+
+// scheme-mode: indexed — dots cycle through palette[1..7]; bg = palette[0]
+export const dotThrobLattice: PatternGenerator = {
+  name: PATTERN_NAME,
+  displayName: 'Dot Throb Lattice',
+  description: 'Square lattice of dots that throb in unison, growing and shrinking',
+  paramDefs,
+  defaultModulations,
+
+  animatable: {
+    defaultDurationMs: 4000,
+    defaultFps: 30,
+    loopable: true,
+  },
+
+  // Tier 'low': grid math + a cosine + a circle test, no loops/fbm.
+  perfScore: {
+    reference: { isolated_p75_ms: 0.6, composite_4_p75_ms: 1.2 },
+    tier: 'low',
+  },
+
+  gpu: {
+    loadFragSource: () => import('./dot-throb-lattice.frag?raw').then((m) => m.default),
+    programName: PATTERN_NAME,
+    buildUniforms(options: PatternOptions): Record<string, number | number[]> {
+      const granularity = getParam(options, paramDefs, 'granularity');
+      const throbPhase = getParam(options, paramDefs, 'throbPhase');
+      const dotMax = getParam(options, paramDefs, 'dotMax');
+
+      const cell = BASE_CELL / granularity;
+      const { ox, oy } = centeredGridOrigin(options.width, options.height, cell);
+
+      return {
+        u_cell: cell,
+        u_dotMax: dotMax,
+        u_throbPhase: throbPhase,
+        u_gridOrigin: [ox, oy],
+      };
+    },
+  },
+
+  generate(ctx: CanvasRenderingContext2D, options: PatternOptions): void {
+    const { width, height, colorScheme } = options;
+
+    const granularity = getParam(options, paramDefs, 'granularity');
+    const cell = BASE_CELL / granularity;
+    const throbPhase = getParam(options, paramDefs, 'throbPhase');
+    const dotMax = getParam(options, paramDefs, 'dotMax');
+
+    const colors: [number, number, number][] = [];
+    for (let i = 0; i < PALETTE_SIZE; i++) {
+      colors.push(hexToRgb(paletteAt(colorScheme, i)));
+    }
+    const bg = colors[0];
+
+    const { ox, oy } = centeredGridOrigin(width, height, cell);
+
+    const imageData = ctx.getImageData(0, 0, width, height);
+    const data = imageData.data;
+
+    const half = cell * 0.5;
+    const maxR = half * dotMax;
+
+    // Single global throb radius — all dots share it. cos→[0,1].
+    const throbRaw = 0.5 + 0.5 * Math.cos(throbPhase);
+    const level = Math.min(3, Math.floor(throbRaw * 4));
+    const dotR = maxR * (0.25 + 0.25 * level); // {0.25,0.5,0.75,1.0}*maxR
+
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const lx = x - ox;
+        const ly = y - oy;
+
+        const ci = Math.floor(lx / cell);
+        const ri = Math.floor(ly / cell);
+
+        const cx = ci * cell + half;
+        const cy = ri * cell + half;
+
+        const dx = lx - cx;
+        const dy = ly - cy;
+        const inside = dx * dx + dy * dy <= dotR * dotR;
+
+        const colorIdx = (((ci * 3 + ri) % 7) + 7) % 7 + 1; // 1..7
+
+        let r: number;
+        let g: number;
+        let b: number;
+        if (inside) {
+          const [cr, cg, cb] = colors[colorIdx];
+          r = cr;
+          g = cg;
+          b = cb;
+        } else {
+          r = bg[0];
+          g = bg[1];
+          b = bg[2];
+        }
+
+        const idx = (y * width + x) * 4;
+        data[idx] = r;
+        data[idx + 1] = g;
+        data[idx + 2] = b;
+        data[idx + 3] = 255;
+      }
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+  },
+};

@@ -1,0 +1,36 @@
+{
+  "description": "Pre-epic baselines for Wave 5 Batch 3 pulsing-dot-grid unification. seed=12345, scheme=builtin:test-8, fps=30, durationMs=4000.",
+  "staticNote": "NOT ASSERTED for pre-epic byte-stable (see test file header): pulsing-dot-grid has no separate static twin. The old pattern consumed pulseAmp from randomizeDefaults(); the unified static pattern does NOT (pulseAmp is replaced by the new pulsePhase motion slider, and STATIC_PARAM_KEYS omits it). Therefore the old pattern at timeSec=0 != unified at pulsePhase=0 (different rand stream => different gridDensity/baseR). The byte-stable test (a) generates its OWN fixture from the unified pattern at pulsePhase=0 (stored in pulsing-dot-grid-unify-unified-static.json). These hashes are informational only.",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "oldAnimatedFrames": {
+    "1280x600": {
+      "frame0": "04750a393dbaf0f221a424f317ee83588dbe113b2301b44b6df2fb9960432b08",
+      "frame30": "19e042ff7a1bb679bcf1605f26063e05e0bd79e95518590e4ea73c1e20a25796",
+      "frame60": "04750a393dbaf0f221a424f317ee83588dbe113b2301b44b6df2fb9960432b08",
+      "frame90": "19e042ff7a1bb679bcf1605f26063e05e0bd79e95518590e4ea73c1e20a25796"
+    },
+    "400x400": {
+      "frame0": "cc8f0435b18c3a6500e00479496d4e6e0061ae3b0696a169dd73b71d094769b0",
+      "frame30": "913af0dbb5901a977b3717349b602a084516d18d3f8a7e540f6f4682d91693f9",
+      "frame60": "cc8f0435b18c3a6500e00479496d4e6e0061ae3b0696a169dd73b71d094769b0",
+      "frame90": "913af0dbb5901a977b3717349b602a084516d18d3f8a7e540f6f4682d91693f9"
+    }
+  },
+  "driftFrameIndices": [0, 30, 60, 90]
+}

@@ -1,0 +1,46 @@
+{
+  "seed": 3007671757,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-batch2",
+    "name": "Test batch2",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "staticNote": "ASSERTED by test (a): POST-#4742 STATIC output hashes (default params, pulsePhase=0, no modulation) \u2014 a within-build byte-stability self-snapshot. Regenerated because #4742 intentionally moves the pre-1.0 CPU image onto the same hash-derived channel geometry and parity-safe value-noise/fBm field as GLSL; the prior CPU simplex field and late PRNG angle draws had no common GPU image to preserve.",
+  "keysetParityNote": "Param Parity remains unchanged: generate() seed-randomizes getStaticParamKeys(paramDefs), including channelCount, pulseAmplitude, pulseSpatialFreq, dotRadiusFrac, and inkOpacity. #4742 removes the later channel-angle PRNG draws and derives geometry from the resolved structural params instead, so channelCount changes no longer alter a downstream random stream.",
+  "static": {
+    "1280x600": "8a5505fa2612dddb48d9caa86aea85388894ab40851e74b9a76a16abe81cf7c3",
+    "400x400": "bdb656df4474f4638352093c631ded266eb2fce40da38e06973f387e0572f8bf"
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ],
+  "driftNote": "OLD DRIFT (halftone-pulse) hashes \u2014 NOT ASSERTED. Different noise seed from unified pattern (Convention 1 corollary). Kept for documentation only.",
+  "drift": {
+    "1280x600": {
+      "frame0": "5fa39a355a09bd215fa780f17c8fd2d60bee442f9931de24dec773bd12d7c05d",
+      "frame30": "12d167f1d1a25868e767e15e5d0b88a6a83f01243e29c16c3f46bcbc7bf24ed8",
+      "frame60": "5fa39a355a09bd215fa780f17c8fd2d60bee442f9931de24dec773bd12d7c05d",
+      "frame90": "12d167f1d1a25868e767e15e5d0b88a6a83f01243e29c16c3f46bcbc7bf24ed8"
+    },
+    "400x400": {
+      "frame0": "dfb6449de9b86b9836aaf72b3693b6cc1dc636c921fb06cb04c4215cf1b1c624",
+      "frame30": "90bc596803a5818509f4a5a1de6c7607bbf0e7121d65b9b1c99a716e524d43f7",
+      "frame60": "dfb6449de9b86b9836aaf72b3693b6cc1dc636c921fb06cb04c4215cf1b1c624",
+      "frame90": "90bc596803a5818509f4a5a1de6c7607bbf0e7121d65b9b1c99a716e524d43f7"
+    }
+  }
+}

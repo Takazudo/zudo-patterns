@@ -541,7 +541,7 @@ export function tornEdge(
  * `size` is the grain size in pixels. Derive it from the pattern's own unit so
  * the grain follows granularity.
  *
- * `scripts/gen-viewport-safety-manifest.mjs` looks for this function's name: it
+ * `scripts/gen.mjs` looks for this function's name: it
  * works on raw pixels, so a cropped render cannot use the canvas transform.
  */
 export function paperGrain(

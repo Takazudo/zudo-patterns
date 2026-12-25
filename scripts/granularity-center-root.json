@@ -1,0 +1,38 @@
+{
+  "FIX-GRID": [],
+  "FIX-CPU-NOISE": [
+    "slope-hachure",
+    "ascii-shade",
+    "engraving-lines",
+    "floyd-steinberg",
+    "gameboy-dither",
+    "histogram-skyline",
+    "ikat",
+    "iso-contour-abstract",
+    "linocut-hatch",
+    "newsprint-halftone",
+    "ordered-dither",
+    "particle-trails",
+    "river-watershed",
+    "sand-ripples",
+    "stipple",
+    "streamgraph",
+    "streamline-field",
+    "trail-network",
+    "vector-arrows",
+    "wind-barbs",
+    "wood-block",
+    "zebra-stripes"
+  ],
+  "FIX-GPU-TWIN": [
+    "barber-shimmer",
+    "firefly-drift",
+    "iso-cube-wave",
+    "iso-pyramid-field",
+    "iso-stepped-terraces",
+    "orb-lattice",
+    "tube-braid",
+    "tube-knot",
+    "tube-weave"
+  ]
+}
