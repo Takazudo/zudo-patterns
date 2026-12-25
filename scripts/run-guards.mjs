@@ -10,7 +10,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 /** [label, arguments for node] */
 const GUARDS = [
   ['toolchain pins', ['scripts/check-toolchain-pins.mjs']],
-  ['import rewrites', ['--test', 'scripts/__tests__/import-rewrite.test.mjs']],
+  ['removed patterns: self-test', ['--test', 'scripts/__tests__/check-removed-patterns.test.mjs']],
+  ['removed patterns', ['scripts/check-removed-patterns.mjs']],
   ['generated files', ['--test', 'scripts/__tests__/gen.test.mjs']],
   ['parameter key sets: self-test', ['scripts/__tests__/lint-param-keysets.test.mjs']],
   ['parameter key sets', ['scripts/lint-param-keysets.mjs']],
