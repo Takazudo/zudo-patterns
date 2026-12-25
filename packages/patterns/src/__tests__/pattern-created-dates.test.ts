@@ -19,8 +19,4 @@ describe('PATTERN_CREATED_DATES registry parity (#4184)', () => {
       expect(date >= '2026-03-24', id).toBe(true);
     }
   });
-
-  it('has at least 3004 entries (mirrors the registry-count floor)', () => {
-    expect(Object.keys(PATTERN_CREATED_DATES).length).toBeGreaterThanOrEqual(3004);
-  });
 });

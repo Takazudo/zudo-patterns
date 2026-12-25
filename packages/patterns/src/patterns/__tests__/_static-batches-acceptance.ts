@@ -7,8 +7,7 @@ import { patternRegistry } from '../index.js';
 
 /**
  * The shared acceptance of a round of static, illustrated patterns: what every
- * registered pattern must hold beyond its own direct test. The catalog totals
- * are pinned in `registry-count.test.ts` and the older integration tests.
+ * registered pattern must hold beyond its own direct test.
  */
 export interface StaticBatchesAcceptance {
   batches: readonly { patterns: readonly PatternGenerator[]; slugs: readonly string[] }[];

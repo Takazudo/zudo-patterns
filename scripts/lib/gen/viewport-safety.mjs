@@ -41,8 +41,7 @@ export async function run({ root }) {
       (f) =>
         f.endsWith('.ts') &&
         !f.endsWith('.d.ts') &&
-        f !== 'index.ts' &&
-        !f.startsWith('_template'),
+        f !== 'index.ts',
     )
     .sort();
 
