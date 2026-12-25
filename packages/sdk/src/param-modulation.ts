@@ -14,7 +14,7 @@
  * (spec §4): the CPU export path, the GPU dispatch path, and the viewer all
  * call `evaluateParamAtTime` / `evalSource`.
  *
- * See docs/param-modulation-architecture.md.
+ * See docs/param-modulation.md.
  */
 
 import { getModulationProfile } from './modulation-profile.js';
