@@ -142,8 +142,7 @@
     outline: none;
   }
 
-  /* The start page has a toolbar of two rows below the header. Focus must not end up behind them. */
-  :root { font-size: 100%; scroll-padding-top: calc(var(--header-height) + 6.5rem); }
+  :root { font-size: 100%; }
 
   ::placeholder { color: var(--theme-muted); opacity: 1; }
 }
@@ -574,6 +573,8 @@
     gap: 3px;
     color: var(--theme-fg);
     contain: layout style;
+    /* The header and the two rows of the toolbar must not cover a cell that gets the focus. */
+    scroll-margin-top: calc(var(--header-height) + 6.5rem);
   }
 
   @media (hover: hover) {
