@@ -1,5 +1,5 @@
 import type { Recipe } from './recipe.ts';
-import type { RenderRequest, RenderResponse } from './render-worker.ts';
+import type { RenderMode, RenderRequest, RenderResponse } from './render-worker.ts';
 
 export type RenderResult = Extract<RenderResponse, { bitmap: ImageBitmap }>;
 
@@ -41,9 +41,9 @@ export class RenderClient {
     return this.current !== null;
   }
 
-  request(recipe: Recipe, check = false): Promise<RenderResult> {
+  request(recipe: Recipe, mode: RenderMode = 'cpu'): Promise<RenderResult> {
     return new Promise((resolve, reject) => {
-      const request = { id: ++this.sequence, recipe: structuredClone(recipe), check };
+      const request = { id: ++this.sequence, recipe: structuredClone(recipe), mode };
       const task: Task = { request, resolve, reject };
       if (!this.current) return this.start(task);
       this.waiting?.reject(new DOMException('Replaced by a newer picture', 'AbortError'));

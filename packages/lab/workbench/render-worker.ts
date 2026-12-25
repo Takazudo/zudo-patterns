@@ -2,6 +2,8 @@ import type { PatternGenerator } from '@takazudo/zudo-patterns-sdk';
 import type { CoreRuntime } from '../src/load-pattern.ts';
 import { pickPattern } from '../src/pick-pattern.ts';
 import { isBlank, isOpaque, pixelsEqual } from '../src/pixels.ts';
+import { colorSchemeOf } from './gpu-inputs.ts';
+import { GpuRenderer } from './gpu-renderer.ts';
 import type { Recipe } from './recipe.ts';
 
 export interface FrameCheck {
@@ -9,10 +11,12 @@ export interface FrameCheck {
   opaque: boolean;
   visible: boolean;
 }
+/** `check` draws on the CPU twice and compares. */
+export type RenderMode = 'cpu' | 'check' | 'gpu';
 export interface RenderRequest {
   id: number;
   recipe: Recipe;
-  check: boolean;
+  mode: RenderMode;
 }
 export type RenderResponse =
   | { id: number; bitmap: ImageBitmap; renderMs: number; check?: FrameCheck }
@@ -36,21 +40,30 @@ async function load(slug: string) {
   return loaded;
 }
 
-function render(ctx: OffscreenCanvasRenderingContext2D, { pattern, core }: Awaited<ReturnType<typeof load>>, recipe: Recipe) {
-  const { width, height, palette, timeSec } = recipe;
+type Loaded = Awaited<ReturnType<typeof load>>;
+
+/** The value of every control: pins first, then what the seed gives. */
+function paramsFor({ pattern, core }: Loaded, recipe: Recipe): Record<string, number> {
+  const paramDefs = pattern.paramDefs ?? [];
+  const seed = core.hashString(recipe.seed);
+  const seeded = core.getEffectiveParams(seed, paramDefs, core.createRandom, core.getStaticParamKeys(paramDefs));
+  return { ...seeded, ...recipe.params };
+}
+
+function render(ctx: OffscreenCanvasRenderingContext2D, loaded: Loaded, recipe: Recipe) {
+  const { pattern, core } = loaded;
+  const { width, height, timeSec } = recipe;
   // Setting the size also clears the clip, the transform and all other context state.
   ctx.canvas.width = width;
   ctx.canvas.height = height;
-  const seed = core.hashString(recipe.seed);
-  const paramDefs = pattern.paramDefs ?? [];
-  const seeded = core.getEffectiveParams(seed, paramDefs, core.createRandom, core.getStaticParamKeys(paramDefs));
+  const params = paramsFor(loaded, recipe);
   const started = performance.now();
   pattern.generate(ctx as unknown as CanvasRenderingContext2D, {
     width,
     height,
-    rand: core.createRandom(seed),
-    colorScheme: { id: 'lab:palette', name: 'Pattern Lab', palette: [...palette] },
-    params: { ...seeded, ...recipe.params },
+    rand: core.createRandom(core.hashString(recipe.seed)),
+    colorScheme: colorSchemeOf(recipe),
+    params,
     ...(pattern.animatable && { timeSec, frameIndex: Math.floor(timeSec * pattern.animatable.defaultFps + 1e-9) }),
   });
   const pixels = () => ctx.getImageData(0, 0, width, height).data;
@@ -64,15 +77,22 @@ function describeError(error: unknown): string {
   return stack.includes(message) ? stack : `${message}\n${stack}`;
 }
 
-scope.onmessage = async ({ data: { id, recipe, check } }) => {
+let gpu: GpuRenderer | undefined;
+
+scope.onmessage = async ({ data: { id, recipe, mode } }) => {
   try {
     const loaded = await load(recipe.pattern);
+    if (mode === 'gpu') {
+      gpu ??= new GpuRenderer();
+      const { bitmap, renderMs } = await gpu.render(loaded.pattern, recipe, paramsFor(loaded, recipe));
+      return scope.postMessage({ id, bitmap, renderMs }, [bitmap]);
+    }
     const canvas = new OffscreenCanvas(recipe.width, recipe.height);
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('This browser has no 2D canvas in workers.');
     const { renderMs, pixels } = render(ctx, loaded, recipe);
     let result: FrameCheck | undefined;
-    if (check) {
+    if (mode === 'check') {
       const first = pixels();
       const second = render(ctx, loaded, recipe).pixels();
       result = {

@@ -34,7 +34,8 @@ describe('addresses', () => {
   it('reads back every address it writes', () => {
     expect(parseRoute(patternHref('demo'))).toEqual({ page: 'pattern', slug: 'demo', view: 'preview' });
     expect(parseRoute(patternHref('demo', 'checks'))).toEqual({ page: 'pattern', slug: 'demo', view: 'checks' });
-    expect(parseRoute('')).toEqual({ page: 'index' });
+    expect(parseRoute('')).toEqual({ page: 'grid' });
+    expect(parseRoute('#/files')).toEqual({ page: 'index' });
   });
   it.each(['#/patterns/demo/unknown', '#/patterns/../secret', '#/other'])('refuses %s', (hash) => {
     expect(parseRoute(hash)).toEqual({ page: 'missing' });

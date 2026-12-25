@@ -12,7 +12,7 @@
 <body>
 <button class="skip-link" id="skip-main">Skip to content</button>
 <header class="topbar">
-  <a class="brand" href="#/patterns"><span class="logo" aria-hidden="true">{p}</span><strong>Pattern Lab</strong><span class="version">dev</span></a>
+  <a class="brand" href="#/"><span class="logo" aria-hidden="true">{p}</span><strong>Pattern Lab</strong><span class="version">dev</span></a>
   <span class="project-name">zudo-patterns</span>
   <div class="top-actions">
     <span id="environment" class="environment" role="status">Connecting…</span>
@@ -27,7 +27,8 @@
 </header>
 <div class="app-shell">
 <aside class="sidebar" aria-label="Patterns">
-  <a href="#/patterns" id="index-link" class="workspace-link"><span aria-hidden="true">▤</span> Pattern files <span id="count" class="count"></span></a>
+  <a href="#/" id="grid-link" class="workspace-link"><span aria-hidden="true">▦</span> All patterns <span id="library-count" class="count"></span></a>
+  <a href="#/files" id="index-link" class="workspace-link"><span aria-hidden="true">▤</span> Pattern files <span id="count" class="count"></span></a>
   <label class="search"><input id="search" type="search" aria-label="Filter pattern files" placeholder="Filter files…" autocomplete="off"><kbd>/</kbd></label>
   <nav id="pattern-list" class="file-tree" aria-label="Pattern files"></nav>
   <form id="open-form" class="open-form">
@@ -39,6 +40,20 @@
   <button id="new-pattern" class="new-pattern">＋ New pattern…</button>
 </aside>
 <main id="main" tabindex="-1">
+<section id="grid-page" class="grid-page" hidden>
+  <div class="page-heading"><h1>All patterns</h1></div>
+  <div class="grid-toolbar">
+    <input id="grid-query" type="search" aria-label="Search patterns by name" placeholder="Search by name…" autocomplete="off">
+    <select id="grid-family" aria-label="Family"></select>
+    <select id="grid-kind" aria-label="Kind"><option value="all">Static and animated</option><option value="static">Static</option><option value="animated">Animated</option></select>
+    <label class="grid-check"><input id="grid-changed" type="checkbox"> Changed on this branch</label>
+    <span class="grid-look"><label>Seed <input id="grid-seed" type="text" maxlength="512" autocomplete="off" spellcheck="false"></label><button id="grid-reroll" class="quiet">↻ New seed</button><label>Palette <select id="grid-palette"></select></label></span>
+    <span id="grid-count" class="grid-count" role="status"></span>
+  </div>
+  <div id="grid-list-error" class="notice" role="alert" hidden></div>
+  <div id="grid" class="grid"></div>
+  <div id="grid-empty" class="empty-state" hidden><h2>No pattern fits</h2><p>Change the search or the filters.</p></div>
+</section>
 <section id="index-page" class="index-page" hidden>
   <div class="page-heading"><div><h1>Pattern files</h1><p>Changed since this branch left <code>main</code>, and the ones you opened by name.</p></div></div>
   <div class="index-toolbar">
@@ -54,7 +69,7 @@
 </section>
 <section id="detail-page" class="detail-page" hidden>
   <div class="detail-header">
-    <div class="breadcrumb"><a href="#/patterns">Pattern files</a><span>/</span><span id="detail-crumb"></span></div>
+    <div class="breadcrumb"><a href="#/">All patterns</a><span>/</span><span id="detail-crumb"></span></div>
     <div class="page-heading"><div><h1 id="title"></h1><div class="source-path"><code id="source-path"></code><button id="copy-path" class="quiet">Copy path</button></div></div></div>
     <p id="description"></p>
     <div class="detail-meta"><span id="kind" class="badge"></span><span id="registered" class="badge"></span><span id="param-count"></span></div>
@@ -63,7 +78,7 @@
   <section id="preview-panel" class="view-panel preview-layout">
     <div class="preview-area">
       <div class="toolbar">
-        <div class="segmented"><button id="single-mode">Single</button><button id="compare-mode">Compare A / B</button></div>
+        <div class="segmented"><button id="single-mode">Single</button><button id="compare-mode">Compare A / B</button><button id="gpu-mode" hidden>CPU / GPU</button></div>
         <div class="toolbar-right"><button id="save-fixture">Save fixture</button><button id="export-png">PNG ↓</button></div>
       </div>
       <div class="sizebar">
@@ -73,7 +88,8 @@
       </div>
       <section class="stage" id="stage" aria-label="Pattern preview">
         <div class="canvas-wrap" id="compare-pane" hidden><label class="canvas-label">A <select id="compare-fixture" aria-label="Fixture shown as A"></select></label><canvas id="compare-canvas" aria-label="Saved fixture A"></canvas></div>
-        <div class="canvas-wrap"><div class="canvas-label" id="live-label" hidden>B <span>Current inputs</span></div><canvas id="preview" width="1200" height="630" aria-label="Live pattern preview"></canvas></div>
+        <div class="canvas-wrap"><div class="canvas-label" id="live-label" hidden></div><canvas id="preview" width="1200" height="630" aria-label="Live pattern preview"></canvas></div>
+        <div class="canvas-wrap" id="gpu-pane" hidden><div class="canvas-label">GPU <span id="gpu-timing"></span></div><canvas id="gpu-canvas" aria-label="GPU version of the pattern"></canvas><pre id="gpu-error" class="gpu-error" role="alert" tabindex="0" hidden></pre></div>
         <pre id="render-error" class="render-error" role="alert" hidden></pre>
       </section>
       <div class="stage-footer"><span id="render-status" role="status">Not drawn</span><span id="dimensions"></span><span id="timing"></span></div>
@@ -97,7 +113,7 @@
   </section>
   <section id="fixtures-panel" class="view-panel fixtures-panel" hidden><div class="panel-heading"><div><h2>Fixtures</h2><p>Saved inputs for this pattern, kept in this browser. Save JSON to keep one for good.</p></div><div class="toolbar-right"><button id="seed-grid">Try 6 seeds</button><button id="save-fixture-panel" class="primary">Save current inputs</button></div></div><div id="seed-sheet" class="seed-grid" hidden></div><div id="fixture-list" class="candidate-list"></div></section>
 </section>
-<section id="missing-page" class="missing-page" hidden><h1>Pattern not found</h1><p id="missing-reason"></p><a href="#/patterns">Back to the pattern files</a></section>
+<section id="missing-page" class="missing-page" hidden><h1>Pattern not found</h1><p id="missing-reason"></p><a href="#/">Back to all patterns</a></section>
 </main>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>

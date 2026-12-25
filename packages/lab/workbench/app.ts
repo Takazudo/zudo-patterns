@@ -2,6 +2,8 @@ import type { ParamDef } from '@takazudo/zudo-patterns-sdk';
 import type { CheckResult } from '../src/checks.ts';
 import { DARK, LIGHT, TWO_COLORS, TWO_COLORS_DARK } from '../src/palettes.ts';
 import { $, copyText, download, h, messageOf, paint, showDialog, toast } from './dom.ts';
+import { gridEntries } from './grid-model.ts';
+import { PatternGrid } from './grid.ts';
 import type { Catalog, PatternInfo, SourceText } from './protocol.ts';
 import {
   MAX_COLORS,
@@ -27,15 +29,20 @@ type LabRun = { state: 'running' } | { state: 'done'; results: CheckResult[] } |
 const previewClient = new RenderClient();
 /** Seed sheet, reference A and picture checks. They must not replace the live preview's requests. */
 const utilityClient = new RenderClient();
+const gpuClient = new RenderClient();
 const workspace = new Workspace(localStorage);
 const infos = new Map<string, PatternInfo>();
 const labRuns = new Map<string, LabRun>();
+const grid = new PatternGrid((slug, look) => (openedFrom = { slug, look }));
 let changedSlugs: string[] = [];
 let route: Route = { page: 'index' };
 let info: PatternInfo;
 let recipe: Recipe;
 let frameCheck: { key: string; check?: FrameCheck; error?: string } | null = null;
-let comparing = false;
+/** One picture, a saved fixture beside it, or the GPU version beside it. */
+let stage: 'single' | 'compare' | 'gpu' = 'single';
+/** Seed and palette of the grid cell that was clicked, for the next page. */
+let openedFrom: { slug: string; look: Pick<Recipe, 'seed' | 'palette'> } | null = null;
 let playing = false;
 let playFrame = 0;
 /** Goes up whenever the page moves on, so late answers can be dropped. */
@@ -67,7 +74,7 @@ const defaultRecipe = (slug: string): Recipe => ({
 });
 
 const listed = (): PatternInfo[] =>
-  [...new Set([...changedSlugs, ...workspace.opened])].flatMap((slug) => infos.get(slug) ?? []);
+  [...new Set([...changedSlugs, ...workspace.opened, ...(route.page === 'pattern' ? [route.slug] : [])])].flatMap((slug) => infos.get(slug) ?? []);
 const fixturesHere = (): Fixture[] => workspace.fixtures.filter((fixture) => fixture.recipe.pattern === info.slug);
 
 // --- File list -------------------------------------------------------------
@@ -103,6 +110,7 @@ function renderTree(): void {
     ...(items.length === 0 ? [h('span', { className: 'no-files' }, 'No files')] : []),
   );
   $('index-link').classList.toggle('active', route.page === 'index');
+  $('grid-link').classList.toggle('active', route.page === 'grid');
 }
 
 function renderInventory(): void {
@@ -177,6 +185,7 @@ async function draw(): Promise<void> {
   showResolvedInputs();
   renderCheckBadge();
   if (route.page !== 'pattern' || route.view !== 'preview') return;
+  if (stage === 'gpu') void drawGpu();
   const current = visit;
   const canvas = $<HTMLCanvasElement>('preview');
   $('render-status').textContent = 'Drawing…';
@@ -193,6 +202,26 @@ async function draw(): Promise<void> {
   } catch (error) {
     if (isAbort(error) || current !== visit) return;
     showDrawError(messageOf(error));
+  }
+}
+
+async function drawGpu(): Promise<void> {
+  const current = visit;
+  const failure = $('gpu-error');
+  try {
+    const { bitmap, renderMs } = await gpuClient.request(recipe, 'gpu');
+    if (current !== visit) return bitmap.close();
+    paint($<HTMLCanvasElement>('gpu-canvas'), bitmap);
+    $('gpu-canvas').hidden = false;
+    failure.hidden = true;
+    $('gpu-timing').textContent = `${renderMs.toFixed(1)} ms`;
+  } catch (error) {
+    if (isAbort(error) || current !== visit) return;
+    // An old picture next to an error would look like the result.
+    $('gpu-canvas').hidden = true;
+    $('gpu-timing').textContent = '';
+    failure.textContent = messageOf(error);
+    failure.hidden = false;
   }
 }
 
@@ -215,7 +244,7 @@ function setPlaying(on: boolean): void {
     if (!playing) return;
     const elapsed = Math.max(0, (now - startedAt) / 1000);
     const ended = !animatable.loopable && elapsed >= duration;
-    if (ended || (now - lastFrame >= frameMs && !previewClient.busy)) {
+    if (ended || (now - lastFrame >= frameMs && !previewClient.busy && !gpuClient.busy)) {
       lastFrame = now;
       recipe.timeSec = ended ? duration : elapsed % duration;
       showTime();
@@ -227,17 +256,46 @@ function setPlaying(on: boolean): void {
   playFrame = requestAnimationFrame(tick);
 }
 
+const GPU_KEY = 'pattern-lab-gpu';
+
+/** The GPU version stays open when a saved shader file reloads the page. */
+function gpuWasOpen(slug: string): boolean {
+  try {
+    return sessionStorage.getItem(GPU_KEY) === slug;
+  } catch {
+    return false;
+  }
+}
+
+function setStage(next: typeof stage): void {
+  stage = next;
+  try {
+    if (stage === 'gpu') sessionStorage.setItem(GPU_KEY, info.slug);
+    else sessionStorage.removeItem(GPU_KEY);
+  } catch {
+    // Storage can be blocked. The GPU version then closes on a reload.
+  }
+  if (stage === 'gpu') void drawGpu();
+  else gpuClient.dispose();
+  void drawReference();
+}
+
 async function drawReference(): Promise<void> {
   const fixtures = fixturesHere();
-  comparing &&= fixtures.length > 0;
-  $('compare-pane').hidden = $('live-label').hidden = !comparing;
-  $('stage').classList.toggle('compare', comparing);
-  $('single-mode').classList.toggle('active', !comparing);
-  $('compare-mode').classList.toggle('active', comparing);
-  $('single-mode').setAttribute('aria-pressed', String(!comparing));
-  $('compare-mode').setAttribute('aria-pressed', String(comparing));
+  if (stage === 'compare' && fixtures.length === 0) stage = 'single';
+  $('compare-pane').hidden = stage !== 'compare';
+  $('gpu-pane').hidden = stage !== 'gpu';
+  $('live-label').hidden = stage === 'single';
+  $('live-label').replaceChildren(
+    ...(stage === 'gpu' ? ['CPU ', h('span', {}, 'generate()')] : ['B ', h('span', {}, 'Current inputs')]),
+  );
+  $('stage').classList.toggle('compare', stage !== 'single');
+  for (const mode of ['single', 'compare', 'gpu'] as const) {
+    $(`${mode}-mode`).classList.toggle('active', stage === mode);
+    $(`${mode}-mode`).setAttribute('aria-pressed', String(stage === mode));
+  }
   showScale();
-  if (!comparing) return;
+  if (stage !== 'compare') return;
   const select = $<HTMLSelectElement>('compare-fixture');
   const chosen = fixtures.find(({ id }) => id === select.value) ?? fixtures[0];
   select.replaceChildren(
@@ -466,7 +524,7 @@ async function runFrameCheck(): Promise<void> {
   const key = recipeKey(recipe);
   button.disabled = true;
   try {
-    const { bitmap, check } = await utilityClient.request(recipe, true);
+    const { bitmap, check } = await utilityClient.request(recipe, 'check');
     bitmap.close();
     if (current === visit) frameCheck = { key, check };
   } catch (error) {
@@ -593,6 +651,7 @@ async function renderSeedSheet(): Promise<void> {
 // --- Pages -----------------------------------------------------------------
 
 function showPage(page: Route['page']): void {
+  $('grid-page').hidden = page !== 'grid';
   $('index-page').hidden = page !== 'index';
   $('detail-page').hidden = page !== 'pattern';
   $('missing-page').hidden = page !== 'missing';
@@ -603,13 +662,13 @@ function showMissing(reason: string): void {
   showPage('missing');
 }
 
-/** Opening a pattern by name puts it in the list. */
-async function findInfo(slug: string): Promise<PatternInfo> {
+/** Opening a pattern by name puts it in the list. Looking around in the grid does not. */
+async function findInfo(slug: string, remember = true): Promise<PatternInfo> {
   const known = infos.get(slug);
   if (known) return known;
   const found = await getJson<PatternInfo>(`/api/patterns/${slug}`);
   infos.set(slug, found);
-  if (!workspace.opened.includes(slug)) workspace.open(slug);
+  if (remember && !workspace.opened.includes(slug)) workspace.open(slug);
   return found;
 }
 
@@ -618,20 +677,29 @@ async function renderRoute(): Promise<void> {
   const current = ++visit;
   previewClient.dispose();
   utilityClient.dispose();
-  comparing = false;
+  gpuClient.dispose();
+  stage = 'single';
+  const clicked = openedFrom;
+  openedFrom = null;
   $('seed-sheet').hidden = true;
+  const before = route;
   route = parseRoute(location.hash);
+  if (route.page !== 'grid') grid.hide();
   if (route.page !== 'pattern') {
     renderTree();
     document.title = 'Pattern Lab';
     if (route.page === 'missing') return showMissing('This address does not belong to a pattern.');
+    if (route.page === 'grid') {
+      showPage('grid');
+      return grid.show();
+    }
     showPage('index');
     return renderInventory();
   }
   const { slug, view } = route;
   let found: PatternInfo;
   try {
-    found = await findInfo(slug);
+    found = await findInfo(slug, clicked?.slug !== slug);
   } catch (error) {
     if (current === visit) showMissing(messageOf(error));
     return;
@@ -639,14 +707,17 @@ async function renderRoute(): Promise<void> {
   if (current !== visit) return;
   info = found;
   recipe = workspace.recipeFor(info) ?? defaultRecipe(slug);
+  if (clicked?.slug === slug) recipe = { ...recipe, ...structuredClone(clicked.look) };
+  if (info.gpu && gpuWasOpen(slug)) stage = 'gpu';
   renderTree();
   showPage('pattern');
+  if (before.page === 'grid') scrollTo(0, 0);
   document.title = `${slug} · Pattern Lab`;
   $('title').textContent = info.displayName;
   $('detail-crumb').textContent = slug;
   $('description').textContent = info.description;
   $('source-path').textContent = info.sourcePath;
-  $('kind').textContent = info.animatable ? `Animated${info.gpu ? ', drawn here without its GPU version' : ''}` : 'Static';
+  $('kind').textContent = info.animatable ? `Animated${info.gpu ? ', with a GPU version' : ''}` : 'Static';
   $('registered').textContent = info.registered ? 'Registered' : 'Not registered';
   $('param-count').textContent = `${info.paramDefs.length} controls`;
   for (const name of VIEWS) {
@@ -658,6 +729,7 @@ async function renderRoute(): Promise<void> {
     else tab.removeAttribute('aria-current');
     $(`${name}-panel`).hidden = name !== view;
   }
+  $('gpu-mode').hidden = !info.gpu;
   $('render-error').hidden = true;
   renderInputs();
   renderFixtures();
@@ -677,7 +749,7 @@ function showCommands(): void {
     'Commands',
     ...block('Start a pattern', 'pnpm new <slug>', 'Creates the source file. It appears here at once.'),
     ...block('Contact sheet', 'pnpm sheet <slug> --compare <other>', 'Writes one PNG with seeds, palettes, sizes and granularity steps.'),
-    ...block('Checks', 'pnpm check <slug>', 'Runs the lab checks and exits with an error when one fails.'),
+    ...block('Checks', 'pnpm check <slug> --mono --wide --fuzz', 'Runs the lab checks and exits with an error when one fails. The three options add slower ones: foreign colours, banner speed, odd sizes.'),
   );
 }
 
@@ -761,14 +833,9 @@ function bindEvents(): void {
     }
   });
 
-  onClick('single-mode', () => {
-    comparing = false;
-    return drawReference();
-  });
-  onClick('compare-mode', () => {
-    comparing = true;
-    return drawReference();
-  });
+  onClick('single-mode', () => setStage('single'));
+  onClick('compare-mode', () => setStage('compare'));
+  onClick('gpu-mode', () => setStage('gpu'));
   $('compare-fixture').onchange = () => void drawReference();
   onClick('save-fixture', saveFixture);
   onClick('save-fixture-panel', saveFixture);
@@ -829,7 +896,7 @@ function bindEvents(): void {
     if (event.key !== '/' || typing || event.metaKey || event.ctrlKey || event.altKey) return;
     if ($<HTMLDialogElement>('dialog').open) return;
     event.preventDefault();
-    search.focus();
+    (route.page === 'grid' ? $('grid-query') : search).focus();
   });
 }
 
@@ -861,8 +928,13 @@ async function start(): Promise<void> {
   changedSlugs = catalog.patterns.map(({ slug }) => slug);
   for (const pattern of catalog.patterns) infos.set(pattern.slug, pattern);
   $('all-slugs').replaceChildren(...catalog.library.map(({ slug }) => h('option', { value: slug })));
-  $('list-error').hidden = !catalog.listError;
-  $('list-error').textContent = catalog.listError ? `Not everything could be listed: ${catalog.listError}` : '';
+  $('library-count').textContent = String(catalog.library.length);
+  for (const id of ['list-error', 'grid-list-error']) {
+    $(id).hidden = !catalog.listError;
+    $(id).textContent = catalog.listError ? `Not everything could be listed: ${catalog.listError}` : '';
+  }
+  grid.setEntries(gridEntries(catalog.library, catalog.patterns), catalog.families);
+  await renderRoute();
   const reopened = workspace.opened.filter((slug) => !infos.has(slug));
   await Promise.all(
     reopened.map((slug) =>
@@ -871,7 +943,8 @@ async function start(): Promise<void> {
       }),
     ),
   );
-  await renderRoute();
+  renderTree();
+  if (route.page === 'index') renderInventory();
 }
 
 start().catch((error: unknown) => {
