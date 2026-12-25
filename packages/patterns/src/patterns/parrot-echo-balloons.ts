@@ -1276,7 +1276,7 @@ export const parrotEchoBalloons: PatternGenerator = {
         }
         const cast = nth(CASTS, message * 2 + j + turn);
         // Quiet birds say it plainly.
-        const pose = own[0] < 0.35 + chatter * 0.7 || cast[at] === 'eat' ? cast[at] : 'talk';
+        const pose = cast[at] === 'talk' && own[8] < (chatter - 0.8) * 2.5 ? 'shout' : own[0] < chatter * 1.25 || cast[at] === 'eat' ? cast[at] : 'talk';
         const coat = coats[wrapIndex(i * 5 + j * 7 + turn, coats.length)];
         const paper = lerpColor(toned(look, pale, 0.97), pick(brights, own[1]), 0.07);
         if (y - size * 0.85 < h && y + size * 0.6 > -h) pen.at(x, y, size * (0.96 + own[2] * 0.08), (p) => p.at(0, 0, coat.size, (q) => drawParrot(q, coat, pose, paper, own.slice(3))), 0, !big);
@@ -1289,12 +1289,12 @@ export const parrotEchoBalloons: PatternGenerator = {
         const inks: Inks = { a: distinct(paper, [a, deep(look, a, 0.35), ink], 90), b: distinct(a, [b, light(look, a, 0.5), deep(look, a, 0.4)], 60), c: distinct(b, [c, light(look, b, 0.55), deep(look, b, 0.45)], 60), dark: toned(look, ink, night ? 0.06 : 0.1), paper };
         const lift = pose === 'shout' ? 0.03 : pose === 'eat' ? -0.06 : 0;
         const [bx, by] = [0.15 + (own[9] - 0.5) * 0.04, -0.82 - lift + (own[10] - 0.5) * 0.05];
-        const scale = pose === 'shout' ? 1.14 : pose === 'whisper' ? 0.9 : 1;
+        const scale = (pose === 'shout' ? 1.14 : pose === 'whisper' ? 0.9 : 1) * (0.84 + chatter * 0.2);
         const beakTip: Dot = pose === 'doubt' ? [-0.12, -0.5] : pose === 'shout' ? [0.21, -0.55] : [0.23, -0.47];
         if (y - size * 1.25 < h && y - size * 0.4 > -h) balloons.push(() => pen.at(x, y, size, (p) => p.at(bx, by, scale, (q) => {
           drawBalloon(q, pose, paper, [(beakTip[0] - bx) / scale, (beakTip[1] - by) / scale], own.slice(3));
           // Echoes that sit on the balloon
-          if (own[3] < chatter * 0.5 && pose !== 'shout' && pose !== 'doubt') q.at((own[4] - 0.5) * 0.2, -0.185, 0.72, (r) => drawChick(r, nth(vivid, Math.floor(own[5] * 9)), near(look, 42, 0.78), own[6] < 0.6), 0, own[7] < 0.4);
+          if (own[3] < chatter * 0.6 && pose !== 'shout' && pose !== 'doubt') q.at((own[4] - 0.5) * 0.2, -0.185, 0.72, (r) => drawChick(r, nth(vivid, Math.floor(own[5] * 9)), near(look, 42, 0.78), own[6] < 0.6), 0, own[7] < 0.4);
           q.at(0, pose === 'eat' ? -0.03 : 0, pose === 'shout' ? 0.36 : pose === 'eat' ? 0.29 : 0.33, (r) => chain[slip](r, inks), (own[11] - 0.5) * (0.12 + drift * 0.5), false, 0.03);
         }), 0, !big));
       }

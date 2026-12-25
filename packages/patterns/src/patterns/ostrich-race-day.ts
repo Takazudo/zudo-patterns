@@ -799,7 +799,7 @@ export const ostrichRaceDay: PatternGenerator = {
               for (let k = 0; k < streaks; k++) {
                 const [a, b] = [frac(own[13] + k * 0.618), frac(own[14] + k * 0.382)];
                 const from = x - facing * size * (0.3 + a * 0.14);
-                pen.line(k % 2 ? light(look, sand, 0.7) : ground.sandDeep, 0.007, [from, y - size * (0.16 + 0.75 * ((k + b * 0.6) / streaks))], [from - facing * size * (0.1 + 0.42 * speed * (0.4 + b)), y - size * (0.16 + 0.75 * ((k + b * 0.6) / streaks))]);
+                pen.line(k % 2 ? light(look, sand, 0.7) : ground.sandDeep, 0.007, [from, y - size * (0.16 + 0.75 * ((k + b * 0.6) / streaks))], [from - facing * size * (0.6 * speed * (0.4 + b)), y - size * (0.16 + 0.75 * ((k + b * 0.6) / streaks))]);
               }
             }
             continue;
@@ -817,8 +817,10 @@ export const ostrichRaceDay: PatternGenerator = {
           pen.at(x, y, size, (p) => {
             if (fast) {
               const run = RUNS[act === 16 ? Math.floor(own[15] * 5) : act];
-              if (speed > 0.15) drawDust(p, dust, -0.24 - 0.1 * speed, 0.01, 0.65 + speed * 0.95, own[16]);
-              drawOstrich(p, bird, { ...run, lean: run.lean * (0.45 + 0.7 * speed), lift: run.lift * (0.5 + 0.6 * speed) }, riding ? rider : null, speed * 0.95);
+              if (speed > 0.15) drawDust(p, dust, -0.24 - 0.1 * speed, 0.01, 0.35 + speed * 1.35, own[16]);
+              const haste = speed - 0.75;
+              const step = ([fx, fy]: Dot): Dot => [fx * (1 + haste * (haste < 0 ? 1 : 0.5)), fy * (1 + haste * 0.8)];
+              drawOstrich(p, bird, { ...run, feet: [step(run.feet[0]), step(run.feet[1])], lean: run.lean * (0.45 + 0.7 * speed) + haste * 0.35, lift: run.lift * (0.5 + 0.6 * speed) }, riding ? rider : null, speed * 0.95);
               if (act === 16) for (const [k, a] of [[0, -0.9], [1, -1.3], [2, -1.7]]) p.line(ink, 0.012, polar(0.1, a, 0.36, -1.05 + k * 0.01), polar(0.16, a, 0.36, -1.05 + k * 0.01));
             } else if (act === 13) {
               drawOstrich(p, bird, HIDING, riding ? { ...rider, act: 'sulk' } : null, 0.1, true);
