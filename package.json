@@ -21,6 +21,7 @@
     "check": "node packages/lab/src/cli/check.ts",
     "new": "node packages/lab/src/cli/new.ts",
     "pack:check": "node scripts/pack-check.mjs",
+    "check:shaders": "node --max-old-space-size=6144 scripts/check-shaders.mjs",
     "release:check": "node scripts/release/check.mjs",
     "release:pack": "node scripts/release/pack.mjs",
     "release:github": "node scripts/release/github.mjs",
