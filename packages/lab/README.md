@@ -1,11 +1,12 @@
 # Pattern Lab
 
-See, compare and check patterns from their source files. They do not have to be registered. Private to this repository.
+See, compare and check patterns from their source files. They do not have to be registered. The package is not on npm, but its viewer is also a website: [docs/viewer-site.md](../../docs/viewer-site.md).
 
 | Command | What it does |
 |---|---|
 | `pnpm new <slug>` | Creates the source file of a new pattern. |
 | `pnpm lab [<slug>...] [--port <n>]` | Opens the viewer on http://localhost:14370. |
+| `pnpm lab:build [--out <dir>] [--label <text>]` | Writes the viewer as files for a static host. Default folder: `.pattern-lab/site/`. |
 | `pnpm sheet [<slug>...] [--compare <slug>] [--out <dir>]` | Writes `<slug>.png` with seeds, palettes, sizes, granularity steps and thumbnails. Default folder: `.pattern-lab/sheets/`. |
 | `pnpm sheet --overview [<slug>...] [--out <dir>]` | Writes one picture, `overview.png`, with one row per pattern: light, dark, 2 colours, as seeded, lowest granularity. For judging a set. |
 | `pnpm check [<slug>...] [options]` | Runs the checks. Exits with 1 when one fails. |

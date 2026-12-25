@@ -12,5 +12,8 @@
     "@takazudo/zudo-patterns-sdk": "workspace:*",
     "canvas": "3.2.2",
     "esbuild": "^0.27.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }

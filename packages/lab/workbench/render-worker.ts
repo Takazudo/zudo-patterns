@@ -34,7 +34,7 @@ const modules = new Map<string, { pattern: PatternGenerator; core: CoreRuntime }
 async function load(slug: string) {
   const known = modules.get(slug);
   if (known) return known;
-  const { patternModule, ...core } = (await import(`/modules/${slug}`)) as PatternModule;
+  const { patternModule, ...core } = (await import(`/modules/${slug}.js`)) as PatternModule;
   const loaded = { pattern: pickPattern(patternModule, slug), core };
   modules.set(slug, loaded);
   return loaded;

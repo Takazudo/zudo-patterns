@@ -12,6 +12,7 @@ import {
 } from './grid-model.ts';
 import type { Recipe } from './recipe.ts';
 import { patternHref } from './routes.ts';
+import { SITE_LABEL } from './site.ts';
 import { ThumbnailQueue, type Thumbnail } from './thumbnail-queue.ts';
 import { RenderClient } from './worker-client.ts';
 
@@ -74,6 +75,10 @@ export class PatternGrid {
 
   setEntries(entries: readonly GridEntry[], families: readonly string[]): void {
     this.entries = entries;
+    const noChanges = SITE_LABEL !== undefined && !entries.some(({ changed }) => changed);
+    $('grid-changed-filter').hidden = noChanges;
+    // The filter can be left on from an earlier state of the same preview.
+    if (noChanges) $<HTMLInputElement>('grid-changed').checked = this.state.changedOnly = false;
     const unnamed = entries.some(({ family }) => family === '');
     $('grid-family').replaceChildren(
       h('option', { value: 'all' }, 'All families'),
