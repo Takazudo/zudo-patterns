@@ -5,7 +5,7 @@
  *
  *   node scripts/check-shaders.mjs [<folder of the pattern package>]
  */
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { compileShaders } from './lib/compile-shaders.mjs';
@@ -37,6 +37,12 @@ for (const pattern of patternRegistry) {
   if (pattern.gpu) shaders.push({ name: pattern.name, source: assemble(await pattern.gpu.loadFragSource()) });
 }
 if (shaders.length === 0) throw new Error(`${folder} has no pattern with a shader`);
+
+// Every shader file belongs to the registered pattern of the same name.
+const listed = new Set(shaders.map(({ name }) => name));
+const missing = readdirSync(path.join(root, folder, 'src'), { recursive: true })
+  .filter((file) => file.endsWith('.frag') && !listed.has(path.basename(file, '.frag')));
+if (missing.length > 0) throw new Error(`No registered pattern uses these shaders: ${missing.join(', ')}`);
 
 const failures = compileShaders(shaders);
 for (const { name, log } of failures) console.error(`\n${name}\n${log.trim()}`);
