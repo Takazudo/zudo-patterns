@@ -15,6 +15,9 @@ The normal way to draw a pattern: edit one file of the series, see it at once wi
 - `src/server.ts` serves the page and adds the reload and the lab checks. Read-only, bound to this computer, and it refuses other host names. Pattern code never runs in the server or the build itself: `src/describe.ts` reads patterns in a worker thread with a time limit, and lab checks run in a child process.
 - `workbench/` is the page: plain TypeScript bundled by esbuild on request, no framework. Pictures are drawn in `render-worker.ts`; `worker-client.ts` stops a picture after 5 seconds, on the website after 30, because that includes the download.
 - The start page is `grid.ts`. Only the cells near the screen exist in the document, and `thumbnail-queue.ts` draws only those. Keep both true: there are about 3,000 patterns.
+- Patterns draw in absolute pixels, so a thumbnail is drawn at one of the few `DRAWING_SIZES` in `grid-model.ts` and scaled by CSS. The largest equals the default of the pattern page. `kept-pictures.ts` limits finished pictures by memory. A change of the size or the width keeps the pattern at the top of the screen where it is (`Place`).
+- `page-settings.ts` holds what the browser remembers about the page itself. `theme.ts` applies it before the first paint.
+- The interface is neutral on purpose, so that only the patterns have colour. All colours are in `tokens.css`. Mark what is active with a stronger neutral, a bar and bold text, and keep a contrast of 4.5:1 for text and 3:1 for borders of controls and focus rings, in both themes.
 - `gpu-renderer.ts` draws a pattern's shader, `gpu-inputs.ts` builds what the shader gets. The contract is `packages/sdk/src/glsl/UNIFORMS.md`. A `cyclic` pattern gets its colours in the order that `generate()` shuffles them into.
 
 The command-line files run directly on Node's type stripping: relative imports end in `.ts`, no enums or parameter properties, and the SDK is imported as types only.

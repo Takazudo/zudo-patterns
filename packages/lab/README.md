@@ -15,7 +15,9 @@ Without a slug, `sheet` and `check` take the patterns changed since the branch l
 
 ## The viewer
 
-The start page shows every registered pattern, drawn live, with search, filters for family, kind and "changed on this branch", and one seed and palette for the whole grid. A click opens the workbench with that pattern: seed, size, palette and control inputs, pins that survive a new seed, saved fixtures, A/B compare, source and checks. **CPU / GPU** shows the shader of an animated pattern next to `generate()`, or the compile error. The page reloads when a file changes.
+The start page shows every registered pattern, drawn live, with search, filters for family, kind and "changed on this branch", and one seed and palette for the whole grid. **Size** goes from about six pictures in a row to one over the full width. A click opens the workbench with that pattern: seed, size, palette and control inputs, pins that survive a new seed, saved fixtures, A/B compare, source and checks. **CPU / GPU** shows the shader of an animated pattern next to `generate()`, or the compile error. The page reloads when a file changes.
+
+The tab on the edge of the sidebar hides it. In a window up to 900 px wide the sidebar opens from the menu button in the header. The page is dark until you choose another theme. The browser keeps all three choices.
 
 ## Extra checks
 
