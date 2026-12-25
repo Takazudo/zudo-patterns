@@ -204,7 +204,7 @@ export function loadPattern(slug: string): Promise<LoadedPattern> {
   return loadPatternFile(findPatternFile(slug), slug);
 }
 
-/** Pattern files added or edited since this branch left `main`, uncommitted ones included. */
+/** Patterns whose file or shader was added or edited since this branch left `main`, uncommitted ones included. */
 export function changedPatternSlugs(base = 'origin/main'): string[] {
   const git = (...args: string[]) =>
     execFileSync('git', args, { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -215,9 +215,11 @@ export function changedPatternSlugs(base = 'origin/main'): string[] {
     ...git('ls-files', '--others', '--exclude-standard', '--', dir).split('\n'),
   ];
   const changed = files
-    .filter((file) => path.posix.dirname(file) === dir && /^[a-z0-9-]+\.ts$/.test(path.posix.basename(file)))
-    .filter((file) => path.posix.basename(file) !== 'index.ts');
-  return slugsInFiles([...new Set(changed)].map((file) => path.join(REPO_ROOT, file)));
+    .filter((file) => path.posix.dirname(file) === dir && /^[a-z0-9-]+\.(ts|frag)$/.test(path.posix.basename(file)))
+    .filter((file) => path.posix.basename(file) !== 'index.ts')
+    // A shader has the name of the pattern file it belongs to.
+    .map((file) => path.join(REPO_ROOT, file.replace(/\.frag$/, '.ts')));
+  return slugsInFiles([...new Set(changed)].filter((file) => existsSync(file)));
 }
 
 /** The registered patterns defined in these files. An unregistered file is named after its pattern. */

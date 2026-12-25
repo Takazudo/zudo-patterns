@@ -2,7 +2,7 @@ import type { PatternGenerator } from '@takazudo/zudo-patterns-sdk';
 import type { CoreRuntime } from '../src/load-pattern.ts';
 import { pickPattern } from '../src/pick-pattern.ts';
 import { isBlank, isOpaque, pixelsEqual } from '../src/pixels.ts';
-import { colorSchemeOf } from './gpu-inputs.ts';
+import { ShaderError, colorSchemeOf } from './gpu-inputs.ts';
 import { GpuRenderer } from './gpu-renderer.ts';
 import type { Recipe } from './recipe.ts';
 
@@ -73,6 +73,7 @@ function render(ctx: OffscreenCanvasRenderingContext2D, loaded: Loaded, recipe: 
 /** Only Chromium puts the message at the start of the stack. */
 function describeError(error: unknown): string {
   if (!(error instanceof Error)) return String(error);
+  if (error instanceof ShaderError) return error.message;
   const { message, stack = '' } = error;
   return stack.includes(message) ? stack : `${message}\n${stack}`;
 }

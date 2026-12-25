@@ -1,6 +1,6 @@
 import type { PatternGenerator } from '@takazudo/zudo-patterns-sdk';
 import { PATTERN_SHADER_INCLUDES, assembleShader, libModules } from '@takazudo/zudo-patterns-sdk/glsl';
-import { describeShaderError, uniformsFor, type UniformValue } from './gpu-inputs.ts';
+import { ShaderError, describeShaderError, uniformsFor, type UniformValue } from './gpu-inputs.ts';
 import type { Recipe } from './recipe.ts';
 
 // One triangle that covers the whole picture.
@@ -61,7 +61,7 @@ export class GpuRenderer {
     );
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS))
-      throw new Error(`The shader does not link.\n${gl.getProgramInfoLog(program) ?? ''}`);
+      throw new ShaderError(`The shader does not link.\n${gl.getProgramInfoLog(program) ?? ''}`);
     return program;
   }
 
@@ -72,7 +72,7 @@ export class GpuRenderer {
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-      throw new Error(describeShaderError(gl.getShaderInfoLog(shader) ?? '', source));
+      throw new ShaderError(describeShaderError(gl.getShaderInfoLog(shader) ?? '', source));
     gl.attachShader(program, shader);
   }
 

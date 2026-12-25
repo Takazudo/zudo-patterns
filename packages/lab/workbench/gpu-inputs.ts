@@ -81,6 +81,9 @@ export function uniformsFor(
   };
 }
 
+/** Its message says everything. The place in the lab's code that threw it is of no use. */
+export class ShaderError extends Error {}
+
 /** The log of the shader compiler, followed by the lines it complains about. */
 export function describeShaderError(log: string, source: string): string {
   const lines = source.split('\n');
