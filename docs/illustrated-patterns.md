@@ -18,15 +18,15 @@ The helpers in `@takazudo/zudo-patterns-sdk/illustration` cover layout, colour c
 ## People and faces
 
 - Clothes stand out clearly from skin in every palette. The same goes for dolls and statues of people. Otherwise figures look undressed.
-- Faces have small, simple features in every skin tone. Never round white eyes in a dark face, never a big red mouth, never wild black hair as a joke: at small sizes a funny face can turn into an old racist caricature. Glasses and goggles get tinted glass, because white lenses read as such eyes.
+- Faces have small, simple features in every skin tone. Never round white eyes in a dark face, never a big red mouth, never wild black hair as a joke: at small sizes a funny face can turn into an old racist caricature. Glasses and goggles get tinted glass and coloured rims, because white lenses, and white rings around the eyes, read as such eyes.
 - Hands close to the viewer show separate fingers.
 
 ## Invented and harmless
 
-- Flags must not have the layout of a national flag: no wedge at the pole with stripes, no plain three stripes, no single cross.
+- Flags must not have the layout of a national flag: no wedge at the pole with stripes, no plain three stripes, no single cross. The same goes for shields.
 - Nothing looks like a brand, a known character, a product or a sacred sign. A crescent with a star beside it is one too.
 - Describe a technique or an era, never "in the style of" a named artist.
-- No fonts, `fillText`, emoji or image files. Writing is made of strokes that spell nothing, in letters or numbers.
+- No fonts, `fillText`, emoji or image files. Writing is made of strokes that spell nothing, in letters or numbers. Look for letters that nobody drew: a stepped edge or a row of notches can read as an E.
 - Look at every outline once with fresh eyes. Nothing may be mistaken for something painful, as a storm cloud can be for a mushroom cloud.
 
 ## Colours

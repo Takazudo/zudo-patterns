@@ -16,6 +16,8 @@ You can draw and check a pattern without registering it. To add it to the collec
 
 The smoke test and the contract test for shaders take every registered pattern by themselves.
 
+`pnpm gen` takes the first line `  name: '…'` with two spaces of indent as the name of the pattern. Use another key, such as `title`, in other objects of the file. The viewport-safety test fails otherwise.
+
 Then run what covers it:
 
 ```bash
