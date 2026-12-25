@@ -21,7 +21,7 @@ Only commits that change `packages/sdk` or `packages/patterns` count.
 | `feat!: …` or a line `BREAKING CHANGE: …` in the text | major, 0.3.1 becomes 1.0.0 |
 | `docs`, `ci`, `test`, `chore`, `refactor`, `build` | none |
 
-A pattern that looks different for the same seed is a `feat`. An export that is renamed or removed, or a pattern that is removed, is a breaking change.
+A pattern that looks different for the same seed is a `feat`. An export that is renamed or removed, or a pattern that is removed, is a breaking change. The commit that removes a pattern names its slug, as in ``feat!: remove `old-slug` ``, otherwise `pnpm guards` fails.
 
 A change that comes from elsewhere, such as a newer dependency in the lockfile, does not release by itself. It goes out with the next `feat` or `fix`.
 

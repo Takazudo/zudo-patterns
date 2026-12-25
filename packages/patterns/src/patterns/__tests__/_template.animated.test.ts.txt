@@ -1,6 +1,0 @@
-Animated GPU pattern contracts are registry-driven.
-
-Add new swept patterns through the live registry, then update
-`animated-contract-manifest.ts` and the shared assertions in
-`animated-contract-harness.ts` when the contract itself changes. The manifest
-guard will fail if the registry and chunk assignments drift.

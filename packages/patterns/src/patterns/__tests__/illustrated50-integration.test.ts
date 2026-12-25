@@ -100,10 +100,7 @@ describe('Illustrated Patterns 50 integration (#6847)', () => {
     }
   });
 
-  it('pins exact live totals and static metadata', () => {
-    expect(patternRegistry).toHaveLength(3004);
-    expect(patternRegistry.filter((pattern) => !pattern.animatable)).toHaveLength(1970);
-    expect(patternRegistry.filter((pattern) => pattern.animatable)).toHaveLength(1034);
+  it('has static metadata', () => {
     const added = BATCHES.flat();
     expect(new Set(added.map((pattern) => pattern.displayName)).size).toBe(50);
     expect(new Set(added.map((pattern) => pattern.description)).size).toBe(50);

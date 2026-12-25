@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createCanvas } from 'canvas';
 import { createRandom, type PatternGenerator } from '@takazudo/zudo-patterns-sdk';
 import { STUB_SCHEME } from './_smoke-utils.js';
-import { getSmokeChunk, resolveSmokePatterns } from './smoke-chunk-manifest.js';
+import { getSmokeChunk } from './smoke-chunk-manifest.js';
 
 // node-canvas does not expose Path2D. A tiny recording-compatible surface is
 // enough for the CPU paths exercised by this smoke sweep.
@@ -40,8 +40,7 @@ function hasVisiblePixels(canvas: ReturnType<typeof createCanvas>): boolean {
 
 /** Register one manifest assignment as a Vitest describe tree. */
 export function runSmokeChunk(fileName: string): void {
-  const chunk = getSmokeChunk(fileName);
-  const patterns = resolveSmokePatterns(chunk);
+  const { patterns } = getSmokeChunk(fileName);
   describe(`${fileName} registry smoke`, () => {
     for (const pattern of patterns) {
       describe(pattern.name, () => {
