@@ -1,0 +1,46 @@
+{
+  "seed": 3007671757,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-batch2",
+    "name": "Test batch2",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "staticNote": "ASSERTED by test (a): POST-#3592 STATIC output hashes (default params, no modulation) \u2014 a within-build byte-stability self-snapshot, NOT a cross-code match against pre-epic output. Regenerated for #3592 because generate() now seed-randomizes layerCount/angleDeltaScale via getStaticParamKeys(paramDefs) (previously pinned at their defaultValues, including layerCount=2). For this seed layerCount resolves to 3, and each layer beyond the first draws 4 rand() calls (angleDelta magnitude+sign, spacingVarSign, alpha), so the 3rd layer shifts the downstream rand() stream beyond what the old 2-layer-pinned code ever consumed (see keysetParityNote).",
+  "keysetParityNote": "Regenerated for #3592 (Param Parity: pattern-local key-set narrowing BANNED). generate() now seed-randomizes getStaticParamKeys(paramDefs) instead of a hand-written STATIC_PARAM_KEYS list, so these previously-suppressed keys are no longer pinned at defaultValue and now vary with the seed: layerCount (select), angleDeltaScale. The rand() DRAW COUNT inside randomizeDefaults itself is unchanged (it always draws once per slider regardless of the key list) \u2014 but for THIS fixture the WRITTEN layerCount is now 3 (previously always pinned at 2), and the per-layer loop (`for layer < numLayers`) draws 4 additional rand() calls for that 3rd layer (angleDelta magnitude + sign, spacingVarSign, alpha) that the old 2-layer-pinned code never consumed. So the downstream rand() stream ALSO shifts, not just the angle-variance scaling \u2014 the regenerated hashes capture the intended cross-surface-consistent output regardless, per the D1 spec (#3591).",
+  "static": {
+    "1280x600": "f39e44165e4eb69f611e128ce704b300ff0caaf899819fd41424dddfca571fe1",
+    "400x400": "6de1450f891024cbb49a3b61281ecd37e6f5c621a9c5f2f476edb36690731ae7"
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ],
+  "driftNote": "OLD DRIFT (moire-drift) hashes \u2014 NOT ASSERTED. Different noise seed from unified pattern (Convention 1 corollary). Kept for documentation only.",
+  "drift": {
+    "1280x600": {
+      "frame0": "90cc8e9b32e2d2950b4871f0bc4b2e45628984bd167c5aeb5880284a8e853511",
+      "frame30": "471ce3d6bb41e9eb163dfcb9e7664b90d53631e5e279f1a7ff3520e7f8abbe4c",
+      "frame60": "90cc8e9b32e2d2950b4871f0bc4b2e45628984bd167c5aeb5880284a8e853511",
+      "frame90": "471ce3d6bb41e9eb163dfcb9e7664b90d53631e5e279f1a7ff3520e7f8abbe4c"
+    },
+    "400x400": {
+      "frame0": "36284268d5b259153c0993c926aac5ef36d5d90e078882d95cc5d3b63b6fa443",
+      "frame30": "85843c9f677e4d3335c116a89ae3ecaf1848ee74b5d15399b72a01ffc1c46989",
+      "frame60": "36284268d5b259153c0993c926aac5ef36d5d90e078882d95cc5d3b63b6fa443",
+      "frame90": "85843c9f677e4d3335c116a89ae3ecaf1848ee74b5d15399b72a01ffc1c46989"
+    }
+  }
+}

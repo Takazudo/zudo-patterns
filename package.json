@@ -1,6 +1,6 @@
 {
   "name": "zudo-patterns-workspace",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "private": true,
   "description": "Workspace of @takazudo/zudo-patterns and @takazudo/zudo-patterns-sdk",
   "license": "MIT",
@@ -33,8 +33,5 @@
     "typescript": "^5.7.0",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
     "vitest": "5.1.2"
-  },
-  "optionalDependencies": {
-    "gl": "^8.1.6"
   }
 }

@@ -1,0 +1,47 @@
+{
+  "description": "Pre-epic baselines for Wave 5 Batch 3 concentration-lines unification. seed=12345, scheme=builtin:test-8, fps=30, durationMs=4000.",
+  "staticNote": "ASSERTED by test (a): POST-#3592 STATIC concentration-lines output hashes (default params, no modulation) — a within-build byte-stability self-snapshot, NOT a cross-code match against pre-epic output. Regenerated for #3592 because generate() now seed-randomizes taperRatio via getStaticParamKeys(paramDefs) (previously pinned at its defaultValue by the old hand-written key list, which also force-included centerOffsetX/Y — now correctly excluded as motion-offset sliders). Convention 1 still holds: randomizeDefaults draws one rand() per slider regardless of the key list, so the rand() stream itself is unchanged; only the WRITTEN taperRatio value differs, hence the new hashes.",
+  "driftNote": "NOT ASSERTED. Pre-epic concentration-lines-pulse output hashes. The old pulse consumed 3 extra rand() calls over the 6 static params (outerLineWidth, sectorCount, speedInteger) before the per-line loop, and then per-line consumed 4 rand() calls (angle-jitter, perLinePhase, halfOuterFactor, baseAlpha). The unified pattern consumes only the 6 original static param rand() calls, then the same per-line draws minus perLinePhase and speedInteger. This is the intended, unavoidable unification cost. Test (b) asserts modulation-engine parity on the same unified pattern via manual pulsePhase injection == default-preset resolution.",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "keysetParityNote": "Regenerated for #3592 (Param Parity: pattern-local key-set narrowing BANNED). generate() now seed-randomizes getStaticParamKeys(paramDefs) instead of a hand-written STATIC_PARAM_KEYS list, so these previously-suppressed keys are no longer pinned at defaultValue and now vary with the seed: taperRatio (and centerOffsetX/Y are now correctly EXCLUDED as motion-offset sliders, fixing the reverse off-center CLI bug). The rand() DRAW COUNT is unchanged (randomizeDefaults always draws once per slider regardless of the key list) \u2014 only the WRITTEN values changed, per the D1 spec (#3591).",
+  "static": {
+    "1280x600": "66fa31aa176945f50cd9adeae8407923c4c4cb1f36a9150659c0e5ef4a003a3a",
+    "400x400": "d57db645da4ced5da74ae8dae541ac2a8ac800462d81255c14f2923b0ebadbcd"
+  },
+  "drift": {
+    "1280x600": {
+      "frame0": "6fbc92c329886654f67529beecba6946bff50759eab3f204c749bced6fbc2df7",
+      "frame30": "26a23a7884c4fc5b79dc74dd7c0bab04bb2e1e65fe580e35393511b5bd8eaded",
+      "frame60": "40f01efb4f2af8bdfc825f27e5300087de459c6e9fc8afe6ae14cd4a2afbc561",
+      "frame90": "fbc87e0e0b05bcf4ffe59a867c21f04b231c95846f151b9b0a928ddc81bb0c78"
+    },
+    "400x400": {
+      "frame0": "967f3e61797d109a65d2754ae98c640fb4561310207213d33e0bf7477706d2ee",
+      "frame30": "7056d5a1898cbf065544dd85910cbb21f709422e4500a36e7a37ed7bca1b4972",
+      "frame60": "464618363e246f96873602fff4a4e7eb411a69c4efd72b47ee426f8275dc65c1",
+      "frame90": "fb84e4702570e897818ce12c84d2b3d8586b4c02c88653954d03768c49e66c26"
+    }
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "description": "Pre-epic baselines for ping-pong unification (#2067). seed=12345, scheme=builtin:test-8, fps=30, durationMs=6000.",
+  "staticNote": "ASSERTED by test (a): pre-epic STATIC output (no timeSec). The unified pattern with no modulation and no timeSec must byte-match these.",
+  "driftNote": "NOT ASSERTED. Pre-epic animated frames. Unified pattern cannot byte-match (Convention 1: extra modulatable slider shifts rand consumption). Test (b) asserts modulation-engine parity (preset == manual injection) on the SAME unified field via CPU-vs-CPU.",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 6000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "static": {
+    "1280x600": "8939b73fd82e460cb6d210f91cdd8db17618bff6b5c1a2cae42de9524c5fba98",
+    "400x400": "ff3dea50f15e717a151eb6b4e602c9726871f4dca153f2d89d7977b56645a132"
+  },
+  "driftFrameIndices": [
+    0,
+    45,
+    90,
+    135
+  ],
+  "drift": {
+    "1280x600": {
+      "frame0": "8939b73fd82e460cb6d210f91cdd8db17618bff6b5c1a2cae42de9524c5fba98",
+      "frame45": "bc64f1bbc3527d159a598fa4d8456f962f573c5e71b20f2c4b55e3662da994ca",
+      "frame90": "e5c3ad1b77bd6ab77e74198e3e8a103e89694d9a7ee8b67bb8a7c6a400e36fb8",
+      "frame135": "6eb1f43dc40f0e2cb099f1ee58aaf11044ded87893b65c23e80e7827f295eabd"
+    },
+    "400x400": {
+      "frame0": "ff3dea50f15e717a151eb6b4e602c9726871f4dca153f2d89d7977b56645a132",
+      "frame45": "e9e2e2dd3262a073e6aee553373ad5b96d80fe99f08a6c57890bbd7ea4effd90",
+      "frame90": "0fc2d7ffa4400f82115a7e45dc2a69031b0ee12c97084f569c0f8700da4b60fd",
+      "frame135": "a0669adf5fbbe95ce328fb018227d2d03beb8208535428fe915f2fb13d00c6e5"
+    }
+  }
+}

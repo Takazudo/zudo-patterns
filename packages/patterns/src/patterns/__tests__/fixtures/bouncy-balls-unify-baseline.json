@@ -1,0 +1,46 @@
+{
+  "description": "Pre-epic baselines for bouncy-balls unification (#2066). seed=12345, scheme=builtin:test-8, fps=30, durationMs=4000.",
+  "staticNote": "ASSERTED by test (a): pre-epic STATIC output hashes (default params, no modulation, timeSec=undefined). The unified pattern with no modulation must byte-match these.",
+  "driftNote": "NOT ASSERTED. Pre-epic animated frame hashes. Captured for reference; test (b) asserts preset==manual-injection CPU-vs-CPU on the unified sim, not against these.",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "static": {
+    "1280x600": "8939b73fd82e460cb6d210f91cdd8db17618bff6b5c1a2cae42de9524c5fba98",
+    "400x400": "ff3dea50f15e717a151eb6b4e602c9726871f4dca153f2d89d7977b56645a132"
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ],
+  "drift": {
+    "1280x600": {
+      "frame0": "8939b73fd82e460cb6d210f91cdd8db17618bff6b5c1a2cae42de9524c5fba98",
+      "frame30": "41d2b1ea326037ed704fff8ca48a99e41667daa7645d3e5c99434b20d51758e3",
+      "frame60": "a9663234083ab883571f4f17d088c07436489329a70e8becb340c158c9a44856",
+      "frame90": "2bc57bb163162e0cbf1fc54503e119faba37d9e69f75dc3008701d447f37ed06"
+    },
+    "400x400": {
+      "frame0": "ff3dea50f15e717a151eb6b4e602c9726871f4dca153f2d89d7977b56645a132",
+      "frame30": "023e79406b34b6ebc2c71d98cd4835717afba5fe7f98c8d4791ab1b7c98d01f8",
+      "frame60": "da0c5433ff2110701ce7256a1abb796f37984b2f90c8d000fdb4e9838300b474",
+      "frame90": "6fb9bb1f0e2369cbf28dcad3d64013338096b063c4e735218448d0dfb298a960"
+    }
+  }
+}

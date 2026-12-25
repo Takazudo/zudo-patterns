@@ -1,0 +1,41 @@
+{
+  "description": "Historical pre-epic captures plus the seed, scheme, and timing inputs retained by the Wave 5 Batch 3 wave-interference unification tests.",
+  "staticNote": "HISTORICAL ONLY. The #4742 canonical source-table parity fix supersedes the old random source geometry, so these hashes are no longer asserted.",
+  "driftNote": "HISTORICAL ONLY. Test (b) asserts modulation-engine parity on the canonical source field via manual wavePhase injection == default-preset resolution.",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "static": {
+    "1280x600": "dce4d205a4a77a2ab9eec3f41a041e160ee036a2b81ffb604dc2fd4e13173316",
+    "400x400": "b90cafc799e517060944317cc9fca9aec80f8563dce0d75aa42f6a90108c0a7c"
+  },
+  "drift": {
+    "1280x600": {
+      "frame0": "49342204719f930e8456a028e4df3855deef782cd91539698b471b180d5da521",
+      "frame30": "3534898b1c0b86c008f6d84ef5a2205b6e75e2a6149c1daa75d1c1a0b0b595f8",
+      "frame60": "1fecacbbe543a26181d892f25001ca4d4717700d7b0ade2db3227c466d4bb587",
+      "frame90": "7a54fd97de2dc7b26edea9ddffcdbed945b4eb32fda881f1c4b044763b29c1cd"
+    },
+    "400x400": {
+      "frame0": "2f57341ecd0e7ab166ba3a5484c58084913f3bbc61686ee14bb3f509c58085e1",
+      "frame30": "c6becad44debc1f71c834755a2b6bf99abeada1f897d21c84b9293741bf6a21b",
+      "frame60": "3eb84f84e428da3feba46486c022ebf93f85003781400ab95857a5a98b5be7da",
+      "frame90": "3ef0364f4eeca846b78e7362f8935963bb61bdd69bd1e8b0d4b4ee34d93c8199"
+    }
+  },
+  "driftFrameIndices": [0, 30, 60, 90]
+}

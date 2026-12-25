@@ -1,0 +1,47 @@
+{
+  "description": "Pre-epic baselines for Wave 5 batch1 glass unification. seed=12345, scheme=builtin:test-8, fps=30, durationMs=4000.",
+  "staticNote": "ASSERTED by test (a): POST-#3592 STATIC output hashes (default params, no modulation) — a within-build byte-stability self-snapshot, NOT a cross-code match against pre-epic output. Regenerated for #3592 because generate() now seed-randomizes causticScale/causticAmount/frostAmount/shapeSizeFrac/blurSpread via getStaticParamKeys(paramDefs) (previously pinned at their defaultValues, including causticAmount=0). For this seed causticAmount resolves to 20 (nonzero), so generate() also calls createNoise2D(rand) — a 255-draw Fisher-Yates shuffle the old causticAmount=0-pinned code never ran — shifting the downstream frosted-noise rand() stream in addition to the caustic math (see keysetParityNote).",
+  "driftNote": "NOT ASSERTED. Pre-epic drift output hashes. They CANNOT match the unified pattern because of different rand-consumption counts (Convention 1 corollary). Test (b) asserts modulation-engine parity on the SAME unified noise field via CPU-vs-CPU equivalence.",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "keysetParityNote": "Regenerated for #3592 (Param Parity: pattern-local key-set narrowing BANNED). generate() now seed-randomizes getStaticParamKeys(paramDefs) instead of a hand-written STATIC_PARAM_KEYS list, so these previously-suppressed keys are no longer pinned at defaultValue and now vary with the seed: causticScale, causticAmount, frostAmount, shapeSizeFrac, blurSpread. The rand() DRAW COUNT inside randomizeDefaults itself is unchanged (it always draws once per slider regardless of the key list) \u2014 but for THIS fixture the WRITTEN causticAmount is now nonzero (20), and generate() gates an entire extra rand()-consuming call on that value: `causticAmount > 0 ? createNoise2D(rand) : null` now runs a 255-draw Fisher-Yates shuffle that the old causticAmount=0-pinned code never executed. So the downstream frosted-noise rand() stream ALSO shifts, not just the caustic math \u2014 the regenerated hashes capture the intended cross-surface-consistent output regardless, per the D1 spec (#3591).",
+  "static": {
+    "1280x600": "c60a71dbe3e77c7e8e6a1f0876621cbc9de3f59552cc47054afb035fbe95f34b",
+    "400x400": "5eec75c53e2db05f3d3572c27a56d2fa6ec2b01aadb83251e6df1bf2e606a759"
+  },
+  "drift": {
+    "1280x600": {
+      "frame0": "6912ee1b848793c1b12a5d17086843b85f260cdf928762295c5571c59719b339",
+      "frame30": "424bcf9cac3381c58d6f5d4f8be32e6cfeeb46478cadd1f5c9c96b34de3ddbe0",
+      "frame60": "fe2ec1e3b5cfb0604edcd96a31c4bb744d3065a8512d0e8df1e4c6b686a4fd74",
+      "frame90": "aae11742c7de88015b518a89761c20273f4a3f0b432bce6947e3981d68249364"
+    },
+    "400x400": {
+      "frame0": "06174dc2b8da3835db70af62eb8ff700b8fc06fe38b30543ca1d7af1a86c982d",
+      "frame30": "93cc429af33b35906210d408a25e4f5ede6c6f0cd9dbe82721823769d291dd35",
+      "frame60": "88cfcba67dfa3f4cd9f38cee40964ec9d7c96aef3fc9086933d9eb11c344de7b",
+      "frame90": "3cfca4040e2ec8ef2c1eddc0a7c5ad9e343283151ee3bf02cb61152886944608"
+    }
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ]
+}

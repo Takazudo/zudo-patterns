@@ -1,0 +1,47 @@
+{
+  "description": "Pre-epic baselines for Wave 5 batch1 nami unification. seed=12345, scheme=builtin:test-8, fps=30, durationMs=4000.",
+  "staticNote": "ASSERTED by test (a): POST-#3592 STATIC output hashes (default params, no modulation) — a within-build byte-stability self-snapshot, NOT a cross-code match against pre-epic output. Regenerated for #3592 because generate() now seed-randomizes style/waveAmplitude/wavelengthRatio via getStaticParamKeys(paramDefs) (previously pinned at their defaultValues, i.e. always style=0 Seigaiha). For this seed style resolves to 2 (Uneri), which unconditionally calls createNoise2D(rand) — a 255-draw Fisher-Yates shuffle the old style=0-pinned code never ran — shifting the downstream rand() stream far more than a scalar param change would (see keysetParityNote).",
+  "driftNote": "NOT ASSERTED. Pre-epic drift output hashes. They CANNOT match the unified pattern because of different rand-consumption counts (Convention 1 corollary). Test (b) asserts modulation-engine parity on the SAME unified noise field via CPU-vs-CPU equivalence.",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "keysetParityNote": "Regenerated for #3592 (Param Parity: pattern-local key-set narrowing BANNED). generate() now seed-randomizes getStaticParamKeys(paramDefs) instead of a hand-written STATIC_PARAM_KEYS list, so these previously-suppressed keys are no longer pinned at defaultValue and now vary with the seed: style (select), waveAmplitude, wavelengthRatio. The rand() DRAW COUNT inside randomizeDefaults itself is unchanged (it always draws once per slider regardless of the key list) \u2014 but for THIS fixture the WRITTEN style is now 2 (Uneri) instead of the old pinned 0 (Seigaiha), and style selects an entirely different draw function: drawUneri (and drawNamiGashira) unconditionally call createNoise2D(rand) \u2014 a 255-draw Fisher-Yates shuffle \u2014 that drawSeigaiha (the old pinned path) never runs. So the downstream rand() stream ALSO shifts dramatically, not just the wave-amplitude/wavelength scaling \u2014 the regenerated hashes capture the intended cross-surface-consistent output regardless, per the D1 spec (#3591).",
+  "static": {
+    "1280x600": "c3386dc0b18e71095dd61140a6fc435216447e1b88e92dfafcb09f02d02ccb5f",
+    "400x400": "917d3e64f6fbafede6fcca09e53a21fcfe8f6f5713b33ed3820201b6fa47b030"
+  },
+  "drift": {
+    "1280x600": {
+      "frame0": "da02c6bfd56e6fae45e16c829ab5641136aa8a4d41786a499433bb363976ba61",
+      "frame30": "80b75fad82db9061d7c962c583976f0e2b052da0d1b7d065403c0f03add64133",
+      "frame60": "389dc7789b17e4aa2f7579be7b7b1e09426bd1014d167c7d81c3e8c56cb989fc",
+      "frame90": "7dcd6a58a188aefe96ecac5e5a18907450c9bb06f0491547c8205fd1503650b3"
+    },
+    "400x400": {
+      "frame0": "af95d42073ee4c7e6f4cb82ccb58cf1254ba975e6a9f4ff04a67eb9252ffa1bb",
+      "frame30": "79911bb2517277bce455f1deaa21274ec69330c7177fa9c6d0cf7b5b67eaa848",
+      "frame60": "35f50bea24dcfb344dd849b729a57c884d5a4efce1c16d352b2253d64b511dc4",
+      "frame90": "4025f242a743eb0f711cab212d96612b64b5b3fdc9e950ba96ef2883dc2e4c79"
+    }
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ]
+}

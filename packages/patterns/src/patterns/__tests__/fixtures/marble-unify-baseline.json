@@ -1,0 +1,47 @@
+{
+  "description": "Pre-epic baselines for Wave 5 batch1 marble unification. seed=12345, scheme=builtin:test-8, fps=30, durationMs=4000.",
+  "staticNote": "ASSERTED by test (a): POST-#3592 STATIC output hashes (default params, no modulation) — a within-build byte-stability self-snapshot, NOT a cross-code match against pre-epic output. [Also regenerated for Epic #2566 F5: granularity center-root anchoring changed the static field.] #3592 made generate() seed-randomize veinGamma/turb2Weight via getStaticParamKeys(paramDefs) (previously pinned at their defaultValues); both are inert scalars (a pow() gamma exponent and a turbulence-layer-2 weight multiplier) that don't gate any rand()-consuming branch, so the draw count is unchanged — only the WRITTEN values differ.",
+  "driftNote": "NOT ASSERTED. Pre-epic drift output hashes. They CANNOT match the unified pattern because of different rand-consumption counts (Convention 1 corollary). Test (b) asserts modulation-engine parity on the SAME unified noise field via CPU-vs-CPU equivalence.",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "keysetParityNote": "Regenerated for #3592 (Param Parity: pattern-local key-set narrowing BANNED). generate() now seed-randomizes getStaticParamKeys(paramDefs) instead of a hand-written STATIC_PARAM_KEYS list, so these previously-suppressed keys are no longer pinned at defaultValue and now vary with the seed: veinGamma, turb2Weight. The rand() DRAW COUNT is unchanged (randomizeDefaults always draws once per slider regardless of the key list) \u2014 only the WRITTEN values changed, per the D1 spec (#3591).",
+  "static": {
+    "1280x600": "4949ed077a7f7d6b44868131a0b32eb70aebdbd39a319e3a2b56bf043399ac91",
+    "400x400": "ff96e5ebe5f1a6353c4caefb9a332d743ee2191bafbdd04360f57723453542fe"
+  },
+  "drift": {
+    "1280x600": {
+      "frame0": "c07fb9cbebbad5be9c797de24128119ca870ae89b732178d6acdb4c0d56f6d49",
+      "frame30": "144425dc7b185c1708c529e9651e441e1c23463dbc299d007ab05f2066ac857a",
+      "frame60": "16e2b8f05dbcf67644afe53f3da6087119c30589cd4623dd49ed8c63272db28d",
+      "frame90": "d435164e7b0cc0d581672b6fcf344b5fd7b57154eb14312e04cfe03a4c23a722"
+    },
+    "400x400": {
+      "frame0": "489ac5ec886da71b2cbd11687d17e43bc12d7727a8e2bb51b8027373051724f7",
+      "frame30": "eb76bca9151266b59571b0c8de88325f80fb69c1eb63ea1dfc5a1b6091a59e77",
+      "frame60": "f6c4079e15fc500a14bd7ede0a8085ce5dd6ccfd8fe1eba0b7170d9095cb0868",
+      "frame90": "fa5e0059690e228e8000e75adf92a12345e64a9304690f7fe5cc810c33371f9d"
+    }
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "seed": 3007671757,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-batch2",
+    "name": "Test batch2",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "staticNote": "ASSERTED by test (a): POST-#3592 STATIC output hashes (default params, swayPhase=0, no modulation) \u2014 a within-build byte-stability self-snapshot, NOT a cross-code match against pre-epic output. Regenerated for #3592 because generate() now seed-randomizes depthShadeFloor/depthAlphaFloor/stripWidthRatio via getStaticParamKeys(paramDefs) (previously pinned at their defaultValues). All three are inert scalars (shading/alpha/width-ratio multipliers) that don't gate any rand()-consuming branch \u2014 noren never advances rand() inside its per-frame render loop at all \u2014 so the draw count is unchanged, only the WRITTEN values differ.",
+  "keysetParityNote": "Regenerated for #3592 (Param Parity: pattern-local key-set narrowing BANNED). generate() now seed-randomizes getStaticParamKeys(paramDefs) instead of a hand-written STATIC_PARAM_KEYS list, so these previously-suppressed keys are no longer pinned at defaultValue and now vary with the seed: depthShadeFloor, depthAlphaFloor, stripWidthRatio. The rand() DRAW COUNT is unchanged (randomizeDefaults always draws once per slider regardless of the key list) \u2014 only the WRITTEN values changed, per the D1 spec (#3591).",
+  "static": {
+    "1280x600": "6d2b97b958615b7932028cb9c687d83b1c1714155445d1520870e692d511c6b3",
+    "400x400": "a31a5bced5cee94bfa73a1fb5f47b4d75c47d991e4acfc741856b9f054dcf51b"
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ],
+  "animatedNote": "OLD animated noren (internal timeSec sway) hashes \u2014 NOT ASSERTED. Captured from the pre-unification code path BEFORE editing noren.ts. The unified pattern's seeded structure byte-matches the OLD STATIC frame (Convention 1), and frame0 == static here because timeSec=0 \u21d2 phaseTime=0. The other frames are documentation only: the unified pattern reproduces the same MOTION via the swayPhase sawtooth preset (test b proves engine parity), not these literal pixels.",
+  "animated": {
+    "1280x600": {
+      "frame0": "a674630361abeef4df238999d2c20210e45b21b5f0a6e0d39d789e40af22aa67",
+      "frame30": "7c9d152e595c39ea25008b0f5974611567b481646bbf2980d92557f145a8c6a7",
+      "frame60": "dabf5c7c066811d994d5fc20b47dff0c53a20efd8e542567c033dc6ef33fe8aa",
+      "frame90": "5465a4a4c104dd963822a2a13ce55d3e415f6c3771f15dd13bda0c414d34ce6f"
+    },
+    "400x400": {
+      "frame0": "19dca76fd80b31c4173e80054817dbc2f42795c0830928d3ed94d603784f2ff7",
+      "frame30": "9fb4b88a49e5aae28dc6cc1e7f765f541bdba0b331d08df5fb44cbb3fec79521",
+      "frame60": "ab07b8793d51c91a9f0d6448a09e6c10d096b4c6a5b7735bd5643b1723e7b715",
+      "frame90": "33532735de5270f15106d766028d958226765b5976e6d656fb258bc66a19bfd3"
+    }
+  }
+}
