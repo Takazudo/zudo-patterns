@@ -17732,5 +17732,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Woodcut Forest Beasts",
     "family": "Print, Halftone & Dither",
     "kind": "static"
+  },
+  {
+    "id": "fjord-village-ferries",
+    "displayName": "Fjord Village Ferries",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "ice-rink-loops",
+    "displayName": "Ice Rink Loops",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "monsoon-umbrella-street",
+    "displayName": "Monsoon Umbrella Street",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "savanna-waterhole-dusk",
+    "displayName": "Savanna Waterhole at Dusk",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "stone-circle-gatherings",
+    "displayName": "Stone Circle Gatherings",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "astronaut-radio-balloons",
+    "displayName": "Astronaut Radio Balloons",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "cloud-factory-chimneys",
+    "displayName": "Cloud Factory Chimneys",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "snow-folk-gathering",
+    "displayName": "Snow Folk Gathering",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "star-fishing-boats",
+    "displayName": "Star Fishing Boats",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "yurt-lattice-camp",
+    "displayName": "Yurt Lattice Camp",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "perfume-bottle-counter",
+    "displayName": "Perfume Bottle Counter",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "tattoo-flash-wall",
+    "displayName": "Tattoo Flash Wall",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "tile-setter-courtyards",
+    "displayName": "Tile Setter Courtyards",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "violin-maker-bench",
+    "displayName": "Violin Maker's Bench",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "whale-skeleton-hall",
+    "displayName": "Whale Skeleton Hall",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "crosshatched-city-canyons",
+    "displayName": "Crosshatched City Canyons",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "light-bulb-gardens",
+    "displayName": "Light Bulb Gardens",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "net-mender-harbour",
+    "displayName": "Net Mender Harbour",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "teddy-hospital-wards",
+    "displayName": "Teddy Hospital Wards",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "weather-vane-rooftops",
+    "displayName": "Weather Vane Rooftops",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "caterpillar-leaf-cafe",
+    "displayName": "Caterpillar Leaf Cafe",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "hummingbird-trumpet-vines",
+    "displayName": "Hummingbird Trumpet Vines",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "lemur-tail-queues",
+    "displayName": "Lemur Tail Queues",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "raccoon-bin-raid",
+    "displayName": "Raccoon Bin Raid",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "weaver-bird-villages",
+    "displayName": "Weaver Bird Villages",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "elephant-bath-splash",
+    "displayName": "Elephant Bath Splash",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "fox-and-goose-tiles",
+    "displayName": "Fox and Goose Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "puffer-fish-pop",
+    "displayName": "Puffer Fish Pop",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "squirrel-winter-larder",
+    "displayName": "Squirrel Winter Larder",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "topiary-animal-park",
+    "displayName": "Topiary Animal Park",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "bumper-car-bash",
+    "displayName": "Bumper Car Bash",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "mirror-ball-dance-floor",
+    "displayName": "Mirror Ball Dance Floor",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "pinata-fringe-party",
+    "displayName": "Piñata Fringe Party",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "popcorn-burst-pans",
+    "displayName": "Popcorn Burst Pans",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "slide-and-ladder-boards",
+    "displayName": "Slide and Ladder Boards",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "bubble-gum-blowers",
+    "displayName": "Bubble Gum Blowers",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "flying-carpet-traffic",
+    "displayName": "Flying Carpet Traffic",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "pillow-fort-builders",
+    "displayName": "Pillow Fort Builders",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "polite-giant-monsters",
+    "displayName": "Polite Giant Monsters",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "talking-drum-circle",
+    "displayName": "Talking Drum Circle",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "bent-wire-figures",
+    "displayName": "Bent Wire Figures",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "geometric-stage-puppets",
+    "displayName": "Geometric Stage Puppets",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "gossiping-door-knockers",
+    "displayName": "Gossiping Door Knockers",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "pencil-rubbing-finds",
+    "displayName": "Pencil Rubbing Finds",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "sliding-puzzle-pictures",
+    "displayName": "Sliding Puzzle Pictures",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "card-house-builders",
+    "displayName": "Card House Builders",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "circle-becomes-everything",
+    "displayName": "Circle Becomes Everything",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "dot-to-dot-adventures",
+    "displayName": "Dot to Dot Adventures",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "mirror-maze-visitors",
+    "displayName": "Mirror Maze Visitors",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "unravelling-tapestry-mice",
+    "displayName": "Unravelling Tapestry Mice",
+    "family": "Textiles & Weaves",
+    "kind": "static"
   }
 ] as const;

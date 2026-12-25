@@ -71,9 +71,9 @@ describe('Static Patterns 20 III integration (#4224)', () => {
   });
 
   it('pins exact live totals and static metadata', () => {
-    expect(patternRegistry).toHaveLength(2954);
+    expect(patternRegistry).toHaveLength(3004);
     const staticPatterns = patternRegistry.filter((pattern) => !pattern.animatable);
-    expect(staticPatterns).toHaveLength(1920);
+    expect(staticPatterns).toHaveLength(1970);
     expect(patternRegistry.filter((pattern) => pattern.animatable)).toHaveLength(1034);
     const newPatterns = BATCHES.flat();
     expect(new Set(newPatterns.map((pattern) => pattern.displayName)).size).toBe(20);

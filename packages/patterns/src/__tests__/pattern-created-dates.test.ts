@@ -20,7 +20,7 @@ describe('PATTERN_CREATED_DATES registry parity (#4184)', () => {
     }
   });
 
-  it('has at least 2954 entries (mirrors the registry-count floor)', () => {
-    expect(Object.keys(PATTERN_CREATED_DATES).length).toBeGreaterThanOrEqual(2954);
+  it('has at least 3004 entries (mirrors the registry-count floor)', () => {
+    expect(Object.keys(PATTERN_CREATED_DATES).length).toBeGreaterThanOrEqual(3004);
   });
 });
