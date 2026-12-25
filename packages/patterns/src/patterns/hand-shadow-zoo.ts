@@ -152,7 +152,7 @@ class Pen {
     if (rim > 0 && !flatColor) {
       ctx.lineJoin = 'round';
       ctx.lineWidth = Math.max(rim, 1.2 / pixel);
-      ctx.strokeStyle = edge ?? (typeof color === 'string' ? deep(look, color, 0.72) : look.ink);
+      ctx.strokeStyle = edge ?? (typeof color === 'string' && color.startsWith('#') ? deep(look, color, 0.72) : look.ink);
       ctx.stroke();
     }
     if (flatColor && this.grow > 0) {
@@ -195,7 +195,7 @@ class Pen {
   /** Arms, legs, tails: half widths at each point, round ends */
   limb(color: string, points: readonly Dot[], widths: readonly number[], rim = this.rim) {
     const { ctx, look, pixel, flatColor } = this;
-    const spots = sampleLimb(points, widths, points.length < 3 ? 1 : pixel > 110 ? 9 : pixel > 50 ? 6 : 3);
+    const spots = sampleLimb(points, widths, points.length < 3 ? 1 : pixel > 300 ? 16 : pixel > 110 ? 9 : pixel > 50 ? 6 : 3);
     const last = spots.length - 1;
     const heading = spots.map((_, i) => {
       const [a, b] = [spots[Math.max(0, i - 1)], spots[Math.min(last, i + 1)]];
@@ -216,7 +216,7 @@ class Pen {
       ctx.fill();
     };
     if (rim > 0 && !flatColor) {
-      ctx.fillStyle = deep(look, color, 0.72);
+      ctx.fillStyle = color.startsWith('#') ? deep(look, color, 0.72) : look.ink;
       trace(Math.max(rim, 1.2 / pixel) / 2);
     }
     ctx.fillStyle = flatColor ?? color;
@@ -930,7 +930,9 @@ export const handShadowZoo: PatternGenerator = {
       const soft = [0.032, 0.022, 0.012, 0] as const;
       for (const { x, own, act, gone, mirror, paint } of cells) {
         const wolf = act === ACTS[4];
-        const size = (wolf ? 0.84 : 0.7) * mix(1, handSize, 0.7);
+        // Tame shadows stand still and small, the others grow and lean
+        const size = (wolf ? 0.84 : 0.7) * mix(1, handSize, 0.7) * (0.92 + shadowPlay * 0.1);
+        const lean = (own[15] - 0.5) * shadowPlay * 0.2;
         const alive = own[8] < shadowPlay;
         const cx = x + (mirror ? -0.05 : 0.05);
         if (gone) continue;
@@ -942,7 +944,7 @@ export const handShadowZoo: PatternGenerator = {
             const hole = new Pen(ctx, look, p.pixel, 0, pool);
             if (alive) act.alive?.(p, k === 3 ? hole : new Pen(ctx, look, p.pixel, 0, tone));
             if (act.eye && k === 3) hole.disc('', ...act.eye);
-          }, 0, mirror);
+          }, lean, mirror);
         }));
       }
 

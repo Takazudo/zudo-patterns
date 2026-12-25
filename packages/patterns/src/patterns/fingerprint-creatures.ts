@@ -151,7 +151,7 @@ class Pen {
     if (rim > 0 && !flatColor) {
       ctx.lineJoin = 'round';
       ctx.lineWidth = Math.max(rim, 1.2 / pixel);
-      ctx.strokeStyle = edge ?? (typeof color === 'string' ? deep(look, color, 0.72) : look.ink);
+      ctx.strokeStyle = edge ?? (typeof color === 'string' && color.startsWith('#') ? deep(look, color, 0.72) : look.ink);
       ctx.stroke();
     }
     if (flatColor && this.grow > 0) {
@@ -191,7 +191,7 @@ class Pen {
   /** Arms, legs, tails: half widths at each point, round ends */
   limb(color: string, points: readonly Dot[], widths: readonly number[], rim = this.rim) {
     const { ctx, look, pixel, flatColor } = this;
-    const spots = sampleLimb(points, widths, points.length < 3 ? 1 : pixel > 110 ? 9 : pixel > 50 ? 6 : 3);
+    const spots = sampleLimb(points, widths, points.length < 3 ? 1 : pixel > 300 ? 16 : pixel > 110 ? 9 : pixel > 50 ? 6 : 3);
     const last = spots.length - 1;
     const heading = spots.map((_, i) => {
       const [a, b] = [spots[Math.max(0, i - 1)], spots[Math.min(last, i + 1)]];
@@ -212,7 +212,7 @@ class Pen {
       ctx.fill();
     };
     if (rim > 0 && !flatColor) {
-      ctx.fillStyle = deep(look, color, 0.72);
+      ctx.fillStyle = color.startsWith('#') ? deep(look, color, 0.72) : look.ink;
       trace(Math.max(rim, 1.2 / pixel) / 2);
     }
     ctx.fillStyle = flatColor ?? color;
@@ -335,7 +335,9 @@ function print(kit: Kit, x: number, y: number, rx: number, ry = rx * 1.22, turn 
   const { ctx } = pen;
   const pixels = rx * pen.pixel;
   const [kindRoll, lean, dry, spotX, spotY] = rolls(random, 5);
-  const count = Math.max(3, Math.min(ridges * (rx < 0.24 ? 0.72 : 1), pixels / 2.7));
+  // Small prints have room for fewer ridges, but never the same number for every setting
+  const room = (pixels / 2.7) * mix(0.78, 1.16, (ridges - 5) / 9);
+  const count = Math.max(2.4 + ridges * 0.07, Math.min(ridges * (rx < 0.24 ? 0.72 : 1), room));
   const tall = ry / rx;
   const lines = ridgeLines(kind ?? pick(['whorl', 'loop', 'loop', 'arch'], kindRoll), tall, count, lean - 0.5, pixels > 45 ? 26 : pixels > 18 ? 16 : 10);
   const rim = Array.from({ length: 14 }, (_, i): Dot => {
