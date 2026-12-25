@@ -7,7 +7,7 @@ import { PATTERN_SEARCH_METADATA } from '../search-metadata.js';
 describe('PATTERN_SEARCH_METADATA kind parity', () => {
   it('contains every registered pattern exactly once', () => {
     const ids = PATTERN_SEARCH_METADATA.map((entry) => entry.id);
-    expect(ids).toHaveLength(2954);
+    expect(ids).toHaveLength(3004);
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(ids)).toEqual(new Set(patternRegistry.map((pattern) => pattern.name)));
   });

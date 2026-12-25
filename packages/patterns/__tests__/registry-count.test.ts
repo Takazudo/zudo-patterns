@@ -40,14 +40,16 @@
  * batches registry/creative50r7-b01..b10 → 2904.
  * Creative Patterns 50, round 8 (pgen#7013): 50 static patterns, no new family,
  * batches registry/creative50r8-b01..b10 → 2954.
+ * Creative patterns, set 9: 50 static patterns, no new family,
+ * batches registry/creative50r9-b01..b10 → 3004.
  */
 
 import { describe, it, expect } from 'vitest';
 import { patternRegistry } from '../src/patterns/index.js';
 
 describe('patternRegistry — Wave-3 count + uniqueness (#2090)', () => {
-  it('has at least 2954 registered patterns (2904 prior + 50 Creative Patterns 50, round 8 #7013)', () => {
-    expect(patternRegistry.length).toBeGreaterThanOrEqual(2954);
+  it('has at least 3004 registered patterns (2954 prior + 50 creative patterns, set 9)', () => {
+    expect(patternRegistry.length).toBeGreaterThanOrEqual(3004);
   });
 
   it('has no duplicate name slugs across the full registry', () => {

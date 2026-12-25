@@ -577,8 +577,8 @@ describe('Shader-Inspired Patterns 40 integration (#4986)', () => {
   });
 
   it('pins exact registry, static, animated, and GPU totals', () => {
-    expect(patternRegistry).toHaveLength(2954);
-    expect(patternRegistry.filter((pattern) => getPatternKind(pattern) === 'static')).toHaveLength(1920);
+    expect(patternRegistry).toHaveLength(3004);
+    expect(patternRegistry.filter((pattern) => getPatternKind(pattern) === 'static')).toHaveLength(1970);
     expect(patternRegistry.filter((pattern) => getPatternKind(pattern) === 'animated')).toHaveLength(1034);
     expect(patternRegistry.filter((pattern) => pattern.gpu != null)).toHaveLength(564);
     expect(NEW_PATTERNS.filter((pattern) => getPatternKind(pattern) === 'static')).toHaveLength(20);

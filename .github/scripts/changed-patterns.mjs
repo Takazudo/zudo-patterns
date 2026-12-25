@@ -24,7 +24,8 @@ const diff = execFileSync('git', ['diff', '--name-only', '--diff-filter=d', `${b
 for (const file of diff.split('\n')) {
   if (path.posix.dirname(file) !== FOLDER || !/^[a-z0-9][a-z0-9-]*\.(ts|frag)$/.test(path.posix.basename(file))) continue;
   const slug = path.posix.basename(file).replace(/\.(ts|frag)$/, '');
-  if (existsSync(path.join(FOLDER, `${slug}.ts`))) slugs.add(slug);
+  // index.ts is the generated registry and changes with every new pattern.
+  if (slug !== 'index' && existsSync(path.join(FOLDER, `${slug}.ts`))) slugs.add(slug);
 }
 
 const all = [...slugs].sort();

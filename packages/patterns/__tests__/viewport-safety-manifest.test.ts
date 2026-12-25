@@ -39,9 +39,9 @@ describe('viewport-safety manifest — completeness (#3381)', () => {
     expect(missing, `patterns missing from manifest: ${missing.join(', ')}`).toHaveLength(0);
   });
 
-  it('has exactly 2958 entries and only the four intentional registry orphans', () => {
+  it('has exactly 3008 entries and only the four intentional registry orphans', () => {
     const count = Object.keys(VIEWPORT_SAFETY_MANIFEST).length;
-    expect(count).toBe(2958);
+    expect(count).toBe(3008);
     const registered = new Set(patternRegistry.map((pattern) => pattern.name));
     const orphans = Object.keys(VIEWPORT_SAFETY_MANIFEST)
       .filter((name) => !registered.has(name))
