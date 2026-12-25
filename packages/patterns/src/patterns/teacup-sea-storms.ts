@@ -564,19 +564,21 @@ function sailor(pen: Pen, x: number, y: number, size: number, coat: string, skin
 
 type Voyage = (pen: Pen, fleet: Fleet, own: readonly number[]) => void;
 
-function boltAndCloud(pen: Pen, { tea, lamp }: Fleet, x: number, y: number) {
+/** Pale, wide and flat below: a dark round one over a peak looks like an explosion */
+function boltAndCloud(pen: Pen, { lamp }: Fleet, x: number, y: number) {
   const { look } = pen;
-  const cloud = lerpColor(toned(look, tea.dark, 0.3), look.ink, 0.25);
+  const cloud = light(look, near(look, 210, 0.7), 0.35);
   pen.poly(lamp, [[x + 0.02, y], [x - 0.07, y + 0.15], [x - 0.005, y + 0.14], [x - 0.05, y + 0.29], [x + 0.09, y + 0.1], [x + 0.03, y + 0.11], [x + 0.08, y]], 0.012);
-  for (let i = 0; i < 8; i++) pen.line(withAlpha(look.pale, 0.75), 0.008, [x - 0.2 + i * 0.058, y + 0.05 + (i % 3) * 0.03], [x - 0.225 + i * 0.058, y + 0.13 + (i % 3) * 0.03]);
+  for (let i = 0; i < 8; i++) pen.line(withAlpha(look.pale, 0.75), 0.008, [x - 0.26 + i * 0.075, y + 0.07 + (i % 3) * 0.03], [x - 0.285 + i * 0.075, y + 0.15 + (i % 3) * 0.03]);
   pen.form(cloud, (c) => {
-    for (const [dx, dy, r] of [[-0.18, 0, 0.075], [-0.08, -0.06, 0.1], [0.05, -0.07, 0.11], [0.17, -0.01, 0.085], [0, 0.01, 0.09]]) {
+    for (const [dx, dy, r] of [[-0.3, -0.005, 0.05], [-0.19, -0.035, 0.08], [-0.05, -0.06, 0.105], [0.1, -0.045, 0.09], [0.22, -0.02, 0.065], [0.31, 0.005, 0.04]]) {
       c.moveTo(x + dx + r, y + dy);
       c.arc(x + dx, y + dy, r, 0, TAU);
     }
+    c.roundRect(x - 0.35, y - 0.03, 0.7, 0.075, 0.037);
   });
-  pen.arc(light(look, cloud, 0.4), 0.014, x + 0.03, y - 0.07, 0.075, 3.6, 5.2);
-  pen.arc(light(look, cloud, 0.4), 0.014, x - 0.1, y - 0.05, 0.06, 3.4, 4.8);
+  pen.arc(deep(look, cloud, 0.22), 0.014, x - 0.05, y - 0.06, 0.07, 3.6, 5.2);
+  pen.arc(deep(look, cloud, 0.22), 0.014, x + 0.1, y - 0.045, 0.056, 4.2, 5.9);
 }
 
 const VOYAGES: readonly Voyage[] = [
