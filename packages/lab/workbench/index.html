@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pattern Lab</title>
+<link rel="icon" href="data:,">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<button class="skip-link" id="skip-main">Skip to content</button>
+<header class="topbar">
+  <a class="brand" href="#/"><span class="logo" aria-hidden="true">{p}</span><strong>Pattern Lab</strong><span class="version">dev</span></a>
+  <span class="project-name">zudo-patterns</span>
+  <div class="top-actions">
+    <span id="environment" class="environment" role="status">Connecting…</span>
+    <fieldset id="theme-switch" class="theme-switch" title="Colours of this page. Patterns keep theirs.">
+      <legend class="sr-only">Page theme</legend>
+      <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="system" checked><span class="theme-switch__label">System</span></label>
+      <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="light"><span class="theme-switch__label">Light</span></label>
+      <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="dark"><span class="theme-switch__label">Dark</span></label>
+    </fieldset>
+    <button id="help" class="quiet">Commands</button>
+  </div>
+</header>
+<div class="app-shell">
+<aside class="sidebar" aria-label="Patterns">
+  <a href="#/" id="grid-link" class="workspace-link"><span aria-hidden="true">▦</span> All patterns <span id="library-count" class="count"></span></a>
+  <a href="#/files" id="index-link" class="workspace-link"><span aria-hidden="true">▤</span> Pattern files <span id="count" class="count"></span></a>
+  <label class="search"><input id="search" type="search" aria-label="Filter pattern files" placeholder="Filter files…" autocomplete="off"><kbd>/</kbd></label>
+  <nav id="pattern-list" class="file-tree" aria-label="Pattern files"></nav>
+  <form id="open-form" class="open-form">
+    <label for="open-slug" class="section-cap">OPEN ANY PATTERN</label>
+    <input id="open-slug" type="text" list="all-slugs" placeholder="chevron" autocomplete="off" spellcheck="false">
+    <button>Open</button>
+    <datalist id="all-slugs"></datalist>
+  </form>
+  <button id="new-pattern" class="new-pattern">＋ New pattern…</button>
+</aside>
+<main id="main" tabindex="-1">
+<section id="grid-page" class="grid-page" hidden>
+  <div class="page-heading"><h1>All patterns</h1></div>
+  <div class="grid-toolbar">
+    <input id="grid-query" type="search" aria-label="Search patterns by name" placeholder="Search by name…" autocomplete="off">
+    <select id="grid-family" aria-label="Family"></select>
+    <select id="grid-kind" aria-label="Kind"><option value="all">Static and animated</option><option value="static">Static</option><option value="animated">Animated</option></select>
+    <label class="grid-check"><input id="grid-changed" type="checkbox"> Changed on this branch</label>
+    <span class="grid-look"><label>Seed <input id="grid-seed" type="text" maxlength="512" autocomplete="off" spellcheck="false"></label><button id="grid-reroll" class="quiet">↻ New seed</button><label>Palette <select id="grid-palette"></select></label></span>
+    <span id="grid-count" class="grid-count" role="status"></span>
+  </div>
+  <div id="grid-list-error" class="notice" role="alert" hidden></div>
+  <div id="grid" class="grid"></div>
+  <div id="grid-empty" class="empty-state" hidden><h2>No pattern fits</h2><p>Change the search or the filters.</p></div>
+</section>
+<section id="index-page" class="index-page" hidden>
+  <div class="page-heading"><div><h1>Pattern files</h1><p>Changed since this branch left <code>main</code>, and the ones you opened by name.</p></div></div>
+  <div class="index-toolbar">
+    <div id="inventory-summary" class="inventory-summary"></div>
+    <div class="filters">
+      <label>Kind <select id="kind-filter"><option value="all">All</option><option value="static">Static</option><option value="animated">Animated</option></select></label>
+      <label>State <select id="state-filter"><option value="all">All</option><option value="new">Not registered</option><option value="registered">Registered</option></select></label>
+    </div>
+  </div>
+  <div id="list-error" class="notice" role="alert" hidden></div>
+  <div class="table-scroll" role="region" aria-label="Pattern files" tabindex="0"><table class="pattern-table"><thead><tr><th scope="col">Pattern / source file</th><th scope="col">Kind</th><th scope="col">Controls</th><th scope="col">State</th><th scope="col">Lab checks</th></tr></thead><tbody id="inventory"></tbody></table></div>
+  <div id="empty-list" class="empty-state" hidden><h2>No patterns to show</h2><p>Create one with <code>pnpm new &lt;slug&gt;</code>, open one by name, or change the filters.</p></div>
+</section>
+<section id="detail-page" class="detail-page" hidden>
+  <div class="detail-header">
+    <div class="breadcrumb"><a href="#/">All patterns</a><span>/</span><span id="detail-crumb"></span></div>
+    <div class="page-heading"><div><h1 id="title"></h1><div class="source-path"><code id="source-path"></code><button id="copy-path" class="quiet">Copy path</button></div></div></div>
+    <p id="description"></p>
+    <div class="detail-meta"><span id="kind" class="badge"></span><span id="registered" class="badge"></span><span id="param-count"></span></div>
+  </div>
+  <nav class="detail-tabs" aria-label="Pattern views"><a data-view="preview">Preview</a><a data-view="source">Source</a><a data-view="checks">Checks <span id="checks-count" class="tab-count">—</span></a><a data-view="fixtures">Fixtures <span id="fixture-count" class="tab-count">0</span></a></nav>
+  <section id="preview-panel" class="view-panel preview-layout">
+    <div class="preview-area">
+      <div class="toolbar">
+        <div class="segmented"><button id="single-mode">Single</button><button id="compare-mode">Compare A / B</button><button id="gpu-mode" hidden>CPU / GPU</button></div>
+        <div class="toolbar-right"><button id="save-fixture">Save fixture</button><button id="export-png">PNG ↓</button></div>
+      </div>
+      <div class="sizebar">
+        <label>Canvas <select id="size" aria-label="Canvas size"><option value="1200,630">1200 × 630</option><option value="960,720">960 × 720</option><option value="800,800">800 × 800</option><option value="600,600">600 × 600</option><option value="1280,400">1280 × 400</option><option value="632,800">632 × 800</option><option value="custom">Custom…</option></select></label>
+        <div id="custom-size" hidden><input id="width" type="number" aria-label="Width" min="32" max="2048"><span>×</span><input id="height" type="number" aria-label="Height" min="32" max="2048"><button id="apply-size">Apply</button></div>
+        <span id="display-scale"></span>
+      </div>
+      <section class="stage" id="stage" aria-label="Pattern preview">
+        <div class="canvas-wrap" id="compare-pane" hidden><label class="canvas-label">A <select id="compare-fixture" aria-label="Fixture shown as A"></select></label><canvas id="compare-canvas" aria-label="Saved fixture A"></canvas></div>
+        <div class="canvas-wrap"><div class="canvas-label" id="live-label" hidden></div><canvas id="preview" width="1200" height="630" aria-label="Live pattern preview"></canvas></div>
+        <div class="canvas-wrap" id="gpu-pane" hidden><div class="canvas-label">GPU <span id="gpu-timing"></span></div><canvas id="gpu-canvas" aria-label="GPU version of the pattern"></canvas><pre id="gpu-error" class="gpu-error" role="alert" tabindex="0" hidden></pre></div>
+        <pre id="render-error" class="render-error" role="alert" hidden></pre>
+      </section>
+      <div class="stage-footer"><span id="render-status" role="status">Not drawn</span><span id="dimensions"></span><span id="timing"></span></div>
+      <div id="animation" class="animation" hidden><button id="play">▶ Play</button><input id="time" type="range" min="0" value="0" aria-label="Animation time"><output id="time-label">0.00 s</output><button id="reset-time" class="quiet">Reset</button></div>
+      <details class="resolved-inputs"><summary>Resolved inputs <span>read-only JSON</span></summary><pre id="resolved-json"></pre></details>
+    </div>
+    <aside class="inspector" aria-label="Pattern inputs">
+      <div class="inspector-cap">INPUTS <button id="reset-inputs" class="quiet">Reset</button></div>
+      <section><div class="inspector-heading"><h2>Seed</h2><button id="reroll" class="quiet" title="Pinned controls keep their value">↻ New seed</button></div><input id="seed" type="text" class="seed-input" aria-label="Seed" maxlength="512"></section>
+      <section><div class="inspector-heading"><h2>Controls</h2><button id="unpin" class="quiet">Unpin all</button></div><p class="hint">Changing a control pins it. FIX keeps it when the seed changes.</p><div id="params"></div><details id="advanced" hidden><summary>Advanced controls</summary><div id="advanced-params"></div></details><button id="defaults" class="small-wide">Pin the default values</button></section>
+      <section><div class="inspector-heading"><h2>Palette</h2><button id="rotate-palette" class="quiet">↻ Rotate</button></div><select id="palette-preset" aria-label="Palette preset"></select><div id="swatches" class="swatches"></div><div class="palette-actions"><span id="palette-count"></span><button id="add-color" class="quiet" aria-label="Add a colour">＋</button><button id="remove-color" class="quiet" aria-label="Remove the last colour">−</button></div></section>
+      <section><div class="output-row"><button id="save-recipe">Save JSON</button><button id="load-recipe">Open JSON</button><input id="recipe-file" type="file" accept="application/json,.json" hidden></div><p class="hint">Inputs stay in this browser. Source files are never changed from here.</p></section>
+    </aside>
+  </section>
+  <section id="source-panel" class="view-panel source-panel" hidden><div class="panel-heading"><div><h2>Source files</h2><p>The pattern and the generator files it imports. Edit them in your editor.</p></div><button id="copy-source">Copy file</button></div><div class="source-toolbar"><label>File <select id="source-file" aria-label="Source file"></select></label></div><pre class="code-view" tabindex="0" aria-label="Source code"><code id="source-code"></code></pre></section>
+  <section id="checks-panel" class="view-panel checks-panel" hidden>
+    <div class="panel-heading"><div><h2>Lab checks</h2><p>The same checks as <code>pnpm check</code>, on default settings.</p></div><button id="run-lab" class="primary">Run lab checks</button></div>
+    <div id="lab-result" aria-live="polite"></div>
+    <div class="panel-heading"><div><h2>This picture</h2><p id="check-context"></p></div><button id="run-frame">Check this picture</button></div>
+    <div id="frame-result" aria-live="polite"></div>
+  </section>
+  <section id="fixtures-panel" class="view-panel fixtures-panel" hidden><div class="panel-heading"><div><h2>Fixtures</h2><p>Saved inputs for this pattern, kept in this browser. Save JSON to keep one for good.</p></div><div class="toolbar-right"><button id="seed-grid">Try 6 seeds</button><button id="save-fixture-panel" class="primary">Save current inputs</button></div></div><div id="seed-sheet" class="seed-grid" hidden></div><div id="fixture-list" class="candidate-list"></div></section>
+</section>
+<section id="missing-page" class="missing-page" hidden><h1>Pattern not found</h1><p id="missing-reason"></p><a href="#/">Back to all patterns</a></section>
+</main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><button id="close-dialog" aria-label="Close">×</button></div><div id="dialog-body"></div></dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

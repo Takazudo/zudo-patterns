@@ -81,20 +81,17 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: node .github/scripts/changed-patterns.mjs "$BASE"
-      # The patterns arrive before the lab, which draws the sheets. Remove `lab` here when the lab is in.
-      - id: lab
-        run: if [ -f packages/lab/package.json ]; then echo ready=yes >> "$GITHUB_OUTPUT"; else echo '::notice::No lab yet, so no sheets are drawn.'; fi
       - uses: ./.github/actions/setup
-        if: steps.changed.outputs.slugs != '' && steps.lab.outputs.ready == 'yes'
+        if: steps.changed.outputs.slugs != ''
       - name: Draw the sheets
-        if: steps.changed.outputs.slugs != '' && steps.lab.outputs.ready == 'yes'
+        if: steps.changed.outputs.slugs != ''
         env:
           SLUGS: ${{ steps.changed.outputs.slugs }}
         run: |
           read -ra slugs <<< "$SLUGS"
           pnpm sheet "${slugs[@]}" --out "$RUNNER_TEMP/sheets"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: steps.changed.outputs.slugs != '' && steps.lab.outputs.ready == 'yes'
+        if: steps.changed.outputs.slugs != ''
         with:
           name: contact-sheets
           path: ${{ runner.temp }}/sheets/*.png
