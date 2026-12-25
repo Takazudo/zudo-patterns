@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -57,7 +57,7 @@ export const diatomFrustule: PatternGenerator = {
 
         if (cx + cellW < 0 || cx - cellW > width || cy + cellH < 0 || cy - cellH > height) continue;
 
-        const shellColor = fgColors[(colorBase + row * totalCols + col) % fgColors.length];
+        const shellColor = fgColors[wrapIndex(colorBase + row * totalCols + col, fgColors.length)];
         const poreColor = bg;
 
         const rx = cellW * 0.38;

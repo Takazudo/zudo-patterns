@@ -1,7 +1,7 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam } from '@takazudo/zudo-patterns-sdk';
 import { randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -90,7 +90,7 @@ export const interlockingScaleImbrication: PatternGenerator = {
 
         if (cx < -scaleW || cx > width + scaleW || cy < -radius || cy > height + radius) continue;
 
-        const bodyColor = fgColors[(baseColorIdx + col) % fgColors.length];
+        const bodyColor = fgColors[wrapIndex(baseColorIdx + col, fgColors.length)];
 
         // Scale body: a filled downward bulge (half-disc) anchored at this cell.
         ctx.fillStyle = bodyColor;
@@ -102,7 +102,7 @@ export const interlockingScaleImbrication: PatternGenerator = {
         // Concentric rim arcs forming the layered fan inside the scale.
         for (let r = 1; r <= rimCount; r++) {
           const t = r / (rimCount + 1);
-          const rimColor = fgColors[(baseColorIdx + col + r) % fgColors.length];
+          const rimColor = fgColors[wrapIndex(baseColorIdx + col + r, fgColors.length)];
           ctx.strokeStyle = rimColor;
           ctx.lineWidth = Math.max(0.6, (radius / (rimCount + 1)) * 0.5);
           ctx.beginPath();

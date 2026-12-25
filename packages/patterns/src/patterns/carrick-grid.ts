@@ -1,7 +1,7 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
 import { darken, withAlpha } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -150,8 +150,8 @@ export const carrickGrid: PatternGenerator = {
         const cy = row * cellSize + cellSize / 2 + oy;
         if (cx < -cellSize || cx > width + cellSize || cy < -cellSize || cy > height + cellSize) continue;
 
-        const idx = (row + col) % fgColors.length;
-        const idx2 = (row + col + 1) % fgColors.length;
+        const idx = wrapIndex(row + col, fgColors.length);
+        const idx2 = wrapIndex(row + col + 1, fgColors.length);
         drawCarrickBend(ctx, cx, cy, radius, strandWidth, fgColors[idx], fgColors[idx2], bg);
       }
     }

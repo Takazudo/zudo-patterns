@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -120,7 +120,7 @@ export const seaweedFronds: PatternGenerator = {
 
     for (let row = -1; row < totalRows; row++) {
       const rowY = row * rowH + rowH + oy;
-      const colorIdx = row % fgColors.length;
+      const colorIdx = wrapIndex(row, fgColors.length);
       const fgColor = fgColors[colorIdx];
       const bgColor = fgColors[(colorIdx + 1) % fgColors.length];
 

@@ -1,7 +1,7 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam } from '@takazudo/zudo-patterns-sdk';
 import { randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, centeredGridOrigin, colorOffsetParam } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, centeredGridOrigin, colorOffsetParam, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -111,7 +111,7 @@ export const patolaIkat: PatternGenerator = {
         const cy = row * cell + cell / 2 + oy;
         if (cx < -cell || cx > width + cell || cy < -cell || cy > height + cell) continue;
 
-        const dCol = fgColors[(base + colorOffset + ((col + row) % 2)) % fgColors.length];
+        const dCol = fgColors[wrapIndex(base + colorOffset + ((col + row) % 2), fgColors.length)];
         const innerCol = fgColors[(base + colorOffset + 3) % fgColors.length];
         const flowerCol = fgColors[(base + colorOffset + 5) % fgColors.length];
         const r = cell * 0.46;

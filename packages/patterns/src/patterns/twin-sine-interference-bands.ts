@@ -1,7 +1,7 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam } from '@takazudo/zudo-patterns-sdk';
 import { randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -103,7 +103,7 @@ export const twinSineInterferenceBands: PatternGenerator = {
     for (let row = -2; row < rows; row++) {
       const baseY = row * bandHeight + oy;
       const phase = bandPhase[row + 2];
-      const color = fgColors[(baseColorIdx + row) % fgColors.length];
+      const color = fgColors[wrapIndex(baseColorIdx + row, fgColors.length)];
 
       ctx.fillStyle = color;
       ctx.beginPath();

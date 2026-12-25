@@ -1,7 +1,7 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
 import { darken } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -55,7 +55,8 @@ export const plaitworkBands: PatternGenerator = {
     // Diagonal cord families: +45deg and -45deg
     // Period = cordSpacing, cords run diagonally
     const diagLen = Math.sqrt(width * width + height * height);
-    const numCords = Math.ceil(diagLen / cordSpacing) + 4;
+    // Far enough for the cord through the lower right corner, where x + y is largest.
+    const reach = Math.ceil((width + height) / (Math.SQRT2 * cordSpacing)) + 2;
 
     interface DiagSegment {
       family: number; // 0 = top-left to bottom-right, 1 = top-right to bottom-left
@@ -69,7 +70,7 @@ export const plaitworkBands: PatternGenerator = {
     // Generate diagonal segments for both families
     for (let family = 0; family < 2; family++) {
       const sign = family === 0 ? 1 : -1;
-      for (let ci = -numCords / 2; ci < numCords / 2; ci++) {
+      for (let ci = -reach; ci <= reach; ci++) {
         // Offset perpendicular to diagonal direction
         const perpX = -sign * ci * cordSpacing / Math.sqrt(2);
         const perpY = ci * cordSpacing / Math.sqrt(2);
@@ -86,7 +87,7 @@ export const plaitworkBands: PatternGenerator = {
           // Skip if out of canvas
           if ((x1 < -strandWidth && x2 < -strandWidth) || (x1 > width + strandWidth && x2 > width + strandWidth)) continue;
           if ((y1 < -strandWidth && y2 < -strandWidth) || (y1 > height + strandWidth && y2 > height + strandWidth)) continue;
-          segments.push({ family, cordIdx: ((ci % fgColors.length) + fgColors.length) % fgColors.length, x1, y1, x2, y2, segIdx: si });
+          segments.push({ family, cordIdx: wrapIndex(ci, fgColors.length), x1, y1, x2, y2, segIdx: si });
         }
       }
     }
@@ -103,7 +104,7 @@ export const plaitworkBands: PatternGenerator = {
         ctx.strokeStyle = bg;
         ctx.lineWidth = gapW;
       } else {
-        ctx.strokeStyle = fgColors[s.cordIdx % fgColors.length];
+        ctx.strokeStyle = fgColors[s.cordIdx];
         ctx.lineWidth = strandWidth;
       }
       ctx.lineCap = 'round';

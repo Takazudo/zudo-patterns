@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, loopPhase } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, loopPhase, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -91,7 +91,7 @@ export const paisleyDrift: PatternGenerator = {
         let x = c * cellW + dir * drift;
         x = ((x % (width + cellW)) + width + cellW) % (width + cellW) - cellW;
         const y = (r + 0.5) * cellH + sway;
-        drawBoteh(ctx, x + cellW * 0.5, y, s, palette[(r + c) % palette.length]);
+        drawBoteh(ctx, x + cellW * 0.5, y, s, palette[wrapIndex(r + c, palette.length)]);
       }
     }
   },

@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -127,7 +127,7 @@ export const impossibleCubeField: PatternGenerator = {
         const ox = col * stepX + (row % 2 === 0 ? 0 : stepX * 0.5) + gridOx;
         const oy = row * stepY + gridOy;
         if (ox < -cubeSize || ox > width + cubeSize || oy < -cubeSize || oy > height + cubeSize) continue;
-        const colorIdx = (row * cols + col) % fgColors.length;
+        const colorIdx = wrapIndex(row * cols + col, fgColors.length);
         drawImpossibleCube(ox, oy + cubeSize * 0.3, cubeSize * 0.4, colorIdx);
       }
     }

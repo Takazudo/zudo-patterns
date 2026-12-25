@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -64,10 +64,10 @@ export const sennitBraid: PatternGenerator = {
       // Four strands: left-outer (0), left-inner (1), right-inner (2), right-outer (3)
       // Colors from palette
       const colColors = [
-        fgColors[(ci * 4 + 0) % fgColors.length],
-        fgColors[(ci * 4 + 1) % fgColors.length],
-        fgColors[(ci * 4 + 2) % fgColors.length],
-        fgColors[(ci * 4 + 3) % fgColors.length],
+        fgColors[wrapIndex(ci * 4 + 0, fgColors.length)],
+        fgColors[wrapIndex(ci * 4 + 1, fgColors.length)],
+        fgColors[wrapIndex(ci * 4 + 2, fgColors.length)],
+        fgColors[wrapIndex(ci * 4 + 3, fgColors.length)],
       ];
 
       // Square sennit: each half-pitch, the outer left crosses over to the right side

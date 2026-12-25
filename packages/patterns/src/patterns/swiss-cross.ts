@@ -1,7 +1,7 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam } from '@takazudo/zudo-patterns-sdk';
 import { randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, centeredGridOrigin, colorOffsetParam } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, centeredGridOrigin, colorOffsetParam, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   granularityParam(),
@@ -66,7 +66,7 @@ export const swissCross: PatternGenerator = {
         const cx = col * cell + ox + cell / 2;
         const cy = row * cell + oy + cell / 2;
 
-        ctx.fillStyle = fgColors[(row * cols + col + colorOffset) % fgColors.length];
+        ctx.fillStyle = fgColors[wrapIndex(row * cols + col + colorOffset, fgColors.length)];
 
         // Horizontal bar
         ctx.fillRect(cx - armL / 2, cy - armW / 2, armL, armW);

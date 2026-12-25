@@ -644,7 +644,10 @@ export const cakePipingRosettes: PatternGenerator = {
         k.tier(w, -0.24, base, icing);
         const n = rich(36, 10);
         const spots = rolls(own, 72);
-        if (k.px < 0.03) for (let i = 0; i < n; i++) at(ctx, (spots[i] - 0.5) * w * 1.86, 0.62 - spots[i + 36] ** 1.6 * 0.5, spots[i] * 9, 1, () => fill(ctx, pick([accent, trim, gold, colors.leaf], spots[i + 36]), slab(-0.02, -0.007, 0.04, 0.014, 0.007)));
+        if (k.px < 0.03) for (let i = 0; i < n; i++) {
+          const roll = spots[(i + 36) % spots.length];
+          at(ctx, (spots[i] - 0.5) * w * 1.86, 0.62 - roll ** 1.6 * 0.5, spots[i] * 9, 1, () => fill(ctx, pick([accent, trim, gold, colors.leaf], roll), slab(-0.02, -0.007, 0.04, 0.014, 0.007)));
+        }
         if (isCut) k.cut(w, -0.24, base, dress, pale(plate, 0.35));
         k.drip(w, -0.24, 0.24, contrastingColor(icing, [brown, accent], 1.5), a);
         if (isCut) k.cut(w, -0.24, base, dress, pale(plate, 0.35));

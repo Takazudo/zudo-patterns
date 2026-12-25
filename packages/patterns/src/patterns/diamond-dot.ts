@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const COLOR_OFFSET_OPTIONS = Array.from({ length: 7 }, (_, i) => ({ value: i, label: String(i) }));
 
@@ -75,7 +75,7 @@ export const diamondDot: PatternGenerator = {
         if (cx < -hw * 3 || cx > width + hw * 3 || cy < -hh * 3 || cy > height + hh * 3) continue;
 
         // Diamond fill
-        const diamondColor = fgColors[(colorOffset + (c + r * 2)) % fgColors.length];
+        const diamondColor = fgColors[wrapIndex(colorOffset + (c + r * 2), fgColors.length)];
         ctx.fillStyle = diamondColor;
         ctx.beginPath();
         ctx.moveTo(cx, cy - hh);
@@ -86,7 +86,7 @@ export const diamondDot: PatternGenerator = {
         ctx.fill();
 
         // Center dot in contrasting color
-        const dotColor = fgColors[(colorOffset + 1 + (c + r * 2)) % fgColors.length];
+        const dotColor = fgColors[wrapIndex(colorOffset + 1 + (c + r * 2), fgColors.length)];
         ctx.fillStyle = dotColor;
         ctx.beginPath();
         ctx.arc(cx, cy, Math.max(1, dotR), 0, Math.PI * 2);
