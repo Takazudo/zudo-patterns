@@ -1064,6 +1064,7 @@ function drawParachute(pen: Pen, colors: readonly string[], paper: string, kind:
     { paint: (_, ring) => [a, paper, b, paper, a][ring], panels: 16, rings: 5, hole: 0.2, high: 0.58, slit: 3 }, // Rings with a slit
     { paint: (i, ring) => (ring === 0 ? paper : i % 3 === 0 ? b : i % 3 === 1 ? a : c), panels: 12, rings: 3, hole: 0.16, high: 0.74 }, // Beach ball
     { paint: (i, ring) => (ring < 2 && (i % 2 === 0 || ring === 0) ? paper : a), panels: 16, rings: 4, hole: 0.14, high: 0.64 }, // A flower on top
+    { paint: (i, ring) => ((i + ring) % 4 < 2 ? c : (i + ring) % 4 === 2 ? paper : a), panels: 16, rings: 5, hole: 0.15, high: 0.68 }, // A swirl
   ];
   const wing = kind >= cloths.length;
   // Ropes and load hang behind the cloth
@@ -1078,7 +1079,7 @@ function drawParachute(pen: Pen, colors: readonly string[], paper: string, kind:
   if (wing) drawWing(pen, kind === cloths.length ? [a, paper] : [a, b, c], kind === cloths.length ? 9 : 7);
   else drawDome(pen, cloths[kind], spin);
 }
-const CANOPIES = 9;
+const CANOPIES = 10;
 /** Room for one parachute in the layout, for the two sizes that carry something */
 const HERO = 0.222;
 const HELPER = 0.15;
@@ -1252,7 +1253,7 @@ export const parachuteDropCanopies: PatternGenerator = {
       // Neighbours in the layout never carry the same thing
       const cell = 2 * (item.tier ? HELPER : HERO) * canopySize + 0.004;
       const [column, row] = [Math.round(x / 10 / cell), Math.round(y / 10 / cell)];
-      const kind = item.tier ? Math.floor(kindRoll * CANOPIES) : wrap(column * 2 + row * 5 + Math.floor(firstKind * CANOPIES), CANOPIES);
+      const kind = item.tier ? Math.floor(kindRoll * CANOPIES) : wrap(column * 3 + row * 2 + Math.floor(firstKind * CANOPIES), CANOPIES);
       const index = wrap(column * 5 + row * 7 + item.tier * 9 + Math.floor(firstLoad * LOADS.length), LOADS.length);
       const size = r * (far ? 0.82 : 0.76);
       // One canopy radius carries loads of about its own size
