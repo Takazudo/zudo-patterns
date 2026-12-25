@@ -18032,5 +18032,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Unravelling Tapestry Mice",
     "family": "Textiles & Weaves",
     "kind": "static"
+  },
+  {
+    "id": "elevator-tower-shafts",
+    "displayName": "Elevator Tower Shafts",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "fire-escape-neighbours",
+    "displayName": "Fire Escape Neighbours",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "parachute-drop-canopies",
+    "displayName": "Parachute Drop Canopies",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "tightrope-town-lines",
+    "displayName": "Tightrope Town Lines",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "water-clock-automata",
+    "displayName": "Water Clock Automata",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "aqueduct-arch-traffic",
+    "displayName": "Aqueduct Arch Traffic",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "baobab-tree-markets",
+    "displayName": "Baobab Tree Markets",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "bricklayer-bond-walls",
+    "displayName": "Bricklayer Bond Walls",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "canal-lock-staircase",
+    "displayName": "Canal Lock Staircase",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "troll-bridge-tolls",
+    "displayName": "Troll Bridge Tolls",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "garden-hose-tangles",
+    "displayName": "Garden Hose Tangles",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "moustache-curl-contest",
+    "displayName": "Moustache Curl Contest",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "photo-booth-strips",
+    "displayName": "Photo Booth Strips",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "queue-rope-mazes",
+    "displayName": "Queue Rope Mazes",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "switchboard-operators",
+    "displayName": "Switchboard Operators",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "lost-property-shelves",
+    "displayName": "Lost Property Shelves",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "pancake-flip-kitchens",
+    "displayName": "Pancake Flip Kitchens",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "powdered-wig-salon",
+    "displayName": "Powdered Wig Salon",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "tartan-piper-parade",
+    "displayName": "Tartan Piper Parade",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "yarn-bombed-street",
+    "displayName": "Yarn-Bombed Street",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "kangaroo-pouch-post",
+    "displayName": "Kangaroo Pouch Post",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "llama-blanket-caravan",
+    "displayName": "Llama Blanket Caravan",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "ostrich-race-day",
+    "displayName": "Ostrich Race Day",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "pelican-bill-cargo",
+    "displayName": "Pelican Bill Cargo",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "walrus-beach-lounge",
+    "displayName": "Walrus Beach Lounge",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "antler-forest-crowns",
+    "displayName": "Antler Forest Crowns",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "gecko-ceiling-chases",
+    "displayName": "Gecko Ceiling Chases",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "hare-tortoise-tiles",
+    "displayName": "Hare and Tortoise Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "parrot-echo-balloons",
+    "displayName": "Parrot Echo Balloons",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "rhino-mud-spa",
+    "displayName": "Rhino Mud Spa",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "cheese-hill-chase",
+    "displayName": "Cheese Hill Chase",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "giant-cat-town",
+    "displayName": "Giant Cat Town",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "ribbon-gymnast-loops",
+    "displayName": "Ribbon Gymnast Loops",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "trampoline-net-jumpers",
+    "displayName": "Trampoline Net Jumpers",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "wooden-block-cities",
+    "displayName": "Wooden Block Cities",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "dragon-scale-roofs",
+    "displayName": "Dragon Scale Roofs",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "mango-orchard-ladders",
+    "displayName": "Mango Orchard Ladders",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "scarecrow-tea-parties",
+    "displayName": "Scarecrow Tea Parties",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "star-cookie-bakers",
+    "displayName": "Star Cookie Bakers",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "wishing-well-lights",
+    "displayName": "Wishing Well Lights",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "body-works-cutaways",
+    "displayName": "Body Works Cutaways",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "fingerprint-creatures",
+    "displayName": "Fingerprint Creatures",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "hand-shadow-zoo",
+    "displayName": "Hand Shadow Zoo",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "ice-sculptor-gardens",
+    "displayName": "Ice Sculptor Gardens",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "teacup-sea-storms",
+    "displayName": "Teacup Sea Storms",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "doors-to-elsewhere",
+    "displayName": "Doors to Elsewhere",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "drive-in-screen-nights",
+    "displayName": "Drive-In Screen Nights",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "jelly-mould-banquet",
+    "displayName": "Jelly Mould Banquet",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "pencil-eraser-duel",
+    "displayName": "Pencil Eraser Duel",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "sock-puppet-choir",
+    "displayName": "Sock Puppet Choir",
+    "family": "Stripes & Lines",
+    "kind": "static"
   }
 ] as const;
