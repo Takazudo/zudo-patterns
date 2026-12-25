@@ -818,9 +818,9 @@ function complaint(pen: Pen, lead: Graphite, paper: string, x: number, y: number
     // A grumpy scribble, or a small storm
     if (own[3] < 0.5) lead.line(Array.from({ length: 34 }, (_, i): Dot => [-0.1 + i * 0.006 + Math.cos(i * 0.9) * 0.03, -0.03 + Math.sin(i * 0.9) * 0.05]), 1, 0.012);
     else {
-      lead.line([[-0.03, -0.11], [-0.07, -0.02], [-0.01, -0.03], [-0.05, 0.06]], 1, 0.018);
-      lead.line(ring(0.06, -0.04, 0.035), 1, 0.013);
-      lead.line([[0.1, -0.1], [0.13, -0.07]], 1, 0.013);
+      lead.line([[-0.09, -0.03], [-0.12, -0.05], [-0.11, -0.085], [-0.07, -0.09], [-0.045, -0.12], [0.0, -0.125], [0.03, -0.1], [0.075, -0.1], [0.095, -0.065], [0.075, -0.03], [-0.09, -0.03]], 1, 0.014);
+      lead.line([[0.0, -0.02], [-0.03, 0.02], [0.01, 0.015], [-0.02, 0.06]], 1, 0.015);
+      for (const drop of [-0.07, 0.06]) lead.line([[drop, -0.005], [drop - 0.01, 0.03]], 1, 0.012);
     }
   }, 0, side < 0);
 }
@@ -895,9 +895,10 @@ export const pencilEraserDuel: PatternGenerator = {
     }
 
     const paints: Paints = { look, line: night ? pale : ink, glove: light(look, pale, 0.5), wood: near(look, 34, 0.74), steel: lerpColor(near(look, 210, 0.68), pale, 0.3), rubber: light(look, near(look, 352, 0.66), 0.25) };
-    const clear = brights.filter((color) => distinct(bg, [color, bg], 70) === color);
+    // With one foreground colour the pencils have to be as strong as their lines
+    const clear = brights.filter((color) => (look.single ? contrastRatio(color, bg) >= 3 : distinct(bg, [color, bg], 70) === color));
     const coats = clear.length > 0 ? clear : [line];
-    const coatOf = (roll: number, not = bg) => distinct(not, [pick(coats, roll), ...coats, ink, pale], 80);
+    const coatOf = (roll: number, not = bg) => distinct(not, [pick(coats, roll), ...coats, ...(night ? [pale, ink] : [ink, pale])], look.single ? 40 : 80);
 
     // Pictures lie below everybody who works on them
     const crowd: (() => void)[] = [];
