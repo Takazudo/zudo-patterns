@@ -704,7 +704,7 @@ export const kangarooPouchPost: PatternGenerator = {
     const level = (day: number, dark: number) => (night ? dark : day);
     // Animals shrink more slowly than the slider grows, so what they carry stays readable.
     const short = Math.min(width, height) / getOversampleScale(options);
-    const unit = Math.max(short / granularity ** 0.62, Math.min(short, 84));
+    const unit = Math.max(short / granularity ** 0.62, Math.min(short, 84)) * 0.82;
     ctx.save();
     ctx.translate(width / 2, height / 2);
     ctx.scale(unit, unit);
