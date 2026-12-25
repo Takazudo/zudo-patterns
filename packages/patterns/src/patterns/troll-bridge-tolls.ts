@@ -876,8 +876,7 @@ const TRAVELLERS: readonly Traveller[] = [
       c.quadraticCurveTo(0.08, -0.36, -0.14, -0.22);
       c.quadraticCurveTo(-0.36, -0.36, -0.34, -0.72);
     });
-    pen.facet(things.gold, [-0.18, -0.71], [-0.1, -0.71], [-0.12, -0.26], [-0.16, -0.26]);
-    pen.facet(things.gold, [-0.33, -0.56], [0.05, -0.56], [0.04, -0.48], [-0.33, -0.48]);
+    for (const y of [-0.48, -0.33]) pen.facet(things.gold, [-0.14, y - 0.12], [-0.02, y], [-0.14, y - 0.04], [-0.26, y]);
   } },
   { wide: 1.1, draw: (pen, things, _, roll) => pen.at(0, 0, 0.95, (snail) => { // The snail has queued since spring
     drawSnail(snail, things.gold, roll < 0.5 ? things.plum : things.red, things.white);

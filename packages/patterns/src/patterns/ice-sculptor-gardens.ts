@@ -923,7 +923,7 @@ function drawSculpture(pen: Pen, figure: Sculpture, stage: number, ice: Ice, own
     return;
   }
   // Half of it is still a block, with a rough stair where the chisel works
-  const steps = Array.from({ length: 9 }, (_, i): Dot => [((i % 2 ? 1 : -1) * 0.045) + (own[i % 8] - 0.5) * 0.12, -(tall + 0.12) * (i / 8)]);
+  const steps = Array.from({ length: 9 }, (_, i): Dot => [((i / 8 - 0.5) * 0.5 + (own[i % 8] - 0.5) * 0.05) * (own[6] < 0.5 ? -1 : 1), -(tall + 0.12) * (i / 8)]);
   const side = (c: Ctx, left: boolean) => {
     const far = left ? -2 : 2;
     c.moveTo(far, 0.1);
