@@ -988,7 +988,7 @@ const SCENES: readonly Scene[] = [
     cat: (pen, fur) => POSES.sleep(pen, fur),
     behind: ({ pen, look, line, roofs }) => {
       for (const x of [-0.5, -0.17, 0.17, 0.5]) pen.box(lerpColor(look.ink, look.pale, 0.4), x - 0.016, -0.24, 0.032, 0.24, 0, 0.008);
-      pen.form(lerpColor(look.pale, roofs[1], 0.14), (c) => c.rect(-0.42, -0.2, 0.84, 0.2), 0.01, line);
+      pen.form(lerpColor(look.pale, roofs[1 % roofs.length], 0.14), (c) => c.rect(-0.42, -0.2, 0.84, 0.2), 0.01, line);
       for (const x of [-0.32, 0.32]) pen.form(lerpColor(look.ink, look.pale, 0.25), (c) => c.rect(x - 0.06, -0.12, 0.12, 0.12), 0.008, line);
       pen.ball(look.pale, 0, -0.12, 0.05, undefined, 0, 0.012);
       pen.line(line, 0.008, [0, -0.15], [0, -0.12], [0.025, -0.11]);

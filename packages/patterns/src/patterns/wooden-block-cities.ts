@@ -482,7 +482,7 @@ function drawBlock(pen: Pen, timber: Timber, [kind, x, up, w, h, paint, mark = '
 // ── Cities ─────────
 
 interface Plan {
-  name: string;
+  title: string;
   wide: number;
   parts: readonly Part[];
   /** Places where a peg person can stand: x and height */
@@ -494,7 +494,7 @@ interface Plan {
 
 const PLANS: readonly Plan[] = [
   {
-    name: 'castle',
+    title: 'castle',
     wide: 6.2,
     parts: [
       ['box', 2, 2.1, 2.2, 1.7, 0, 'pair'], ['roof', 1.8, 3.8, 2.6, 1.2, 1, 'window'],
@@ -506,7 +506,7 @@ const PLANS: readonly Plan[] = [
     flag: true,
   },
   {
-    name: 'station',
+    title: 'station',
     wide: 7.2,
     parts: [
       ['arch', 0, 0, 2.5, 1.9, 1], ['box', 2.5, 0, 2.2, 3.1, 0, 'none'], ['arch', 4.7, 0, 2.5, 1.9, 1],
@@ -517,13 +517,13 @@ const PLANS: readonly Plan[] = [
     tip: [3.6, 6],
   },
   {
-    name: 'skyscraper',
+    title: 'skyscraper',
     wide: 3,
     parts: [['box', 0, 0, 3, 1, 0, 'door'], ['box', 0.2, 1, 2.6, 1.9, 1, 'grid'], ['box', 0.5, 2.9, 2, 1.6, 2, 'grid'], ['box', 0.85, 4.5, 1.3, 1.1, 0, 'window'], ['cone', 1.05, 5.6, 0.9, 1.1, 3]],
     spots: [[0.3, 2.9], [2.6, 0]],
   },
   {
-    name: 'lighthouse',
+    title: 'lighthouse',
     wide: 2.6,
     parts: [
       ['box', 0, 0, 2.6, 0.5, 0], ['cyl', 0.35, 0.5, 1.9, 1.2, 1, 'door'], ['cyl', 0.45, 1.7, 1.7, 1.1, 4], ['cyl', 0.55, 2.8, 1.5, 1.1, 1], ['box', 0.2, 3.9, 2.2, 0.26, 0],
@@ -532,7 +532,7 @@ const PLANS: readonly Plan[] = [
     spots: [[0.45, 4.16]],
   },
   {
-    name: 'pagoda',
+    title: 'pagoda',
     wide: 4.4,
     parts: [
       ['box', 0, 0, 4.4, 0.32, 0], ['box', 0.8, 0.32, 2.8, 1, 1, 'pair'], ['pmar', 3.7, 1.32, 0.7, 0.4, 2], ['ramp', 0, 1.32, 0.7, 0.4, 2], ['box', 0.7, 1.32, 3, 0.4, 2],
@@ -542,7 +542,7 @@ const PLANS: readonly Plan[] = [
     spots: [[0.45, 0.32], [3.9, 0.32]],
   },
   {
-    name: 'town houses',
+    title: 'town houses',
     wide: 5.4,
     parts: [
       ['box', 0, 0, 1.7, 2.3, 1, 'pair'], ['roof', -0.1, 2.3, 1.9, 1.1, 0, 'window'], ['box', 1.7, 0, 1.6, 3.1, 0, 'none'], ['roof', 1.6, 3.1, 1.8, 1.3, 2, 'bricks'],
@@ -551,14 +551,14 @@ const PLANS: readonly Plan[] = [
     spots: [[0.8, 0], [5.1, 0]],
   },
   {
-    name: 'gate',
+    title: 'gate',
     wide: 5,
     parts: [['arch', 0.3, 0, 4.4, 3, 2], ['box', 0, 3, 5, 0.4, 0], ['box', 0.9, 3.4, 3.2, 1, 1, 'dots'], ['cup', 1.6, 4.4, 1.8, 0.7, 3]],
     spots: [[0.4, 3.4], [4.5, 3.4], [2.5, 0]],
     tip: [2.5, 5.1],
   },
   {
-    name: 'column hall',
+    title: 'column hall',
     wide: 5.6,
     parts: [
       ['box', 0, 0, 5.6, 0.36, 0], ['box', 1.3, 0.36, 2.9, 1.75, 4, 'door'], ...[0.3, 1.65, 3.05, 4.45].map((x): Part => ['cyl', x, 0.36, 0.7, 1.75, 1]),
@@ -568,25 +568,25 @@ const PLANS: readonly Plan[] = [
     tip: [2.8, 4.1],
   },
   {
-    name: 'dome hall',
+    title: 'dome hall',
     wide: 4.6,
     parts: [['box', 0, 0, 4.6, 1.3, 0, 'grid'], ['box', 0.4, 1.3, 3.8, 0.3, 1], ['cyl', 0.8, 1.6, 2.7, 0.8, 2], ['dome', 0.95, 2.5, 2.7, 1.45, 1, 'stripes'], ['cyl', 1.9, 3.9, 0.7, 0.6, 0], ['cone', 1.8, 4.5, 0.9, 0.8, 3]],
     spots: [[0.5, 1.6], [2.2, 0]],
   },
   {
-    name: 'rocket',
+    title: 'rocket',
     wide: 3.6,
     parts: [['ramp', 0, 0, 0.95, 1.9, 1], ['cyl', 0.9, 0, 1.6, 1.8, 4, 'door'], ['cyl', 0.9, 1.8, 1.6, 1.6, 0, 'window'], ['box', 0.75, 3.4, 1.9, 0.24, 2], ['cone', 0.8, 3.64, 1.8, 2, 1], ['pmar', 2.6, 0, 0.95, 1.9, 1]],
     spots: [[3.4, 0]],
   },
   {
-    name: 'mill',
+    title: 'mill',
     wide: 4,
     parts: [['box', 0.4, 0, 3.2, 0.5, 0], ['cyl', 0.8, 0.5, 2.2, 1.5, 4, 'door'], ['cyl', 0.95, 2, 1.9, 1.3, 2, 'window'], ['cone', 0.75, 3.3, 2.3, 1.3, 1]],
     spots: [[0.55, 0.5], [3.5, 0]],
   },
   {
-    name: 'elephant',
+    title: 'elephant',
     wide: 5,
     parts: [
       ['cyl', 0.5, 0, 0.8, 1.3, 1], ['cyl', 2.1, 0, 0.8, 1.3, 1], ['box', 0.3, 1.3, 2.9, 1.7, 1, 'none'], ['box', 0.3, 3, 2.9, 0.26, 2], ['box', 0.9, 3.26, 1.5, 0.8, 0, 'window'], ['roof', 0.7, 4.06, 1.9, 0.8, 3],
@@ -595,7 +595,7 @@ const PLANS: readonly Plan[] = [
     spots: [[0.6, 3.26], [3.7, 0]],
   },
   {
-    name: 'giraffe',
+    title: 'giraffe',
     wide: 3.4,
     parts: [
       ['cyl', 0.3, 0, 0.6, 1.8, 0], ['cyl', 1.6, 0, 0.6, 1.8, 0], ['box', 0.1, 1.8, 2.3, 1.1, 5, 'dots'], ['box', 1.7, 2.9, 0.7, 2.2, 5, 'bricks'], ['box', 1.6, 5.1, 1.5, 0.75, 5, 'eye'],
@@ -604,7 +604,7 @@ const PLANS: readonly Plan[] = [
     spots: [[0.6, 2.9]],
   },
   {
-    name: 'penguin slide',
+    title: 'penguin slide',
     wide: 4.2,
     parts: [
       ['arch', 0, 0, 2.2, 1.5, 3], ['pmar', 2.3, 0, 1.9, 1.5, 2, 'stripes'], ['box', 0, 1.5, 2.4, 0.3, 0],
@@ -874,7 +874,7 @@ export const woodenBlockCities: PatternGenerator = {
               const [kind, px, up, w, h, tone, mark] = part;
               drawBlock(site, timber, [kind, px + lean * up, up, w, h, tone, mark], own[i % 26]);
             });
-            if (plan.name === 'mill') {
+            if (plan.title === 'mill') {
               const [hx, hy] = [2.06 + lean * 3, -3.35];
               site.at(hx, hy, 1, (sails) => {
                 for (let k = 0; k < 4; k++) sails.at(0, 0, 1, (sail) => {
@@ -895,7 +895,7 @@ export const woodenBlockCities: PatternGenerator = {
               const count = Math.floor(daring * (1.4 + stackRoll * 2.8));
               let [tx, up] = [plan.tip[0], plan.tip[1]];
               const kinds: readonly Part[] = [['box', 0, 0, 1.2, 0.3, 3], ['ball', 0, 0, 0.8, 0.8, 1], ['box', 0, 0, 0.7, 0.7, 2, 'star'], ['cyl', 0, 0, 0.6, 0.7, 0], ['roof', 0, 0, 1, 0.6, 1]];
-              const first = plan.name === 'gate' ? 0 : 1;
+              const first = plan.title === 'gate' ? 0 : 1;
               if (first === 0) for (const k of [0, 3, 0, 2].slice(0, count + 1)) {
                 const [kind, , , w, h, tone, mark] = kinds[k];
                 drawBlock(site, timber, [kind, tx - w / 2 + lean * up, up, w, h, tone, mark], own[k]);
