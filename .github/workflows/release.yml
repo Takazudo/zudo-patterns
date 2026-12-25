@@ -9,7 +9,7 @@ name: Release
 
 on:
   push:
-    branches: [main, claude/project-thread-lywav5]
+    branches: [main]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -35,7 +35,7 @@ jobs:
   plan:
     name: Plan
     needs: ci
-    if: "!cancelled() && (needs.ci.result == 'success' || github.ref == 'refs/heads/claude/project-thread-lywav5')"
+    if: "!cancelled() && (needs.ci.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.dry_run))"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
