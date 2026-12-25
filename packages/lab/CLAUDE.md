@@ -1,6 +1,6 @@
 # Pattern Lab
 
-The normal way to draw a pattern: edit one file of the series, see it at once with many seeds, palettes and sizes, check it, then register it. Private tool, never published or deployed. `README.md` has the commands.
+The normal way to draw a pattern: edit one file of the series, see it at once with many seeds, palettes and sizes, check it, then register it. The package is private and never goes to npm. Its viewer is published as a website, see `docs/viewer-site.md`. `README.md` has the commands.
 
 ## How it works
 
@@ -10,8 +10,10 @@ The normal way to draw a pattern: edit one file of the series, see it at once wi
 - `src/render-pattern.ts` renders like an app does: give every control the seed's value with `getEffectiveParams`, then call `generate()` with a fresh random stream.
 - `src/checks.ts` holds the checks and their limits, `src/extra-checks.ts` the slower ones behind `--mono`, `--wide`, `--small` and `--fuzz`. A `random-draws` warning means a control changes how many numbers are drawn, so everything drawn after that point jumps when the control moves. Fork a stream instead.
 - The `colours` check draws 40 more seeds and fails when the canvas gets anything but hex, `rgb()`, `hsl()` or `transparent` with plain numbers. `undefined` comes from an index outside the palette: use `wrapIndex`. An alpha comes from `withAlpha`.
-- `src/server.ts` serves the page. Read-only, bound to this computer, and it refuses other host names. Pattern code never runs in the server itself: `src/describe.ts` reads patterns in a worker thread with a time limit, and lab checks run in a child process.
-- `workbench/` is the page: plain TypeScript bundled by esbuild on request, no framework. Pictures are drawn in `render-worker.ts`; `worker-client.ts` stops a picture after 5 seconds.
+- `src/answers.ts` makes everything the page loads. `src/server.ts` sends it, `src/build-site.ts` writes it to files for the website. A new address goes into `answer()` and `addresses()`, with an extension, because a static host gets the content type from it.
+- The website has no server behind it. `SITE_LABEL` in `workbench/site.ts` tells the page. Mark what needs a checkout with `data-lab-only`, and say no `pnpm` command outside of it.
+- `src/server.ts` serves the page and adds the reload and the lab checks. Read-only, bound to this computer, and it refuses other host names. Pattern code never runs in the server or the build itself: `src/describe.ts` reads patterns in a worker thread with a time limit, and lab checks run in a child process.
+- `workbench/` is the page: plain TypeScript bundled by esbuild on request, no framework. Pictures are drawn in `render-worker.ts`; `worker-client.ts` stops a picture after 5 seconds, on the website after 30, because that includes the download.
 - The start page is `grid.ts`. Only the cells near the screen exist in the document, and `thumbnail-queue.ts` draws only those. Keep both true: there are about 3,000 patterns.
 - `gpu-renderer.ts` draws a pattern's shader, `gpu-inputs.ts` builds what the shader gets. The contract is `packages/sdk/src/glsl/UNIFORMS.md`. A `cyclic` pattern gets its colours in the order that `generate()` shuffles them into.
 
