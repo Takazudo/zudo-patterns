@@ -16,5 +16,5 @@ export const github = {
   remove: (id) => run('gh', ['api', '-X', 'DELETE', `repos/${REPO}/releases/${id}`]),
   createDraft: (tag, sha, notes, files) =>
     run('gh', ['release', 'create', tag, ...files, '--repo', REPO, '--draft', '--target', sha, '--title', tag, '--notes', notes]),
-  publish: (tag) => run('gh', ['release', 'edit', tag, '--repo', REPO, '--draft=false', '--latest']),
+  publish: (tag) => run('gh', ['release', 'edit', tag, '--repo', REPO, '--draft=false']),
 };
