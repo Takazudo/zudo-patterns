@@ -1173,7 +1173,7 @@ export const tightropeTownLines: PatternGenerator = {
     for (const col of cols) {
       const l = offX + col * period + TOWER;
       const list: Rope[] = [];
-      let y = -halfY + 1.3 + slideY * 0.5 + towerAt(col, 77)() * 0.35;
+      let y = -halfY + 1.3 + Math.max(0, halfY - 4.5) * 0.3 + slideY * 0.5 + towerAt(col, 77)() * 0.35;
       for (let row = 0; y < halfY - 0.75 || row === 0; row++) {
         const place = ropeAt(col, row);
         const [tiltRoll, countRoll] = rolls(place, 2);

@@ -1238,7 +1238,7 @@ export const waterClockAutomata: PatternGenerator = {
         const place = cellAt(row, col);
         const [hourRoll, roll, stoneRoll, mirror] = rolls(place, 4);
         const wears = [0, 1, 2, 3].map((k) => robed(outfitOf(look, forkRand(place), ink), look, robes, k + Math.floor(roll * 6)));
-        const draw = order[wrap(col + row * 3, order.length)];
+        const draw = order[wrap(col + wrap(row, 2) * 3 + Math.floor(row / 2), order.length)];
         const hue = colors[wrap(col + row + 1 + Math.floor(firstHue * 7), colors.length)];
         // The niche is dark, so that the gold shines
         const half = 2.36;
