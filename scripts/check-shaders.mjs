@@ -5,7 +5,7 @@
  *
  *   node scripts/check-shaders.mjs [<folder of the pattern package>]
  */
-import { existsSync, readdirSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { compileShaders } from './lib/compile-shaders.mjs';
@@ -27,10 +27,6 @@ if (found.length !== 1 || found[0].name !== 'control: faulty') {
 }
 
 const folder = process.argv[2] ?? 'packages/patterns';
-if (!existsSync(path.join(root, folder, 'package.json'))) {
-  console.log(`${folder} does not exist yet. Only the check itself was tested.`);
-  process.exit(0);
-}
 const { patternRegistry } = await load(path.join(folder, 'dist/index.js'));
 const shaders = [];
 for (const pattern of patternRegistry) {

@@ -2,6 +2,8 @@
 
 A large collection of deterministic patterns for the canvas, from geometric tiles to illustrated scenes. The same seed always draws the same picture. Many patterns are animated and also come as a WebGL2 shader.
 
+![Twelve patterns from the collection](https://raw.githubusercontent.com/Takazudo/zudo-patterns/main/docs/images/patterns.png)
+
 ```bash
 npm install @takazudo/zudo-patterns @takazudo/zudo-patterns-sdk
 ```
