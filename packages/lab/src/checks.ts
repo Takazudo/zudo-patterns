@@ -1,4 +1,4 @@
-import { fuzzProblems, monoProblems, wideProblems } from './extra-checks.ts';
+import { fuzzProblems, monoProblems, smallProblems, wideProblems } from './extra-checks.ts';
 import { isGranularityParam } from './granularity.ts';
 import type { LoadedPattern } from './load-pattern.ts';
 import { DARK, LIGHT, TWO_COLORS, TWO_COLORS_DARK } from './palettes.ts';
@@ -47,6 +47,8 @@ export interface CheckOptions {
   mono?: boolean;
   /** Also time banners and tall frames. */
   wide?: boolean;
+  /** Also look for small pictures that are nearly empty. */
+  small?: boolean;
   /** Also try odd sizes and the ends of all sliders. */
   fuzz?: boolean;
   /** Slowest accepted picture in `wide` and `fuzz`. */
@@ -219,6 +221,9 @@ export function runChecks(loaded: LoadedPattern, options: CheckOptions = {}): Ch
   }
   if (options.wide) {
     check('wide', () => verdict(wideProblems(loaded, options.extraLimitMs), 'banners and tall frames are fast'));
+  }
+  if (options.small) {
+    check('small', () => verdict(smallProblems(loaded, CHECK_SEEDS), 'small pictures stay full, at high granularity too'));
   }
   if (options.fuzz) {
     check('fuzz', () => verdict(fuzzProblems(loaded, options.extraLimitMs), 'odd sizes and slider ends work'));

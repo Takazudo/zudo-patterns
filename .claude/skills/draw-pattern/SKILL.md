@@ -6,7 +6,7 @@ argument-hint: <idea or slug>
 
 # Draw one pattern
 
-Read `docs/pattern-spec.md` first, and `docs/animated-pattern-contract.md` with `docs/animated-glsl-pattern-authoring.md` when it moves. They hold the rules. This is the order of work.
+Read `docs/pattern-spec.md` first, `docs/illustrated-patterns.md` when it shows things, and `docs/animated-pattern-contract.md` with `docs/animated-glsl-pattern-authoring.md` when it moves. They hold the rules. This is the order of work.
 
 ## 1. Find an idea that is not there yet
 
@@ -21,24 +21,16 @@ pnpm new <slug>
 pnpm lab <slug>
 ```
 
-For hand-made looking pictures, start from the helpers in `@takazudo/zudo-patterns-sdk/illustration`: `tossLayout`, `wobblyPolygon`, `bristleStroke`, `tornEdge`, `paperGrain`, `forkRand`.
-
 An animated pattern starts from the example in `docs/animated-glsl-pattern-authoring.md`.
 
 ## 3. Look, repair, look again
 
 ```bash
 pnpm sheet <slug> --compare <nearest slug>
-pnpm check <slug>
+pnpm check <slug> --mono --wide --small --fuzz
 ```
 
-Open the sheet and judge it yourself:
-
-- Is the subject clear in the 300 pixel pictures?
-- Do all seeds look good, not only the first?
-- Does it work with a dark palette, a light one and one with 2 colours?
-- Is it clearly different from its neighbour?
-- Do granularity 0.5 and 3 still look like the same pattern?
+Open the sheet and the grey and blue pictures of `--mono`, and judge them yourself by the five points under "Accepted when" in `docs/illustrated-patterns.md`.
 
 Expect several rounds. A failing check is repaired in the pattern, never in the check.
 
