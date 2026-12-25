@@ -39,9 +39,7 @@ describe('viewport-safety manifest — completeness (#3381)', () => {
     expect(missing, `patterns missing from manifest: ${missing.join(', ')}`).toHaveLength(0);
   });
 
-  it('has exactly 3008 entries and only the four intentional registry orphans', () => {
-    const count = Object.keys(VIEWPORT_SAFETY_MANIFEST).length;
-    expect(count).toBe(3008);
+  it('has only the four intentional registry orphans', () => {
     const registered = new Set(patternRegistry.map((pattern) => pattern.name));
     const orphans = Object.keys(VIEWPORT_SAFETY_MANIFEST)
       .filter((name) => !registered.has(name))
@@ -161,17 +159,17 @@ describe('viewport-safety manifest — GPU patterns', () => {
 // ── 6. Safe/unsafe counts match the spike figures ────────────────────────────
 
 describe('viewport-safety manifest — aggregate counts', () => {
-  it('has ~622 cpuUnsafe patterns (spike measured 622 of 2350 files match ImageData)', () => {
+  it('has about a quarter cpuUnsafe patterns (spike measured 622 of 2350 files match ImageData)', () => {
     const entries = Object.values(VIEWPORT_SAFETY_MANIFEST);
     const unsafeCount = entries.filter((e) => !e.cpuSafe).length;
-    // Allow a small window for slight registry drift across branches
-    expect(unsafeCount).toBeGreaterThanOrEqual(600);
-    expect(unsafeCount).toBeLessThanOrEqual(700);
+    // A share outside this window means that the classifier broke, not that patterns were added.
+    expect(unsafeCount / entries.length).toBeGreaterThan(0.2);
+    expect(unsafeCount / entries.length).toBeLessThan(0.3);
   });
 
-  it('has exactly 564 GPU patterns (gpuSafe=true)', () => {
-    const entries = Object.values(VIEWPORT_SAFETY_MANIFEST);
-    const gpuCount = entries.filter((e) => e.gpuSafe).length;
-    expect(gpuCount).toBe(564);
+  it('has gpuSafe=true for exactly the patterns with a shader', () => {
+    const gpuSafe = Object.keys(VIEWPORT_SAFETY_MANIFEST).filter((name) => VIEWPORT_SAFETY_MANIFEST[name]!.gpuSafe);
+    const withShader = patternRegistry.filter((pattern) => pattern.gpu).map((pattern) => pattern.name);
+    expect(gpuSafe.sort()).toEqual(withShader.sort());
   });
 });

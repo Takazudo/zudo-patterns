@@ -3,11 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { patternRegistry } from '../index.js';
-import {
-  SMOKE_BASELINE_PATTERN_COUNT,
-  SMOKE_CHUNKS,
-  SMOKE_PATTERN_NAMES,
-} from './smoke-chunk-manifest.js';
+import { SMOKE_CHUNKS } from './smoke-chunk-manifest.js';
 
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
 const chunkFilePattern = /^pattern-smoke-\d+\.test\.ts$/;
@@ -25,19 +21,9 @@ describe('smoke chunk manifest', () => {
     }
   });
 
-  it('covers the swept registry subset exactly once', () => {
-    const names = [...SMOKE_PATTERN_NAMES];
-    expect(names).toHaveLength(SMOKE_BASELINE_PATTERN_COUNT);
-    expect(new Set(names).size).toBe(names.length);
-
-    const registered = new Set(patternRegistry.map((pattern) => pattern.name));
-    expect(names.every((name) => registered.has(name))).toBe(true);
-
-    const subset = patternRegistry
-      .map((pattern) => pattern.name)
-      .filter((name) => names.includes(name));
-    expect(new Set(subset)).toEqual(new Set(names));
-    expect(subset).toHaveLength(names.length);
+  it('covers every registered pattern exactly once', () => {
+    const names = SMOKE_CHUNKS.flatMap((chunk) => chunk.patterns.map((pattern) => pattern.name));
+    expect(names.sort()).toEqual(patternRegistry.map((pattern) => pattern.name).sort());
   });
 
   it('keeps manifest assignments non-empty and chunk names unique', () => {
