@@ -1052,7 +1052,7 @@ export const teacupSeaStorms: PatternGenerator = {
       }
 
       for (const { col, x, own } of cells) {
-        const number = col * stride + row * 3;
+        const number = col * stride + row * 4;
         const shape = CUPS[wrap(number + Math.floor(scene[5] * CUPS.length), CUPS.length)];
         const brews = [near(look, 26, 0.44), near(look, 350, 0.42), near(look, 130, 0.44), near(look, 215, 0.4), near(look, 40, 0.56)];
         const brew = brews[wrap(col * 2 + row + Math.floor(scene[6] * 5), brews.length)];
@@ -1093,7 +1093,7 @@ export const teacupSeaStorms: PatternGenerator = {
             if (storm > 0.35) swell(0.22 - own[17] * 0.06, -0.06, high * (0.66 + own[18] * 0.3), 4, true);
           });
           const travels = own[23] < voyages;
-          if (travels) p.at(0, 0.055, 0.86, (q) => VOYAGES[wrap(col * voyageStride + row * 5 + Math.floor(scene[7] * VOYAGES.length), VOYAGES.length)](q, fleetOf(tea, own), own), 0, own[24] < 0.5);
+          if (travels) p.at(0, 0.055, 0.86, (q) => VOYAGES[wrap(col * voyageStride + row * 3 + Math.floor(scene[7] * VOYAGES.length), VOYAGES.length)](q, fleetOf(tea, own), own), 0, own[24] < 0.5);
           p.clip((c) => {
             c.rect(-0.44, -2, 0.88, 2);
             rimPath(c, shape, -0.036);

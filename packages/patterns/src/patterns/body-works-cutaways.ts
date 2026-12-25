@@ -1248,7 +1248,7 @@ export const bodyWorksCutaways: PatternGenerator = {
         const col = from + i;
         const place = placeAt(row, col);
         const own = rolls(place, 12);
-        const kind = wrap(col * stride + row * 3 + Math.floor(scene[3] * 8), 8);
+        const kind = wrap(col * stride + row * 2 + Math.floor(scene[3] * 8), 8);
         const tint = brights[wrap(col * 2 + row + Math.floor(scene[4] * 7), brights.length)];
         return { col, own, kind, tint, x: shift + (col + 0.5) * ACROSS, memo: rolls(place, 160) };
       });
