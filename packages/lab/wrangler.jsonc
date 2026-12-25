@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The published viewer: only static files, no code of its own. See docs/viewer-site.md.
+  "name": "zudo-patterns",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../../.pattern-lab/site" },
+  "routes": [{ "pattern": "zudo-patterns.zudolab.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": true,
+  // `wrangler preview` refuses to run without this block, also when it is empty.
+  "previews": {}
+}
