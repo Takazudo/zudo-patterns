@@ -257,7 +257,7 @@ describe('release.yml', () => {
 });
 
 it('every published manifest names this repository exactly', () => {
-  for (const { folder } of PACKAGES.slice(0, 1)) {
+  for (const { folder } of PACKAGES) {
     const { repository } = JSON.parse(readFileSync(path.join(root, folder, 'package.json'), 'utf8'));
     expect(repository).toEqual({ type: 'git', url: REPOSITORY_URL, directory: folder });
   }
