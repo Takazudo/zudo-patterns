@@ -12,7 +12,7 @@
 <body>
 <button class="skip-link" id="skip-main">Skip to content</button>
 <header class="topbar">
-  <a class="brand" href="#/"><span class="logo" aria-hidden="true">{p}</span><strong>Pattern Lab</strong><span class="version">dev</span></a>
+  <a class="brand" href="#/"><span class="logo" aria-hidden="true">{p}</span><strong>Pattern Lab</strong><span class="version" data-lab-only>dev</span></a>
   <span class="project-name">zudo-patterns</span>
   <div class="top-actions">
     <span id="environment" class="environment" role="status">Connecting…</span>
@@ -22,7 +22,7 @@
       <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="light"><span class="theme-switch__label">Light</span></label>
       <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="dark"><span class="theme-switch__label">Dark</span></label>
     </fieldset>
-    <button id="help" class="quiet">Commands</button>
+    <button id="help" class="quiet" data-lab-only>Commands</button>
   </div>
 </header>
 <div class="app-shell">
@@ -37,7 +37,7 @@
     <button>Open</button>
     <datalist id="all-slugs"></datalist>
   </form>
-  <button id="new-pattern" class="new-pattern">＋ New pattern…</button>
+  <button id="new-pattern" class="new-pattern" data-lab-only>＋ New pattern…</button>
 </aside>
 <main id="main" tabindex="-1">
 <section id="grid-page" class="grid-page" hidden>
@@ -46,7 +46,7 @@
     <input id="grid-query" type="search" aria-label="Search patterns by name" placeholder="Search by name…" autocomplete="off">
     <select id="grid-family" aria-label="Family"></select>
     <select id="grid-kind" aria-label="Kind"><option value="all">Static and animated</option><option value="static">Static</option><option value="animated">Animated</option></select>
-    <label class="grid-check"><input id="grid-changed" type="checkbox"> Changed on this branch</label>
+    <label id="grid-changed-filter" class="grid-check"><input id="grid-changed" type="checkbox"> Changed on this branch</label>
     <span class="grid-look"><label>Seed <input id="grid-seed" type="text" maxlength="512" autocomplete="off" spellcheck="false"></label><button id="grid-reroll" class="quiet">↻ New seed</button><label>Palette <select id="grid-palette"></select></label></span>
     <span id="grid-count" class="grid-count" role="status"></span>
   </div>
@@ -64,8 +64,8 @@
     </div>
   </div>
   <div id="list-error" class="notice" role="alert" hidden></div>
-  <div class="table-scroll" role="region" aria-label="Pattern files" tabindex="0"><table class="pattern-table"><thead><tr><th scope="col">Pattern / source file</th><th scope="col">Kind</th><th scope="col">Controls</th><th scope="col">State</th><th scope="col">Lab checks</th></tr></thead><tbody id="inventory"></tbody></table></div>
-  <div id="empty-list" class="empty-state" hidden><h2>No patterns to show</h2><p>Create one with <code>pnpm new &lt;slug&gt;</code>, open one by name, or change the filters.</p></div>
+  <div class="table-scroll" role="region" aria-label="Pattern files" tabindex="0"><table class="pattern-table"><thead><tr><th scope="col">Pattern / source file</th><th scope="col">Kind</th><th scope="col">Controls</th><th scope="col">State</th><th scope="col" data-lab-only>Lab checks</th></tr></thead><tbody id="inventory"></tbody></table></div>
+  <div id="empty-list" class="empty-state" hidden><h2>No patterns to show</h2><p><span data-lab-only>Create one with <code>pnpm new &lt;slug&gt;</code>. </span>Open one by name, or change the filters.</p></div>
 </section>
 <section id="detail-page" class="detail-page" hidden>
   <div class="detail-header">
@@ -74,7 +74,7 @@
     <p id="description"></p>
     <div class="detail-meta"><span id="kind" class="badge"></span><span id="registered" class="badge"></span><span id="param-count"></span></div>
   </div>
-  <nav class="detail-tabs" aria-label="Pattern views"><a data-view="preview">Preview</a><a data-view="source">Source</a><a data-view="checks">Checks <span id="checks-count" class="tab-count">—</span></a><a data-view="fixtures">Fixtures <span id="fixture-count" class="tab-count">0</span></a></nav>
+  <nav class="detail-tabs" aria-label="Pattern views"><a data-view="preview">Preview</a><a data-view="source">Source</a><a data-view="checks">Checks <span id="checks-count" class="tab-count" data-lab-only>—</span></a><a data-view="fixtures">Fixtures <span id="fixture-count" class="tab-count">0</span></a></nav>
   <section id="preview-panel" class="view-panel preview-layout">
     <div class="preview-area">
       <div class="toolbar">
@@ -101,13 +101,15 @@
       <section><div class="inspector-heading"><h2>Seed</h2><button id="reroll" class="quiet" title="Pinned controls keep their value">↻ New seed</button></div><input id="seed" type="text" class="seed-input" aria-label="Seed" maxlength="512"></section>
       <section><div class="inspector-heading"><h2>Controls</h2><button id="unpin" class="quiet">Unpin all</button></div><p class="hint">Changing a control pins it. FIX keeps it when the seed changes.</p><div id="params"></div><details id="advanced" hidden><summary>Advanced controls</summary><div id="advanced-params"></div></details><button id="defaults" class="small-wide">Pin the default values</button></section>
       <section><div class="inspector-heading"><h2>Palette</h2><button id="rotate-palette" class="quiet">↻ Rotate</button></div><select id="palette-preset" aria-label="Palette preset"></select><div id="swatches" class="swatches"></div><div class="palette-actions"><span id="palette-count"></span><button id="add-color" class="quiet" aria-label="Add a colour">＋</button><button id="remove-color" class="quiet" aria-label="Remove the last colour">−</button></div></section>
-      <section><div class="output-row"><button id="save-recipe">Save JSON</button><button id="load-recipe">Open JSON</button><input id="recipe-file" type="file" accept="application/json,.json" hidden></div><p class="hint">Inputs stay in this browser. Source files are never changed from here.</p></section>
+      <section><div class="output-row"><button id="save-recipe">Save JSON</button><button id="load-recipe">Open JSON</button><input id="recipe-file" type="file" accept="application/json,.json" hidden></div><p class="hint">Inputs stay in this browser.<span data-lab-only> Source files are never changed from here.</span></p></section>
     </aside>
   </section>
-  <section id="source-panel" class="view-panel source-panel" hidden><div class="panel-heading"><div><h2>Source files</h2><p>The pattern and the generator files it imports. Edit them in your editor.</p></div><button id="copy-source">Copy file</button></div><div class="source-toolbar"><label>File <select id="source-file" aria-label="Source file"></select></label></div><pre class="code-view" tabindex="0" aria-label="Source code"><code id="source-code"></code></pre></section>
+  <section id="source-panel" class="view-panel source-panel" hidden><div class="panel-heading"><div><h2>Source files</h2><p>The pattern and the generator files it imports.<span data-lab-only> Edit them in your editor.</span></p></div><button id="copy-source">Copy file</button></div><div class="source-toolbar"><label>File <select id="source-file" aria-label="Source file"></select></label></div><pre class="code-view" tabindex="0" aria-label="Source code"><code id="source-code"></code></pre></section>
   <section id="checks-panel" class="view-panel checks-panel" hidden>
-    <div class="panel-heading"><div><h2>Lab checks</h2><p>The same checks as <code>pnpm check</code>, on default settings.</p></div><button id="run-lab" class="primary">Run lab checks</button></div>
-    <div id="lab-result" aria-live="polite"></div>
+    <div data-lab-only>
+      <div class="panel-heading"><div><h2>Lab checks</h2><p>The same checks as <code>pnpm check</code>, on default settings.</p></div><button id="run-lab" class="primary">Run lab checks</button></div>
+      <div id="lab-result" aria-live="polite"></div>
+    </div>
     <div class="panel-heading"><div><h2>This picture</h2><p id="check-context"></p></div><button id="run-frame">Check this picture</button></div>
     <div id="frame-result" aria-live="polite"></div>
   </section>

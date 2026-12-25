@@ -22,6 +22,7 @@ Versions of Node.js and pnpm are pinned in `mise.toml`. Install with `pnpm insta
 |---|---|
 | `pnpm new <slug>` | creates a pattern file |
 | `pnpm lab [<slug>…]` | live preview of patterns in the browser |
+| `pnpm lab:build` | writes the same viewer as files for the website |
 | `pnpm sheet [<slug>…]` | contact sheets as PNG. Without a slug: what changed on this branch |
 | `pnpm check [<slug>…]` | mechanical checks of patterns |
 | `pnpm gen` | writes all generated files. `pnpm check:gen` fails when one is stale |
@@ -37,7 +38,7 @@ Never edit a file whose name or first line says that it is generated.
 1. Read `docs/pattern-spec.md`. The skill `draw-pattern` has the steps, `draw-pattern-set` those for many at once.
 2. Create it, draw it in the lab, look at the sheet, repeat. Passing checks do not make a pattern good. Look at the small pictures above all.
 3. Register it, run `pnpm gen`, and run the tests for it.
-4. Open a pull request to `main`. CI adds the contact sheets of the changed patterns as an artifact.
+4. Open a pull request to `main`. CI adds the contact sheets of the changed patterns as an artifact, and a comment links to a preview of the viewer.
 5. A merge to `main` releases by itself.
 
 ## Commits and pull requests
@@ -58,4 +59,5 @@ Never edit a file whose name or first line says that it is generated.
 | `docs/animated-glsl-pattern-authoring.md` | you write a shader |
 | `docs/param-modulation.md` | you move a control over time |
 | `docs/releasing.md` | a release fails, or you choose a commit type |
+| `docs/viewer-site.md` | the website of the viewer or a preview fails, or you change how it is published |
 | `docs/first-publish.md` | a new package has to go to npm for the first time |

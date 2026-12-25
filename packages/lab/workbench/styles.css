@@ -2179,6 +2179,11 @@
     display: none;
   }
 
+  /* The published site has no checkout behind it. */
+  [data-site] [data-lab-only] {
+    display: none;
+  }
+
   .sr-only,.skip-link:not(:focus) {
     position: absolute;
     width: 1px;

@@ -1,5 +1,6 @@
 import type { Recipe } from './recipe.ts';
 import type { RenderMode, RenderRequest, RenderResponse } from './render-worker.ts';
+import { SITE_LABEL } from './site.ts';
 
 export type RenderResult = Extract<RenderResponse, { bitmap: ImageBitmap }>;
 
@@ -11,7 +12,8 @@ interface Task {
 
 type WorkerLike = Pick<Worker, 'postMessage' | 'terminate' | 'onmessage' | 'onerror'>;
 
-const TIMEOUT_MS = 5000;
+/** On the site this also holds the download of the pattern and the SDK over a slow line. */
+const TIMEOUT_MS = SITE_LABEL === undefined ? 5000 : 30_000;
 
 export const isAbort = (error: unknown): boolean => error instanceof DOMException && error.name === 'AbortError';
 

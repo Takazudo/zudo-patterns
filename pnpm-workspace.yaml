@@ -13,6 +13,9 @@ optimisticRepeatInstall: false
 # Build-script allowlist. Before adding a package, read its install script.
 #   canvas: native Canvas binding for Node.js, used to render in tests
 #   esbuild: selects the binary for this platform
+#   workerd: local runtime of Wrangler. Its script moves the binary into place, or
+#            downloads one. Deploying does not start it, so the script stays off
 allowBuilds:
   canvas: true
   esbuild: true
+  workerd: false

@@ -2,6 +2,8 @@
 
 About 3,000 patterns for a canvas, from plain stripes to octopuses. The same seed always draws the same picture.
 
+**See them all, drawn live: <https://zudo-patterns.zudolab.dev>**
+
 ![Twelve patterns from the collection](https://raw.githubusercontent.com/Takazudo/zudo-patterns/main/docs/images/patterns.png)
 
 | Package | Holds |
