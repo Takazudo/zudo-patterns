@@ -1,0 +1,10 @@
+{
+  "name": "lab-fixture-series",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./loaders": { "zudo-patterns-source": "./src/loaders.ts" },
+    "./families": { "zudo-patterns-source": "./src/families.ts" },
+    "./search-metadata": { "zudo-patterns-source": "./src/search-metadata.ts" }
+  }
+}

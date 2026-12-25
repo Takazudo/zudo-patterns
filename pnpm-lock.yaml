@@ -211,6 +211,18 @@ importers:
         specifier: ^8.1.6
         version: 8.1.6
 
+  packages/lab:
+    dependencies:
+      '@takazudo/zudo-patterns-sdk':
+        specifier: workspace:*
+        version: link:../sdk
+      canvas:
+        specifier: 3.2.2
+        version: 3.2.2
+      esbuild:
+        specifier: ^0.27.0
+        version: 0.27.7
+
   packages/sdk:
     dependencies:
       culori:

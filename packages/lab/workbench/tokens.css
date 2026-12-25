@@ -1,0 +1,106 @@
+/* UI tokens only. Pattern palettes live in app.js / recipe data, never here. */
+@layer tokens, base, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Tier 1: compact, grouped raw palette. No literals below this tier. */
+    --palette-neutral-0: #ffffff;
+    --palette-neutral-1: #fafbfd;
+    --palette-neutral-2: #f6f8fa;
+    --palette-neutral-3: #eef1f4;
+    --palette-neutral-4: #e3e8ee;
+    --palette-neutral-5: #d5dde6;
+    --palette-neutral-6: #b8c2ce;
+    --palette-neutral-7: #7c8896;
+    --palette-neutral-8: #5d6977;
+    --palette-neutral-9: #465463;
+    --palette-neutral-10: #2a3440;
+    --palette-neutral-11: #202831;
+    --palette-neutral-12: #1b222a;
+    --palette-neutral-13: #161c23;
+
+    --palette-blue-0: #e7edf5;
+    --palette-blue-1: #b5cce5;
+    --palette-blue-2: #94b6dc;
+    --palette-blue-3: #2e5f8e;
+    --palette-blue-4: #245a91;
+    --palette-blue-5: #234d75;
+    --palette-blue-6: #27394c;
+
+    --palette-green-0: #edf6ee;
+    --palette-green-1: #a2c6ab;
+    --palette-green-2: #b9ceb9;
+    --palette-green-3: #35663f;
+    --palette-green-4: #4a6b53;
+    --palette-green-5: #22362a;
+
+    --palette-amber-0: #fff9ef;
+    --palette-amber-1: #ddbd81;
+    --palette-amber-2: #d2b77d;
+    --palette-amber-3: #7d5b21;
+    --palette-amber-4: #7c663c;
+    --palette-amber-5: #382e1f;
+
+    --palette-red-0: #fff2f2;
+    --palette-red-1: #e5a3ab;
+    --palette-red-2: #c9989e;
+    --palette-red-3: #8f333b;
+    --palette-red-4: #965d64;
+    --palette-red-5: #3c252a;
+
+    --palette-shadow-0: #18232b20;
+    --palette-shadow-1: #18232b38;
+    --palette-shadow-2: #17263365;
+    --palette-shadow-3: #00000050;
+    --palette-shadow-4: #00000080;
+    --palette-shadow-5: #000000a6;
+
+    /* Tier 2: semantic roles; paired values stay in one place. */
+    --theme-bg: light-dark(var(--palette-neutral-0), var(--palette-neutral-13));
+    --theme-surface: light-dark(var(--palette-neutral-1), var(--palette-neutral-12));
+    --theme-subtle: light-dark(var(--palette-neutral-2), var(--palette-neutral-11));
+    --theme-hover: light-dark(var(--palette-neutral-3), var(--palette-neutral-10));
+    --theme-fg: light-dark(var(--palette-neutral-10), var(--palette-neutral-4));
+    --theme-fg-soft: light-dark(var(--palette-neutral-9), var(--palette-neutral-6));
+    --theme-muted: light-dark(var(--palette-neutral-8), var(--palette-neutral-6));
+    --theme-border: light-dark(var(--palette-neutral-5), var(--palette-neutral-9));
+    --theme-border-subtle: light-dark(var(--palette-neutral-4), var(--palette-neutral-10));
+    --theme-control-border: light-dark(var(--palette-neutral-7), var(--palette-neutral-7));
+    --theme-control-border-hover: light-dark(var(--palette-neutral-8), var(--palette-neutral-6));
+    --theme-link: light-dark(var(--palette-blue-4), var(--palette-blue-2));
+    --theme-accent: light-dark(var(--palette-blue-3), var(--palette-blue-2));
+    --theme-accent-hover: light-dark(var(--palette-blue-5), var(--palette-blue-1));
+    --theme-on-accent: light-dark(var(--palette-neutral-0), var(--palette-neutral-13));
+    --theme-selected-bg: light-dark(var(--palette-blue-0), var(--palette-blue-6));
+    --theme-selected-fg: light-dark(var(--palette-blue-4), var(--palette-blue-1));
+    --theme-focus: light-dark(var(--palette-blue-4), var(--palette-blue-2));
+    --theme-success: light-dark(var(--palette-green-3), var(--palette-green-1));
+    --theme-success-bg: light-dark(var(--palette-green-0), var(--palette-green-5));
+    --theme-success-border: light-dark(var(--palette-green-2), var(--palette-green-4));
+    --theme-warning: light-dark(var(--palette-amber-3), var(--palette-amber-1));
+    --theme-warning-bg: light-dark(var(--palette-amber-0), var(--palette-amber-5));
+    --theme-warning-border: light-dark(var(--palette-amber-2), var(--palette-amber-4));
+    --theme-danger: light-dark(var(--palette-red-3), var(--palette-red-1));
+    --theme-danger-bg: light-dark(var(--palette-red-0), var(--palette-red-5));
+    --theme-danger-border: light-dark(var(--palette-red-2), var(--palette-red-4));
+    --theme-stage-bg: light-dark(var(--palette-neutral-3), var(--palette-neutral-13));
+    --theme-stage-checker: light-dark(var(--palette-neutral-4), var(--palette-neutral-11));
+    --theme-inverse-bg: light-dark(var(--palette-neutral-10), var(--palette-neutral-4));
+    --theme-inverse-fg: light-dark(var(--palette-neutral-0), var(--palette-neutral-13));
+    --theme-shadow-soft: light-dark(var(--palette-shadow-0), var(--palette-shadow-3));
+    --theme-shadow-dialog: light-dark(var(--palette-shadow-1), var(--palette-shadow-4));
+    --theme-backdrop: light-dark(var(--palette-shadow-2), var(--palette-shadow-5));
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    --z-skip-link: 100;
+    --z-toast: 40;
+    --z-build-banner: 35;
+  }
+
+  /* Explicit preference wins; absence means follow the operating system. */
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+}

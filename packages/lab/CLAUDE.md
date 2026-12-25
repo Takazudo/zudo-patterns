@@ -1,0 +1,21 @@
+# Pattern Lab
+
+The normal way to draw a pattern: edit one file of the series, see it at once with many seeds, palettes and sizes, check it, then register it. Private tool, never published or deployed. `README.md` has the commands.
+
+## How it works
+
+- `src/series.ts` holds the folder of the pattern series, `packages/patterns`. Nothing else in the lab may name it. `LAB_SERIES=<folder>` points a run at another series. The tests use the small one in `src/__tests__/fixtures/series`.
+- The lab finds the series' data through the `./loaders`, `./families` and `./search-metadata` exports in its `package.json`. It reads the loaders file as text, so that file must keep one `"slug": () => import("./file.js")` per line.
+- `src/load-pattern.ts` bundles ONE pattern file with esbuild against the SDK source and imports the result. No registration and no `dist/` build. For the page the SDK stays outside the bundle and comes from `/sdk/`, because the grid opens thousands of patterns.
+- `src/render-pattern.ts` renders like an app does: give every control the seed's value with `getEffectiveParams`, then call `generate()` with a fresh random stream.
+- `src/checks.ts` holds the checks and their limits, `src/extra-checks.ts` the slower ones behind `--mono`, `--wide` and `--fuzz`. A `random-draws` warning means a control changes how many numbers are drawn, so everything drawn after that point jumps when the control moves. Fork a stream instead.
+- `src/server.ts` serves the page. Read-only, bound to this computer, and it refuses other host names. Pattern code never runs in the server itself: `src/describe.ts` reads patterns in a worker thread with a time limit, and lab checks run in a child process.
+- `workbench/` is the page: plain TypeScript bundled by esbuild on request, no framework. Pictures are drawn in `render-worker.ts`; `worker-client.ts` stops a picture after 5 seconds.
+- The start page is `grid.ts`. Only the cells near the screen exist in the document, and `thumbnail-queue.ts` draws only those. Keep both true: there are about 3,000 patterns.
+- `gpu-renderer.ts` draws a pattern's shader, `gpu-inputs.ts` builds what the shader gets. The contract is `packages/sdk/src/glsl/UNIFORMS.md`. A `cyclic` pattern gets its colours in the order that `generate()` shuffles them into.
+
+The command-line files run directly on Node's type stripping: relative imports end in `.ts`, no enums or parameter properties, and the SDK is imported as types only.
+
+Checks use default settings, so a control that only acts together with another one fails. Give such a pattern defaults that let every control show.
+
+Passing checks does not mean a pattern looks good. Look at the sheet.
