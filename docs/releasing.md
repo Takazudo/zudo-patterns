@@ -6,7 +6,7 @@ Nobody releases by hand. Every push to `main` starts `.github/workflows/release.
 2. The version is worked out from the last tag and the commits since then.
 3. Both packages are built and packed once with that version, and tested as a consumer installs them.
 4. The tag and a GitHub release with both files are made.
-5. The same files go to npm, when the repository variable `NPM_PUBLISH_ENABLED` is `true`. npm knows the workflow through Trusted Publishing, so there is no token.
+5. The same files go to npm. The repository variable `NPM_PUBLISH_ENABLED` is `true` for that, any other value stops publishing. npm knows the workflow through Trusted Publishing, so there is no token.
 
 Both packages always have the same version. `package.json` in the repository keeps a placeholder, and nothing is committed back.
 
@@ -45,7 +45,9 @@ Repeat it. Every step looks first at what is there and does only the rest.
 | `… was released from another commit` | An older run was repeated after a newer one had released. Nothing to do |
 | `… has not both files` | Someone changed a published release. Delete the release on GitHub, not the tag, and run again |
 | `… is not the file of the GitHub release` | npm has this version with other content. Never replace it. Merge a `fix` for a new version |
-| `… is not on npm yet` | [first-publish.md](first-publish.md) was not done |
+| `… is not on npm yet` | A new package needs [first-publish.md](first-publish.md) once |
+
+Just after a release, `npm view` can show the old version for some minutes. That is no failure when the npm job is green.
 
 A version on npm cannot be replaced. A bad release is repaired with a new one.
 
