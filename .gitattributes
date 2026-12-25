@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.frag linguist-language=GLSL
+**/*.generated.ts linguist-generated=true
+pnpm-lock.yaml linguist-generated=true

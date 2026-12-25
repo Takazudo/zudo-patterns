@@ -1,0 +1,93 @@
+{
+  "name": "@takazudo/zudo-patterns-sdk",
+  "version": "0.1.0",
+  "description": "Types, seeded random, noise, colours, parameters and drawing helpers for deterministic visual patterns",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Takazudo/zudo-patterns.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/Takazudo/zudo-patterns#readme",
+  "bugs": "https://github.com/Takazudo/zudo-patterns/issues",
+  "keywords": ["pattern", "generative", "canvas", "glsl", "deterministic"],
+  "engines": {
+    "node": ">=26"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "exports": {
+    ".": {
+      "zudo-patterns-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./setup": {
+      "zudo-patterns-source": "./src/setup.ts",
+      "types": "./dist/setup.d.ts",
+      "default": "./dist/setup.js"
+    },
+    "./illustration": {
+      "zudo-patterns-source": "./src/illustration.ts",
+      "types": "./dist/illustration.d.ts",
+      "default": "./dist/illustration.js"
+    },
+    "./seed-grid": {
+      "zudo-patterns-source": "./src/seed-grid.ts",
+      "types": "./dist/seed-grid.d.ts",
+      "default": "./dist/seed-grid.js"
+    },
+    "./gpu-parity": {
+      "zudo-patterns-source": "./src/gpu-parity.ts",
+      "types": "./dist/gpu-parity.d.ts",
+      "default": "./dist/gpu-parity.js"
+    },
+    "./glsl": {
+      "zudo-patterns-source": "./src/glsl/index.ts",
+      "types": "./dist/glsl.d.ts",
+      "default": "./dist/glsl.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./setup": {
+        "types": "./dist/setup.d.ts",
+        "default": "./dist/setup.js"
+      },
+      "./illustration": {
+        "types": "./dist/illustration.d.ts",
+        "default": "./dist/illustration.js"
+      },
+      "./seed-grid": {
+        "types": "./dist/seed-grid.d.ts",
+        "default": "./dist/seed-grid.js"
+      },
+      "./gpu-parity": {
+        "types": "./dist/gpu-parity.d.ts",
+        "default": "./dist/gpu-parity.js"
+      },
+      "./glsl": {
+        "types": "./dist/glsl.d.ts",
+        "default": "./dist/glsl.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "culori": "^4.0.2"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.1"
+  }
+}
