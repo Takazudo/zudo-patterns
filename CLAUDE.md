@@ -57,4 +57,4 @@ Never edit a file whose name or first line says that it is generated.
 | `docs/animated-glsl-pattern-authoring.md` | you write a shader |
 | `docs/param-modulation.md` | you move a control over time |
 | `docs/releasing.md` | a release fails, or you choose a commit type |
-| `docs/first-publish.md` | the packages are not on npm yet |
+| `docs/first-publish.md` | a new package has to go to npm for the first time |

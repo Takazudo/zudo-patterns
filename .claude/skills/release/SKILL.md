@@ -17,6 +17,6 @@ A merge to `main` releases by itself. There is no version to write and no tag to
 2. CI failed: repair it with a normal pull request. Nothing was released.
 3. A later job failed: find the message in `docs/releasing.md`, repair the cause and run the failed jobs again. Every step does only what is missing.
 
-**Is it complete?** The GitHub release has two `.tgz` files. When `NPM_PUBLISH_ENABLED` is `true`, `npm view <package> version` shows the same version for both packages.
+**Is it complete?** The GitHub release has two `.tgz` files, and `npm view <package> version` shows the same version for both packages. npm can need some minutes for that.
 
 Ask the owner before you delete a release or a tag, deprecate a version, or change `NPM_PUBLISH_ENABLED`, the environment `npm-publish` or the trust settings on npm.
