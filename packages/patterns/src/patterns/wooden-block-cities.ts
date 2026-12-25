@@ -616,7 +616,7 @@ const PLANS: readonly Plan[] = [
 
 /** A wide span with its own ramps, and the train that waits in front of it */
 const BRIDGE: Plan = {
-  name: 'bridge',
+  title: 'bridge',
   wide: 8.4,
   parts: [
     ['ramp', 0, 0, 1.6, 1.5, 0], ['arch', 1.6, 0, 2.6, 1.5, 1], ['arch', 4.2, 0, 2.6, 1.5, 1], ['pmar', 6.8, 0, 1.6, 1.5, 0], ['box', 1.4, 1.5, 5.6, 0.28, 2],

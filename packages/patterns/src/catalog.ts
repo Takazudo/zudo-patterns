@@ -3002,7 +3002,7 @@ export const PATTERN_CATALOG_KINDS: readonly (readonly [id: string, kind: Patter
   ["wood-grain-rings","static","2.0e118ef1ef"],
   ["woodcut-forest-beasts","static","2.5a69bb2cb4"],
   ["woodcut-gouge-field","static","2.ddd3b51cf5"],
-  ["wooden-block-cities","static","2.0cf1ef5f56"],
+  ["wooden-block-cities","static","2.7a24b0cb65"],
   ["world-tree-interlace","static","2.2eed5c7cef"],
   ["worley","static","2.0189b2a51e"],
   ["worley-cellular-noise","static","2.c162718861"],
