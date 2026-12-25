@@ -1,0 +1,46 @@
+{
+  "seed": 3007671757,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-batch2",
+    "name": "Test batch2",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "staticNote": "ASSERTED by test (a): POST-#3592 STATIC output hashes (default params, scrollY=0, no modulation) \u2014 a within-build byte-stability self-snapshot, NOT a cross-code match against pre-epic output. Regenerated for #3592 because generate() now seed-randomizes angleJitter via getStaticParamKeys(paramDefs) (previously pinned at its defaultValue). angleJitter is an inert scalar \u2014 it only scales an already-drawn rand() value (`(rand() - 0.5) * angleJitterSpread`), so rand() is called the same number of times regardless of its value \u2014 so the draw count is unchanged, only the WRITTEN value differs.",
+  "keysetParityNote": "Regenerated for #3592 (Param Parity: pattern-local key-set narrowing BANNED). generate() now seed-randomizes getStaticParamKeys(paramDefs) instead of a hand-written STATIC_PARAM_KEYS list, so these previously-suppressed keys are no longer pinned at defaultValue and now vary with the seed: angleJitter. The rand() DRAW COUNT is unchanged (randomizeDefaults always draws once per slider regardless of the key list) \u2014 only the WRITTEN values changed, per the D1 spec (#3591).",
+  "static": {
+    "1280x600": "15306af568409c4c8c31f405f5e6193d15bd2759fad9264fa7ce3b5b61cd9488",
+    "400x400": "c8403f924b8284fb4b461f6efe8d730e692892a2004f9521e90558005c13a178"
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ],
+  "driftNote": "OLD DRIFT (rain-lines-drift) hashes \u2014 NOT ASSERTED. Different noise seed from unified pattern (Convention 1 corollary). Kept for documentation only.",
+  "drift": {
+    "1280x600": {
+      "frame0": "a639a10258a4c97366842f5859e0516fc4bc882f71eaa59094b4e72c978daf07",
+      "frame30": "fa386c41008e19a911d48132a28897fae030b39d4f244b1afac9a9f593ff2dc1",
+      "frame60": "7195ee4a66a103e6c05d27d3550c6caf5f382a88c1f8ddda51768dfe2d9a21c7",
+      "frame90": "009211cc2acd78ea2143fe325c324cf5fa78b78c9a62959f06f931e6d170a29e"
+    },
+    "400x400": {
+      "frame0": "021e5cd326037589cdd13cacbefa10452caeda3d6d32deff2a20e5d1e6e9e1c2",
+      "frame30": "7704c88543eb3be5dfa1ceea673b5af84631530831e047b0603a0aa048621584",
+      "frame60": "517c66ae63d146403299044a522fcfdee3e0d9c1c3193f12bbc881163f3a7a59",
+      "frame90": "96c4cd41b1429f87aa12b642f45e25f0e227790940704ee2dac9d060150ee978"
+    }
+  }
+}

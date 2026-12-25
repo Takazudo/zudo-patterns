@@ -1,0 +1,44 @@
+{
+  "seed": 3007671757,
+  "fps": 30,
+  "durationMs": 4000,
+  "scheme": {
+    "id": "builtin:test-batch2",
+    "name": "Test batch2",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "static": {
+    "1280x600": "d0d123ecd6dcd443e6dac4e428894e38674dd397ee4d658307cc293a98549e25",
+    "400x400": "ba49ae0dede3900e2db520444f2733cf74dc2f8b1cda1bbe4fe3844b5fd6c47e"
+  },
+  "driftFrameIndices": [
+    0,
+    30,
+    60,
+    90
+  ],
+  "driftNote": "Animated frames from flow-particles itself (no separate drift twin). Used for motion-parity test (b).",
+  "drift": {
+    "1280x600": {
+      "frame0": "d0d123ecd6dcd443e6dac4e428894e38674dd397ee4d658307cc293a98549e25",
+      "frame30": "b7da0d310a1284043d0d0156281bcba4e95d87aba2dc85562a58f0186c10975f",
+      "frame60": "e26b3b90fb6ba281ff6de220280842afb294027997e4d738b8885329a847f08b",
+      "frame90": "16fe7ba85c72b5277fd9dee541a993db8505076bc5e21f4ba46fc03a8204401e"
+    },
+    "400x400": {
+      "frame0": "ba49ae0dede3900e2db520444f2733cf74dc2f8b1cda1bbe4fe3844b5fd6c47e",
+      "frame30": "64c5d02c9e0ac61868f2a5d9d4baa31f6db27bca7d0c2a54c884062c9cabc536",
+      "frame60": "72e808d12c9bb769c6f0492b728a436d17fdceeeff2fbb2fd416e62871575267",
+      "frame90": "9af2b8c51df31c68a1db6a50ffca7875b06c3ec37362e32c1b0efbbe11a7f6c7"
+    }
+  }
+}

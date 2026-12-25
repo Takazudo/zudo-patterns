@@ -1,6 +1,6 @@
 {
   "name": "@takazudo/zudo-patterns-sdk",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "description": "Types, seeded random, noise, colours, parameters and drawing helpers for deterministic visual patterns",
   "license": "MIT",
   "type": "module",

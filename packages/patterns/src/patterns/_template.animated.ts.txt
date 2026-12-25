@@ -1,0 +1,213 @@
+/**
+ * _template.animated.ts.txt — Worked reference for animated GLSL patterns
+ *
+ * Copy-adapt this file:
+ *   1. Rename: _template.animated.ts.txt → <your-pattern>.ts
+ *   2. Replace all occurrences of 'diagonal-stripe', 'DIAGONAL_STRIPE',
+ *      'diagonalStripe', 'diagonalPhase' with your own names.
+ *   3. Implement your visual effect in generate() and the .frag.
+ *   4. Run: pnpm run test && pnpm run typecheck &&
+ *           node scripts/lint-animated-patterns.mjs
+ *
+ * Pattern: diagonal-stripe
+ *   A simple animated diagonal-stripe effect — angled bands cycling through
+ *   the color palette. Motion comes from a phase param wired into defaultModulations.
+ *   Demonstrates the full contract: CPU/GPU byte-match, granularity honored,
+ *   phase param + defaultModulations, u_modActive gate.
+ */
+import type {
+  ParamDef,
+  ParamModulation,
+  PatternGenerator,
+  PatternOptions,
+} from '@takazudo/zudo-patterns-sdk';
+import { getParam, paletteAt, hexToRgb } from '@takazudo/zudo-patterns-sdk';
+import diagonalStripeFragSource from './diagonal-stripe.frag?raw';
+import { granularityParam } from '@takazudo/zudo-patterns-sdk/setup';
+
+const PATTERN_NAME = 'diagonal-stripe';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Param definitions
+// ─────────────────────────────────────────────────────────────────────────────
+
+const paramDefs: ParamDef[] = [
+  // Stripe width control — domain-specific spatial param.
+  {
+    type: 'slider',
+    key: 'stripeWidth',
+    label: 'Stripe Width',
+    min: 20,
+    max: 300,
+    step: 10,
+    defaultValue: 80,
+  },
+  // Stripe angle in degrees.
+  {
+    type: 'slider',
+    key: 'angle',
+    label: 'Angle',
+    min: -90,
+    max: 90,
+    step: 5,
+    defaultValue: 30,
+    seedRandomize: false,
+  },
+  // ── Motion carrier ────────────────────────────────────────────────────────
+  // Phase offset along the stripe axis. Host pre-resolves modulation into this
+  // value before calling buildUniforms / generate(). The shader contains NO
+  // time math — it just reads u_diagonalPhase.
+  // Default MUST be 0 (neutral = static output, Convention 2).
+  {
+    type: 'slider',
+    key: 'diagonalPhase',
+    label: 'Phase',
+    min: -300,
+    max: 300,
+    step: 1,
+    defaultValue: 0, // MUST be 0 — neutral = static output (Convention 2)
+  },
+  // ── B-type granularity ────────────────────────────────────────────────────
+  // The global zoom knob was replaced by a per-pattern granularity control
+  // (Pattern Granularity Refactor pgen#2095). This helper produces:
+  //   { key: 'granularity', label: 'Granularity', granularity: true,
+  //     min: 0.2, max: 5, step: 0.05, defaultValue: 1 }
+  // The granularity:true flag excludes this param from rand() consumption,
+  // so adding it never perturbs the per-seed PRNG stream.
+  granularityParam(),
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Default modulation preset — ~4s seamless loop
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Default modulation preset driving the diagonal-phase motion.
+ *
+ * A sawtooth LFO at rate=1 sweeps diagonalPhase linearly over one full stripe
+ * width per loop, creating a smooth scrolling band effect. The sawtooth is
+ * bipolar [-1, 1]; with depth=160 (2× the default stripeWidth=80) the total
+ * sweep covers two full stripe widths, producing one visible scroll cycle per
+ * 4s loop period. `rate: 1` guarantees the LFO returns to its start value at
+ * the loop boundary, so `loopable: true` is satisfied.
+ */
+const defaultModulations: Record<string, ParamModulation> = {
+  diagonalPhase: {
+    paramKey: 'diagonalPhase',
+    enabled: true,
+    sources: [{ kind: 'lfo', waveform: 'sawtooth', rate: 1, phase: 0 }],
+    depths: [160], // ~2× default stripeWidth, one full scroll per loop
+  },
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Pattern generator
+// ─────────────────────────────────────────────────────────────────────────────
+
+// scheme-mode: indexed — bands cycle through palette[0..7]
+export const diagonalStripe: PatternGenerator = {
+  name: PATTERN_NAME,
+  displayName: 'Diagonal Stripe',
+  description: 'Angled color bands scrolling across the canvas — minimal GPU cost',
+  paramDefs,
+  defaultModulations,
+
+  animatable: {
+    defaultDurationMs: 4000,
+    defaultFps: 30,
+    loopable: true,
+  },
+
+  // Estimated until C2 audit re-runs.
+  // Tier 'low': pure per-pixel arithmetic, no loops, no fbm.
+  perfScore: {
+    reference: { isolated_p75_ms: 0.4, composite_4_p75_ms: 0.8 },
+    tier: 'low',
+  },
+
+  // ── GPU module ─────────────────────────────────────────────────────────────
+  gpu: {
+    fragmentShader: diagonalStripeFragSource,
+    programName: PATTERN_NAME, // stable cache key — always === PATTERN_NAME
+    buildUniforms(options: PatternOptions): Record<string, number | number[]> {
+      // IMPORTANT: Do NOT call randomizeDefaults() here — the dispatcher passes
+      // rand:()=>0 which would land every slider at its min. Use getParam().
+
+      // ── Granularity ────────────────────────────────────────────────────────
+      // Read and fold granularity — lint checks that 'granularity' appears in
+      // this function body. Higher granularity → narrower stripes (more of them).
+      const granularity = getParam(options, paramDefs, 'granularity');
+      const stripeWidth = getParam(options, paramDefs, 'stripeWidth');
+      const angle = getParam(options, paramDefs, 'angle');
+
+      // ── Motion param ───────────────────────────────────────────────────────
+      // Host (use-gpu-canvas) already ran resolveModulatedParams, so
+      // diagonalPhase holds the per-frame value. Shader contains no time math.
+      const diagonalPhase = getParam(options, paramDefs, 'diagonalPhase');
+
+      // Uniform list — keep in same order as 'uniform float …' in .frag.
+      return {
+        u_stripeWidth: stripeWidth / granularity,  // granularity folded here
+        u_angle: (angle * Math.PI) / 180,          // degrees → radians
+        u_diagonalPhase: diagonalPhase,            // already-resolved phase
+      };
+    },
+  },
+
+  // ── CPU generate() ─────────────────────────────────────────────────────────
+  // Required even when gpu is present: Node CLI / server-side PNG export /
+  // no-WebGL2 fallback. The static output (diagonalPhase=0) must match the
+  // GPU u_modActive==0.0 branch pixel-for-pixel.
+  generate(ctx: CanvasRenderingContext2D, options: PatternOptions): void {
+    const { width, height, colorScheme } = options;
+
+    // ── Granularity ──────────────────────────────────────────────────────────
+    // The lint rule (zoom-must-be-honoured) scans this body for 'granularity'.
+    // Apply it the same way as buildUniforms: higher granularity → narrower stripes.
+    const granularity = getParam(options, paramDefs, 'granularity');
+    const stripeWidth = getParam(options, paramDefs, 'stripeWidth') / granularity;
+
+    // ── Angle & phase ────────────────────────────────────────────────────────
+    const angleDeg = getParam(options, paramDefs, 'angle');
+    const angleRad = (angleDeg * Math.PI) / 180;
+    const cosA = Math.cos(angleRad);
+    const sinA = Math.sin(angleRad);
+
+    // Motion param: read straight from params (default 0). When a modulation
+    // is active the host pre-pass has already resolved this to the per-frame
+    // value before generate() is called. At diagonalPhase=0: static output.
+    const diagonalPhase = getParam(options, paramDefs, 'diagonalPhase');
+
+    // Pre-parse palette colors
+    const paletteSize = 8;
+    const colors: [number, number, number][] = [];
+    for (let i = 0; i < paletteSize; i++) {
+      colors.push(hexToRgb(paletteAt(colorScheme, i)));
+    }
+
+    const imageData = ctx.getImageData(0, 0, width, height);
+    const data = imageData.data;
+
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        // Project pixel onto the stripe axis (perpendicular to bands).
+        const proj = x * cosA + y * sinA + diagonalPhase;
+
+        // Hard-bucket: floor() ensures CPU and GPU static outputs match.
+        // GPU u_modActive==0.0 branch uses the same floor() bucketing.
+        const bucketRaw = Math.floor(proj / stripeWidth);
+        // Positive modulo to handle negative proj values.
+        const bucket = ((bucketRaw % paletteSize) + paletteSize) % paletteSize;
+
+        const [r, g, b] = colors[bucket];
+        const idx = (y * width + x) * 4;
+        data[idx]     = r;
+        data[idx + 1] = g;
+        data[idx + 2] = b;
+        data[idx + 3] = 255;
+      }
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+  },
+};

@@ -1,0 +1,161 @@
+{
+  "description": "Per-pattern tier classification history for the dead-band gate (C3). Each entry records a measurement from a specific source; the gate uses the last 3 entries to decide whether to promote/demote a tier. Source 'manual' = hand-seeded from C2 baseline; 'ci' = automated CI harness update.",
+  "patterns": [
+    {
+      "patternName": "flow-field-drift",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 4.1,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "wave-displacement",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 1.4,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "moire-drift",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 0.3,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "wave-interference-drift",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 0.3,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "nami-drift",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 0.2,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "rain-lines-drift",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 0.2,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "topographic-drift",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 0.2,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "halftone-pulse",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 0.3,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "marble-drift",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 0.3,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "glass-drift",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 0.2,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "concentration-lines-pulse",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 0.3,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "patternName": "domain-warp-drift",
+      "currentTier": "low",
+      "history": [
+        {
+          "timestamp": "2026-05-03T18:34:45.455Z",
+          "isolated_p75_ms": 0.3,
+          "raw_tier": "low",
+          "applied_tier": "low",
+          "source": "manual"
+        }
+      ]
+    }
+  ]
+}

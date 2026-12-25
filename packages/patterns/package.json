@@ -1,0 +1,132 @@
+{
+  "name": "@takazudo/zudo-patterns",
+  "version": "0.0.0",
+  "description": "A large collection of deterministic visual patterns for canvas, static and animated, with shaders and metadata",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Takazudo/zudo-patterns.git",
+    "directory": "packages/patterns"
+  },
+  "homepage": "https://github.com/Takazudo/zudo-patterns#readme",
+  "bugs": "https://github.com/Takazudo/zudo-patterns/issues",
+  "keywords": [
+    "pattern",
+    "generative",
+    "canvas",
+    "webgl",
+    "glsl",
+    "deterministic",
+    "background"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "zudo-patterns-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./loaders": {
+      "zudo-patterns-source": "./src/loaders.ts",
+      "types": "./dist/loaders.d.ts",
+      "default": "./dist/loaders.js"
+    },
+    "./names": {
+      "zudo-patterns-source": "./src/names.ts",
+      "types": "./dist/names.d.ts",
+      "default": "./dist/names.js"
+    },
+    "./families": {
+      "zudo-patterns-source": "./src/families.ts",
+      "types": "./dist/families.d.ts",
+      "default": "./dist/families.js"
+    },
+    "./catalog": {
+      "zudo-patterns-source": "./src/catalog.ts",
+      "types": "./dist/catalog.d.ts",
+      "default": "./dist/catalog.js"
+    },
+    "./search-metadata": {
+      "zudo-patterns-source": "./src/search-metadata.ts",
+      "types": "./dist/search-metadata.d.ts",
+      "default": "./dist/search-metadata.js"
+    },
+    "./oversample": {
+      "zudo-patterns-source": "./src/oversample.ts",
+      "types": "./dist/oversample.d.ts",
+      "default": "./dist/oversample.js"
+    },
+    "./dates": {
+      "zudo-patterns-source": "./src/dates.ts",
+      "types": "./dist/dates.d.ts",
+      "default": "./dist/dates.js"
+    },
+    "./viewport-safety": {
+      "zudo-patterns-source": "./src/viewport-safety.ts",
+      "types": "./dist/viewport-safety.d.ts",
+      "default": "./dist/viewport-safety.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./loaders": {
+        "types": "./dist/loaders.d.ts",
+        "default": "./dist/loaders.js"
+      },
+      "./names": {
+        "types": "./dist/names.d.ts",
+        "default": "./dist/names.js"
+      },
+      "./families": {
+        "types": "./dist/families.d.ts",
+        "default": "./dist/families.js"
+      },
+      "./catalog": {
+        "types": "./dist/catalog.d.ts",
+        "default": "./dist/catalog.js"
+      },
+      "./search-metadata": {
+        "types": "./dist/search-metadata.d.ts",
+        "default": "./dist/search-metadata.js"
+      },
+      "./oversample": {
+        "types": "./dist/oversample.d.ts",
+        "default": "./dist/oversample.js"
+      },
+      "./dates": {
+        "types": "./dist/dates.d.ts",
+        "default": "./dist/dates.js"
+      },
+      "./viewport-safety": {
+        "types": "./dist/viewport-safety.d.ts",
+        "default": "./dist/viewport-safety.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && NODE_OPTIONS=--max-old-space-size=6144 tsup",
+    "typecheck": "NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@takazudo/zudo-patterns-sdk": "workspace:^"
+  },
+  "devDependencies": {
+    "@takazudo/zudo-patterns-sdk": "workspace:*"
+  }
+}

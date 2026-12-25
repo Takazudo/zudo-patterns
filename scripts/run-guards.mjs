@@ -11,6 +11,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GUARDS = [
   ['toolchain pins', ['scripts/check-toolchain-pins.mjs']],
   ['import rewrites', ['--test', 'scripts/__tests__/import-rewrite.test.mjs']],
+  ['generated files', ['--test', 'scripts/__tests__/gen.test.mjs']],
+  ['parameter key sets: self-test', ['scripts/__tests__/lint-param-keysets.test.mjs']],
+  ['parameter key sets', ['scripts/lint-param-keysets.mjs']],
+  ['animated patterns', ['scripts/lint-animated-patterns.mjs']],
+  ['granularity center root: self-test', ['--test', 'scripts/__tests__/lint-granularity-center-root.test.mjs']],
+  ['granularity center root', ['scripts/lint-granularity-center-root.mjs']],
+  ['GLSL reserved words: self-test', ['--test', 'scripts/__tests__/check-glsl-reserved-words.test.mjs']],
+  ['GLSL reserved words', ['scripts/check-glsl-reserved-words.mjs']],
 ];
 
 const failed = [];

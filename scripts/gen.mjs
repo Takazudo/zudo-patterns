@@ -10,12 +10,23 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { run as dates } from './lib/gen/dates.mjs';
+import { run as loaders } from './lib/gen/loaders.mjs';
+import { run as metadata } from './lib/gen/metadata.mjs';
+import { run as patternIndex } from './lib/gen/pattern-index.mjs';
+import { run as viewportSafety } from './lib/gen/viewport-safety.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
 
 /** @type {Array<{ name: string, run: (context: { root: string, read: (file: string) => Promise<string> }) => Promise<Array<[string, string]>> }>} */
-const STEPS = [];
+const STEPS = [
+  { name: 'pattern index', run: patternIndex },
+  { name: 'metadata', run: metadata },
+  { name: 'loaders', run: loaders },
+  { name: 'viewport safety', run: viewportSafety },
+  { name: 'dates', run: dates },
+];
 
 const fresh = new Map();
 const read = async (file) => fresh.get(file) ?? readFile(path.join(root, file), 'utf8');

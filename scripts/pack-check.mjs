@@ -106,6 +106,7 @@ const packages = readdirSync(path.join(root, 'packages'))
 const versions = new Set(packages.map(({ manifest }) => manifest.version));
 expect(versions.size === 1, `The packages do not share one version: ${[...versions].join(', ')}`);
 
+if (outIndex === -1) rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const tarballs = {};
 for (const { dir, manifest } of packages) {

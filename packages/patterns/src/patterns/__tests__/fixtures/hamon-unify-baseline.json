@@ -1,0 +1,47 @@
+{
+  "description": "Pre-epic baselines for #2065 hamon unification. seed=12345, scheme=builtin:test-8, fps=30, durationMs=6000 (DURATION_SEC=6).",
+  "staticNote": "ASSERTED by test (a): POST-#3592 STATIC output hashes (default params, no modulation, timeSec undefined/0) \u2014 a within-build byte-stability SELF-SNAPSHOT, like the twin unifications it used to be contrasted against, NOT a genuine cross-code match against pre-epic output. Regenerated for #3592 because generate() now seed-randomizes speedJitter/alphaPeak/parentOpacity/childOpacity via getStaticParamKeys(paramDefs) (previously pinned at their defaultValues). All four are inert scalars (jitter-amplitude/envelope-peak/opacity multipliers) that don't gate any rand()-consuming branch, so the draw count is unchanged \u2014 only the WRITTEN values differ from the old pinned defaults, hence the new hashes.",
+  "driftNote": "NOT ASSERTED. Pre-epic old-animated frame hashes (timeSec-driven). The unified default preset uses a center-0 sawtooth (ripplePhase swings [-3,3]) which is a half-loop phase shift vs the legacy [0,6] timeSec sweep, so these will NOT match per-frame. Test (b) asserts modulation-engine parity (preset == manual injection) on the SAME unified pattern via CPU-vs-CPU.",
+  "seed": 12345,
+  "fps": 30,
+  "durationMs": 6000,
+  "scheme": {
+    "id": "builtin:test-8",
+    "name": "Test 8",
+    "palette": [
+      "#101820",
+      "#f4d35e",
+      "#ee964b",
+      "#f95738",
+      "#0d3b66",
+      "#5fa8d3",
+      "#62b6cb",
+      "#cae9ff"
+    ]
+  },
+  "keysetParityNote": "Regenerated for #3592 (Param Parity: pattern-local key-set narrowing BANNED). generate() now seed-randomizes getStaticParamKeys(paramDefs) instead of a hand-written STATIC_PARAM_KEYS list, so these previously-suppressed keys are no longer pinned at defaultValue and now vary with the seed: speedJitter, alphaPeak, parentOpacity, childOpacity. The rand() DRAW COUNT is unchanged (randomizeDefaults always draws once per slider regardless of the key list) \u2014 only the WRITTEN values changed, per the D1 spec (#3591).",
+  "static": {
+    "1280x600": "205ef557307b4936274d4302a6968f58a47fdb97e82157f1ebe6d881b55436dd",
+    "400x400": "80e49a56edc5c53edb233a02e128ea6398d59e47b18f2dd34c152a7823f66682"
+  },
+  "drift": {
+    "1280x600": {
+      "frame0": "593f7169cdaf436ebf9e7b939da45c42ed66cab4a899ac097888967bfc12d26f",
+      "frame45": "8f6c7e2e11eaf501c8b2fa9151dbb76d5a2e891a5e0e973c7112d639eba32855",
+      "frame90": "21539b9ef7b5b03247a787bc130a72cbfc71676fef59503970f6b838724163af",
+      "frame135": "1894d7715772f62d8f4194eb0e603caebf013fa1e41b333ce095d5898454f448"
+    },
+    "400x400": {
+      "frame0": "2fddd418dc0c9b98982b7a515e3f33696732bba06f97355f95857b14a68000aa",
+      "frame45": "3817326a233a15a9ed72561fd4f5e28efbd6fa0bfd8d3356fbbac229ccdb363c",
+      "frame90": "55c785475b51d7a016bc45705ac9b0b95973ce6de3b78a817bb262179f2ab47c",
+      "frame135": "4f676ff67041f51fdc9094af4fe78f29bd80f5661acc316a921a085abf319147"
+    }
+  },
+  "driftFrameIndices": [
+    0,
+    45,
+    90,
+    135
+  ]
+}

@@ -48,6 +48,16 @@ const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const drawingNames = Object.keys(SDK_DRAWING_MODULES).map(escapeRegExp).join('|');
 const coreNames = SDK_CORE_MODULES.map(escapeRegExp).join('|');
 
+/** Files of the patterns package with a new name, by module specifier. */
+const LOCAL_RENAMES = {
+  'pattern-search-metadata': 'search-metadata',
+  'pattern-loaders.generated': 'loaders',
+  'viewport-safety-manifest': 'viewport-safety',
+  'pattern-created-dates': 'dates',
+  'pattern-oversample-compensation': 'oversample',
+  'pattern-families': 'families',
+};
+
 /** Repository paths that moved, most specific first. */
 const PATH_REWRITES = [
   [
@@ -55,6 +65,10 @@ const PATH_REWRITES = [
     (_, name) => `packages/sdk/src/${SDK_DRAWING_MODULES[name][0]}.ts`,
   ],
   [new RegExp(`packages/core/src/(${coreNames})\\.ts`, 'g'), (_, name) => `packages/sdk/src/${name}.ts`],
+  [/packages\/generators\/src\/pattern-search-metadata\.ts/g, 'packages/patterns/src/search-metadata.ts'],
+  [/packages\/generators\/src\/pattern-loaders\.generated\.ts/g, 'packages/patterns/src/loaders.ts'],
+  [/packages\/generators\/src\/viewport-safety-manifest\.ts/g, 'packages/patterns/src/viewport-safety.ts'],
+  [/packages\/generators\/src\/pattern-created-dates\.ts/g, 'packages/patterns/src/dates.ts'],
   [/packages\/core\/src\/pattern-oversample-compensation\.ts/g, 'packages/patterns/src/oversample.ts'],
   [/packages\/core\/src\/pattern-families\.ts/g, 'packages/patterns/src/families.ts'],
   [/packages\/core\/src\/pattern-names\.ts/g, 'packages/patterns/src/names.ts'],
@@ -65,6 +79,11 @@ const PATH_REWRITES = [
   [/packages\/generators\b/g, 'packages/patterns'],
   [/doc\/src\/content\/docs\/internal\/(pattern-spec|animated-pattern-contract|animated-glsl-pattern-authoring|param-modulation-architecture|pattern-granularity-refactor)\.mdx?/g, 'docs/$1.md'],
   [/@takazudo\/pattern-gen-gpu-runtime\/glsl/g, `${SDK_PACKAGE}/glsl`],
+  [/\bpnpm (?:run )?(?:pattern-index:generate|gen:(?:pattern-[a-z-]+|viewport-safety))/g, 'pnpm gen'],
+  [/\bpnpm (?:run )?check:(?:pattern-[a-z-]+|viewport-safety)/g, 'pnpm check:gen'],
+  [/\bpnpm (?:run )?pattern:(lab|sheet|check|new)\b/g, 'pnpm $1'],
+  [/\bscripts\/(?:generate-pattern-(?:index|dates|loaders|search-metadata)|gen-viewport-safety-manifest)\.mjs/g, 'scripts/gen.mjs'],
+  [/\bscripts\/check-(?:pattern-index|viewport-safety-manifest)\.mjs/g, 'scripts/gen.mjs --check'],
 ];
 
 export function rewritePaths(source) {
@@ -108,6 +127,10 @@ export function rewriteImports(source, localSymbols = new Map()) {
     ].join('\n');
   });
   result = result.replaceAll(CORE_PACKAGE, SDK_PACKAGE);
+  result = result.replace(
+    new RegExp(`((['"])(?:\\.{1,2}/)+(?:src/)?)(${Object.keys(LOCAL_RENAMES).map(escapeRegExp).join('|')})\\.js\\2`, 'g'),
+    (_, prefix, quote, name) => `${prefix}${LOCAL_RENAMES[name]}.js${quote}`,
+  );
   return result.replace(
     new RegExp(`(['"])(?:\\.{1,2}/)+(${drawingNames})\\.js\\1`, 'g'),
     (_, quote, name) => `${quote}${SDK_PACKAGE}/${SDK_DRAWING_MODULES[name][1]}${quote}`,
