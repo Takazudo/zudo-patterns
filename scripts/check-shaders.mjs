@@ -19,7 +19,7 @@ const assemble = (userSource) => assembleShader({ userSource, includes: PATTERN_
 // A fault that must be found, so that a check which finds nothing is not taken for a pass.
 const CONTROLS = [
   { name: 'control: correct', source: assemble('void main() { outColor = vec4(v_uv, 0.0, 1.0); }') },
-  { name: 'control: faulty', source: assemble('void main() { outColor = vec3(notDeclared); }') },
+  { name: 'control: faulty', source: assemble('void main() { outColor = vec4(vec3(0.0, 0.0, 0.0), 1.0); }') },
 ];
 const found = compileShaders(CONTROLS);
 if (found.length !== 1 || found[0].name !== 'control: faulty') {
