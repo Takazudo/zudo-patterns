@@ -7,6 +7,7 @@ See, compare and check patterns from their source files. They do not have to be 
 | `pnpm new <slug>` | Creates the source file of a new pattern. |
 | `pnpm lab [<slug>...] [--port <n>]` | Opens the viewer on http://localhost:14370. |
 | `pnpm sheet [<slug>...] [--compare <slug>] [--out <dir>]` | Writes `<slug>.png` with seeds, palettes, sizes, granularity steps and thumbnails. Default folder: `.pattern-lab/sheets/`. |
+| `pnpm sheet --overview [<slug>...] [--out <dir>]` | Writes one picture, `overview.png`, with one row per pattern: light, dark, 2 colours, as seeded, lowest granularity. For judging a set. |
 | `pnpm check [<slug>...] [options]` | Runs the checks. Exits with 1 when one fails. |
 
 Without a slug, `sheet` and `check` take the patterns changed since the branch left `origin/main`, uncommitted files included.
@@ -21,6 +22,7 @@ The start page shows every registered pattern, drawn live, with search, filters 
 |---|---|
 | `--mono` | Colours that do not come from the palette. Also writes a picture to `.pattern-lab/mono/<slug>.png`. |
 | `--wide` | Banners and tall frames that take longer than 1.5 seconds. |
+| `--small` | Small pictures and banners that go nearly empty, up to granularity 5, although the large picture is full. |
 | `--fuzz` | Crashes, slow pictures and changing pixels at odd sizes and slider ends. |
 | `--calm` | Too little calm space for a title. |
 | `--limit <ms>` | Changes the time limit of the normal speed check. |

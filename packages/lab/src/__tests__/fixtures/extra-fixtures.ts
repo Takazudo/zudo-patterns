@@ -70,6 +70,24 @@ export const slowCorner = fixture('extra-slow-corner', (_ctx, options) => {
   if (getParam(options, paramDefs, 'size') === 0.1 && getParam(options, paramDefs, 'granularity') === 5) wait(SLOW_MS);
 });
 
+/** Motifs that are left out once they get too small to draw. `smallest` stops them from shrinking that far. */
+const tiles = (smallest: number) => (ctx: CanvasRenderingContext2D, options: PatternOptions) => {
+  const { width, height, colorScheme } = options;
+  const cell = Math.max(smallest, (Math.min(width, height) * 0.2) / getParam(options, paramDefs, 'granularity'));
+  if (cell < 8) return;
+  ctx.fillStyle = colorScheme.palette[1];
+  for (let y = 0; y < height; y += cell) for (let x = 0; x < width; x += cell) ctx.fillRect(x, y, cell * 0.6, cell * 0.6);
+};
+export const staysFull = fixture('extra-stays-full', tiles(8));
+export const goesEmpty = fixture('extra-goes-empty', tiles(0));
+/** As sparse in a large picture as in a small one. */
+export const sparse = fixture('extra-sparse', (ctx, { width, height, colorScheme }) => {
+  ctx.fillStyle = colorScheme.palette[0];
+  ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = colorScheme.palette[1];
+  ctx.fillRect(width * 0.4, height * 0.4, width * 0.2, height * 0.2);
+});
+
 let renders = 0;
 /** Steady at default settings, which is all that the `deterministic` check looks at. */
 export const unsteadyWhenSeeded = fixture('extra-unsteady', (ctx, options) => {

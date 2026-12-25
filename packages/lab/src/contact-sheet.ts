@@ -2,7 +2,7 @@ import { createCanvas, type Canvas } from 'canvas';
 import type { ParamDef } from '@takazudo/zudo-patterns-sdk';
 import type { LoadedPattern } from './load-pattern.ts';
 import { isGranularityParam } from './granularity.ts';
-import { DARK, LIGHT, ONE_HUE_PALETTES, SHEET_PALETTES, TWO_COLORS_DARK, type LabPalette } from './palettes.ts';
+import { DARK, LIGHT, ONE_HUE_PALETTES, SHEET_PALETTES, TWO_COLORS, TWO_COLORS_DARK, type LabPalette } from './palettes.ts';
 import { defaultParams, renderPattern } from './render-pattern.ts';
 
 export const SHEET_SEEDS = ['lab-one', 'lab-two', 'lab-three'] as const;
@@ -91,6 +91,42 @@ export function renderContactSheet(loaded: LoadedPattern, neighbours: readonly L
     });
   }
   return layOut(`${pattern.displayName} (${pattern.name})`, pattern.description, rows);
+}
+
+/** One row per pattern, to judge a whole set side by side. */
+export function renderOverview(patterns: readonly LoadedPattern[]): Canvas {
+  const [one, two, three] = SHEET_SEEDS;
+  const rows = patterns.map((loaded) => {
+    const { pattern } = loaded;
+    const defaults = defaultParams(pattern.paramDefs);
+    const granularity = pattern.paramDefs?.find(isGranularityParam);
+    const lowest = granularity?.type === 'slider' ? { [granularity.key]: granularity.min } : {};
+    const tile = (label: string, seed: string, palette: LabPalette, params?: Record<string, number>): Tile => ({
+      label,
+      // Shrunk at once: the large canvases of 50 patterns would need a gigabyte.
+      image: shrink(renderPattern(loaded, { ...WIDE, seed, palette: palette.colors, params }), THUMB_WIDTH),
+      width: THUMB_WIDTH,
+    });
+    return {
+      title: `${pattern.displayName} (${pattern.name})`,
+      tiles: [
+        tile(LIGHT.label, one, LIGHT, defaults),
+        tile(DARK.label, two, DARK, defaults),
+        tile(TWO_COLORS.label, three, TWO_COLORS, defaults),
+        tile('As seeded', one, LIGHT),
+        tile('As seeded, dark', two, DARK),
+        tile('As seeded', three, LIGHT),
+        tile('Lowest granularity', one, TWO_COLORS_DARK, { ...defaults, ...lowest }),
+      ],
+    };
+  });
+  return layOut(`${patterns.length} patterns`, 'Which ones are weaker than the rest, or too much like another?', rows);
+}
+
+function shrink(image: Canvas, width: number): Canvas {
+  const small = createCanvas(width, Math.round((width * image.height) / image.width));
+  small.getContext('2d').drawImage(image, 0, 0, small.width, small.height);
+  return small;
 }
 
 /** The default look with one-hue palettes, to judge by eye what the `mono` check measures. */

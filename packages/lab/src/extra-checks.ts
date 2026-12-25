@@ -1,8 +1,8 @@
 import type { ParamDef } from '@takazudo/zudo-patterns-sdk';
 import { isGranularityParam } from './granularity.ts';
 import type { LoadedPattern } from './load-pattern.ts';
-import { DARK, ONE_HUE_PALETTES } from './palettes.ts';
-import { foreignShare, pixelsEqual } from './pixels.ts';
+import { DARK, LIGHT, ONE_HUE_PALETTES } from './palettes.ts';
+import { dominantShare, foreignShare, pixelsEqual } from './pixels.ts';
 import { defaultParams, readPixels, renderPattern, type RenderInput } from './render-pattern.ts';
 
 // Slower checks that `pnpm check` runs on request. Each returns the problems it found.
@@ -11,8 +11,16 @@ import { defaultParams, readPixels, renderPattern, type RenderInput } from './re
 export const EXTRA_LIMIT_MS = 1500;
 /** Smallest share of a picture that counts as a foreign colour. */
 export const MIN_FOREIGN_SHARE = 0.0002;
+/** A small picture is nearly empty when one flat colour covers more than this share. */
+export const MAX_SMALL_FLAT_SHARE = 0.93;
 
 const WIDE_FRAMES = [[1200, 630], [1500, 500], [728, 90], [3000, 200], [200, 3000]] as const;
+const SMALL_PICTURES = [
+  [300, 158, 1], [300, 158, 3], [300, 158, 5],
+  [728, 90, 1], [728, 90, 4],
+  [120, 120, 1], [120, 90, 4],
+  [600, 315, 5],
+] as const;
 
 /** With a palette of greys or of one hue, no other hue may turn up. */
 export function monoProblems(loaded: LoadedPattern, seeds: readonly string[]): string[] {
@@ -48,6 +56,26 @@ export function wideProblems(loaded: LoadedPattern, limitMs = EXTRA_LIMIT_MS): s
     }
   }
   return problems;
+}
+
+/** Small pictures and high granularity must not lose what the large picture shows. */
+export function smallProblems(loaded: LoadedPattern, seeds: readonly string[]): string[] {
+  const { paramDefs } = loaded.pattern;
+  const granularity = paramDefs?.find(isGranularityParam);
+  const flatShare = (seed: string, width: number, height: number, factor: number) => {
+    const params = { ...defaultParams(paramDefs), ...granularityAt(granularity, factor) };
+    return dominantShare(readPixels(renderPattern(loaded, { width, height, seed, palette: LIGHT.colors, params })));
+  };
+  return seeds.flatMap((seed) => {
+    const large = flatShare(seed, 1200, 630, 1);
+    return SMALL_PICTURES.flatMap(([width, height, factor]) => {
+      const small = flatShare(seed, width, height, factor);
+      // A pattern that is sparse on purpose is sparse in the large picture too.
+      if (small <= MAX_SMALL_FLAT_SHARE || 1 - small >= (1 - large) / 2) return [];
+      const [now, before] = [small, large].map((share) => `${(share * 100).toFixed(1)}%`);
+      return [`${width}x${height} at granularity ×${factor}, ${seed}: one flat colour covers ${now}, at 1200x630 only ${before}`];
+    });
+  });
 }
 
 function timed(loaded: LoadedPattern, input: RenderInput) {
