@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, loopPhase } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, loopPhase, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -68,7 +68,7 @@ export const berberDiamondBreathe: PatternGenerator = {
         const breathe = 0.5 + 0.5 * Math.sin(phase - (r + c) * 0.7);
         const hw = (cellW * 0.5) * (0.45 + 0.7 * breathe);
         const hh = (cellH * 0.5) * (0.45 + 0.7 * breathe);
-        ctx.fillStyle = palette[(r + c) % palette.length];
+        ctx.fillStyle = palette[wrapIndex(r + c, palette.length)];
         ctx.beginPath();
         ctx.moveTo(cx, cy - hh);
         ctx.lineTo(cx + hw, cy);
@@ -78,7 +78,7 @@ export const berberDiamondBreathe: PatternGenerator = {
         ctx.fill();
         // Inner contrasting core, counter-breathing.
         const coreS = (Math.min(hw, hh)) * (1 - breathe) * 0.8;
-        ctx.fillStyle = palette[(r + c + 2) % palette.length];
+        ctx.fillStyle = palette[wrapIndex(r + c + 2, palette.length)];
         ctx.beginPath();
         ctx.moveTo(cx, cy - coreS);
         ctx.lineTo(cx + coreS, cy);

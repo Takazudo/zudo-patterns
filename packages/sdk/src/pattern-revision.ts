@@ -8,4 +8,4 @@
  * in any change that can alter pattern output through that shared code. It
  * changes every pattern's revision at once.
  */
-export const PATTERN_ENGINE_REVISION = 1;
+export const PATTERN_ENGINE_REVISION = 2;

@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, loopPhase } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, loopPhase, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -81,7 +81,7 @@ export const ikatWeaveShift: PatternGenerator = {
         let y = cyi * cellH + slide;
         y = ((y % (height + cellH)) + height + cellH) % (height + cellH) - cellH;
         // Diamond dye-block — the feathered ikat motif.
-        const color = palette[(cx + cyi) % palette.length];
+        const color = palette[wrapIndex(cx + cyi, palette.length)];
         ctx.fillStyle = color;
         const mx = x + cellW * 0.5;
         const my = y + cellH * 0.5;

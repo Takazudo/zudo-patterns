@@ -1,7 +1,7 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam } from '@takazudo/zudo-patterns-sdk';
 import { randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   // Number of dot columns across the width at granularity 1.
@@ -54,7 +54,7 @@ export const polkaDotCascade: PatternGenerator = {
         const cx = col * cell + ox + cell / 2 + xShift;
         const cy = row * cell + oy + cell / 2;
         if (cx < -cell || cx > width + cell || cy < -cell || cy > height + cell) continue;
-        ctx.fillStyle = fgColors[(start + col) % fgColors.length];
+        ctx.fillStyle = fgColors[wrapIndex(start + col, fgColors.length)];
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.fill();

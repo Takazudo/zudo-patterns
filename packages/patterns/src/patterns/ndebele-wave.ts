@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, loopPhase } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, loopPhase, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -65,7 +65,7 @@ export const ndebeleWave: PatternGenerator = {
       const offset = amp * Math.sin(phase - (c / columns) * Math.PI * 4);
       for (let b = -1; b < bars + 2; b++) {
         const y = b * barH + offset;
-        ctx.fillStyle = palette[(b + c) % palette.length];
+        ctx.fillStyle = palette[wrapIndex(b + c, palette.length)];
         // Stepped gable: a bar with a notched top edge.
         ctx.beginPath();
         ctx.moveTo(x, y);

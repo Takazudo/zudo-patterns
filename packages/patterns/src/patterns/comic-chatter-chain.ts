@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, colorOffsetParam } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, colorOffsetParam, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   // Number of horizontal chatter rows across the canvas at granularity 1.
@@ -65,7 +65,7 @@ export const comicChatterChain: PatternGenerator = {
 
       for (let cx = startX; cx < width + step; cx += step) {
         const y = cy + Math.sin(cx / step + phase) * rowH * wobble;
-        ctx.strokeStyle = fgColors[(start + row + segIdx) % fgColors.length];
+        ctx.strokeStyle = fgColors[wrapIndex(start + row + segIdx, fgColors.length)];
 
         if (prev) {
           // Connector neck linking this balloon to the previous one.

@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   // Number of caption boxes across the canvas width at granularity 1.
@@ -64,7 +64,7 @@ export const captionBoxFrames: PatternGenerator = {
         const cy = row * cell + oy + cell / 2 + jy;
         if (cx < -cell || cx > width + cell || cy < -cell || cy > height + cell) continue;
 
-        ctx.strokeStyle = fgColors[(start + col + row) % fgColors.length];
+        ctx.strokeStyle = fgColors[wrapIndex(start + col + row, fgColors.length)];
         ctx.lineWidth = lineW;
         const x = cx - bw / 2;
         const y = cy - bh / 2;

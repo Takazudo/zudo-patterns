@@ -1,7 +1,7 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam } from '@takazudo/zudo-patterns-sdk';
 import { randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   // Number of circle cells across the canvas at granularity 1.
@@ -49,7 +49,7 @@ export const dottedCircleNet: PatternGenerator = {
         const cx = col * cell + ox + cell / 2;
         const cy = row * cell + oy + cell / 2;
         if (cx < -cell || cx > width + cell || cy < -cell || cy > height + cell) continue;
-        ctx.fillStyle = fgColors[(offset + col + row) % fgColors.length];
+        ctx.fillStyle = fgColors[wrapIndex(offset + col + row, fgColors.length)];
         for (let d = 0; d < dotCount; d++) {
           const a = (d / dotCount) * Math.PI * 2;
           const px = cx + Math.cos(a) * radius;

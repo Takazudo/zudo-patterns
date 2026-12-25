@@ -1,7 +1,7 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam } from '@takazudo/zudo-patterns-sdk';
 import { randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   // Number of discs across the canvas at granularity 1.
@@ -47,7 +47,7 @@ export const circlePackingRows: PatternGenerator = {
         const cx = (col + shift) * cell + ox + cell / 2;
         const cy = row * cell + oy + cell / 2;
         if (cx < -cell || cx > width + cell || cy < -cell || cy > height + cell) continue;
-        ctx.fillStyle = fgColors[(offset + col + row) % fgColors.length];
+        ctx.fillStyle = fgColors[wrapIndex(offset + col + row, fgColors.length)];
         ctx.beginPath();
         ctx.arc(cx, cy, radius, 0, Math.PI * 2);
         ctx.fill();

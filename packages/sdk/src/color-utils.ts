@@ -101,7 +101,8 @@ export function lighten(hex: string, factor: number): string {
 /** Adjust alpha of a hex color, returning rgba() string */
 export function withAlpha(hex: string, alpha: number): string {
   const [r, g, b] = hexToRgb(hex);
-  return `rgba(${r},${g},${b},${alpha})`;
+  // node-canvas draws an alpha below 0 or with an exponent (JavaScript writes 0.0000001 as 1e-7) as opaque.
+  return `rgba(${r},${g},${b},${alpha < 1e-6 ? 0 : alpha})`;
 }
 
 /** Convert RGB (0-255) to HSL (h: 0-360, s: 0-100, l: 0-100) */

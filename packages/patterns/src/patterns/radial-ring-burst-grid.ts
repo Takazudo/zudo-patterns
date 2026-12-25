@@ -1,7 +1,7 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam } from '@takazudo/zudo-patterns-sdk';
 import { randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, granularityParam, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, granularityParam, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   // Number of burst cells across the canvas at granularity 1.
@@ -50,7 +50,7 @@ export const radialRingBurstGrid: PatternGenerator = {
         const cx = col * cell + ox + cell / 2;
         const cy = row * cell + oy + cell / 2;
         if (cx < -cell || cx > width + cell || cy < -cell || cy > height + cell) continue;
-        ctx.strokeStyle = fgColors[(offset + col + row) % fgColors.length];
+        ctx.strokeStyle = fgColors[wrapIndex(offset + col + row, fgColors.length)];
         for (let s = 0; s < spokeCount; s++) {
           const a = (s / spokeCount) * Math.PI * 2;
           ctx.beginPath();

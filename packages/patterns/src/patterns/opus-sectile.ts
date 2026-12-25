@@ -1,6 +1,6 @@
 import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
 import { getParam, randomizeDefaults } from '@takazudo/zudo-patterns-sdk';
-import { setupPatternRender, centeredGridOrigin } from '@takazudo/zudo-patterns-sdk/setup';
+import { setupPatternRender, centeredGridOrigin, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
   {
@@ -49,7 +49,7 @@ export const opusSectile: PatternGenerator = {
     const colorOffset = Math.floor(rand() * fgColors.length);
 
     const palette = options.colorScheme.palette;
-    const pick = (i: number): string => palette[((i + colorOffset) % (palette.length - 1)) + 1];
+    const pick = (i: number): string => palette[wrapIndex(i + colorOffset, palette.length - 1) + 1];
 
     ctx.lineCap = 'round';
     ctx.lineJoin = 'miter';

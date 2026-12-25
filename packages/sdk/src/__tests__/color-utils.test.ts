@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hexToRgb, isHexColor, normalizeHex } from '../color-utils.js';
+import { hexToRgb, isHexColor, normalizeHex, withAlpha } from '../color-utils.js';
 import { HEX_COLOR_PATTERN } from '../scheme-resolve.js';
 
 describe('isHexColor', () => {
@@ -119,4 +119,17 @@ describe('hexToRgb / HEX_COLOR_PATTERN parity', () => {
       }
     },
   );
+});
+
+describe('withAlpha', () => {
+  it.each([
+    [0.5, 'rgba(255,136,0,0.5)'],
+    [1, 'rgba(255,136,0,1)'],
+    [0.000001, 'rgba(255,136,0,0.000001)'],
+    [1e-7, 'rgba(255,136,0,0)'],
+    [-0.004, 'rgba(255,136,0,0)'],
+    [Number.NaN, 'rgba(255,136,0,NaN)'],
+  ])('writes the alpha %s in a form that node-canvas reads like a browser', (alpha, expected) => {
+    expect(withAlpha('#ff8800', alpha)).toBe(expected);
+  });
 });
