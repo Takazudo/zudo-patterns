@@ -375,7 +375,7 @@ function drawMug(print: Print, { x, y, r, skin, hair, hairShade, mood, turn = 0,
       else if (mood === 'laugh') p.arc(0.09, ex, 0.1, 0.16, 1.12 * Math.PI, 1.88 * Math.PI);
       else p.disc(ink, ex, 0.02, mood === 'wow' ? 0.13 : 0.105, mood === 'wow' ? 0.17 : 0.135);
       if (mood === 'wow' || mood === 'sour') p.line(0.075, [[ex - 0.17, mood === 'sour' ? (i ? -0.26 : -0.36) : -0.34], [ex + 0.17, mood === 'sour' ? (i ? -0.36 : -0.26) : -0.34]]);
-      if (specs) for (const [w, tone] of [[0.17, ink], [0.05, paper]] as const) {
+      if (specs) for (const [w, tone] of [[0.19, ink], [0.09, p.spots[1]]] as const) {
         p.ctx.strokeStyle = tone;
         p.ctx.lineWidth = w;
         p.ctx.beginPath();
@@ -746,7 +746,7 @@ const SILLY: readonly Story[] = [
     bust(p, 0, 0.64, 0.58, p.spots[1], 2, a.skin);
     drawMug(p, { ...a, x: 0, y: 0, r: 0.48, mood: (['smile', 'calm', 'wow', 'laugh'] as const)[frame], hair: frame === 2 ? 3 : frame === 3 ? 4 : a.hair, hairShade: frame === 2 ? 0.4 : a.hairShade, extra: (h) => {
       if (frame === 0) return;
-      for (const side of [-1, 1]) for (const [w, tone] of [[0.2, h.ink], [0.05, h.paper]] as const) {
+      for (const side of [-1, 1]) for (const [w, tone] of [[0.22, h.ink], [0.1, h.spots[0]]] as const) {
         h.ctx.strokeStyle = tone;
         h.ctx.lineWidth = w;
         h.ctx.beginPath();
