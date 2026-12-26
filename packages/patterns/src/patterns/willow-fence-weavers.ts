@@ -1089,7 +1089,7 @@ export const willowFenceWeavers: PatternGenerator = {
           }
           if (scene === 1 && crowd[6] < neighbours) {
             // One weaver has woven herself in
-            fence.at(0.8, 0.03, 1.02 * fenceSize, (p) => drawPerson(p, personOf(col, 6, tones[0], { legs: 'trousers', hat: 'none', build: 1.05, top: distinct(tones[0], [red, single ? pale : near(look, 215, 0.4), pale], 90) }), { ...STANCES.wave, hands: [[-0.36, -0.96], [0.36, -0.92]], feet: [[-0.12, 0], [0.12, 0]], mood: 'laugh' }), 0, false, 0.026);
+            fence.at(0.8, 0.03, 1.02 * fenceSize, (p) => drawPerson(p, personOf(col, 6, tones[0], { legs: 'trousers', hat: 'none', style: 5, build: 1.05, top: distinct(tones[0], [red, single ? pale : near(look, 215, 0.4), pale], 90) }), { ...STANCES.wave, hands: [[-0.36, -0.96], [0.36, -0.92]], feet: [[-0.12, 0], [0.12, 0]], mood: 'laugh' }), 0, false, 0.026);
           }
           drawPieces(fence, pieces.filter(({ z }) => z >= 0), line);
           // A rim on top, bound with twigs
