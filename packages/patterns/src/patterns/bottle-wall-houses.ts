@@ -793,7 +793,11 @@ interface End {
 function bottleEnds(pen: Pen, ends: readonly End[], lamp: string | null, line: string, bed = 1) {
   const { ctx, look } = pen;
   const groups = new Map<string, End[]>();
-  for (const end of ends) groups.set(end.color, [...(groups.get(end.color) ?? []), end]);
+  for (const end of ends) {
+    const group = groups.get(end.color);
+    if (group) group.push(end);
+    else groups.set(end.color, [end]);
+  }
   const discs = (list: readonly End[], fill: string, scale: number, dx = 0, dy = 0) => {
     ctx.fillStyle = fill;
     ctx.beginPath();
@@ -807,6 +811,11 @@ function bottleEnds(pen: Pen, ends: readonly End[], lamp: string | null, line: s
     const inside = list.filter(({ picture }) => picture);
     if (inside.length > 0) discs(inside, lerpColor(color, look.ink, lamp ? 0.2 : 0.3), bed);
   }
+  if (pen.pixel * (ends[0]?.r ?? 0) < 2.6) {
+    // A few pixels have no room for more than the glass and its edge
+    for (const [color, list] of groups) discs(list, lerpColor(lamp ? lerpColor(color, lamp, 0.24) : color, look.ink, 0.12), 0.95);
+    return;
+  }
   discs(ends, withAlpha(line, 0.3), 1.1, 0.05, 0.09);
   for (const [color, list] of groups) {
     const body = lamp ? lerpColor(color, lamp, 0.24) : color;
@@ -817,7 +826,7 @@ function bottleEnds(pen: Pen, ends: readonly End[], lamp: string | null, line: s
       discs(list, lamp ? lerpColor(color, lamp, 0.3) : light(look, color, 0.04), 0.36);
     }
   }
-  if (pen.pixel * (ends[0]?.r ?? 0) > 2.6) discs(ends, withAlpha(look.pale, 0.88), 0.17, -0.42, -0.42);
+  discs(ends, withAlpha(look.pale, 0.88), 0.17, -0.42, -0.42);
   for (const { x, y, r, letter } of ends) if (letter) pen.at(x, y, r, (p) => {
     p.box(look.pale, -0.62, -0.32, 1.24, 0.64, 0.3, 0.12);
     p.box(near(look, 4, 0.46), -0.13, -0.36, 0.26, 0.72, 0.08, 0.06);
@@ -957,14 +966,22 @@ interface Site {
   lamp: string | null;
 }
 
-function drawHouse({ pen, look, line, clay, wood, lamp }: Site, house: House, picture: (typeof PICTURES)[number], size: number, gap: number, own: readonly number[], wallAt: (...place: number[]) => Rand) {
+function drawHouse({ pen, look, line, clay, wood, lamp }: Site, house: House, picture: (typeof PICTURES)[number], size: number, gap: number, own: readonly number[], wallAt: (...place: number[]) => Rand, seen: readonly [left: number, top: number, right: number, bottom: number]) {
   const { ctx } = pen;
   const outline = outlineOf(house.wall);
   const trace = (c: Ctx) => {
     outline.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
     c.closePath();
   };
-  const glass = ([hue, level]: Glass) => near(look, hue, level);
+  const glasses = new Map<string, string>();
+  const glass = ([hue, level]: Glass) => {
+    const key = `${hue} ${level}`;
+    const color = glasses.get(key) ?? near(look, hue, level);
+    glasses.set(key, color);
+    return color;
+  };
+  const [left, right] = [Math.min(...outline.map(([x]) => x)), Math.max(...outline.map(([x]) => x))];
+  const roof = Math.min(...outline.map(([, y]) => y));
   if (house.pipes) {
     // The wind plays on these
     const [x, y, count] = house.pipes;
@@ -991,10 +1008,13 @@ function drawHouse({ pen, look, line, clay, wood, lamp }: Site, house: House, pi
   const step = size * 2 * gap;
   const rows = Math.ceil(1.1 / (step * 0.87));
   for (let j = 0; j < rows; j++) for (let i = -Math.ceil(0.8 / step); i * step < 0.8; i++) {
+    // Neither beside the wall nor outside the picture
+    const [nearX, nearY] = [(i + (j % 2) * 0.5) * step, -size * 1.4 - j * step * 0.87];
+    if (nearX < Math.max(left, seen[0] - 0.05) || nearX > Math.min(right, seen[2] + 0.05) || nearY < Math.max(roof, seen[1] - 0.05) || nearY > seen[3] + 0.05) continue;
     const [roll, wobbleX, wobbleY, tint, post] = rolls(wallAt(i, j, 1), 5);
-    const [x, y] = [(i + (j % 2) * 0.5) * step + (wobbleX - 0.5) * size * 0.3, -size * 1.4 - j * step * 0.87 + (wobbleY - 0.5) * size * 0.3];
+    const [x, y] = [nearX + (wobbleX - 0.5) * size * 0.3, nearY + (wobbleY - 0.5) * size * 0.3];
     const r = size * (0.9 + tint * 0.14);
-    if (depthIn(outline, x, y) < r + 0.014 || !free(x, y, r)) continue;
+    if (!free(x, y, r) || depthIn(outline, x, y) < r + 0.014) continue;
     if (large.some((one) => Math.hypot(one.x - x, one.y - y) < one.r + r + 0.008)) continue;
     const part = picture.at((x - px) / pr, (y - py) / pr, roll);
     ends.push({ x, y, r, color: glass(part ?? picture.wall[roll < 0.5 ? 0 : 1]), letter: post < 0.022, picture: part !== null });
@@ -1301,6 +1321,8 @@ export const bottleWallHouses: PatternGenerator = {
         const house = HOUSES[wrap(serial * houseStride + Math.floor(firstHouse * HOUSES.length), HOUSES.length)];
         const picture = house.coil ? PICTURES[COIL] : PICTURES[wrap(serial + Math.floor(firstPicture * COIL), COIL)];
         const x = shift + col * across;
+        // Wall, glow and wind reach no further than this
+        if (Math.abs(x) > halfX + 1.35) continue;
         const mirror = own[0] < 0.5;
         pen.at(x, ground, 1.12, (spot) => {
           const here: Site = { ...site, pen: spot };
@@ -1312,7 +1334,9 @@ export const bottleWallHouses: PatternGenerator = {
             ctx.fillStyle = glow;
             ctx.fillRect(-1.1, -1.5, 2.2, 1.75);
           } else spot.disc(withAlpha(line, 0.22), 0.05, 0.01, 0.76, 0.05);
-          drawHouse(here, house, picture, size, gap, own, (...place) => wallAt(row, col, ...place));
+          drawHouse(here, house, picture, size, gap, own, (...place) => wallAt(row, col, ...place), [
+            (mirror ? x - halfX : -halfX - x) / 1.12, (-halfY - ground) / 1.12, (mirror ? x + halfX : halfX - x) / 1.12, (halfY - ground) / 1.12,
+          ]);
           // Lizards on the warm wall
           if (own[5] < 0.3 + residents * 0.6) {
             const [px, py, pr] = house.picture;
@@ -1336,6 +1360,7 @@ export const bottleWallHouses: PatternGenerator = {
         const serial = col + row * 3;
         const x = shift + col * across;
         const between = x + across / 2;
+        if (Math.abs(between) > halfX + 1.1) continue;
         plant({ ...site, pen }, between - 0.36 + own[7] * 0.06, ground + 0.03, Math.floor(own[6] * 3), 0.82, green);
         plant({ ...site, pen }, between + 0.36, ground + 0.02, Math.floor(own[8] * 3), 0.7, green);
         const scene = LIFE[wrap(serial * 3 + Math.floor(firstLife * LIFE.length), LIFE.length)];
