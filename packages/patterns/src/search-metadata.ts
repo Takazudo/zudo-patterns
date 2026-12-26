@@ -19832,5 +19832,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Pocket Creature Patches",
     "family": "Textiles & Weaves",
     "kind": "static"
+  },
+  {
+    "id": "armadillo-ball-rollers",
+    "displayName": "Armadillo Ball Rollers",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "fern-curl-nursery",
+    "displayName": "Fern Curl Nursery",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "koala-eucalyptus-naps",
+    "displayName": "Koala Eucalyptus Naps",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "leopard-spot-tailors",
+    "displayName": "Leopard Spot Tailors",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "stick-insect-disguise",
+    "displayName": "Stick Insect Disguise",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "bird-and-leaf-tiles",
+    "displayName": "Bird and Leaf Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "fir-tree-nursery",
+    "displayName": "Fir Tree Nursery",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "ink-in-water-dancers",
+    "displayName": "Ink in Water Dancers",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "manta-ray-gliders",
+    "displayName": "Manta Ray Gliders",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "snow-drift-foxes",
+    "displayName": "Snow Drift Foxes",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "archery-target-day",
+    "displayName": "Archery Target Day",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "bowling-alley-lanes",
+    "displayName": "Bowling Alley Lanes",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "harp-string-rain",
+    "displayName": "Harp String Rain",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "pedalboard-cable-band",
+    "displayName": "Pedalboard Cable Band",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "record-groove-ants",
+    "displayName": "Record Groove Ants",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "checkerboard-frog-leaps",
+    "displayName": "Checkerboard Frog Leaps",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "retro-diner-counters",
+    "displayName": "Retro Diner Counters",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "shark-fin-pool-party",
+    "displayName": "Shark Fin Pool Party",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "ship-rigging-climbers",
+    "displayName": "Ship Rigging Climbers",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "shoelace-knot-academy",
+    "displayName": "Shoelace Knot Academy",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "fresco-garden-birds",
+    "displayName": "Fresco Garden Birds",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "lute-rosette-workshop",
+    "displayName": "Lute Rosette Workshop",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "oasis-well-gardens",
+    "displayName": "Oasis Well Gardens",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "songbird-cage-arches",
+    "displayName": "Songbird Cage Arches",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "sundial-garden-hours",
+    "displayName": "Sundial Garden Hours",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "hornbill-fruit-feast",
+    "displayName": "Hornbill Fruit Feast",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "reindeer-lichen-herds",
+    "displayName": "Reindeer Lichen Herds",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "thumb-piano-porch",
+    "displayName": "Thumb Piano Porch",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "tiger-grass-stripes",
+    "displayName": "Tiger Grass Stripes",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "turf-roof-goats",
+    "displayName": "Turf Roof Goats",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "charcoal-dance-studies",
+    "displayName": "Charcoal Dance Studies",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "etched-beetle-cabinet",
+    "displayName": "Etched Beetle Cabinet",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "linocut-kitchen-garden",
+    "displayName": "Linocut Kitchen Garden",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "tissue-paper-fish",
+    "displayName": "Tissue Paper Fish",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "travel-poster-peaks",
+    "displayName": "Travel Poster Peaks",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "horizon-line-commuters",
+    "displayName": "Horizon Line Commuters",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "magnifying-glass-insects",
+    "displayName": "Magnifying Glass Insects",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "positive-negative-birds",
+    "displayName": "Positive Negative Birds",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "river-branch-harbours",
+    "displayName": "River Branch Harbours",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "triangle-gasket-theatre",
+    "displayName": "Triangle Gasket Theatre",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "dotted-pyjama-sleepover",
+    "displayName": "Dotted Pyjama Sleepover",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "hotel-corridor-suitcases",
+    "displayName": "Hotel Corridor Suitcases",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "night-light-bedrooms",
+    "displayName": "Night Light Bedrooms",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "sleep-talk-dormitory",
+    "displayName": "Sleep Talk Dormitory",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "sleeping-bag-campers",
+    "displayName": "Sleeping Bag Campers",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "carpet-roll-bazaar",
+    "displayName": "Carpet Roll Bazaar",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "folded-map-hikers",
+    "displayName": "Folded Map Hikers",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "haystack-roll-fields",
+    "displayName": "Haystack Roll Fields",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "sea-glass-finds",
+    "displayName": "Sea Glass Finds",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "turned-wood-skittles",
+    "displayName": "Turned Wood Skittles",
+    "family": "3D & Dimensional",
+    "kind": "static"
   }
 ] as const;
