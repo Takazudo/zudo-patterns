@@ -1506,7 +1506,7 @@ export const PATTERN_CATALOG_KINDS: readonly (readonly [id: string, kind: Patter
   ["lamp-shop-glow","static","2.3e867371f6"],
   ["langtons-ant-trail","static","2.1b49c40d61"],
   ["lantern-snow-huts","static","2.55be1ed514"],
-  ["lantern-walk-evening","static","2.4fd01abc0e"],
+  ["lantern-walk-evening","static","2.0b9309cbe4"],
   ["lattice-cell-window-grid","static","2.9c3d116167"],
   ["lattice-color-cycle","animated","2.b19452a31f"],
   ["lattice-dash-marquee","animated","2.ad13026372"],

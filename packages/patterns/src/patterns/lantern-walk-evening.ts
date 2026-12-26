@@ -1454,7 +1454,7 @@ export const lanternWalkEvening: PatternGenerator = {
             const [a, b, c] = rolls(own, 3);
             const top = distinct(wear.skin, [pick(paints, a), ...paints, pale], 85);
             const trim = distinct(top, [pick(papers, b), pale, ...paints], 100);
-            const made: Wear = { ...wear, hair: more.child ? distinct(wear.skin, [pick(look.hairs.slice(0, 3), a), ink, pale], 45) : wear.hair, top, trim, low: distinct(top, [lerpColor(hill, pale, 0.42), toned(look, paints[1], 0.36), pale], 60), shoe: lerpColor(hill, pale, 0.24), hat: pick(['bobble', 'bobble', 'hood', 'cap', 'scarf', 'none'], c), sleeve: 0.95, legs: 'trousers', cloth: wear.cloth, moustache: more.child ? false : wear.moustache, ...Object.fromEntries(Object.entries(more).filter(([, value]) => value !== undefined)) };
+            const made: Wear = { ...wear, hair: more.child ? distinct(wear.skin, [pick(look.hairs.slice(0, 3), a), ink, pale], 45) : wear.hair, top, trim, low: distinct(top, [lerpColor(hill, pale, 0.42), toned(look, paints[1 % paints.length], 0.36), pale], 60), shoe: lerpColor(hill, pale, 0.24), hat: pick(['bobble', 'bobble', 'hood', 'cap', 'scarf', 'none'], c), sleeve: 0.95, legs: 'trousers', cloth: wear.cloth, moustache: more.child ? false : wear.moustache, ...Object.fromEntries(Object.entries(more).filter(([, value]) => value !== undefined)) };
             return { ...made, hatColor: made.hat === 'hood' ? top : distinct(made.hair, [pick(paints, b), ...papers], 80) };
           },
           person: (px, wear, pose, extra = {}, tall = 1, mirror = false) => {
