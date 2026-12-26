@@ -396,7 +396,7 @@ function hiddenLion(pen: Pen, t: Tones, mane: string) {
 }
 
 type Sort = keyof typeof BEASTS;
-const HERD: readonly (Sort | 'lion' | 'gap' | 'tree')[] = ['giraffe', 'gap', 'elephant', 'ostrich', 'lion', 'tree', 'oryx', 'giraffe', 'rhino', 'zebra', 'tree', 'ostrich', 'elephant', 'lion', 'crane'];
+const HERD: readonly (Sort | 'lion' | 'gap' | 'tree')[] = ['giraffe', 'gap', 'elephant', 'ostrich', 'lion', 'tree', 'oryx', 'giraffe', 'rhino', 'zebra', 'tree', 'ostrich', 'elephant', 'crane', 'oryx'];
 const DOWN = 1.72;
 const TOP = -1.16;
 const ACROSS = 1.4;
@@ -453,6 +453,7 @@ export const barcodeSavanna: PatternGenerator = {
 
       // ── The code itself: groups of bars with widths of one to five modules
       const bars: (readonly [x: number, w: number])[] = [];
+      const tufts: number[] = [];
       const group = 48 * module;
       for (let g = Math.floor((-reach - shift) / group) - 1; g * group + shift < reach; g++) {
         const own = rolls(barAt(row, g), 24);
@@ -460,6 +461,7 @@ export const barcodeSavanna: PatternGenerator = {
         for (let at = 0, k = 0; at < 44 && k < 11; k++) {
           const wide = Math.min(44 - at, calm ? (k % 3 === 2 ? 2 : 1) : [1, 1, 2, 3, 5, 6][Math.floor(own[k * 2] * 6)]);
           bars.push([shift + g * group + at * module, wide * module]);
+          if (wrap(k + g * 3, 7) === 3) tufts.push(shift + g * group + (at + wide / 2) * module);
           at += wide + (calm ? 3 : [1, 1, 2, 2, 4][Math.floor(own[k * 2 + 1] * 5)]);
         }
       }
@@ -486,9 +488,9 @@ export const barcodeSavanna: PatternGenerator = {
       code(bar, y + TOP, y - 0.02);
       // Grass is what the ends of the bars turn into
       pen.stroke(bar, 0.012, (c) => {
-        for (const [i, [x, w]] of bars.entries()) if (i % 7 === 3) for (const lean of [-0.055, -0.02, 0.025, 0.06]) {
-          c.moveTo(x + w / 2, y + 0.03);
-          c.quadraticCurveTo(x + w / 2 + lean * 0.2, y - 0.04, x + w / 2 + lean, y - 0.09 + Math.abs(lean) * 0.6);
+        for (const x of tufts) for (const lean of [-0.055, -0.02, 0.025, 0.06]) {
+          c.moveTo(x, y + 0.03);
+          c.quadraticCurveTo(x + lean * 0.2, y - 0.04, x + lean, y - 0.09 + Math.abs(lean) * 0.6);
         }
       });
 
