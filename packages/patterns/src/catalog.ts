@@ -838,7 +838,7 @@ export const PATTERN_CATALOG_KINDS: readonly (readonly [id: string, kind: Patter
   ["eightfold-khatim-band","static","2.29ed43ff1a"],
   ["eightfold-knot-drift","animated","2.bb5a27ce35"],
   ["electric","animated","2.f0350945d7"],
-  ["electric-eel-lamps","static","2.1e32611623"],
+  ["electric-eel-lamps","static","2.eaa3ccb59c"],
   ["electrostatic-equipotential-drift","animated","2.2bf7fe741e"],
   ["elementary-ca","static","2.65a7f28866"],
   ["elephant-bath-splash","static","2.84ae038db9"],
