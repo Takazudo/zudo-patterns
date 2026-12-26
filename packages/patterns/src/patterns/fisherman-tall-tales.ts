@@ -910,7 +910,7 @@ export const fishermanTallTales: PatternGenerator = {
     const [slideX, slideY, firstTale, firstHue] = rolls(forkRand(rand), 4);
     const tellerAt = forkPlaces(rand);
     const thingAt = forkPlaces(rand);
-    const { pen, halfX, halfY } = openStage(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.28 * balloonSize, 66);
+    const { pen, halfX, halfY } = openStage(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.3 * balloonSize, 68);
 
     const colors = look.single ? [...look.brights, toned(look, look.brights[0], 0.9)] : look.brights.map((color) => toned(look, color, 0.52));
     const line = lerpColor(ink, colors[0], 0.06);
@@ -950,10 +950,12 @@ export const fishermanTallTales: PatternGenerator = {
             c.closePath();
           };
           room.clip(net, () => {
-            for (let k = -6; k < 16; k++) {
-              room.line(mesh, 0.009, [x + k * 0.075, top], [x + k * 0.075 + 0.3, top + 0.3]);
-              room.line(mesh, 0.009, [x + k * 0.075, top], [x + k * 0.075 - 0.3, top + 0.3]);
-            }
+            room.stroke(mesh, 0.009, (c) => {
+              for (let k = -6; k < 16; k++) for (const s of [-1, 1]) {
+                c.moveTo(x + k * 0.075, top);
+                c.lineTo(x + k * 0.075 + s * 0.3, top + 0.3);
+              }
+            });
           });
           room.curve(mesh, 0.018, [[x, top], [x + 0.2, top + 0.2], [x + 0.45, top + 0.27], [x + 0.7, top + 0.2], [x + 0.9, top]]);
           for (const k of [0.2, 0.45, 0.7]) room.ball(brass, x + k, top + 0.27 - Math.abs(k - 0.45) * 0.28, 0.032);
