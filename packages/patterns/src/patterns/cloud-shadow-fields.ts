@@ -14,6 +14,9 @@ const TAU = Math.PI * 2;
 type Ctx = CanvasRenderingContext2D;
 type Dot = readonly [number, number];
 type Trace = (ctx: Ctx) => void;
+
+/** Left, top, right, bottom */
+type Area = readonly [number, number, number, number];
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (value: number, low = 0, high = 1) => Math.max(low, Math.min(high, value));
 const frac = (value: number) => value - Math.floor(value);
@@ -722,122 +725,144 @@ interface Land {
   coat: string;
 }
 
-/** Fills a field; the pen stands in its middle and is turned along its rows. `s` is the distance of the rows. */
-type Crop = (pen: Pen, land: Land, w: number, h: number, tone: number) => void;
+/** What a crop has to fill: a square of side `size` around the origin, of which only `seen` shows */
+interface Plot {
+  size: number;
+  seen: Area;
+}
 
-const rows = (h: number, s: number, draw: (y: number, k: number) => void) => {
-  for (let k = -Math.ceil(h / 2 / s); k <= Math.ceil(h / 2 / s); k++) draw(k * s, k);
+/** Fills a field; the pen stands in its middle and is turned along its rows. All marks of one colour go into one path, because clipping is slow. */
+type Crop = (pen: Pen, land: Land, plot: Plot, tone: number) => void;
+
+const steps = (size: number, from: number, to: number, step: number, draw: (at: number, k: number) => void) => {
+  const most = Math.ceil(size / 2 / step);
+  for (let k = Math.max(-most, Math.floor(from / step) - 1); k <= Math.min(most, Math.ceil(to / step) + 1); k++) draw(k * step, k);
 };
-const spots = (w: number, h: number, dx: number, dy: number, draw: (x: number, y: number, k: number) => void) =>
-  rows(h, dy, (y, j) => rows(w, dx, (x, i) => draw(x + (j & 1 ? dx / 2 : 0), y, i + j)));
-const ground = (pen: Pen, color: string, w: number, h: number) => pen.flat(color, -w / 2, -h / 2, w, h);
+const rows = ({ size, seen }: Plot, s: number, draw: (y: number, k: number) => void) => steps(size, seen[1], seen[3], s, draw);
+const spots = (plot: Plot, dx: number, dy: number, draw: (x: number, y: number, k: number) => void) =>
+  rows(plot, dy, (y, j) => steps(plot.size, plot.seen[0], plot.seen[2], dx, (x, i) => draw(x + (j & 1 ? dx / 2 : 0), y, i + j)));
+const ground = (pen: Pen, color: string, { size }: Plot) => pen.flat(color, -size / 2, -size / 2, size, size);
+const addDisc = (c: Ctx, x: number, y: number, rx: number, ry = rx, turn = 0) => {
+  c.moveTo(...polar(rx, turn, x, y));
+  c.ellipse(x, y, rx, ry, turn, 0, TAU);
+};
 
-const furrows: Crop = (pen, { look, soil }, w, h) => {
-  ground(pen, soil, w, h);
-  rows(h, 0.052, (y, k) => pen.stroke(k & 1 ? deep(look, soil, 0.26) : light(look, soil, 0.24), 0.02, (c) => {
-    c.moveTo(-w / 2, y);
-    c.bezierCurveTo(-w * 0.2, y - 0.05, w * 0.2, y + 0.05, w / 2, y);
+const furrows: Crop = (pen, { look, soil }, plot) => {
+  const half = plot.size / 2;
+  ground(pen, soil, plot);
+  for (const odd of [0, 1]) pen.stroke(odd ? deep(look, soil, 0.26) : light(look, soil, 0.24), 0.02, (c) => rows(plot, 0.052, (y, k) => {
+    if ((k & 1) !== odd) return;
+    c.moveTo(-half, y);
+    c.bezierCurveTo(-half * 0.4, y - 0.05, half * 0.4, y + 0.05, half, y);
   }));
 };
-const wheat: Crop = (pen, { look, corn }, w, h) => {
-  ground(pen, corn, w, h);
-  pen.stroke(deep(look, corn, 0.2), 0.012, (c) => spots(w, h, 0.05, 0.052, (x, y) => {
+const wheat: Crop = (pen, { look, corn }, plot) => {
+  ground(pen, corn, plot);
+  pen.stroke(deep(look, corn, 0.2), 0.012, (c) => spots(plot, 0.05, 0.052, (x, y) => {
     c.moveTo(x - 0.014, y - 0.016);
     c.lineTo(x, y + 0.012);
     c.lineTo(x + 0.014, y - 0.016);
   }));
 };
-const sunflowers: Crop = (pen, { look, greens, corn }, w, h) => {
-  ground(pen, deep(look, greens[1], 0.1), w, h);
-  spots(w, h, 0.115, 0.1, (x, y) => {
-    for (let a = 0; a < 3; a++) pen.disc(near(look, 46, 0.76), x, y, 0.046, 0.017, (a * Math.PI) / 3);
-    pen.disc(deep(look, corn, 0.62), x, y, 0.021);
-  });
+const sunflowers: Crop = (pen, { look, greens, corn }, plot) => {
+  ground(pen, deep(look, greens[1], 0.1), plot);
+  pen.form(near(look, 46, 0.76), (c) => spots(plot, 0.115, 0.1, (x, y) => {
+    for (let a = 0; a < 3; a++) addDisc(c, x, y, 0.046, 0.017, (a * Math.PI) / 3);
+  }), 0);
+  pen.form(deep(look, corn, 0.62), (c) => spots(plot, 0.115, 0.1, (x, y) => addDisc(c, x, y, 0.021)), 0);
 };
-const cabbages: Crop = (pen, { look, greens, soil }, w, h) => {
-  ground(pen, deep(look, soil, 0.12), w, h);
-  spots(w, h, 0.105, 0.095, (x, y) => {
-    pen.disc(greens[0], x, y, 0.045);
-    pen.disc(light(look, greens[0], 0.42), x, y, 0.028);
-    pen.disc(greens[1], x, y, 0.011);
-  });
+const cabbages: Crop = (pen, { look, greens, soil }, plot) => {
+  ground(pen, deep(look, soil, 0.12), plot);
+  for (const [color, r] of [[greens[0], 0.045], [light(look, greens[0], 0.42), 0.028], [greens[1], 0.011]] as const) pen.form(color, (c) => spots(plot, 0.105, 0.095, (x, y) => addDisc(c, x, y, r)), 0);
 };
-const ribbons: Crop = (pen, { look, brights, greens }, w, h, tone) => {
-  ground(pen, greens[0], w, h);
-  rows(h, 0.09, (y, k) => {
-    const color = [nth(brights, tone), light(look, nth(brights, tone), 0.6), nth(brights, tone + 1)][wrapIndex(k, 3)];
-    pen.flat(color, -w / 2, y - 0.032, w, 0.064);
-  });
+const ribbons: Crop = (pen, { look, brights, greens }, plot, tone) => {
+  ground(pen, greens[0], plot);
+  const colors = [nth(brights, tone), light(look, nth(brights, tone), 0.6), nth(brights, tone + 1)];
+  rows(plot, 0.09, (y, k) => pen.flat(nth(colors, k), -plot.size / 2, y - 0.032, plot.size, 0.064));
 };
-const bales: Crop = (pen, { look, corn }, w, h) => {
+const bales: Crop = (pen, { look, corn }, plot) => {
   const stubble = light(look, corn, 0.4);
-  ground(pen, stubble, w, h);
-  rows(h, 0.05, (y) => pen.line(deep(look, stubble, 0.13), 0.01, [-w / 2, y], [w / 2, y]));
-  spots(w, h, 0.21, 0.155, (x, y) => {
-    pen.ball(corn, x, y, 0.042, 0.042, 0, 0.011);
-    pen.arc(deep(look, corn, 0.4), 0.01, x, y, 0.022);
-  });
+  ground(pen, stubble, plot);
+  pen.stroke(deep(look, stubble, 0.13), 0.01, (c) => rows(plot, 0.05, (y) => {
+    c.moveTo(-plot.size / 2, y);
+    c.lineTo(plot.size / 2, y);
+  }));
+  pen.form(corn, (c) => spots(plot, 0.21, 0.155, (x, y) => addDisc(c, x, y, 0.042)), 0.011);
+  pen.stroke(deep(look, corn, 0.4), 0.01, (c) => spots(plot, 0.21, 0.155, (x, y) => addDisc(c, x, y, 0.022)));
 };
-const meadow: Crop = (pen, { look, greens, brights }, w, h, tone) => {
-  ground(pen, greens[2], w, h);
-  pen.stroke(deep(look, greens[2], 0.2), 0.01, (c) => spots(w, h, 0.17, 0.11, (x, y) => {
+const meadow: Crop = (pen, { look, greens, brights }, plot, tone) => {
+  ground(pen, greens[2], plot);
+  pen.stroke(deep(look, greens[2], 0.2), 0.01, (c) => spots(plot, 0.17, 0.11, (x, y) => {
     c.moveTo(x - 0.02, y - 0.02);
     c.lineTo(x - 0.008, y + 0.01);
     c.lineTo(x + 0.004, y - 0.024);
   }));
-  spots(w, h, 0.17, 0.11, (x, y, k) => pen.disc([look.pale, nth(brights, tone), light(look, nth(brights, tone + 1), 0.3)][wrapIndex(k, 3)], x + 0.06, y - 0.01, 0.015));
+  for (const [i, color] of [look.pale, nth(brights, tone), light(look, nth(brights, tone + 1), 0.3)].entries()) pen.form(color, (c) => spots(plot, 0.17, 0.11, (x, y, k) => {
+    if (wrapIndex(k, 3) === i) addDisc(c, x + 0.06, y - 0.01, 0.015);
+  }), 0);
 };
-const vines: Crop = (pen, { look, greens, soil }, w, h) => {
-  ground(pen, light(look, soil, 0.36), w, h);
-  rows(h, 0.105, (y) => {
-    pen.stroke(greens[1], 0.052, (c) => {
-      c.moveTo(-w / 2, y);
-      for (let x = -w / 2; x < w / 2; x += 0.08) c.quadraticCurveTo(x + 0.04, y - 0.03, x + 0.08, y);
-    });
-    for (let x = -w / 2 + 0.03; x < w / 2; x += 0.08) pen.disc(near(look, 310, 0.32), x, y + 0.022, 0.014);
-  });
+const vines: Crop = (pen, { look, greens, soil }, plot) => {
+  const half = plot.size / 2;
+  ground(pen, light(look, soil, 0.36), plot);
+  const along = (draw: (x: number) => void) => {
+    for (let x = -half + Math.max(0, Math.floor((plot.seen[0] + half) / 0.08) - 1) * 0.08; x < Math.min(half, plot.seen[2] + 0.08); x += 0.08) draw(x);
+  };
+  pen.stroke(greens[1], 0.052, (c) => rows(plot, 0.105, (y) => along((x) => {
+    c.moveTo(x, y);
+    c.quadraticCurveTo(x + 0.04, y - 0.03, x + 0.08, y);
+  })));
+  pen.form(near(look, 310, 0.32), (c) => rows(plot, 0.105, (y) => along((x) => addDisc(c, x + 0.03, y + 0.022, 0.014))), 0);
 };
-const orchard: Crop = (pen, { look, greens, red }, w, h) => {
-  ground(pen, light(look, greens[0], 0.3), w, h);
-  spots(w, h, 0.155, 0.135, (x, y) => {
-    pen.disc(deep(look, greens[1], 0.2), x + 0.012, y + 0.014, 0.056);
-    pen.disc(greens[1], x, y, 0.053);
-    for (const a of [0.4, 2.3, 4.4]) pen.disc(red, ...polar(0.028, a, x, y), 0.011);
-  });
+const orchard: Crop = (pen, { look, greens, red }, plot) => {
+  ground(pen, light(look, greens[0], 0.3), plot);
+  pen.form(deep(look, greens[1], 0.2), (c) => spots(plot, 0.155, 0.135, (x, y) => addDisc(c, x + 0.012, y + 0.014, 0.056)), 0);
+  pen.form(greens[1], (c) => spots(plot, 0.155, 0.135, (x, y) => addDisc(c, x, y, 0.053)), 0);
+  pen.form(red, (c) => spots(plot, 0.155, 0.135, (x, y) => {
+    for (const a of [0.4, 2.3, 4.4]) addDisc(c, ...polar(0.028, a, x, y), 0.011);
+  }), 0);
 };
-const zigzags: Crop = (pen, { greens, look }, w, h) => {
-  ground(pen, light(look, greens[0], 0.46), w, h);
-  rows(h, 0.13, (y) => pen.form(greens[0], (c) => {
-    c.moveTo((Math.floor(-w / 2 / 0.09) - 1) * 0.09, y);
-    zigzagRow(c, -w / 2, w / 2, y, 0.09, 0.06, 0.055);
-  }, 0));
+const zigzags: Crop = (pen, { greens, look }, plot) => {
+  ground(pen, light(look, greens[0], 0.46), plot);
+  const [x0, , x1] = plot.seen;
+  pen.form(greens[0], (c) => rows(plot, 0.13, (y) => {
+    const first = Math.floor(x0 / 0.09) - 1;
+    c.moveTo(first * 0.09, y + (first & 1 ? 0.06 : 0));
+    zigzagRow(c, x0, x1, y, 0.09, 0.06, 0.055);
+  }), 0);
 };
-const checks: Crop = (pen, { look, greens, corn }, w, h) => {
-  ground(pen, light(look, corn, 0.55), w, h);
-  spots(w, h, 0.18, 0.09, (x, y) => pen.flat(greens[0], x - 0.045, y - 0.045, 0.09, 0.09));
+const checks: Crop = (pen, { look, greens, corn }, plot) => {
+  ground(pen, light(look, corn, 0.55), plot);
+  pen.form(greens[0], (c) => spots(plot, 0.18, 0.09, (x, y) => c.rect(x - 0.045, y - 0.045, 0.09, 0.09)), 0);
 };
-const lavender: Crop = (pen, { look, greens }, w, h) => {
+const lavender: Crop = (pen, { look, greens }, plot) => {
+  const half = plot.size / 2;
   const violet = near(look, 285, 0.5);
-  ground(pen, light(look, greens[2], 0.35), w, h);
-  rows(h, 0.095, (y) => {
-    pen.flat(violet, -w / 2, y - 0.028, w, 0.056, 0.02);
-    pen.stroke(light(look, violet, 0.5), 0.014, (c) => {
-      for (let x = -w / 2; x < w / 2; x += 0.045) {
-        c.moveTo(x, y + 0.012);
-        c.lineTo(x + 0.014, y - 0.014);
-      }
-    });
-  });
+  ground(pen, light(look, greens[2], 0.35), plot);
+  pen.form(violet, (c) => rows(plot, 0.095, (y) => c.roundRect(-half, y - 0.028, plot.size, 0.056, 0.02)), 0);
+  const first = -half + Math.max(0, Math.floor((plot.seen[0] + half) / 0.045) - 1) * 0.045;
+  pen.stroke(light(look, violet, 0.5), 0.014, (c) => rows(plot, 0.095, (y) => {
+    for (let x = first; x < Math.min(half, plot.seen[2] + 0.045); x += 0.045) {
+      c.moveTo(x, y + 0.012);
+      c.lineTo(x + 0.014, y - 0.014);
+    }
+  }));
 };
-const contours: Crop = (pen, { look, greens }, w, h) => {
-  ground(pen, greens[1], w, h);
-  for (let r = 0.05; r < Math.hypot(w, h) * 0.7; r += 0.062) pen.arc(light(look, greens[1], 0.42), 0.016, -w * 0.18, h * 0.1, r);
+const contours: Crop = (pen, { look, greens }, plot) => {
+  const { size } = plot;
+  ground(pen, greens[1], plot);
+  pen.stroke(light(look, greens[1], 0.42), 0.016, (c) => {
+    for (let r = 0.05; r < Math.hypot(size, size) * 0.7; r += 0.062) addDisc(c, -size * 0.18, size * 0.1, r);
+  });
 };
 
 const CROPS: readonly Crop[] = [furrows, wheat, sunflowers, meadow, cabbages, ribbons, orchard, bales, vines, zigzags, wheat, lavender, contours, meadow, checks];
 
 function drawBush(pen: Pen, land: Land, x: number, y: number, r: number, tone: number) {
   const color = tone < 0.5 ? land.leaf : deep(land.look, land.leaf, 0.16);
+  if (r * pen.pixel < 3.6) {
+    pen.ball(color, x, y, r);
+    return;
+  }
   pen.form(color, (c) => {
     for (let k = 0; k < 6; k++) {
       const [px, py] = polar(r * 0.52, k * 1.05 + tone * 3, x, y);
@@ -869,6 +894,11 @@ const lightWindows = (pen: Pen, land: Land, x: number, y: number, size: number, 
 function drawSheep(pen: Pen, land: Land, coat = land.coat, asleep = false) {
   const { look } = land;
   const dark = lerpColor(look.ink, coat, 0.16);
+  if (pen.pixel < 14) {
+    pen.ball(coat, 0, -0.38, 0.45, 0.32);
+    pen.disc(dark, 0.44, -0.46, 0.15, 0.18, 0.25);
+    return;
+  }
   if (!asleep) for (const x of [-0.24, -0.1, 0.14, 0.28]) pen.line(dark, 0.07, [x, -0.2], [x, 0]);
   pen.form(coat, (c) => {
     for (const [x, y, r] of [[-0.3, -0.36, 0.17], [-0.14, -0.5, 0.18], [0.1, -0.52, 0.18], [0.28, -0.38, 0.17], [0.08, -0.3, 0.2], [-0.14, -0.28, 0.19]] as const) {
@@ -961,6 +991,8 @@ interface Stage {
   land: Land;
   own: readonly number[];
   who: (x: number, y: number, pose: Pose, more?: Who) => void;
+  /** Like `pen.at` for a thing that stands on y, but only when it is in the picture */
+  put: Pen['at'];
 }
 
 interface Tale {
@@ -985,11 +1017,11 @@ const TALES: readonly Tale[] = [
   {
     // A whale over the village: they put the lights on
     shade: 'whale',
-    low: ({ pen, land, own, who }) => {
+    low: ({ pen, land, own, who, put }) => {
       for (const [i, [x, y, size, tall]] of VILLAGE.entries()) drawHouse(pen, land, x, y, size, nth([land.look.pale, light(land.look, land.corn, 0.5), light(land.look, land.red, 0.62)], i), nth([land.red, land.wood, land.brights[0], land.red], i + Math.floor(own[0] * 4)), tall);
       who(0.42, 0.42, POINT, { mirror: true });
       who(-0.52, 0.43, WAVE, { child: true });
-      pen.at(-0.7, 0.36, 0.13, (p) => drawDog(p, land, land.wood));
+      put(-0.7, 0.36, 0.13, (p) => drawDog(p, land, land.wood));
     },
     high: ({ pen, land }) => {
       for (const [x, y, size, tall] of VILLAGE) lightWindows(pen, land, x, y, size, tall);
@@ -998,9 +1030,9 @@ const TALES: readonly Tale[] = [
   {
     // A hand that covers the church
     shade: 'hand',
-    low: ({ pen, land, who }) => {
+    low: ({ pen, land, who, put }) => {
       const wall = land.look.pale;
-      pen.at(-0.02, 0.2, 0.52, (p) => {
+      put(-0.02, 0.2, 0.52, (p) => {
         p.box(wall, -0.12, -0.42, 0.62, 0.42);
         p.poly(land.red, [[-0.16, -0.4], [-0.04, -0.7], [0.44, -0.7], [0.56, -0.4]]);
         for (const x of [0.1, 0.24, 0.38]) p.flat(deep(land.look, wall, 0.55), x - 0.035, -0.32, 0.07, 0.2, [0.035, 0.035, 0, 0]);
@@ -1023,7 +1055,7 @@ const TALES: readonly Tale[] = [
   {
     // The chair moves on whenever the hare comes nearer
     shade: 'hare',
-    low: ({ pen, land, who }) => {
+    low: ({ pen, land, who, put }) => {
       const wood = land.wood;
       // Where the chair has been before
       for (const [k, x] of [-0.05, -0.27, -0.48].entries()) for (const dx of [-0.03, 0.03]) pen.disc(deep(land.look, land.soil, 0.5), x + dx, 0.36 - k * 0.02, 0.012);
@@ -1033,18 +1065,18 @@ const TALES: readonly Tale[] = [
         style: 6,
         extra: { held: [null, (p) => p.at(0.1, 0.22, 0.95, (q) => drawChair(q, wood), 0.3)] },
       });
-      pen.at(-0.88, 0.32, 0.14, (p) => drawDog(p, land, land.look.pale), 0, true);
+      put(-0.88, 0.32, 0.14, (p) => drawDog(p, land, land.look.pale), 0, true);
       who(0.68, -0.12, SIT);
-      pen.at(0.68, -0.12, 0.23, (p) => drawChair(p, wood), 0, false, 0.05);
-      for (const [x, y] of [[0.08, 0.2], [0.26, 0.28], [0.3, 0.08]]) pen.at(x, y, 0.11, (p) => drawHen(p, land, light(land.look, land.red, 0.2)), 0, x > 0.2);
+      put(0.68, -0.12, 0.23, (p) => drawChair(p, wood), 0, false, 0.05);
+      for (const [x, y] of [[0.08, 0.2], [0.26, 0.28], [0.3, 0.08]]) put(x, y, 0.11, (p) => drawHen(p, land, light(land.look, land.red, 0.2)), 0, x > 0.2);
     },
   },
   {
     // The flock fits into the shade of a cat
     shade: 'cat',
-    low: ({ pen, land, who }) => {
+    low: ({ pen, land, who, put }) => {
       const flock: readonly Dot[] = [[-0.02, -0.2], [0.02, 0], [-0.08, 0.14], [0.14, 0.15], [-0.08, 0.29], [0.13, 0.3], [-0.02, 0.44], [0.22, 0.45], [0.46, 0.46]];
-      for (const [i, [x, y]] of flock.entries()) pen.at(x, y, 0.21, (p) => drawSheep(p, land, i === 4 ? lerpColor(land.look.ink, land.coat, 0.25) : land.coat, i % 3 === 1), 0, i % 2 === 1);
+      for (const [i, [x, y]] of flock.entries()) put(x, y, 0.21, (p) => drawSheep(p, land, i === 4 ? lerpColor(land.look.ink, land.coat, 0.25) : land.coat, i % 3 === 1), 0, i % 2 === 1);
       who(-0.46, 0.4, { ...STAND, hands: [[-0.2, -0.6], [0.14, -0.94]], mood: 'puff' }, {
         hat: 'straw',
         extra: { held: [(p) => {
@@ -1052,34 +1084,34 @@ const TALES: readonly Tale[] = [
           p.arc(land.wood, 0.035, 0.06, -0.5, 0.06, Math.PI, TAU);
         }, null] },
       });
-      pen.at(-0.66, 0.42, 0.14, (p) => drawDog(p, land, lerpColor(land.look.ink, land.look.pale, 0.25)));
+      put(-0.66, 0.42, 0.14, (p) => drawDog(p, land, lerpColor(land.look.ink, land.look.pale, 0.25)));
       // One comes late
-      pen.at(0.8, 0.3, 0.2, (p) => drawSheep(p, land), -0.08, true);
+      put(0.8, 0.3, 0.2, (p) => drawSheep(p, land), -0.08, true);
     },
   },
   {
     // Faster than a crocodile
     shade: 'crocodile',
-    low: ({ pen, land, who }) => {
+    low: ({ pen, land, who, put }) => {
       who(0.86, 0.12, RUN, { child: true, size: 1.12, hat: 'none' });
-      pen.at(0.66, -0.06, 0.03, (p) => {
+      put(0.66, -0.06, 0.03, (p) => {
         p.ball(land.red, 0, 0, 1.7, 0.4);
         p.ball(land.red, 0, -0.5, 0.9, 0.7);
       }, -0.5);
       for (const y of [-0.12, -0.02, 0.06]) pen.line(land.look.pale, 0.014, [0.6 - y * 0.3, y], [0.72 - y * 0.3, y]);
-      pen.at(1.06, 0.2, 0.17, (p) => drawDog(p, land, land.wood, true));
+      put(1.06, 0.2, 0.17, (p) => drawDog(p, land, land.wood, true));
       who(0.26, 0.5, WAVE, { child: true });
       who(-0.4, 0.5, POINT, {});
-      for (const [x, y] of [[-0.3, 0.06], [0, -0.04]]) pen.at(x, y + 0.08, 0.22, (p) => drawCow(p, land));
+      for (const [x, y] of [[-0.3, 0.06], [0, -0.04]]) put(x, y + 0.08, 0.22, (p) => drawCow(p, land));
     },
   },
   {
     // A duck over the pond: the real ones look up
     shade: 'duck',
-    low: ({ pen, land, who }) => {
+    low: ({ pen, land, who, put }) => {
       drawPond(pen, land, 0.44, 0.24);
       const yellow = near(land.look, 48, 0.82);
-      for (const [i, [x, y]] of [[-0.2, -0.04], [0.05, 0.02], [0.22, 0.1], [-0.05, 0.13]].entries()) pen.at(x, y, 0.13, (p) => {
+      for (const [i, [x, y]] of [[-0.2, -0.04], [0.05, 0.02], [0.22, 0.1], [-0.05, 0.13]].entries()) put(x, y, 0.13, (p) => {
         p.blob(i ? yellow : land.look.pale, [[-0.5, -0.5], [-0.2, -0.32], [0.1, -0.36], [0.14, -0.72], [0.36, -0.86], [0.5, -0.66], [0.4, -0.4], [0.36, -0.1], [0, 0], [-0.36, -0.08]]);
         p.facet(land.red, [0.42, -0.86], [0.66, -0.98], [0.52, -0.7]);
         p.disc(land.look.ink, 0.32, -0.7, 0.04);
@@ -1099,7 +1131,7 @@ const TALES: readonly Tale[] = [
   {
     // A picnic that has to be pulled back into the sun
     shade: 'elephant',
-    low: ({ pen, land, who }) => {
+    low: ({ pen, land, who, put }) => {
       const { look } = land;
       const cloth = (c: Ctx) => {
         c.moveTo(-0.78, 0.3);
@@ -1118,14 +1150,14 @@ const TALES: readonly Tale[] = [
       pen.box(land.wood, -0.45, 0.42, 0.1, 0.06, 0.01, 0.01);
       who(-0.94, 0.5, { ...PUSH, neck: [-0.12, -0.74], hands: [[0.2, -0.32], [0.24, -0.26]], feet: [[0.14, -0.02], [-0.1, 0]], mood: 'puff' }, {});
       who(-0.62, 0.29, { ...WAVE, mood: 'laugh' }, { child: true });
-      for (const [x, y, m] of [[0.06, 0.12, 0], [-0.24, 0, 1]]) pen.at(x, y, 0.27, (p) => drawCow(p, land), 0, m > 0);
+      for (const [x, y, m] of [[0.06, 0.12, 0], [-0.24, 0, 1]]) put(x, y, 0.27, (p) => drawCow(p, land), 0, m > 0);
       who(0.42, 0.6, LIE, { hat: 'straw' });
     },
   },
   {
     // Washing day under a teapot
     shade: 'teapot',
-    low: ({ pen, land, own, who }) => {
+    low: ({ pen, land, own, who, put }) => {
       const { look } = land;
       const [x0, x1] = [-0.36, 0.42];
       for (const x of [x0, x1]) pen.limb(land.wood, [[x, 0.26], [x, -0.1]], [0.014, 0.012], 0.01);
@@ -1133,7 +1165,7 @@ const TALES: readonly Tale[] = [
       for (let k = 0; k < 5; k++) {
         const x = x0 + 0.1 + k * 0.145;
         const color = nth(land.brights, k + own[0] * 6);
-        pen.at(x, -0.06, 0.16, (p) => {
+        put(x, -0.06, 0.16, (p) => {
           if (k % 3 === 0) p.poly(color, [[-0.36, 0], [0.36, 0], [0.3, 0.96], [0.04, 0.96], [0, 0.4], [-0.04, 0.96], [-0.3, 0.96]]);
           else if (k % 3 === 1) p.poly(light(look, color, 0.5), [[-0.3, 0], [0.3, 0], [0.62, 0.26], [0.46, 0.48], [0.3, 0.38], [0.3, 0.9], [-0.3, 0.9], [-0.3, 0.38], [-0.46, 0.48], [-0.62, 0.26]]);
           else p.box(look.pale, -0.36, 0, 0.72, 1.05);
@@ -1148,14 +1180,14 @@ const TALES: readonly Tale[] = [
         }] },
       });
       who(0.66, 0.4, { ...STAND, hands: [[-0.2, -1.02], [0.2, -1.02]], mood: 'laugh' }, { child: true });
-      pen.at(0.14, 0.42, 0.13, (p) => drawHen(p, land, look.pale));
-      pen.at(-0.1, 0.44, 0.12, (p) => drawHen(p, land, land.red), 0, true);
+      put(0.14, 0.42, 0.13, (p) => drawHen(p, land, look.pale));
+      put(-0.1, 0.44, 0.12, (p) => drawHen(p, land, land.red), 0, true);
     },
   },
   {
     // The shadow of a snail is slow enough to draw round it
     shade: 'snail',
-    low: ({ pen, land, who }) => {
+    low: ({ pen, land, who, put }) => {
       const { look } = land;
       pen.ctx.setLineDash([0.05, 0.035]);
       pen.arc(look.pale, 0.022, -0.115, -0.01, 0.45, Math.PI * 0.95, Math.PI * 1.8);
@@ -1169,8 +1201,8 @@ const TALES: readonly Tale[] = [
         }] },
       });
       who(0.72, 0.5, { ...STAND, mood: 'smile' }, { hat: 'straw' });
-      for (const [x, y] of [[-0.1, 0.06], [0.08, 0.2], [-0.24, 0.22]]) pen.at(x, y, 0.2, (p) => drawSheep(p, land, land.coat, x > 0));
-      pen.at(0.3, 0.46, 0.15, (p) => drawDog(p, land, land.corn));
+      for (const [x, y] of [[-0.1, 0.06], [0.08, 0.2], [-0.24, 0.22]]) put(x, y, 0.2, (p) => drawSheep(p, land, land.coat, x > 0));
+      put(0.3, 0.46, 0.15, (p) => drawDog(p, land, land.corn));
     },
   },
 ];
@@ -1258,10 +1290,16 @@ export const cloudShadowFields: PatternGenerator = {
     const [iTo, jTo] = [Math.ceil(reach / fw) + 1, Math.ceil(reach / fh) + 1];
     const visible = ([x, y]: Dot, more: number) => Math.abs(x) < halfX + more && Math.abs(y) < halfY + more;
     const hedges: [number, number, number, number][] = [];
+    // Small fields get fewer and larger marks, which would be less than a pixel otherwise
+    const grain = Math.max(1, 100 / unit);
     const cropStart = Math.floor(scene[4] * CROPS.length);
     for (let j = -jTo; j <= jTo; j++) for (let i = -iTo; i <= iTo; i++) {
       const corners = [knot(i, j), knot(i + 1, j), knot(i + 1, j + 1), knot(i, j + 1)];
       const middle = between(between(corners[0], corners[2], 0.5), between(corners[1], corners[3], 0.5), 0.5);
+      const xs = corners.map(([x]) => x);
+      const ys = corners.map(([, y]) => y);
+      const outside = Math.min(...xs) > halfX || Math.max(...xs) < -halfX || Math.min(...ys) > halfY || Math.max(...ys) < -halfY;
+      // The hedges of a field reach a little further than the field
       if (!visible(middle, 0.62)) continue;
       const own = rolls(place(2, i, j), 5);
       const inset = corners.map((p) => {
@@ -1270,7 +1308,7 @@ export const cloudShadowFields: PatternGenerator = {
         return [p[0] + (dx / far) * 0.03, p[1] + (dy / far) * 0.03] as const;
       });
       const parts = own[0] < 0.3 ? 2 : 1;
-      for (let part = 0; part < parts; part++) {
+      if (!outside) for (let part = 0; part < parts; part++) {
         const [t0, t1] = parts === 1 ? [0, 1] : part ? [0.515, 1] : [0, 0.485];
         const quad = [between(inset[0], inset[1], t0), between(inset[0], inset[1], t1), between(inset[3], inset[2], t1), between(inset[3], inset[2], t0)];
         const trace: Trace = (c) => {
@@ -1283,7 +1321,16 @@ export const cloudShadowFields: PatternGenerator = {
         const heading = Math.atan2(quad[1][1] - quad[0][1], quad[1][0] - quad[0][0]) + (own[2] < 0.45 ? Math.PI / 2 : 0) + (own[3] - 0.5) * 0.3;
         const at = between(quad[0], quad[2], 0.5);
         const size = Math.max(Math.hypot(quad[2][0] - quad[0][0], quad[2][1] - quad[0][1]), Math.hypot(quad[3][0] - quad[1][0], quad[3][1] - quad[1][1])) + 0.06;
-        pen.clip(trace, () => pen.at(at[0], at[1], 1, (p) => crop(p, land, size, size, Math.floor(own[4] * 6)), heading));
+        // The part of the field that lies in the picture, seen along its rows
+        const box: Area = [Math.max(-halfX, Math.min(...quad.map(([x]) => x))), Math.max(-halfY, Math.min(...quad.map(([, y]) => y))), Math.min(halfX, Math.max(...quad.map(([x]) => x))), Math.min(halfY, Math.max(...quad.map(([, y]) => y)))];
+        if (box[0] >= box[2] || box[1] >= box[3]) continue;
+        const turned = (points: readonly Dot[]): Area => {
+          const seen = points.map(([x, y]) => polar(Math.hypot(x - at[0], y - at[1]), Math.atan2(y - at[1], x - at[0]) - heading));
+          return [Math.min(...seen.map(([x]) => x)), Math.min(...seen.map(([, y]) => y)), Math.max(...seen.map(([x]) => x)), Math.max(...seen.map(([, y]) => y))];
+        };
+        const [inField, inPicture] = [turned(quad), turned([[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]])];
+        const seen: Area = [Math.max(inField[0], inPicture[0]), Math.max(inField[1], inPicture[1]), Math.min(inField[2], inPicture[2]), Math.min(inField[3], inPicture[3])];
+        pen.clip(trace, () => pen.at(at[0], at[1], grain, (p) => crop(p, land, { size: size / grain, seen: [seen[0] / grain, seen[1] / grain, seen[2] / grain, seen[3] / grain] }, Math.floor(own[4] * 6)), heading));
         pen.stroke(land.leaf, 0.01, trace);
       }
       if (own[4] < 0.5) hedges.push([i, j, own[4] < 0.24 ? 0 : 1, own[1]]);
@@ -1291,7 +1338,10 @@ export const cloudShadowFields: PatternGenerator = {
     for (const [i, j, way, tone] of hedges) {
       const [a, b] = [knot(i, j), way ? knot(i, j + 1) : knot(i + 1, j)];
       const count = Math.max(3, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.075));
-      for (let k = 1; k < count; k++) if ((k + Math.floor(tone * 9)) % 5) drawBush(pen, land, ...between(a, b, k / count), 0.036 + frac(k * 0.37 + tone) * 0.022, frac(k * 0.53 + tone));
+      for (let k = 1; k < count; k++) {
+        const spot = between(a, b, k / count);
+        if ((k + Math.floor(tone * 9)) % 5 && visible(spot, 0.08)) drawBush(pen, land, ...spot, 0.036 + frac(k * 0.37 + tone) * 0.022, frac(k * 0.53 + tone));
+      }
     }
 
     // ── Shadows and the people below them ─────────
@@ -1308,15 +1358,20 @@ export const cloudShadowFields: PatternGenerator = {
       if (!visible([x, y], 1.25)) continue;
       spotsOfTales.push({ x, y, own, row, col, tale: nth(TALES, (col + row * 2) * stride + scene[8] * 45), mirror: own[2] < 0.35 });
     }
-    const stageOf = (p: Pen, row: number, col: number, own: number[], start = 0): Stage => {
+    const stageOf = (p: Pen, [x, y]: Dot, mirrored: boolean, row: number, col: number, own: number[], start = 0): Stage => {
       let k = start;
+      const shows = (px: number, py: number, far: number) => visible([x + (mirrored ? -px : px), y + py], far);
       return {
         pen: p,
         land,
         own: own.slice(3),
+        put: (px, py, size, ...rest) => {
+          if (shows(px, py, size * 1.5)) p.at(px, py, size, ...rest);
+        },
         who: (px, py, pose, more = {}) => {
           const { mirror = false, size = 1, extra, ...wear } = more;
           const stream = crowd(row, col, k++);
+          if (!shows(px, py, 0.4)) return;
           const [hat, age] = rolls(stream, 2);
           const clothes = { ...wearOf(look, stream, land.greens[0], colors), hat: hat < 0.2 ? 'straw' as const : hat < 0.34 ? 'cap' as const : hat < 0.46 ? 'scarf' as const : 'none' as const, child: age < 0.15, ...wear };
           if (clothes.hat === 'straw') clothes.hatColor = near(look, 46, 0.82);
@@ -1331,7 +1386,7 @@ export const cloudShadowFields: PatternGenerator = {
     for (const { x, y, own, row, col } of spotsOfTales) {
       const extras = rolls(place(4, row, col), 8);
       for (const [k, [ex, ey]] of [[dx * 0.5, 0.18], [dx * 0.26, dy * 0.67], [-dx * 0.26, dy * 0.67]].entries()) {
-        if (extras[k] > villagers) continue;
+        if (extras[k] > villagers || !visible([x + ex, y + ey], 0.5)) continue;
         const kind = Math.floor(extras[k + 3] * 7);
         const flip = extras[k + 3] * 7 - kind < 0.5;
         const [px, py] = [x + ex + (extras[7] - 0.5) * 0.1, y + ey];
@@ -1339,14 +1394,14 @@ export const cloudShadowFields: PatternGenerator = {
         else if (kind === 1) pen.at(px, py, 0.26, (p) => drawCow(p, land), 0, flip, 0.04);
         else if (kind === 2) drawHouse(pen, land, px, py + 0.04, 0.3, pale, land.red, 1.1);
         else if (kind === 3) for (const [bx, by, r] of [[-0.1, 0, 0.09], [0.09, 0.02, 0.1], [0, -0.09, 0.09]]) drawBush(pen, land, px + bx, py + by, r, r * 5);
-        else pen.at(px, py, 1, (p) => stageOf(p, row, col, own, 20 + k * 4).who(0, 0, nth([WALK, STAND, PUSH, WAVE], extras[6] * 4), kind === 4 ? { hat: 'straw' } : {}), 0, flip);
+        else pen.at(px, py, 1, (p) => stageOf(p, [px, py], flip, row, col, own, 20 + k * 4).who(0, 0, nth([WALK, STAND, PUSH, WAVE], extras[6] * 4), kind === 4 ? { hat: 'straw' } : {}), 0, flip);
       }
     }
     const tint = lerpColor(ink, near(look, 225, 0.16), 0.4);
     const size = 0.98 + shadows * 0.36;
-    for (const { x, y, own, row, col, tale, mirror } of spotsOfTales) pen.at(x, y, 1, (p) => tale.low(stageOf(p, row, col, own)), 0, mirror);
+    for (const { x, y, own, row, col, tale, mirror } of spotsOfTales) pen.at(x, y, 1, (p) => tale.low(stageOf(p, [x, y], mirror, row, col, own)), 0, mirror);
     for (const { x, y, own, tale, mirror } of spotsOfTales) pen.at(x, y, size, (p) => drawShade(p, SHADES[tale.shade], withAlpha(tint, (night ? 0.5 : 0.44) + shadows * 0.26)), (own[12] - 0.5) * 0.16, mirror);
-    for (const { x, y, own, row, col, tale, mirror } of spotsOfTales) pen.at(x, y, 1, (p) => tale.high?.(stageOf(p, row, col, own)), 0, mirror);
+    for (const { x, y, own, row, col, tale, mirror } of spotsOfTales) pen.at(x, y, 1, (p) => tale.high?.(stageOf(p, [x, y], mirror, row, col, own)), 0, mirror);
 
     // ── In the air ─────────
     const cloudTone = lerpColor(pale, land.water, 0.24);
