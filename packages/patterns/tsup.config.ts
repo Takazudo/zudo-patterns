@@ -25,7 +25,8 @@ export default defineConfig([
     entry: { index: 'src/index.ts', ...data },
     splitting: false,
     // One declaration pass for all entries, because it reads every pattern.
-    dts: { entry: { index: 'src/index.ts', loaders: 'src/loaders.ts', ...data } },
+    // `pnpm typecheck` checks the types. Checking them here again takes several gigabytes.
+    dts: { entry: { index: 'src/index.ts', loaders: 'src/loaders.ts', ...data }, compilerOptions: { noCheck: true } },
   },
   {
     ...shared,
