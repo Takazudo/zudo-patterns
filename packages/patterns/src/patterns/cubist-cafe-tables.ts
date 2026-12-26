@@ -893,7 +893,7 @@ export const cubistCafeTables: PatternGenerator = {
       const own = rolls(wallAt(i, 901), 4);
       const [x0, tilt] = [(i + own[0] * 0.5) * wide, 0.32 + own[1] * 0.2];
       const w = 0.2 + own[2] * 0.3;
-      pen.facet(withAlpha(own[3] < 0.5 ? room.cream : edge, 0.1), [x0 - halfY * tilt, halfY], [x0 + w - halfY * tilt, halfY], [x0 + w * 1.6 + halfY * tilt, -halfY], [x0 + halfY * tilt, -halfY]);
+      pen.facet(withAlpha(own[3] < 0.5 ? room.cream : edge, 0.1), [x0 - halfY * tilt, halfY], [x0 + w * 1.3 - halfY * (tilt + 0.07), halfY], [x0 + w * 1.3 + halfY * (tilt + 0.07), -halfY], [x0 + halfY * tilt, -halfY]);
     }
     ctx.restore();
   },
