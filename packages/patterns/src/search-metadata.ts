@@ -33242,5 +33242,405 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "kind": "static",
     "createdDate": "2026-12-27",
     "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "archipelago-whale-backs",
+    "displayName": "Archipelago Whale Backs",
+    "family": "Maps & Terrain",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "calabash-carvers-row",
+    "displayName": "Calabash Carvers Row",
+    "family": "African & Tribal",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "campfire-spark-fairies",
+    "displayName": "Campfire Spark Fairies",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "greenhouse-pane-frogs",
+    "displayName": "Greenhouse Pane Frogs",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "vase-figure-escape",
+    "displayName": "Vase Figure Escape",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "beehive-office-workers",
+    "displayName": "Beehive Office Workers",
+    "family": "Grids & Lattices",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "cubist-breakfast-guests",
+    "displayName": "Cubist Breakfast Guests",
+    "family": "Art Movements & Retro",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "market-square-overhead",
+    "displayName": "Market Square Overhead",
+    "family": "Maps & Terrain",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "starfish-sheriff-parade",
+    "displayName": "Starfish Sheriff Parade",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "toothpaste-stripe-factory",
+    "displayName": "Toothpaste Stripe Factory",
+    "family": "Stripes & Lines",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "bandage-bear-clinic",
+    "displayName": "Bandage Bear Clinic",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "chimney-stack-storks",
+    "displayName": "Chimney Stack Storks",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "hen-and-egg-tiles",
+    "displayName": "Hen and Egg Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "pillow-corridor-maze",
+    "displayName": "Pillow Corridor Maze",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "torn-paper-whales",
+    "displayName": "Torn Paper Whales",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "badger-moonlight-gardeners",
+    "displayName": "Badger Moonlight Gardeners",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "jumper-unravel-chase",
+    "displayName": "Jumper Unravel Chase",
+    "family": "Textiles & Weaves",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "mosaic-peacock-repair",
+    "displayName": "Mosaic Peacock Repair",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "octopus-ink-signatures",
+    "displayName": "Octopus Ink Signatures",
+    "family": "Curves & Spirographs",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "wax-resist-owls",
+    "displayName": "Wax Resist Owls",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "domino-family-dinner",
+    "displayName": "Domino Family Dinner",
+    "family": "Dots & Spots",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "felt-slipper-workshop",
+    "displayName": "Felt Slipper Workshop",
+    "family": "Textiles & Weaves",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "moth-wardrobe-dinner",
+    "displayName": "Moth Wardrobe Dinner",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "parade-umbrella-crush",
+    "displayName": "Parade Umbrella Crush",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "tea-trolley-race",
+    "displayName": "Tea Trolley Race",
+    "family": "Illustrated Everyday",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "auto-rickshaw-parade",
+    "displayName": "Auto Rickshaw Parade",
+    "family": "Indian & Southeast Asian",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "bagpipe-sheep-march",
+    "displayName": "Bagpipe Sheep March",
+    "family": "Celtic & Nordic",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "kelp-forest-currents",
+    "displayName": "Kelp Forest Currents",
+    "family": "Noise, Flow & Marble",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "staircase-hotel-porters",
+    "displayName": "Staircase Hotel Porters",
+    "family": "3D & Dimensional",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "triangle-boat-regatta",
+    "displayName": "Triangle Boat Regatta",
+    "family": "Foundations",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "big-shape-movers",
+    "displayName": "Big Shape Movers",
+    "family": "Foundations",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "geometric-star-pastry",
+    "displayName": "Geometric Star Pastry",
+    "family": "Islamic & Arabesque",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "tent-camp-hedgehogs",
+    "displayName": "Tent Camp Hedgehogs",
+    "family": "Triangles & Diamonds",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "two-faced-landscape",
+    "displayName": "Two Faced Landscape",
+    "family": "Optical Illusions",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "waffle-iron-weavers",
+    "displayName": "Waffle Iron Weavers",
+    "family": "Checks & Plaids",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "bigger-fish-chain",
+    "displayName": "Bigger Fish Chain",
+    "family": "Fractals & L-Systems",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "hula-hoop-hippos",
+    "displayName": "Hula Hoop Hippos",
+    "family": "Circles & Rings",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "screenprint-fruit-stand",
+    "displayName": "Screenprint Fruit Stand",
+    "family": "Print, Halftone & Dither",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "slipper-souk-walls",
+    "displayName": "Slipper Souk Walls",
+    "family": "Islamic & Arabesque",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "surfing-tea-kettles",
+    "displayName": "Surfing Tea Kettles",
+    "family": "Waves & Scallops",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "bagel-lifeguard-beach",
+    "displayName": "Bagel Lifeguard Beach",
+    "family": "Circles & Rings",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "kappa-cucumber-farm",
+    "displayName": "Kappa Cucumber Farm",
+    "family": "Japanese & Manga",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "mime-artist-balloons",
+    "displayName": "Mime Artist Balloons",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "scalloped-awning-cafe",
+    "displayName": "Scalloped Awning Cafe",
+    "family": "Waves & Scallops",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "seed-to-tree-comic",
+    "displayName": "Seed to Tree Comic",
+    "family": "Science & Diagrams",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "fossil-puzzle-mixups",
+    "displayName": "Fossil Puzzle Mixups",
+    "family": "Science & Diagrams",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "heartbeat-line-runners",
+    "displayName": "Heartbeat Line Runners",
+    "family": "Zigzag & Chevron",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "lava-lamp-lodgers",
+    "displayName": "Lava Lamp Lodgers",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "marble-switchboard-owls",
+    "displayName": "Marble Switchboard Owls",
+    "family": "Circuits & Networks",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "spaghetti-knot-gondolas",
+    "displayName": "Spaghetti Knot Gondolas",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   }
 ] as const;
