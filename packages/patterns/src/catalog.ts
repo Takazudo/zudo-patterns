@@ -1264,7 +1264,7 @@ export const PATTERN_CATALOG_KINDS: readonly (readonly [id: string, kind: Patter
   ["graph-paper-ruled","static","2.398609a52c"],
   ["graph-ruled-check","static","2.1afd86758a"],
   ["gravitational-lens-arcs","static","2.fd5ca32406"],
-  ["gravity-apple-tests","static","2.553d7112bf"],
+  ["gravity-apple-tests","static","2.d41d9c1bbc"],
   ["gravity-dimple","static","2.49bf3056c0"],
   ["greek-cross-lattice","static","2.a46aaaff3c"],
   ["greek-cross-tiling-block","static","2.5aee5fa826"],
