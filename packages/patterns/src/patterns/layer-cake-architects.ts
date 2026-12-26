@@ -882,7 +882,7 @@ function section(pen: Pen, stuff: Stuff, wide: number, high: number, layers: num
     for (let i = 0; i < layers; i++) {
       const sponge = stuff.sponge[wrap(flavour + (i % 2), stuff.sponge.length)];
       pen.flat(sponge, 0, y - one, wide, one);
-      if (pen.pixel > 46) for (let k = 0; k < wide * 7; k++) pen.disc(deep(look, sponge, 0.22), wrap(k * 0.377 + i * 0.21, 1) * wide, y - one * (0.18 + wrap(k * 0.618, 1) * 0.64), 0.025, 0.016);
+      if (pen.pixel > 46) for (let k = 0; k < wide * 7; k++) pen.disc(deep(look, sponge, 0.22), wrap(k * 0.737 + i * 0.21, 1) * wide, y - one * (0.18 + wrap(k * 0.618, 1) * 0.64), 0.025, 0.016);
       y -= one;
       if (i % 2 === 0) pen.flat(stuff.jam, 0, y - one * 0.2, wide, one * 0.2);
       pen.flat(lerpColor(stuff.cream, look.ink, 0.12), 0, y - one * 0.36, wide, 0.02);
