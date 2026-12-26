@@ -696,6 +696,26 @@ import { creative50r22B07 } from './registry/creative50r22-b07.js';
 import { creative50r22B08 } from './registry/creative50r22-b08.js';
 import { creative50r22B09 } from './registry/creative50r22-b09.js';
 import { creative50r22B10 } from './registry/creative50r22-b10.js';
+import { creative50r23B01 } from './registry/creative50r23-b01.js';
+import { creative50r23B02 } from './registry/creative50r23-b02.js';
+import { creative50r23B03 } from './registry/creative50r23-b03.js';
+import { creative50r23B04 } from './registry/creative50r23-b04.js';
+import { creative50r23B05 } from './registry/creative50r23-b05.js';
+import { creative50r23B06 } from './registry/creative50r23-b06.js';
+import { creative50r23B07 } from './registry/creative50r23-b07.js';
+import { creative50r23B08 } from './registry/creative50r23-b08.js';
+import { creative50r23B09 } from './registry/creative50r23-b09.js';
+import { creative50r23B10 } from './registry/creative50r23-b10.js';
+import { creative50r24B01 } from './registry/creative50r24-b01.js';
+import { creative50r24B02 } from './registry/creative50r24-b02.js';
+import { creative50r24B03 } from './registry/creative50r24-b03.js';
+import { creative50r24B04 } from './registry/creative50r24-b04.js';
+import { creative50r24B05 } from './registry/creative50r24-b05.js';
+import { creative50r24B06 } from './registry/creative50r24-b06.js';
+import { creative50r24B07 } from './registry/creative50r24-b07.js';
+import { creative50r24B08 } from './registry/creative50r24-b08.js';
+import { creative50r24B09 } from './registry/creative50r24-b09.js';
+import { creative50r24B10 } from './registry/creative50r24-b10.js';
 
 /**
  * Registry of all available pattern generators.
@@ -1442,6 +1462,28 @@ export const patternRegistry: PatternGenerator[] = [
   ...creative50r22B08, // Creative patterns, set 22 b08
   ...creative50r22B09, // Creative patterns, set 22 b09
   ...creative50r22B10, // Creative patterns, set 22 b10
+  // --- Creative patterns, set 23 ---
+  ...creative50r23B01, // Creative patterns, set 23 b01
+  ...creative50r23B02, // Creative patterns, set 23 b02
+  ...creative50r23B03, // Creative patterns, set 23 b03
+  ...creative50r23B04, // Creative patterns, set 23 b04
+  ...creative50r23B05, // Creative patterns, set 23 b05
+  ...creative50r23B06, // Creative patterns, set 23 b06
+  ...creative50r23B07, // Creative patterns, set 23 b07
+  ...creative50r23B08, // Creative patterns, set 23 b08
+  ...creative50r23B09, // Creative patterns, set 23 b09
+  ...creative50r23B10, // Creative patterns, set 23 b10
+  // --- Creative patterns, set 24 ---
+  ...creative50r24B01, // Creative patterns, set 24 b01
+  ...creative50r24B02, // Creative patterns, set 24 b02
+  ...creative50r24B03, // Creative patterns, set 24 b03
+  ...creative50r24B04, // Creative patterns, set 24 b04
+  ...creative50r24B05, // Creative patterns, set 24 b05
+  ...creative50r24B06, // Creative patterns, set 24 b06
+  ...creative50r24B07, // Creative patterns, set 24 b07
+  ...creative50r24B08, // Creative patterns, set 24 b08
+  ...creative50r24B09, // Creative patterns, set 24 b09
+  ...creative50r24B10, // Creative patterns, set 24 b10
 ];
 
 /**
