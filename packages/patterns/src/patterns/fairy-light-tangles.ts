@@ -799,12 +799,18 @@ function layCable(bends: readonly Bend[]): Strand {
   for (let i = 1; i < points.length; i++) far.push(far[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
   const over: number[] = [];
   let count = 0;
-  for (let j = 2; j < points.length - 1; j++) for (let i = 0; i < j - 1; i++) {
-    const [[ax, ay], [bx, by], [cx, cy], [dx, dy]] = [points[i], points[i + 1], points[j], points[j + 1]];
-    if (Math.max(ax, bx) < Math.min(cx, dx) || Math.max(cx, dx) < Math.min(ax, bx)) continue;
-    const turn = (px: number, py: number, qx: number, qy: number, rx: number, ry: number) => (qx - px) * (ry - py) - (qy - py) * (rx - px);
-    if (turn(ax, ay, bx, by, cx, cy) * turn(ax, ay, bx, by, dx, dy) >= 0 || turn(cx, cy, dx, dy, ax, ay) * turn(cx, cy, dx, dy, bx, by) >= 0) continue;
-    if (count++ % 2) over.push(i);
+  /** On which side of the line from p to q the point r lies */
+  const side = (p: readonly number[], q: readonly number[], r: readonly number[]) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  for (let j = 2; j < points.length - 1; j++) {
+    const [c, d] = [points[j], points[j + 1]];
+    const [left, right, top, bottom] = [Math.min(c[0], d[0]), Math.max(c[0], d[0]), Math.min(c[1], d[1]), Math.max(c[1], d[1])];
+    for (let i = 0; i < j - 1; i++) {
+      const a = points[i];
+      const b = points[i + 1];
+      if ((a[0] < left && b[0] < left) || (a[0] > right && b[0] > right) || (a[1] < top && b[1] < top) || (a[1] > bottom && b[1] > bottom)) continue;
+      if (side(a, b, c) * side(a, b, d) >= 0 || side(c, d, a) * side(c, d, b) >= 0) continue;
+      if (count++ % 2) over.push(i);
+    }
   }
   return { points, far, over };
 }
@@ -1193,7 +1199,8 @@ export const fairyLightTangles: PatternGenerator = {
     for (let row = Math.floor((-halfY - offY) / ROW) - 1; (row - 1) * ROW + offY < halfY + 0.3; row++) {
       const y = offY + row * ROW;
       const shift = offX + wrap(row, 2) * CELL * 0.5;
-      const [from, to] = [Math.floor((-halfX - shift) / CELL) - 1, Math.ceil((halfX - shift) / CELL) + 1];
+      // A place reaches at most 2.6 to each side with its bulbs and their glow
+      const [from, to] = [Math.ceil((-halfX - 2.6 - shift) / CELL), Math.floor((halfX + 2.6 - shift) / CELL)];
       const loose: Hung[] = [];
       const main: Hung[] = [];
       const cast: { x: number; knot: Knot | null; i: number; tone: string }[] = [];
