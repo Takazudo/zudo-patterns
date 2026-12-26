@@ -246,17 +246,6 @@ class Pen {
   }
 }
 
-/** Where a limb bends so that both of its parts keep their length */
-function elbow(from: Dot, to: Dot, upper: number, lower: number, side: number): Dot {
-  const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
-  const far = Math.max(0.001, Math.hypot(dx, dy));
-  const reach = Math.min(far, (upper + lower) * 0.999);
-  const along = (upper * upper - lower * lower + reach * reach) / (2 * reach);
-  const out = Math.sqrt(Math.max(0, upper * upper - along * along)) * side;
-  return [from[0] + (dx * along - dy * out) / far, from[1] + (dy * along + dx * out) / far];
-}
-
-
 // ── The puzzle: grids that look the same upside down, and who sleeps where ─────────
 
 type Nap = 'one' | 'row' | 'long' | 'back' | 'rug' | 'ell' | 'over' | 'hang' | 'pencil';

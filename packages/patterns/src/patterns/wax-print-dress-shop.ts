@@ -282,35 +282,6 @@ interface Wear {
   child: boolean;
 }
 
-/** Clothes for one person. They stand out from the skin and from what lies behind. */
-function wearOf(look: Look, rand: Rand, behind: string, colors: readonly string[] = look.brights): Wear {
-  const { ink, pale } = look;
-  const own = rolls(rand, 13);
-  const skin = pick(look.skins, own[0]);
-  const clear = (color: string) => contrastRatio(color, behind) >= 1.3;
-  const shown = [...colors.slice(Math.floor(own[1] * colors.length)), ...colors, pale, ink].filter(clear);
-  const pool = shown.length > 0 ? shown : [clear(pale) ? pale : ink];
-  const top = distinct(skin, [...pool, pale, ink], 85);
-  const low = distinct(top, [...pool.slice(Math.floor(own[2] * 3)), clear(ink) ? lerpColor(ink, pale, 0.12) : pale, pale, ink], 85);
-  const hair = distinct(skin, [own[3] < 0.12 ? lerpColor(ink, pale, 0.72) : pick(look.hairs, own[4]), ...look.hairs, ink], 60);
-  return {
-    skin,
-    hair,
-    top,
-    low,
-    trim: distinct(top, [pick(colors, own[5]), pale, ink], 85),
-    shoe: distinct(behind, [distinct(low, [ink, pick(colors, own[6]), pale], 60), ink, pale], 60),
-    hat: 'none',
-    hatColor: distinct(hair, [pick(colors, own[7]), ...colors, pale], 85),
-    style: Math.floor(own[8] * 8),
-    cloth: Math.floor(own[9] * 5),
-    legs: own[10] < 0.3 ? 'skirt' : own[10] < 0.5 ? 'shorts' : 'trousers',
-    sleeve: own[11] < 0.4 ? 0.45 : 0.95,
-    build: 0.9 + own[12] ** 2 * 0.42,
-    child: false,
-  };
-}
-
 interface Pose {
   hip: Dot;
   neck: Dot;
