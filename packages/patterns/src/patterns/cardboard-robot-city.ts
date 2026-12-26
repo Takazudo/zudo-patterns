@@ -885,7 +885,7 @@ export const cardboardRobotCity: PatternGenerator = {
       pink: tone(350, 0.68, 0.66),
       cats: [
         { base: tone(26, 0.6, 0.62), mark: tone(20, 0.4, 0.42), second: pale, belly: pale, eye: tone(90, 0.76, 0.76), kind: 'tabby' },
-        { base: lerpColor(tone(230, 0.36, 0.34), ink, 0.3), mark: pale, second: pale, belly: pale, eye: tone(48, 0.84, 0.84), kind: 'bib' },
+        { base: lerpColor(tone(230, 0.36, 0.34), night ? pale : ink, night ? 0.12 : 0.62), mark: pale, second: pale, belly: pale, eye: tone(48, 0.84, 0.84), kind: 'bib' },
       ],
     };
     const road = night ? lerpColor(ink, tone(236, 0.4, 0.36), 0.42) : lerpColor(tone(236, 0.42, 0.38), ink, 0.12);
