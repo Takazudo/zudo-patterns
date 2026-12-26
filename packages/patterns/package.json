@@ -120,7 +120,7 @@
     }
   },
   "scripts": {
-    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && NODE_OPTIONS=--max-old-space-size=6144 tsup",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && NODE_OPTIONS=--max-old-space-size=6144 tsup && node ../../scripts/build-declarations.mjs",
     "typecheck": "NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit"
   },
   "peerDependencies": {

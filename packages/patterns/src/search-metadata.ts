@@ -20732,5 +20732,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Watercolour Picnic Blots",
     "family": "Hand-Drawn & Collage",
     "kind": "static"
+  },
+  {
+    "id": "corduroy-hill-farms",
+    "displayName": "Corduroy Hill Farms",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "lasso-rodeo-loops",
+    "displayName": "Lasso Rodeo Loops",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "long-horn-cattle-crowns",
+    "displayName": "Long Horn Cattle Crowns",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "racing-flag-tortoises",
+    "displayName": "Racing Flag Tortoises",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "ski-grandmother-slopes",
+    "displayName": "Ski Grandmother Slopes",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "cornfield-lost-cows",
+    "displayName": "Cornfield Lost Cows",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "giraffe-scarf-weather",
+    "displayName": "Giraffe Scarf Weather",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "mountain-hut-network",
+    "displayName": "Mountain Hut Network",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "peat-fog-herons",
+    "displayName": "Peat Fog Herons",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "pinwheel-toy-meadow",
+    "displayName": "Pinwheel Toy Meadow",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "hardware-shop-drawers",
+    "displayName": "Hardware Shop Drawers",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "jelly-bean-jar-divers",
+    "displayName": "Jelly Bean Jar Divers",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "laurel-wreath-barbers",
+    "displayName": "Laurel Wreath Barbers",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "manhole-cover-periscopes",
+    "displayName": "Manhole Cover Periscopes",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "platypus-puzzle-office",
+    "displayName": "Platypus Puzzle Office",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "chemistry-soup-lab",
+    "displayName": "Chemistry Soup Lab",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "kitchen-gadget-gossip",
+    "displayName": "Kitchen Gadget Gossip",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "layer-cake-architects",
+    "displayName": "Layer Cake Architects",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "pop-art-grocery-shelves",
+    "displayName": "Pop Art Grocery Shelves",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "sewing-machine-race",
+    "displayName": "Sewing Machine Race",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "coffee-house-storytellers",
+    "displayName": "Coffee House Storytellers",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "firefly-lantern-train",
+    "displayName": "Firefly Lantern Train",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "owl-and-mouse-tiles",
+    "displayName": "Owl and Mouse Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "stalactite-organ-cave",
+    "displayName": "Stalactite Organ Cave",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "under-bed-monster-talks",
+    "displayName": "Under-Bed Monster Talks",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "chimney-sweep-flues",
+    "displayName": "Chimney Sweep Flues",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "coral-branch-cities",
+    "displayName": "Coral Branch Cities",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "screenprint-concert-nights",
+    "displayName": "Screenprint Concert Nights",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "snow-country-trains",
+    "displayName": "Snow Country Trains",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "spotty-monster-clinic",
+    "displayName": "Spotty Monster Clinic",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "chalk-playground-adventures",
+    "displayName": "Chalk Playground Adventures",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "folding-rule-animals",
+    "displayName": "Folding Rule Animals",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "ice-cube-tray-penguins",
+    "displayName": "Ice Cube Tray Penguins",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "sandwich-triangle-stacks",
+    "displayName": "Sandwich Triangle Stacks",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "wandering-line-story",
+    "displayName": "Wandering Line Story",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "finger-paint-parade",
+    "displayName": "Finger Paint Parade",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "mirror-maze-clowns",
+    "displayName": "Mirror Maze Clowns",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "morning-after-confetti",
+    "displayName": "Morning After Confetti",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "paper-plane-pilots",
+    "displayName": "Paper Plane Pilots",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "plate-spinner-variety",
+    "displayName": "Plate Spinner Variety",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "climbing-rope-monkeys",
+    "displayName": "Climbing Rope Monkeys",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "cricket-match-lanes",
+    "displayName": "Cricket Match Lanes",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "fisherman-tall-tales",
+    "displayName": "Fisherman Tall Tales",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "rainy-bus-stop-queue",
+    "displayName": "Rainy Bus Stop Queue",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "surfing-grandmothers",
+    "displayName": "Surfing Grandmothers",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "barrel-rolling-race",
+    "displayName": "Barrel Rolling Race",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "festival-float-pullers",
+    "displayName": "Festival Float Pullers",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "gem-cutter-raccoons",
+    "displayName": "Gem Cutter Raccoons",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "lace-maker-spiders",
+    "displayName": "Lace Maker Spiders",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "piano-key-cats",
+    "displayName": "Piano Key Cats",
+    "family": "Stripes & Lines",
+    "kind": "static"
   }
 ] as const;
