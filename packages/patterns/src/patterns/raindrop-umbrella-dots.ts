@@ -951,7 +951,7 @@ export const raindropUmbrellaDots: PatternGenerator = {
     const dropAt = forkPlaces(rand);
 
     ctx.save();
-    const { pen, halfX, halfY } = stage(ctx, options, look, 0.56, 92, getParam(options, paramDefs, 'granularity'), 0.011);
+    const { pen, halfX, halfY } = stage(ctx, options, look, 0.45, 88, getParam(options, paramDefs, 'granularity'), 0.011);
     const tones = brights.map((color) => toned(look, color, single ? (night ? 0.72 : 0.3) : night ? 0.6 : 0.5));
     const cloths = brights.map((color) => toned(look, color, single ? (night ? 0.5 : 0.36) : night ? 0.54 : 0.44));
     const drop = (p: Pen, x: number, y: number, r: number, k: number) => {

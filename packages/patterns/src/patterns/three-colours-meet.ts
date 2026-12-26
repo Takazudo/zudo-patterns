@@ -985,7 +985,7 @@ export const threeColoursMeet: PatternGenerator = {
     const placeAt = forkPlaces(rand);
 
     ctx.save();
-    const { pen, halfX, halfY } = stage(ctx, options, look, 0.43, 74, getParam(options, paramDefs, 'granularity'), 0);
+    const { pen, halfX, halfY } = stage(ctx, options, look, 0.35, 70, getParam(options, paramDefs, 'granularity'), 0);
     pen.flat(bg, -halfX - 1, -halfY - 1, halfX * 2 + 2, halfY * 2 + 2);
     const three = threeOf(look);
     const known = new Map<string, string>();
