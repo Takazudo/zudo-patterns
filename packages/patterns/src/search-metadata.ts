@@ -32442,5 +32442,405 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "kind": "static",
     "createdDate": "2026-12-27",
     "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "crystal-ball-tellers",
+    "displayName": "Crystal Ball Tellers",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "haunted-house-fuses",
+    "displayName": "Haunted House Fuses",
+    "family": "Circuits & Networks",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "kente-loom-spiders",
+    "displayName": "Kente Loom Spiders",
+    "family": "African & Tribal",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "planet-paint-shop",
+    "displayName": "Planet Paint Shop",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "sail-rigging-cats",
+    "displayName": "Sail Rigging Cats",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "beaded-collar-giraffes",
+    "displayName": "Beaded Collar Giraffes",
+    "family": "African & Tribal",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "crater-lake-campers",
+    "displayName": "Crater Lake Campers",
+    "family": "Maps & Terrain",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "humbug-candy-miners",
+    "displayName": "Humbug Candy Miners",
+    "family": "Stripes & Lines",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "locker-room-creatures",
+    "displayName": "Locker Room Creatures",
+    "family": "Grids & Lattices",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "sphinx-riddle-queue",
+    "displayName": "Sphinx Riddle Queue",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "north-star-sailors",
+    "displayName": "North Star Sailors",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "skunk-perfume-shop",
+    "displayName": "Skunk Perfume Shop",
+    "family": "Stripes & Lines",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "spice-drawer-genies",
+    "displayName": "Spice Drawer Genies",
+    "family": "Grids & Lattices",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "underground-cheese-maze",
+    "displayName": "Underground Cheese Maze",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "vorticist-dock-cranes",
+    "displayName": "Vorticist Dock Cranes",
+    "family": "Art Movements & Retro",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "castle-wall-walkers",
+    "displayName": "Castle Wall Walkers",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "notebook-margin-monsters",
+    "displayName": "Notebook Margin Monsters",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "orange-peel-dancers",
+    "displayName": "Orange Peel Dancers",
+    "family": "Curves & Spirographs",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "roof-garden-pavers",
+    "displayName": "Roof Garden Pavers",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "snail-and-leaf-tiles",
+    "displayName": "Snail and Leaf Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "bakery-window-noses",
+    "displayName": "Bakery Window Noses",
+    "family": "Illustrated Everyday",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "curtain-rail-lizards",
+    "displayName": "Curtain Rail Lizards",
+    "family": "Textiles & Weaves",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "ladybird-umbrella-day",
+    "displayName": "Ladybird Umbrella Day",
+    "family": "Dots & Spots",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "pomegranate-seed-theatre",
+    "displayName": "Pomegranate Seed Theatre",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "squirrel-parachute-day",
+    "displayName": "Squirrel Parachute Day",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "confetti-cannon-crew",
+    "displayName": "Confetti Cannon Crew",
+    "family": "Dots & Spots",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "garden-shed-inventors",
+    "displayName": "Garden Shed Inventors",
+    "family": "Illustrated Everyday",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "pop-up-hotel-lobby",
+    "displayName": "Pop-Up Hotel Lobby",
+    "family": "3D & Dimensional",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "reindeer-sauna-club",
+    "displayName": "Reindeer Sauna Club",
+    "family": "Celtic & Nordic",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "silk-scarf-dragons",
+    "displayName": "Silk Scarf Dragons",
+    "family": "Noise, Flow & Marble",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "bookend-elephants",
+    "displayName": "Bookend Elephants",
+    "family": "3D & Dimensional",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "coconut-boat-traders",
+    "displayName": "Coconut Boat Traders",
+    "family": "Indian & Southeast Asian",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "fishing-hut-knitters",
+    "displayName": "Fishing Hut Knitters",
+    "family": "Celtic & Nordic",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "leg-count-elephants",
+    "displayName": "Leg Count Elephants",
+    "family": "Optical Illusions",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "square-elephant-parade",
+    "displayName": "Square Elephant Parade",
+    "family": "Foundations",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "calligraphy-boat-fleet",
+    "displayName": "Calligraphy Boat Fleet",
+    "family": "Islamic & Arabesque",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "chocolate-mountain-goats",
+    "displayName": "Chocolate Mountain Goats",
+    "family": "Triangles & Diamonds",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "frost-fern-fairies",
+    "displayName": "Frost Fern Fairies",
+    "family": "Fractals & L-Systems",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "picture-frame-climbers",
+    "displayName": "Picture Frame Climbers",
+    "family": "Optical Illusions",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "tartan-loch-monsters",
+    "displayName": "Tartan Loch Monsters",
+    "family": "Checks & Plaids",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "chicken-gossip-yard",
+    "displayName": "Chicken Gossip Yard",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "ferris-wheel-dinner",
+    "displayName": "Ferris Wheel Dinner",
+    "family": "Circles & Rings",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "petticoat-sea-ladies",
+    "displayName": "Petticoat Sea Ladies",
+    "family": "Waves & Scallops",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "risograph-bicycle-day",
+    "displayName": "Risograph Bicycle Day",
+    "family": "Print, Halftone & Dither",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "sumo-cloud-bounce",
+    "displayName": "Sumo Cloud Bounce",
+    "family": "Japanese & Manga",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "concertina-letter-scrolls",
+    "displayName": "Concertina Letter Scrolls",
+    "family": "Zigzag & Chevron",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "constellation-chart-errors",
+    "displayName": "Constellation Chart Errors",
+    "family": "Science & Diagrams",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "grumpy-weather-forecast",
+    "displayName": "Grumpy Weather Forecast",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "maneki-neko-office",
+    "displayName": "Maneki Neko Office",
+    "family": "Japanese & Manga",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "tin-robot-orchestra",
+    "displayName": "Tin Robot Orchestra",
+    "family": "Circuits & Networks",
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   }
 ] as const;
