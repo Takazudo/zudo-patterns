@@ -780,7 +780,7 @@ const TESTS: readonly ((test: Test) => void)[] = [
   (test) => { // A piano
     const { pen, look, colors } = test;
     drop(test, 0.4, -1.3, -1.02);
-    const wood = lerpColor(look.ink, colors[1], 0.24);
+    const wood = lerpColor(look.ink, colors[1 % colors.length], 0.24);
     pen.at(0.4, -0.72, 1, (p) => {
       for (const x of [-0.24, 0.24]) p.box(wood, x - 0.02, 0.1, 0.04, 0.14);
       p.form(wood, (c) => {
