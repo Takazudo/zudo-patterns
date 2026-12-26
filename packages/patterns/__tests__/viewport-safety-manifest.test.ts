@@ -21,6 +21,7 @@
  * (run by b4push). This test file asserts runtime correctness of the committed manifest.
  */
 
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { patternRegistry } from '../src/patterns/index.js';
 import {
@@ -159,11 +160,23 @@ describe('viewport-safety manifest — GPU patterns', () => {
 // ── 6. Safe/unsafe counts match the spike figures ────────────────────────────
 
 describe('viewport-safety manifest — aggregate counts', () => {
-  it('has about a quarter cpuUnsafe patterns (spike measured 622 of 2350 files match ImageData)', () => {
+  it('has cpuSafe=false for exactly the patterns whose code calls the ImageData API', () => {
+    const calls = /(?:\.(?:get|put|create)ImageData|\bpaperGrain)\(/;
+    const sources = new URL('../src/patterns/', import.meta.url);
+    const calling = readdirSync(sources)
+      .filter((file) => file.endsWith('.ts') && file !== 'index.ts' && calls.test(readFileSync(new URL(file, sources), 'utf8')))
+      .map((file) => file.slice(0, -'.ts'.length));
+    const unsafe = Object.keys(VIEWPORT_SAFETY_MANIFEST).filter((name) => !VIEWPORT_SAFETY_MANIFEST[name]!.cpuSafe);
+    // Has a control with the key `paperGrain`, which the classifier flags to be on the safe side.
+    const overFlagged = ['torn-poster-layers'];
+    expect(unsafe.sort()).toEqual([...calling, ...overFlagged].sort());
+  });
+
+  it('has not lost the cpuUnsafe patterns that the spike measured (622 of 2350)', () => {
     const entries = Object.values(VIEWPORT_SAFETY_MANIFEST);
     const unsafeCount = entries.filter((e) => !e.cpuSafe).length;
-    // A share outside this window means that the classifier broke, not that patterns were added.
-    expect(unsafeCount / entries.length).toBeGreaterThan(0.2);
+    // Drawn patterns never touch ImageData, so the share falls as the collection grows, but the number does not.
+    expect(unsafeCount).toBeGreaterThanOrEqual(622);
     expect(unsafeCount / entries.length).toBeLessThan(0.3);
   });
 
