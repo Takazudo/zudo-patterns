@@ -485,7 +485,7 @@ export const corkscrewPigtailParade: PatternGenerator = {
     const [slideX, slideY, firstStop, firstCoat, firstHue] = rolls(forkRand(rand), 5);
     const pigAt = forkPlaces(rand);
     const fieldAt = forkPlaces(rand);
-    const { pen, halfX, halfY } = openStage(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.265 * pigSize, 58);
+    const { pen, halfX, halfY } = openStage(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.225 * pigSize, 54);
 
     const colors = look.single ? [look.brights[0], toned(look, look.brights[0], 0.76)] : look.brights.map((color) => toned(look, color, night ? 0.58 : 0.5));
     const line = lerpColor(ink, colors[0], 0.06);

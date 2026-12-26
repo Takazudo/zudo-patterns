@@ -719,7 +719,7 @@ export const snowballFightDots: PatternGenerator = {
     const wearAt = forkPlaces(rand);
     const houseAt = forkPlaces(rand);
     const ballAt = forkPlaces(rand);
-    const { pen, halfX, halfY } = openStage(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.3, 62);
+    const { pen, halfX, halfY } = openStage(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.245, 58);
 
     const colors = look.brights.map((color) => toned(look, color, night ? 0.52 : 0.46));
     const cold = look.single ? look.brights[0] : nearestHue(look.brights, 212);
