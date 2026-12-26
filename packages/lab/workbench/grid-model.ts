@@ -5,6 +5,7 @@ export interface GridEntry extends LibraryEntry {
 }
 
 export interface GridFilter {
+  order?: 'standard' | 'created-asc' | 'created-desc' | 'updated-asc' | 'updated-desc';
   query: string;
   /** `all`, or the display name of a family. */
   family: string;
@@ -17,6 +18,7 @@ export function gridEntries(library: readonly LibraryEntry[], changed: readonly 
   const known = new Map(library.map((entry) => [entry.slug, entry]));
   // A changed pattern's own file is newer than the generated data.
   const first = changed.map(({ slug, displayName, animatable, gpu, error }) => ({
+    ...known.get(slug),
     slug,
     displayName: error ? (known.get(slug)?.displayName ?? displayName) : displayName,
     family: known.get(slug)?.family ?? '',
@@ -29,7 +31,7 @@ export function gridEntries(library: readonly LibraryEntry[], changed: readonly 
 
 export function filterGrid(entries: readonly GridEntry[], filter: GridFilter): GridEntry[] {
   const words = filter.query.toLowerCase().split(/\s+/).filter(Boolean);
-  return entries.filter(({ slug, displayName, family, animated, changed }) => {
+  const matches = entries.filter(({ slug, displayName, family, animated, changed }) => {
     const text = `${slug} ${displayName}`.toLowerCase();
     return (
       words.every((word) => text.includes(word)) &&
@@ -37,6 +39,17 @@ export function filterGrid(entries: readonly GridEntry[], filter: GridFilter): G
       (filter.kind === 'all' || (filter.kind === 'animated') === animated) &&
       (!filter.changedOnly || changed)
     );
+  });
+  const { order } = filter;
+  if (!order || order === 'standard') return matches;
+  const field = order.startsWith('created') ? 'createdDate' : 'updatedDate';
+  const direction = order.endsWith('asc') ? 1 : -1;
+  // Stable sort keeps the original order of ties, including changed patterns.
+  return matches.sort((left, right) => {
+    const a = left[field];
+    const b = right[field];
+    if (a == null || b == null) return Number(a == null) - Number(b == null);
+    return direction * a.localeCompare(b);
   });
 }
 

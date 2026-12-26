@@ -22,6 +22,8 @@ export interface PatternInfo extends PatternMeta {
 
 /** What the generated data files of the series say about a registered pattern. */
 export interface LibraryEntry {
+  createdDate?: string | null;
+  updatedDate?: string | null;
   slug: string;
   displayName: string;
   /** Display name of its family. Empty when the data files do not know the pattern yet. */

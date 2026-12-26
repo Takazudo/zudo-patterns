@@ -6,6 +6,8 @@ export interface PatternSearchMetadataEntry {
   displayName: string;
   family: string;
   kind: 'static' | 'animated';
+  createdDate?: string | null;
+  updatedDate?: string | null;
 }
 
 export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
@@ -13,23724 +15,31632 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "id": "solid-color",
     "displayName": "Solid Color",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-30",
+    "updatedDate": null
   },
   {
     "id": "gradient",
     "displayName": "Gradient",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-30",
+    "updatedDate": null
   },
   {
     "id": "glass",
     "displayName": "Glass",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-03-30",
+    "updatedDate": null
   },
   {
     "id": "texture",
     "displayName": "Texture",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-30",
+    "updatedDate": null
   },
   {
     "id": "kumiko",
     "displayName": "Kumiko",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "wood-block",
     "displayName": "Wood Block",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "truchet",
     "displayName": "Truchet",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "herringbone",
     "displayName": "Herringbone",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "isometric",
     "displayName": "Isometric",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "penrose",
     "displayName": "Penrose",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "patchwork",
     "displayName": "Patchwork",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "flow-field",
     "displayName": "Flow Field",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "domain-warp",
     "displayName": "Domain Warp",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "topographic",
     "displayName": "Topographic",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "marble",
     "displayName": "Marble",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "wave-interference",
     "displayName": "Wave Interference",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "voronoi",
     "displayName": "Voronoi",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "worley",
     "displayName": "Worley",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "crystal",
     "displayName": "Crystal",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "stipple",
     "displayName": "Stipple",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "islamic-star",
     "displayName": "Islamic Star",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "sashiko",
     "displayName": "Sashiko",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "celtic-knot",
     "displayName": "Celtic Knot",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "meander",
     "displayName": "Meander",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "zellige",
     "displayName": "Zellige",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "kamon-tile",
     "displayName": "Kamon Tile",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-04-14",
+    "updatedDate": null
   },
   {
     "id": "nami",
     "displayName": "Nami",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-04-14",
+    "updatedDate": null
   },
   {
     "id": "concentration-lines",
     "displayName": "Concentration Lines",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-04-14",
+    "updatedDate": null
   },
   {
     "id": "beta-flash",
     "displayName": "Beta Flash",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-04-14",
+    "updatedDate": null
   },
   {
     "id": "kakeami",
     "displayName": "Kakeami",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-04-14",
+    "updatedDate": null
   },
   {
     "id": "screentone",
     "displayName": "Screentone",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-04-14",
+    "updatedDate": null
   },
   {
     "id": "komawari",
     "displayName": "Komawari",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-04-14",
+    "updatedDate": null
   },
   {
     "id": "flow-lines",
     "displayName": "Flow Lines",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-04-14",
+    "updatedDate": null
   },
   {
     "id": "rain-lines",
     "displayName": "Rain Lines",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-04-14",
+    "updatedDate": null
   },
   {
     "id": "hanafubuki",
     "displayName": "Hanafubuki",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-04-14",
+    "updatedDate": null
   },
   {
     "id": "tartan",
     "displayName": "Tartan",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "houndstooth",
     "displayName": "Houndstooth",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "chevron",
     "displayName": "Chevron",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "ikat",
     "displayName": "Ikat",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "reaction-diffusion",
     "displayName": "Reaction Diffusion",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "phyllotaxis",
     "displayName": "Phyllotaxis",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "moire",
     "displayName": "Moiré",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "op-art",
     "displayName": "Op Art",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "halftone",
     "displayName": "Halftone",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "guilloche",
     "displayName": "Guilloche",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-03-24",
+    "updatedDate": null
   },
   {
     "id": "pulsing-dot-grid",
     "displayName": "Pulsing Dot Grid",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-05-04",
+    "updatedDate": null
   },
   {
     "id": "flow-particles",
     "displayName": "Flow Particles",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-05-04",
+    "updatedDate": null
   },
   {
     "id": "hamon",
     "displayName": "Hamon",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-05-11",
+    "updatedDate": null
   },
   {
     "id": "ping-pong",
     "displayName": "Ping Pong",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-05-11",
+    "updatedDate": null
   },
   {
     "id": "bouncy-balls",
     "displayName": "Bouncy Balls",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-05-11",
+    "updatedDate": null
   },
   {
     "id": "noren",
     "displayName": "Noren",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-05-11",
+    "updatedDate": null
   },
   {
     "id": "hilbert-curve",
     "displayName": "Hilbert Curve",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "dragon-curve",
     "displayName": "Dragon Curve",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "gosper-curve",
     "displayName": "Gosper Curve",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "koch-snowflake-tiling",
     "displayName": "Koch Snowflake Tiling",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "pinwheel-tiling",
     "displayName": "Pinwheel Tiling",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "wang-tiles",
     "displayName": "Wang Tiles",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "sierpinski-carpet",
     "displayName": "Sierpinski Carpet",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "apollonian-gasket",
     "displayName": "Apollonian Gasket",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "circle-packing",
     "displayName": "Circle Packing",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "rep-tile",
     "displayName": "Rep-tile",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "elementary-ca",
     "displayName": "Elementary CA",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "cyclic-ca",
     "displayName": "Cyclic CA",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "maze-recursive-backtracker",
     "displayName": "Maze (Recursive Backtracker)",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "maze-eller",
     "displayName": "Maze (Eller)",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "langtons-ant-trail",
     "displayName": "Langton's Ant Trail",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "truchet-quarter-arc",
     "displayName": "Truchet Quarter Arc",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "truchet-multiscale",
     "displayName": "Truchet Multiscale",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "fractal-canopy",
     "displayName": "Fractal Canopy",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "recursive-subdivision",
     "displayName": "Recursive Subdivision",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "nested-polygons",
     "displayName": "Nested Polygons",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "spirograph",
     "displayName": "Spirograph",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "harmonograph",
     "displayName": "Harmonograph",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "maurer-rose",
     "displayName": "Maurer Rose",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "rose-curve",
     "displayName": "Rose Curve",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "lissajous-weave",
     "displayName": "Lissajous Weave",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "clifford-attractor",
     "displayName": "Clifford Attractor",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "de-jong-attractor",
     "displayName": "De Jong Attractor",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "superformula",
     "displayName": "Superformula",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "quasicrystal-interference",
     "displayName": "Quasicrystal Interference",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "low-poly-delaunay",
     "displayName": "Low Poly",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "asanoha",
     "displayName": "Asanoha",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "kikko",
     "displayName": "Kikko",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "shippo",
     "displayName": "Shippo",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "kolam-sikku",
     "displayName": "Kolam Sikku",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "batik-parang",
     "displayName": "Batik Parang",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "kente",
     "displayName": "Kente",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "bogolan",
     "displayName": "Bogolan",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "argyle",
     "displayName": "Argyle",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "scandinavian-knit",
     "displayName": "Scandinavian Knit",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "aztec-step-fret",
     "displayName": "Aztec Step Fret",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "cracked-earth",
     "displayName": "Cracked Earth",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "giraffe-reticulation",
     "displayName": "Giraffe Reticulation",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "leopard-rosette",
     "displayName": "Leopard Rosette",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "honeycomb-cells",
     "displayName": "Honeycomb Cells",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "sand-ripples",
     "displayName": "Sand Ripples",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "bayer-dither",
     "displayName": "Bayer Dither",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "radial-burst",
     "displayName": "Radial Burst",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "voxel-iso-blocks",
     "displayName": "Voxel Iso Blocks",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "contour-bands",
     "displayName": "Contour Bands",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "circuit-traces",
     "displayName": "Circuit Traces",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-05-29",
+    "updatedDate": null
   },
   {
     "id": "plasma",
     "displayName": "Plasma",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "curl-flow",
     "displayName": "Curl Flow",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "fbm-clouds",
     "displayName": "FBM Clouds",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "noise-contours",
     "displayName": "Noise Contours",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "turbulence-smoke",
     "displayName": "Turbulence Smoke",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "voronoi-cells",
     "displayName": "Voronoi Cells",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "crystal-cracks",
     "displayName": "Crystal Cracks",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "cellular-pulse",
     "displayName": "Cellular Pulse",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "metaballs",
     "displayName": "Metaballs",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "labyrinth",
     "displayName": "Labyrinth",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "truchet-flow",
     "displayName": "Truchet Flow",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "hex-pulse",
     "displayName": "Hex Pulse",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "checker-warp",
     "displayName": "Checker Warp",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "sine-mesh",
     "displayName": "Sine Mesh",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "neon-rings",
     "displayName": "Neon Rings",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "spiral-arms",
     "displayName": "Spiral Arms",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "kaleidoscope",
     "displayName": "Kaleidoscope",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "mandala",
     "displayName": "Mandala",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "interference-dots",
     "displayName": "Interference Dots",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "caustics",
     "displayName": "Caustics",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "aurora",
     "displayName": "Aurora",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ripple-grid",
     "displayName": "Ripple Grid",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "starfield-warp",
     "displayName": "Starfield Warp",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "vortex-swirl",
     "displayName": "Vortex Swirl",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "lava-blobs",
     "displayName": "Lava Blobs",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "petal-fall",
     "displayName": "Petal Fall",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "firefly-drift",
     "displayName": "Firefly Drift",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ribbon-bands",
     "displayName": "Ribbon Bands",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "barber-shimmer",
     "displayName": "Barber Shimmer",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "electric",
     "displayName": "Electric",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "gradient-mesh",
     "displayName": "Gradient Mesh",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "liquid-swirl",
     "displayName": "Liquid Swirl",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "lissajous-grid",
     "displayName": "Lissajous Grid",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "moire-spin",
     "displayName": "Moiré Spin",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "nebula",
     "displayName": "Nebula",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "rotating-squares",
     "displayName": "Rotating Squares",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "scanline-glitch",
     "displayName": "Scanline Glitch",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "triangle-weave",
     "displayName": "Triangle Weave",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "watercolor-bleed",
     "displayName": "Watercolor Bleed",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "wave-grid",
     "displayName": "Wave Grid",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "stripes-horizontal",
     "displayName": "Horizontal Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "stripes-vertical",
     "displayName": "Vertical Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "stripes-diagonal",
     "displayName": "Diagonal Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "pinstripe",
     "displayName": "Pinstripe",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "stripes-grouped",
     "displayName": "Grouped Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "stripes-tapered",
     "displayName": "Awning Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "stripes-candy",
     "displayName": "Candy Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "stripes-dashed",
     "displayName": "Dashed Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "polka-dots",
     "displayName": "Polka Dots",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "polka-dots-offset",
     "displayName": "Polka Dots Offset",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "pin-dots",
     "displayName": "Pin Dots",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "dots-large",
     "displayName": "Dots Large",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "dots-ring",
     "displayName": "Dots Ring",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "dots-two-size",
     "displayName": "Dots Two Size",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "dots-grid-cross",
     "displayName": "Dots Grid Cross",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "dots-diagonal",
     "displayName": "Dots Diagonal",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "grid-square",
     "displayName": "Grid Square",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "graph-paper",
     "displayName": "Graph Paper",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "windowpane",
     "displayName": "Windowpane",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "grid-diagonal",
     "displayName": "Grid Diagonal",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "crosshatch",
     "displayName": "Crosshatch",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "dotted-grid",
     "displayName": "Dotted Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "grid-dash",
     "displayName": "Grid Dash",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "ruled-lines",
     "displayName": "Ruled Lines",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "checkerboard",
     "displayName": "Checkerboard",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "gingham",
     "displayName": "Gingham",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "buffalo-check",
     "displayName": "Buffalo Check",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "harlequin",
     "displayName": "Harlequin",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "pixel-check",
     "displayName": "Pixel Check",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "tattersall",
     "displayName": "Tattersall",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "nested-squares",
     "displayName": "Nested Squares",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "brick-squares",
     "displayName": "Brick Squares",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "triangles-grid",
     "displayName": "Triangles Grid",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "triangles-rows",
     "displayName": "Triangles Rows",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "zigzag-triangles",
     "displayName": "Zigzag Triangles",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "bunting",
     "displayName": "Bunting",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "peaks",
     "displayName": "Peaks",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "triangles-scattered",
     "displayName": "Triangles Scattered",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "triangles-nested",
     "displayName": "Triangles Nested",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "triangle-stripes",
     "displayName": "Triangle Stripes",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "diamond-grid",
     "displayName": "Diamond Grid",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "diamond-lattice",
     "displayName": "Diamond Lattice",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "diamonds-nested",
     "displayName": "Diamonds Nested",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "diamonds-offset",
     "displayName": "Diamonds Offset",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "diamond-dot",
     "displayName": "Diamond Dot",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lozenge-rows",
     "displayName": "Lozenge Rows",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "cube-illusion",
     "displayName": "Cube Illusion",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "diamond-stripes",
     "displayName": "Diamond Stripes",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "zigzag-lines",
     "displayName": "Zigzag Lines",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "zigzag-bands",
     "displayName": "Zigzag Bands",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "sawtooth",
     "displayName": "Sawtooth",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "double-zigzag",
     "displayName": "Double Zigzag",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "zigzag-dotted",
     "displayName": "Zigzag Dotted",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "zigzag-vertical",
     "displayName": "Zigzag Vertical",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "flame-stitch",
     "displayName": "Flame Stitch",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "zigzag-thick",
     "displayName": "Zigzag Thick",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "scallops",
     "displayName": "Scallops",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "wavy-lines",
     "displayName": "Wavy Lines",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "wavy-bands",
     "displayName": "Wavy Bands",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "arches",
     "displayName": "Arches",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "ric-rac",
     "displayName": "Ric-Rac",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "clamshell-outline",
     "displayName": "Clamshell Outline",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "scallop-edge",
     "displayName": "Scallop Edge",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "wave-dots",
     "displayName": "Wave Dots",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "plus-grid",
     "displayName": "Plus Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "cross-stitch",
     "displayName": "Cross Stitch",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "swiss-cross",
     "displayName": "Swiss Cross",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "plus-dot",
     "displayName": "Plus Dot",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "hashtag-grid",
     "displayName": "Hashtag Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ticks",
     "displayName": "Ticks",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "plus-scattered",
     "displayName": "Plus Scattered",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "x-grid",
     "displayName": "X Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "circles-grid",
     "displayName": "Circles Grid",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "circles-concentric",
     "displayName": "Circles Concentric",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "rings-interlock",
     "displayName": "Rings Interlock",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "bubbles",
     "displayName": "Bubbles",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "circle-dot-grid",
     "displayName": "Circle Dot Grid",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "half-circles",
     "displayName": "Half Circles",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "circle-quarters",
     "displayName": "Circle Quarters",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "penny-round",
     "displayName": "Penny Round",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "stars-grid",
     "displayName": "Stars Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "stars-scattered",
     "displayName": "Stars Scattered",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "hearts-grid",
     "displayName": "Hearts Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "quatrefoil",
     "displayName": "Quatrefoil",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "four-point-stars",
     "displayName": "Four-Point Stars",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "snowflakes-geometric",
     "displayName": "Snowflakes Geometric",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "leaves-simple",
     "displayName": "Leaves Simple",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "raindrops",
     "displayName": "Raindrops",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "confetti",
     "displayName": "Confetti",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "terrazzo",
     "displayName": "Terrazzo",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "memphis-shapes",
     "displayName": "Memphis Shapes",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "sprinkles",
     "displayName": "Sprinkles",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "squiggles",
     "displayName": "Squiggles",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "bauhaus-mix",
     "displayName": "Bauhaus Mix",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "corner-triangles",
     "displayName": "Corner Triangles",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "speckle-fine",
     "displayName": "Fine Speckle",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "brick-wall",
     "displayName": "Brick Wall",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "basketweave",
     "displayName": "Basketweave",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "subway-tile",
     "displayName": "Subway Tile",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "parquet",
     "displayName": "Parquet",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "weave-plain",
     "displayName": "Plain Weave",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "hexagon-outline",
     "displayName": "Hexagon Outline",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "tile-offset",
     "displayName": "Tile Offset",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "roof-tiles",
     "displayName": "Roof Tiles",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-09",
+    "updatedDate": null
   },
   {
     "id": "broken-stripes",
     "displayName": "Broken Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "morse-code-lines",
     "displayName": "Morse Code Lines",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ribbon-fold",
     "displayName": "Ribbon Fold",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "comb-teeth",
     "displayName": "Comb Teeth",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "barcode-bands",
     "displayName": "Barcode Bands",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "double-hatch",
     "displayName": "Double Hatch",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "zebra-stripes",
     "displayName": "Zebra Stripes",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "stripe-shadow",
     "displayName": "Stripe Shadow",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "fluted-columns",
     "displayName": "Fluted Columns",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "dash-rows",
     "displayName": "Dash Rows",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "awning-stripes",
     "displayName": "Awning Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "corduroy",
     "displayName": "Corduroy",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "halftone-radial",
     "displayName": "Halftone Radial",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "dot-matrix-fade",
     "displayName": "Dot Matrix Fade",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "bubble-cluster",
     "displayName": "Bubble Cluster",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "dot-spiral",
     "displayName": "Dot Spiral",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "donut-grid",
     "displayName": "Donut Grid",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "pearl-strings",
     "displayName": "Pearl Strings",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "target-rings",
     "displayName": "Target Rings",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "dot-wave-rows",
     "displayName": "Dot Wave Rows",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "scattered-rings",
     "displayName": "Scattered Rings",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "dot-gradient-field",
     "displayName": "Dot Gradient Field",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ripple-dots",
     "displayName": "Ripple Dots",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "eye-grid",
     "displayName": "Eye Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "cafe-wall",
     "displayName": "Cafe Wall",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "bulge-grid",
     "displayName": "Bulge Grid",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "spiral-vortex",
     "displayName": "Spiral Vortex",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "twisted-columns",
     "displayName": "Twisted Columns",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "concentric-illusion",
     "displayName": "Concentric Illusion",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "peripheral-drift",
     "displayName": "Peripheral Drift",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "nested-frames",
     "displayName": "Nested Frames",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "wavy-checker",
     "displayName": "Wavy Checker",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "radial-zigzag",
     "displayName": "Radial Zigzag",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "fraser-spiral",
     "displayName": "Fraser Spiral",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "seigaiha",
     "displayName": "Seigaiha",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "uroko-scales",
     "displayName": "Uroko Scales",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "yagasuri",
     "displayName": "Yagasuri",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "sayagata",
     "displayName": "Sayagata",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "matsukawabishi",
     "displayName": "Matsukawabishi",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "kagome",
     "displayName": "Kagome",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "tatewaku",
     "displayName": "Tatewaku",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "hanabishi",
     "displayName": "Hanabishi",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "bishamon",
     "displayName": "Bishamon Kikko",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "masu-tsunagi",
     "displayName": "Masu Tsunagi",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "raimon",
     "displayName": "Raimon",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "tortoise-flower",
     "displayName": "Tortoise Flower",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "khatim-star",
     "displayName": "Khatim Star",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "girih-strapwork",
     "displayName": "Girih Strapwork",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "muqarnas-cells",
     "displayName": "Muqarnas Cells",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "octagram-tiling",
     "displayName": "Octagram Tiling",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "arabesque-vine",
     "displayName": "Arabesque Vine",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ten-point-rosette",
     "displayName": "Ten-Point Rosette",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "moorish-arch-grid",
     "displayName": "Moorish Arch Grid",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "hexa-star-weave",
     "displayName": "Hexa Star Weave",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "interlaced-bands",
     "displayName": "Interlaced Bands",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "kufic-grid",
     "displayName": "Kufic Grid",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "mihrab-niches",
     "displayName": "Mihrab Niches",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "zellij-star-cross",
     "displayName": "Zellij Star Cross",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "kuba-cloth",
     "displayName": "Kuba Cloth",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "adinkra-stamp",
     "displayName": "Adinkra Stamp",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ndebele-gables",
     "displayName": "Ndebele Gables",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "shweshwe-discs",
     "displayName": "Shweshwe Discs",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "tribal-chevron",
     "displayName": "Tribal Chevron",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "zulu-triangles",
     "displayName": "Zulu Triangles",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "berber-diamonds",
     "displayName": "Berber Diamonds",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ashanti-weave",
     "displayName": "Ashanti Weave",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "dogon-grid",
     "displayName": "Dogon Grid",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "mancala-rows",
     "displayName": "Mancala Rows",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "mudcloth-symbols",
     "displayName": "Mudcloth Symbols",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "kente-block",
     "displayName": "Kente Block",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "paisley-boteh",
     "displayName": "Paisley Boteh",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "jaali-lattice",
     "displayName": "Jaali Lattice",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "rangoli-star",
     "displayName": "Rangoli Star",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ajrakh-block",
     "displayName": "Ajrakh Block",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "bandhani-dots",
     "displayName": "Bandhani Dots",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "patola-ikat",
     "displayName": "Patola Ikat",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mandala-rings",
     "displayName": "Mandala Rings",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "mehndi-scroll",
     "displayName": "Mehndi Scroll",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "thai-kranok",
     "displayName": "Thai Kranok",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "songket-weave",
     "displayName": "Songket Weave",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "batik-ceplok",
     "displayName": "Batik Ceplok",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "temple-gopuram",
     "displayName": "Temple Gopuram",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "leaf-veins",
     "displayName": "Leaf Veins",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "coral-branch",
     "displayName": "Coral Branch",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "fern-fronds",
     "displayName": "Fern Fronds",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "water-caustics",
     "displayName": "Water Caustics",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "tree-rings",
     "displayName": "Tree Rings",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "lily-pads",
     "displayName": "Lily Pads",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "dragonfly-wing",
     "displayName": "Dragonfly Wing",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "peacock-eye",
     "displayName": "Peacock Eye",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "butterfly-tiling",
     "displayName": "Butterfly Tiling",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "seashell-spiral",
     "displayName": "Seashell Spiral",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "pinecone-scales",
     "displayName": "Pinecone Scales",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "snake-skin",
     "displayName": "Snake Skin",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "celtic-spiral",
     "displayName": "Celtic Spiral",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "triquetra-grid",
     "displayName": "Triquetra Grid",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "viking-knot",
     "displayName": "Viking Knot",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "runic-bands",
     "displayName": "Runic Bands",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "nordic-star",
     "displayName": "Nordic Star",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "greek-wave",
     "displayName": "Greek Wave",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "interlace-ring",
     "displayName": "Interlace Ring",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "fair-isle-bands",
     "displayName": "Fair-Isle Bands",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "pictish-spiral",
     "displayName": "Pictish Spiral",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ogham-strokes",
     "displayName": "Ogham Strokes",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "valknut-grid",
     "displayName": "Valknut Grid",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "quincunx-knot",
     "displayName": "Quincunx Knot",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-fan",
     "displayName": "Deco Fan",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-sunburst",
     "displayName": "Deco Sunburst",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-ziggurat",
     "displayName": "Deco Ziggurat",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-shell",
     "displayName": "Deco Shell",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "gatsby-grid",
     "displayName": "Gatsby Grid",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-stepped-arch",
     "displayName": "Deco Stepped Arch",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-diamond-fan",
     "displayName": "Deco Diamond Fan",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-skyline",
     "displayName": "Deco Skyline",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-peacock",
     "displayName": "Deco Peacock",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-chevron-gold",
     "displayName": "Deco Chevron Gold",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-radiating-lines",
     "displayName": "Deco Radiating Lines",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "deco-lattice",
     "displayName": "Deco Lattice",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "labyrinth-classical",
     "displayName": "Classical Labyrinth",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "pcb-pads",
     "displayName": "PCB Pads",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "qr-blocks",
     "displayName": "QR Blocks",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "digital-rain",
     "displayName": "Digital Rain",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "hex-circuit",
     "displayName": "Hex Circuit",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "pipe-maze",
     "displayName": "Pipe Maze",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "micro-maze",
     "displayName": "Micro Maze",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "bus-routes",
     "displayName": "Bus Routes",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "node-network",
     "displayName": "Node Network",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "binary-stream",
     "displayName": "Binary Stream",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "solder-grid",
     "displayName": "Solder Grid",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "truchet-maze",
     "displayName": "Truchet Maze",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "pythagoras-tree",
     "displayName": "Pythagoras Tree",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "sierpinski-triangle",
     "displayName": "Sierpinski Triangle",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "cantor-dust",
     "displayName": "Cantor Dust",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "h-tree",
     "displayName": "H-Tree",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "vicsek-fractal",
     "displayName": "Vicsek Fractal",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "levy-curve",
     "displayName": "Lévy C-Curve",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "t-square-fractal",
     "displayName": "T-Square Fractal",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "box-fractal",
     "displayName": "Box Fractal",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "koch-island",
     "displayName": "Koch Island",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "mcworter-pentigree",
     "displayName": "Pentigree Star",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "fractal-cross",
     "displayName": "Fractal Cross",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "apollonian-rings",
     "displayName": "Apollonian Rings",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "perlin-clouds",
     "displayName": "Perlin Clouds",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "turbulence-fog",
     "displayName": "Turbulence Fog",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "cellular-texture",
     "displayName": "Cellular Texture",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "wood-grain-fine",
     "displayName": "Wood Grain (Fine)",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "paper-fiber",
     "displayName": "Paper Fiber",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "concrete-speckle",
     "displayName": "Concrete Speckle",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "static-noise",
     "displayName": "Static Noise",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "gradient-noise-bands",
     "displayName": "Gradient Noise Bands",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ridged-noise",
     "displayName": "Ridged Noise",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "granite-speckle",
     "displayName": "Granite Speckle",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "sand-dunes",
     "displayName": "Sand Dunes",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "smoke-wisps",
     "displayName": "Smoke Wisps",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "pebble-mosaic",
     "displayName": "Pebble Mosaic",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "hex-mosaic",
     "displayName": "Hex Mosaic",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "glass-mosaic",
     "displayName": "Glass Mosaic",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "stained-glass",
     "displayName": "Stained Glass",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "cracked-glaze",
     "displayName": "Cracked Glaze",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "shattered-shards",
     "displayName": "Shattered Shards",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "crazy-paving",
     "displayName": "Crazy Paving",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "mosaic-fan",
     "displayName": "Mosaic Fan",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "pinwheel-mosaic",
     "displayName": "Pinwheel Mosaic",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "opus-tessellatum",
     "displayName": "Opus Tessellatum",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "marble-inlay",
     "displayName": "Marble Inlay",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "cosmati",
     "displayName": "Cosmati",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "memphis-squiggle",
     "displayName": "Memphis Squiggle",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "bauhaus-circles",
     "displayName": "Bauhaus Circles",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "color-blocks",
     "displayName": "Color Blocks",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "glitch-bars",
     "displayName": "Glitch Bars",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "vaporwave-grid",
     "displayName": "Vaporwave Grid",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "riso-overlap",
     "displayName": "Riso Overlap",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "blob-shapes",
     "displayName": "Blob Shapes",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "geo-confetti",
     "displayName": "Geo Confetti",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "abstract-arcs",
     "displayName": "Abstract Arcs",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "swiss-grid",
     "displayName": "Swiss Grid",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "primary-shapes",
     "displayName": "Primary Shapes",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "neo-geo",
     "displayName": "Neo Geo",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "rhombille",
     "displayName": "Rhombille",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "snub-square",
     "displayName": "Snub Square",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "trihexagonal",
     "displayName": "Trihexagonal",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "truncated-square",
     "displayName": "Truncated Square",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "elongated-triangular",
     "displayName": "Elongated Triangular",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "cairo-pentagonal",
     "displayName": "Cairo Pentagonal",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "floret-pentagonal",
     "displayName": "Floret Pentagonal",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "hexagon-spiral",
     "displayName": "Hexagon Spiral",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "square-spiral-tiles",
     "displayName": "Square Spiral Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "triangle-spiral",
     "displayName": "Triangle Spiral",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "star-tessellation",
     "displayName": "Star Tessellation",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "octagon-star",
     "displayName": "Octagon Star",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "depth-tunnel-round",
     "displayName": "Depth Tunnel (Round)",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "depth-tunnel-square",
     "displayName": "Depth Tunnel (Square)",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "depth-tunnel-hex",
     "displayName": "Depth Tunnel (Hex)",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "depth-tunnel-star",
     "displayName": "Depth Tunnel (Star)",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "depth-tunnel-twist",
     "displayName": "Depth Tunnel (Twist)",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "retro-grid-floor",
     "displayName": "Retro Grid Floor",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "retro-grid-room",
     "displayName": "Retro Grid Room",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "retro-road",
     "displayName": "Retro Road",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "retro-sun-grid",
     "displayName": "Retro Sun Grid",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "retro-dot-perspective",
     "displayName": "Retro Dot Perspective",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "iso-cube-wave",
     "displayName": "Iso Cube Wave",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "iso-pyramid-field",
     "displayName": "Iso Pyramid Field",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "iso-hex-prisms",
     "displayName": "Iso Hex Prisms",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "iso-stepped-terraces",
     "displayName": "Iso Stepped Terraces",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "iso-tower-city",
     "displayName": "Iso Tower City",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "relief-ripples",
     "displayName": "Relief Ripples",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "relief-dunes",
     "displayName": "Relief Dunes",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "relief-quilt",
     "displayName": "Relief Quilt",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "relief-cobble",
     "displayName": "Relief Cobble",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "relief-noise-terrain",
     "displayName": "Relief Noise Terrain",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "wire-cube-spin",
     "displayName": "Wire Cube Spin",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "wire-octahedron",
     "displayName": "Wire Octahedron",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "wire-icosa",
     "displayName": "Wire Icosahedron",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "wire-rings-saturn",
     "displayName": "Wire Rings Saturn",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "wire-orbit-cubes",
     "displayName": "Wire Orbit Cubes",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "gyroid-slice",
     "displayName": "Gyroid Slice",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "schwarz-p-slice",
     "displayName": "Schwarz-P Slice",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "neovius-slice",
     "displayName": "Neovius Slice",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "gyroid-twist",
     "displayName": "Gyroid Twist",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "lattice-iso",
     "displayName": "Lattice Iso",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "tube-truchet",
     "displayName": "Tube Truchet",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "tube-weave",
     "displayName": "Tube Weave",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "tube-braid",
     "displayName": "Tube Braid",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "tube-knot",
     "displayName": "Tube Knot",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "tube-pipes",
     "displayName": "Tube Pipes",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "parallax-dots",
     "displayName": "Parallax Dots",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "parallax-hex",
     "displayName": "Parallax Hex",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "parallax-ribbons",
     "displayName": "Parallax Ribbons",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "parallax-confetti",
     "displayName": "Parallax Confetti",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "parallax-starcubes",
     "displayName": "Parallax Starcubes",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "orb-grid-bob",
     "displayName": "Orb Grid Bob",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "orb-lattice",
     "displayName": "Orb Lattice",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "orb-bubble-dome",
     "displayName": "Orb Bubble Dome",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "orb-gel-beads",
     "displayName": "Orb Gel Beads",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "orb-planet-rings",
     "displayName": "Orb Planet Rings",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "rm-rounded-cube",
     "displayName": "RM Rounded Cube",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "rm-torus-knot",
     "displayName": "RM Torus Knot",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "rm-morph-primitive",
     "displayName": "RM Morph Primitive",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "rm-metaballs3d",
     "displayName": "RM Metaballs 3D",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "rm-infinite-columns",
     "displayName": "RM Infinite Columns",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-13",
+    "updatedDate": null
   },
   {
     "id": "ammann-beenker",
     "displayName": "Ammann–Beenker Tiling",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "ammann-bars",
     "displayName": "Ammann Bar Grid",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "socolar-twelvefold",
     "displayName": "Socolar Twelvefold Tiling",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "pinwheel-substitution",
     "displayName": "Pinwheel Substitution",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "robinson-triangles",
     "displayName": "Robinson Triangle Mosaic",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "danzer-sevenfold",
     "displayName": "Danzer Sevenfold Tiling",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "tubingen-triangle",
     "displayName": "Tübingen Triangle Field",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cyclotomic-dust",
     "displayName": "Cyclotomic Lattice Dust",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "multigrid-rhombus",
     "displayName": "Multigrid Rhombus Mosaic",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "beenker-octagon-star",
     "displayName": "Beenker Octagon Star",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cassini-ovals",
     "displayName": "Cassini Oval Nest",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "lemniscate-weave",
     "displayName": "Lemniscate Weave",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "astroid-grid",
     "displayName": "Astroid Star Grid",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "deltoid-envelope",
     "displayName": "Deltoid Envelope",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "epicycloid-bloom",
     "displayName": "Epicycloid Bloom",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "hypotrochoid-lace",
     "displayName": "Hypotrochoid Lace",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cycloid-arches",
     "displayName": "Cycloid Arch Rows",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "agnesi-curves",
     "displayName": "Witch of Agnesi Field",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "folium-trefoil",
     "displayName": "Folium Trefoil",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "conchoid-comb",
     "displayName": "Conchoid Comb",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "three-strand-plait",
     "displayName": "Three-Strand Plait",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "turks-head",
     "displayName": "Turk's Head Bands",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "carrick-grid",
     "displayName": "Carrick Bend Grid",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "endless-knot",
     "displayName": "Endless Knot Lattice",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "plaitwork-bands",
     "displayName": "Plaitwork Bands",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mat-weave-knot",
     "displayName": "Mat Weave Knot",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "brunnian-rings",
     "displayName": "Brunnian Ring Chain",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "sennit-braid",
     "displayName": "Sennit Square Braid",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "knotwork-roundel",
     "displayName": "Knotwork Roundel Grid",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "macrame-mesh",
     "displayName": "Macrame Square-Knot Mesh",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "interlocking-lizards",
     "displayName": "Interlocking Lizards",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "tessellated-birds",
     "displayName": "Tessellated Birds",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "fish-and-fowl",
     "displayName": "Fish-and-Fowl Tiling",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "angel-devil",
     "displayName": "Angel-Devil Lattice",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "pegasus-glide",
     "displayName": "Pegasus Glide Tiling",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "interlocking-hands",
     "displayName": "Interlocking Hands",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "salamander-whirl",
     "displayName": "Salamander Whirl",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "pegbird-mosaic",
     "displayName": "Pegbird Mosaic",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "butterfly-interlock",
     "displayName": "Butterfly Interlock",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "seahorse-tessellation",
     "displayName": "Seahorse Tessellation",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "bulging-checker",
     "displayName": "Bulging Checkerboard",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "wavy-line-bulge",
     "displayName": "Wavy Line Bulge",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "hering-fan",
     "displayName": "Hering Fan",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "zollner-tilt",
     "displayName": "Zollner Tilt",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "ouchi-shift",
     "displayName": "Ouchi Shift Grid",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cafe-spiral",
     "displayName": "Cafe Wall Spiral",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "scintillating-grid",
     "displayName": "Scintillating Grid",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "anamorphic-stretch",
     "displayName": "Anamorphic Stretch Grid",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "impossible-cube-field",
     "displayName": "Impossible Cube Field",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fraser-cords",
     "displayName": "Fraser Twisted Cords",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "barnsley-fern",
     "displayName": "Barnsley Fern Field",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "algae-lsystem",
     "displayName": "Algae L-System",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "lsystem-bush",
     "displayName": "Plant Bush L-System",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "coral-polyp",
     "displayName": "Branching Coral Polyp",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "dragon-tree",
     "displayName": "Dragon Tree Canopy",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "lichen-spread",
     "displayName": "Lichen Spread",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "sympodial-vine",
     "displayName": "Sympodial Vine",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "seaweed-fronds",
     "displayName": "Seaweed Frond Rows",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mycelium-network",
     "displayName": "Mycelium Network",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "recursive-ivy",
     "displayName": "Recursive Ivy Wall",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "doyle-spiral",
     "displayName": "Doyle Spiral Packing",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "ford-circles",
     "displayName": "Ford Circle Band",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "steiner-chain",
     "displayName": "Steiner Chain Ring",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "descartes-quartet",
     "displayName": "Descartes Quartet",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "hex-disc-pack",
     "displayName": "Hexagonal Disc Pack",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "sphere-pack-slice",
     "displayName": "Random Sphere Pack Slice",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "disc-gradient-pack",
     "displayName": "Disc Packing Gradient",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "tangent-froth",
     "displayName": "Tangent Circle Froth",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "concentric-ring-pack",
     "displayName": "Concentric Ring Packing",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "coin-packing",
     "displayName": "Coin Packing Jitter",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "twill-draft",
     "displayName": "Twill Diagonal Draft",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "satin-weave",
     "displayName": "Satin Float Weave",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "stockinette-knit",
     "displayName": "Stockinette Knit",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "garter-knit",
     "displayName": "Garter Ridge Knit",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cable-knit",
     "displayName": "Cable Knit Braid",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "rib-knit",
     "displayName": "Ribbing Columns",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "waffle-weave",
     "displayName": "Waffle Weave Cells",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "leno-gauze",
     "displayName": "Leno Gauze Twist",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "terry-pile",
     "displayName": "Pile Loop Terry",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "damask-weave",
     "displayName": "Damask Reversible Weave",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "greek-palmette",
     "displayName": "Greek Palmette Frieze",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "acanthus-scroll",
     "displayName": "Acanthus Scroll Band",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "byzantine-roundel",
     "displayName": "Byzantine Interlace Roundel",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "opus-sectile",
     "displayName": "Opus Sectile Inlay",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mughal-jali",
     "displayName": "Mughal Jali Screen",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "mughal-buta",
     "displayName": "Mughal Floral Buta",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "talavera-tile",
     "displayName": "Talavera Tile Grid",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "azulejo-quatrefoil",
     "displayName": "Azulejo Quatrefoil Repeat",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "roman-guilloche",
     "displayName": "Roman Guilloche Border",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cosmatesque-roundel",
     "displayName": "Cosmatesque Star Roundel",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "destijl-asymmetry",
     "displayName": "De Stijl Asymmetry",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "suprematist-float",
     "displayName": "Suprematist Float",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "constructivist-diagonal",
     "displayName": "Constructivist Diagonal",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "bauhaus-bars",
     "displayName": "Bauhaus Color Bars",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "vorticist-burst",
     "displayName": "Vorticist Burst",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "orphism-discs",
     "displayName": "Orphism Disc Rhythm",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "neoplastic-blocks",
     "displayName": "Neoplastic Block Field",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "futurist-speed",
     "displayName": "Futurist Speed Lines",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "concrete-art-grid",
     "displayName": "Concrete Art Grid",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "hard-edge-field",
     "displayName": "Hard-Edge Color Field",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "streamline-field",
     "displayName": "Streamline Flow Field",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "phase-portrait",
     "displayName": "Phase Portrait",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "vector-arrows",
     "displayName": "Vector Field Arrows",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "contour-heatmap",
     "displayName": "Contour Heatmap Bands",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "stream-vortices",
     "displayName": "Stream Ribbon Vortices",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "scatter-density",
     "displayName": "Scatter Density Cloud",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "field-lines",
     "displayName": "Lattice Field Lines",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "histogram-skyline",
     "displayName": "Histogram Skyline",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "voronoi-centroid",
     "displayName": "Voronoi Centroid Map",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "streamgraph",
     "displayName": "Streamgraph Bands",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cell-mosaic",
     "displayName": "Cell Membrane Mosaic",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "diatom-frustule",
     "displayName": "Diatom Frustule Grid",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pollen-spheres",
     "displayName": "Pollen Spike Spheres",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "capillary-network",
     "displayName": "Capillary Network",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "neuron-dendrites",
     "displayName": "Neuron Dendrite Field",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "bacterial-colony",
     "displayName": "Bacterial Colony Spots",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "plant-cell-wall",
     "displayName": "Plant Cell Wall",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "scale-epithelium",
     "displayName": "Scale Epithelium",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "chromosome-spread",
     "displayName": "Chromosome Spread",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "leaf-stomata",
     "displayName": "Vein Stomata Leaf",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "crystal-lattice",
     "displayName": "Crystal Lattice Net",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cleavage-planes",
     "displayName": "Mineral Cleavage Planes",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "twin-crystal",
     "displayName": "Twin Crystal Domains",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "geode-bands",
     "displayName": "Geode Banding",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "dendritic-manganese",
     "displayName": "Dendritic Manganese",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "pyrite-cubes",
     "displayName": "Pyrite Cube Cluster",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "quartz-druse",
     "displayName": "Quartz Druse",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "snowflake-crystal",
     "displayName": "Snowflake Crystal Grid",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "basalt-columns",
     "displayName": "Basalt Column Joints",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "mineral-vein",
     "displayName": "Mineral Vein Fill",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "hillshade-relief",
     "displayName": "Hillshade Relief",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "bathymetric-tints",
     "displayName": "Bathymetric Tints",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cadastral-parcels",
     "displayName": "Cadastral Parcel Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "river-watershed",
     "displayName": "River Watershed",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "isobar-map",
     "displayName": "Isobar Weather Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "trail-network",
     "displayName": "Trail Network Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "slope-hachure",
     "displayName": "Hatched Slope Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "tectonic-plates",
     "displayName": "Plate Tectonic Cells",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "wind-barbs",
     "displayName": "Wind Barb Field",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "choropleth-grid",
     "displayName": "Choropleth Tint Grid",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "chip-die-map",
     "displayName": "Microchip Die Map",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "bus-trace",
     "displayName": "Bus Trace Manhattan",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "logic-gates",
     "displayName": "Logic Gate Schematic",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "graph-mesh",
     "displayName": "Network Graph Mesh",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "voronoi-circuit",
     "displayName": "Voronoi Circuit Cells",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "data-flow-pipes",
     "displayName": "Data Flow Pipes",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "heatsink-fins",
     "displayName": "Heatsink Fin Array",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "neural-net-layers",
     "displayName": "Neural Net Layers",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "hex-grid-network",
     "displayName": "Hex Grid Network",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "glitch-datastream",
     "displayName": "Glitch Datastream",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "girih-twelvefold",
     "displayName": "Twelvefold Girih Strapwork",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "decagram-rosette",
     "displayName": "Decagram Rosette Field",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "sixteenfold-khatam",
     "displayName": "Sixteenfold Khatam",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "ninefold-rosette",
     "displayName": "Nine-Fold Rosette",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "polygons-in-contact",
     "displayName": "Polygons in Contact",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "star-cross-strap",
     "displayName": "Star-and-Cross Strap",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "sevenfold-star",
     "displayName": "Sevenfold Star Tiling",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "muqarnas-plan",
     "displayName": "Muqarnas Plan Projection",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "rub-el-hizb",
     "displayName": "Rub el Hizb Lattice",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "radiating-sunburst-tiles",
     "displayName": "Radiating Sunburst Tiles",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "chladni-plate",
     "displayName": "Chladni Plate Figures",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "ripple-tank",
     "displayName": "Ripple Tank Interference",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "standing-wave",
     "displayName": "Standing Wave Grid",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "diffraction-grating",
     "displayName": "Diffraction Grating",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "moire-web",
     "displayName": "Moire Interference Web",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "caustic-lines",
     "displayName": "Wavefront Caustic Lines",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "doppler-ripples",
     "displayName": "Doppler Ripple Field",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "sine-plaid",
     "displayName": "Sine Plaid Interference",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "drum-modes",
     "displayName": "Standing Drum Modes",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "beat-bands",
     "displayName": "Beat Frequency Bands",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "lead-came-window",
     "displayName": "Lead Came Window",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "rose-window",
     "displayName": "Rose Window Tracery",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "craquelure-network",
     "displayName": "Craquelure Network",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "kintsugi-seams",
     "displayName": "Kintsugi Gold Seams",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "mosaic-shards",
     "displayName": "Mosaic Glass Shards",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "frosted-crackle",
     "displayName": "Frosted Crackle Glaze",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "tiffany-shade",
     "displayName": "Tiffany Lampshade",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "terracotta-crack",
     "displayName": "Terracotta Crack Mud",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "shattered-pane",
     "displayName": "Shattered Pane",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cloisonne-enamel",
     "displayName": "Enamel Cloisonne",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "floyd-steinberg",
     "displayName": "Floyd-Steinberg Dither",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "ordered-dither",
     "displayName": "Ordered Dot Dither",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "riso-misregister",
     "displayName": "Riso Two-Color Misregister",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "cmyk-rosette",
     "displayName": "CMYK Rosette Halftone",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "newsprint-halftone",
     "displayName": "Newsprint Halftone",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "linocut-hatch",
     "displayName": "Linocut Hatch Print",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "screenprint-spots",
     "displayName": "Screenprint Spot Overlay",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "gameboy-dither",
     "displayName": "Gameboy Tile Dither",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "ascii-shade",
     "displayName": "ASCII Shade Grid",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "engraving-lines",
     "displayName": "Engraving Line Tone",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "ribbon-tangle",
     "displayName": "Flowing Ribbon Tangle",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "static-metaballs",
     "displayName": "Static Metaball Blobs",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "truchet-triangle",
     "displayName": "Truchet Triangle Maze",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "smith-truchet",
     "displayName": "Smith Truchet Weave",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "hex-truchet",
     "displayName": "Hex Truchet Loops",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "blob-drift",
     "displayName": "Generative Blob Drift",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "spline-weave",
     "displayName": "Spline Mesh Weave",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "iso-contour-abstract",
     "displayName": "Iso-Contour Abstraction",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "particle-trails",
     "displayName": "Particle Trail Field",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "random-walk-tangle",
     "displayName": "Random Walk Tangle",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-14",
+    "updatedDate": null
   },
   {
     "id": "conic-gradient",
     "displayName": "Conic Gradient",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "duotone-split",
     "displayName": "Duotone Split",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vignette",
     "displayName": "Vignette",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "stepped-gradient",
     "displayName": "Stepped Gradient",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bokeh",
     "displayName": "Bokeh",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "light-leaks",
     "displayName": "Light Leaks",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ogee",
     "displayName": "Ogee",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rolling-hills",
     "displayName": "Rolling Hills",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "undulating-ribbon",
     "displayName": "Undulating Ribbon",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "polar-grid",
     "displayName": "Polar Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "log-grid",
     "displayName": "Log Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nested-chevron",
     "displayName": "Nested Chevron",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chevron-arrowheads",
     "displayName": "Chevron Arrowheads",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "conic-gradient-spin",
     "displayName": "Conic Gradient Spin",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "aurora-wash",
     "displayName": "Aurora Wash",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-vignette",
     "displayName": "Breathing Vignette",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "light-leak-drift",
     "displayName": "Light Leak Drift",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bokeh-drift",
     "displayName": "Bokeh Drift",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gradient-hue-cycle",
     "displayName": "Gradient Hue Cycle",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pulsing-radial-glow",
     "displayName": "Pulsing Radial Glow",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "color-temperature-shift",
     "displayName": "Color Temperature Shift",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "drifting-duotone",
     "displayName": "Drifting Duotone",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "barber-pole",
     "displayName": "Barber Pole",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "marching-ants",
     "displayName": "Marching Ants",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "wave-displaced-lines",
     "displayName": "Wave Displaced Lines",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-pinstripe",
     "displayName": "Breathing Pinstripe",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sweeping-gradient-bands",
     "displayName": "Sweeping Gradient Bands",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ticker-scroll",
     "displayName": "Ticker Scroll",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "shimmer-sweep",
     "displayName": "Shimmer Sweep",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "accordion-spacing",
     "displayName": "Accordion Spacing",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "traveling-dashes",
     "displayName": "Traveling Dashes",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ripple-wave-dots",
     "displayName": "Ripple Wave Dots",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-twinkle",
     "displayName": "Dot Twinkle",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "confetti-drift",
     "displayName": "Confetti Drift",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-size-pulse",
     "displayName": "Dot Size Pulse",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "orbiting-dot-clusters",
     "displayName": "Orbiting Dot Clusters",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sequential-dot-blink",
     "displayName": "Sequential Dot Blink",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "jitter-dot-drift",
     "displayName": "Jitter Dot Drift",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-dot-rings",
     "displayName": "Breathing Dot Rings",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grid-scan-line",
     "displayName": "Grid Scan Line",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-grid",
     "displayName": "Breathing Grid",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pulsing-intersections",
     "displayName": "Pulsing Intersections",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lattice-wave",
     "displayName": "Lattice Wave",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grid-shimmer",
     "displayName": "Grid Shimmer",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grid-draw-on",
     "displayName": "Grid Draw-On",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lattice-color-cycle",
     "displayName": "Lattice Color Cycle",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "flowing-seams",
     "displayName": "Flowing Seams",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "marching-lattice",
     "displayName": "Marching Lattice",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grid-sweep-fade",
     "displayName": "Grid Sweep Fade",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-shift-slide",
     "displayName": "Check Shift Slide",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-color-swap-pulse",
     "displayName": "Check Color Swap Pulse",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-wave-warp",
     "displayName": "Check Wave Warp",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-marching-diagonal",
     "displayName": "Check Marching Diagonal",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-breathing-scale",
     "displayName": "Check Breathing Scale",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-shimmer",
     "displayName": "Check Shimmer",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gingham-fade-cycle",
     "displayName": "Gingham Fade Cycle",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-twinkle-squares",
     "displayName": "Check Twinkle Squares",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tartan-slide",
     "displayName": "Tartan Slide",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "argyle-pulse-glow",
     "displayName": "Argyle Pulse Glow",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triangle-flip-grid",
     "displayName": "Triangle Flip Grid",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pulsing-diamond-grid",
     "displayName": "Pulsing Diamond Grid",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triangle-wave-grid",
     "displayName": "Triangle Wave Grid",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diamond-color-cycle",
     "displayName": "Diamond Color Cycle",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "marching-triangle-rows",
     "displayName": "Marching Triangle Rows",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-nested-diamonds",
     "displayName": "Breathing Nested Diamonds",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kaleido-triangle-shimmer",
     "displayName": "Kaleido Triangle Shimmer",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "twinkle-diamond-field",
     "displayName": "Twinkle Diamond Field",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sliding-diamond-stripes",
     "displayName": "Sliding Diamond Stripes",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chevron-scroll",
     "displayName": "Chevron Scroll",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "marching-zigzag",
     "displayName": "Marching Zigzag",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "zigzag-amplitude-breathe",
     "displayName": "Zigzag Amplitude Breathe",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chevron-traveling-wave",
     "displayName": "Chevron Traveling Wave",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "zigzag-color-sweep",
     "displayName": "Zigzag Color Sweep",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chevron-accordion",
     "displayName": "Chevron Accordion",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "arrowhead-march",
     "displayName": "Arrowhead March",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "flame-zigzag-flicker",
     "displayName": "Flame Zigzag Flicker",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chevron-slide-alternate",
     "displayName": "Chevron Slide Alternate",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "zigzag-traveling-bump",
     "displayName": "Zigzag Traveling Bump",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rolling-swell-drift",
     "displayName": "Rolling Swell Drift",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "scallop-march",
     "displayName": "Scallop March",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-arches",
     "displayName": "Breathing Arches",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tide-rise-fall",
     "displayName": "Tide Rise & Fall",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ripple-rings-pulse",
     "displayName": "Ripple Rings Pulse",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ogee-shimmer",
     "displayName": "Ogee Shimmer",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rolling-hills-parallax",
     "displayName": "Rolling Hills Parallax",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "undulating-ribbon-wave",
     "displayName": "Undulating Ribbon Wave",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cross-swell-interference",
     "displayName": "Cross Swell Interference",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "scallop-edge-shimmer",
     "displayName": "Scallop Edge Shimmer",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sonar-ping-rings",
     "displayName": "Sonar Ping Rings",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pulsing-circle-grid",
     "displayName": "Pulsing Circle Grid",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "orbiting-dot-ring",
     "displayName": "Orbiting Dot Ring",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "concentric-ripple-pulse",
     "displayName": "Concentric Ripple Pulse",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rotating-arc-segments",
     "displayName": "Rotating Arc Segments",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-bubble-field",
     "displayName": "Breathing Bubble Field",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ring-interference-drift",
     "displayName": "Ring Interference Drift",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "spiral-dot-swirl",
     "displayName": "Spiral Dot Swirl",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "twinkling-stars",
     "displayName": "Twinkling Stars",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "spinning-crosses",
     "displayName": "Spinning Crosses",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pulsing-icons",
     "displayName": "Pulsing Icons",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sequential-blink",
     "displayName": "Sequential Blink",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "drifting-sparkle",
     "displayName": "Drifting Sparkle",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rotating-plus-grid",
     "displayName": "Rotating Plus Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "beating-hearts",
     "displayName": "Beating Hearts",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "shooting-stars",
     "displayName": "Shooting Stars",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "morphing-cross-star",
     "displayName": "Morphing Cross-Star",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "orbiting-sparks",
     "displayName": "Orbiting Sparks",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tessellation-color-wave",
     "displayName": "Tessellation Color Wave",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rotating-tile-pinwheel",
     "displayName": "Rotating Tile Pinwheel",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tessellation-breathing-scale",
     "displayName": "Tessellation Breathing Scale",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tessellation-shimmer-sweep",
     "displayName": "Tessellation Shimmer Sweep",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "phason-flip-rhombus",
     "displayName": "Phason Flip Rhombus",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tessellation-hue-cycle",
     "displayName": "Tessellation Hue Cycle",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "traveling-highlight-hexgrid",
     "displayName": "Traveling Highlight Hexgrid",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cairo-pentagon-pulse",
     "displayName": "Cairo Pentagon Pulse",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tessellation-ripple-rings",
     "displayName": "Tessellation Ripple Rings",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tessellation-twist-vortex",
     "displayName": "Tessellation Twist Vortex",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "brick-color-cycle",
     "displayName": "Brick Color Cycle",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tile-shimmer-sweep",
     "displayName": "Tile Shimmer Sweep",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "brick-lay-on",
     "displayName": "Brick Lay-On",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grout-breathe",
     "displayName": "Grout Breathe",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mosaic-wave-highlight",
     "displayName": "Mosaic Wave Highlight",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tile-twinkle",
     "displayName": "Tile Twinkle",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mosaic-reveal",
     "displayName": "Mosaic Reveal",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "subway-shift-marquee",
     "displayName": "Subway Shift Marquee",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hex-mosaic-pulse",
     "displayName": "Hex Mosaic Pulse",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "checker-tile-flip",
     "displayName": "Checker Tile Flip",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-current-flow",
     "displayName": "Truchet Current Flow",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maze-draw-on",
     "displayName": "Maze Draw-On",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-tile-spin",
     "displayName": "Truchet Tile Spin",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "path-pulse-travel",
     "displayName": "Path Pulse Travel",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-color-flow",
     "displayName": "Truchet Color Flow",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maze-wander-walker",
     "displayName": "Maze Wander Walker",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "labyrinth-breathe-ring",
     "displayName": "Labyrinth Breathe Ring",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pipe-maze-sweep",
     "displayName": "Pipe Maze Sweep",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "braid-shimmer-flow",
     "displayName": "Braid Shimmer Flow",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "traveling-strand-glow",
     "displayName": "Traveling Strand Glow",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rotating-trefoil-knot",
     "displayName": "Rotating Trefoil Knot",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "weave-pulse-grid",
     "displayName": "Weave Pulse Grid",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sliding-plait-columns",
     "displayName": "Sliding Plait Columns",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "interlace-wave-march",
     "displayName": "Interlace Wave March",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "celtic-spin-roundel",
     "displayName": "Celtic Spin Roundel",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chevron-braid-scroll",
     "displayName": "Chevron Braid Scroll",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "knot-breath-lattice",
     "displayName": "Knot Breath Lattice",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ribbon-twist-ripple",
     "displayName": "Ribbon Twist Ripple",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "weave-shuttle-pass",
     "displayName": "Weave Shuttle Pass",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "weave-shimmer-sweep",
     "displayName": "Weave Shimmer Sweep",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "thread-color-cycle",
     "displayName": "Thread Color Cycle",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "knit-stitch-march",
     "displayName": "Knit Stitch March",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fabric-ripple-wave",
     "displayName": "Fabric Ripple Wave",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "satin-sheen-glide",
     "displayName": "Satin Sheen Glide",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "loom-build-up",
     "displayName": "Loom Build Up",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tartan-shift-glow",
     "displayName": "Tartan Shift Glow",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "basket-weave-pulse",
     "displayName": "Basket Weave Pulse",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "herringbone-drift",
     "displayName": "Herringbone Drift",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fractal-tree-branch-sway",
     "displayName": "Fractal Tree Branch Sway",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "koch-snowflake-draw-on",
     "displayName": "Koch Snowflake Draw-On",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "recursive-square-zoom-breathe",
     "displayName": "Recursive Square Zoom Breathe",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sierpinski-depth-color-cycle",
     "displayName": "Sierpinski Depth Color Cycle",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lsystem-plant-unfold",
     "displayName": "L-System Plant Unfold",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dragon-curve-unfurl",
     "displayName": "Dragon Curve Unfurl",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "h-tree-limb-pulse",
     "displayName": "H-Tree Limb Pulse",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cantor-cascade-march",
     "displayName": "Cantor Cascade March",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vicsek-cross-recursion-spin",
     "displayName": "Vicsek Cross Recursion Spin",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pythagoras-tree-grow-on",
     "displayName": "Pythagoras Tree Grow-On",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "spirograph-draw-on",
     "displayName": "Spirograph Draw-On",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rose-curve-spin",
     "displayName": "Rose Curve Spin",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "curve-runner",
     "displayName": "Curve Runner",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lissajous-phase-drift",
     "displayName": "Lissajous Phase Drift",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "epicycloid-breathe",
     "displayName": "Epicycloid Breathe",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "harmonograph-hue-cycle",
     "displayName": "Harmonograph Hue Cycle",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maurer-rose-walk",
     "displayName": "Maurer Rose Walk",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "voronoi-drift",
     "displayName": "Voronoi Drift",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cell-pulse",
     "displayName": "Cell Pulse",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "packing-bloom",
     "displayName": "Packing Bloom",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cell-color-flow",
     "displayName": "Cell Color Flow",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "voronoi-shimmer",
     "displayName": "Voronoi Shimmer",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ripple-bloom-cells",
     "displayName": "Ripple Bloom Cells",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "crystal-grow",
     "displayName": "Crystal Grow",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "foam-jostle",
     "displayName": "Foam Jostle",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "flowing-noise-drift",
     "displayName": "Flowing Noise Drift",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "marble-vein-flow",
     "displayName": "Marble Vein Flow",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "swaying-fronds",
     "displayName": "Swaying Fronds",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "blooming-flower",
     "displayName": "Blooming Flower",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "growing-vine",
     "displayName": "Growing Vine",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-coral",
     "displayName": "Breathing Coral",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "drifting-petals",
     "displayName": "Drifting Petals",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pulsing-cells",
     "displayName": "Pulsing Cells",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "butterfly-flutter",
     "displayName": "Butterfly Flutter",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "water-ripple",
     "displayName": "Water Ripple",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "leopard-shimmer",
     "displayName": "Leopard Shimmer",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "illusion-spin-wheel",
     "displayName": "Illusion Spin Wheel",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "drift-shimmer",
     "displayName": "Drift Shimmer",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "scintillation-pulse",
     "displayName": "Scintillation Pulse",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "moire-breathe",
     "displayName": "Moire Breathe",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "seigaiha-flow",
     "displayName": "Seigaiha Flow",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hanafubuki-drift",
     "displayName": "Hanafubuki Drift",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "concentration-pulse",
     "displayName": "Concentration Pulse",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nami-roll",
     "displayName": "Nami Roll",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "asanoha-shimmer",
     "displayName": "Asanoha Shimmer",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "girih-spin",
     "displayName": "Girih Spin",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "strapwork-traveling-highlight",
     "displayName": "Strapwork Traveling Highlight",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "star-rosette-breathe",
     "displayName": "Star Rosette Breathe",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "arabesque-color-cycle",
     "displayName": "Arabesque Color Cycle",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "shimmer-sweep-zellij",
     "displayName": "Shimmer Sweep Zellij",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kaleido-octagram-spin",
     "displayName": "Kaleido Octagram Spin",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rosette-petal-rotate",
     "displayName": "Rosette Petal Rotate",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "girih-pulse-grid",
     "displayName": "Girih Pulse Grid",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "strapwork-weave-glow",
     "displayName": "Strapwork Weave Glow",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nfold-rosette-bloom",
     "displayName": "N-Fold Rosette Bloom",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kente-weave-march",
     "displayName": "Kente Weave March",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mudcloth-pulse",
     "displayName": "Mudcloth Pulse",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tribal-color-cycle",
     "displayName": "Tribal Color Cycle",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "adinkra-shimmer",
     "displayName": "Adinkra Shimmer",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "djembe-drumbeat-pulse",
     "displayName": "Djembe Drumbeat Pulse",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ndebele-wave",
     "displayName": "Ndebele Wave",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "marching-triangles",
     "displayName": "Marching Triangles",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dogon-ripple",
     "displayName": "Dogon Ripple",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "berber-diamond-breathe",
     "displayName": "Berber Diamond Breathe",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "kuba-shift-weave",
     "displayName": "Kuba Shift Weave",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kolam-pulse",
     "displayName": "Kolam Pulse",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "paisley-drift",
     "displayName": "Paisley Drift",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mandala-spin-rings",
     "displayName": "Mandala Spin Rings",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "batik-flow",
     "displayName": "Batik Flow",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rangoli-bloom",
     "displayName": "Rangoli Bloom",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "shimmer-zari",
     "displayName": "Shimmer Zari",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lotus-unfurl",
     "displayName": "Lotus Unfurl",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ikat-weave-shift",
     "displayName": "Ikat Weave Shift",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "jaali-shimmer",
     "displayName": "Jaali Shimmer",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gopuram-cascade",
     "displayName": "Gopuram Cascade",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "knot-flow-weave",
     "displayName": "Knot Flow Weave",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triquetra-pulse",
     "displayName": "Triquetra Pulse",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rune-shimmer-bands",
     "displayName": "Rune Shimmer Bands",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "spiral-current",
     "displayName": "Spiral Current",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "interlace-march",
     "displayName": "Interlace March",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "valknut-rotate",
     "displayName": "Valknut Rotate",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "knit-row-drift",
     "displayName": "Knit Row Drift",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ribbon-undulate",
     "displayName": "Ribbon Undulate",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nordic-star-twinkle",
     "displayName": "Nordic Star Twinkle",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "plait-traveling-glow",
     "displayName": "Plait Traveling Glow",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "meander-march",
     "displayName": "Meander March",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "roundel-revolve",
     "displayName": "Roundel Revolve",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gilt-shimmer",
     "displayName": "Gilt Shimmer",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "acanthus-drift",
     "displayName": "Acanthus Drift",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "porphyry-cycle",
     "displayName": "Porphyry Cycle",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cosmati-twinkle",
     "displayName": "Cosmati Twinkle",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "guilloche-weave",
     "displayName": "Guilloche Weave",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "palmette-fan",
     "displayName": "Palmette Fan",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "egg-and-dart-pulse",
     "displayName": "Egg and Dart Pulse",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vitruvian-scroll",
     "displayName": "Vitruvian Scroll",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kinetic-op-waves",
     "displayName": "Kinetic Op Waves",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "memphis-slide",
     "displayName": "Memphis Slide",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "glitch-flicker-blocks",
     "displayName": "Glitch Flicker Blocks",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "scanline-drift",
     "displayName": "Scanline Drift",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "color-blocks-shuffle",
     "displayName": "Color Blocks Shuffle",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "retro-sun-pulse",
     "displayName": "Retro Sun Pulse",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vaporwave-scroll",
     "displayName": "Vaporwave Scroll",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bauhaus-orbit",
     "displayName": "Bauhaus Orbit",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "futurist-speed-sweep",
     "displayName": "Futurist Speed Sweep",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "flowing-vector-field",
     "displayName": "Flowing Vector Field",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "wave-interference-pulse",
     "displayName": "Wave Interference Pulse",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "oscilloscope-pulse",
     "displayName": "Oscilloscope Pulse",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "scrolling-histogram",
     "displayName": "Scrolling Histogram",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sweeping-radar",
     "displayName": "Sweeping Radar",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "phase-portrait-flow",
     "displayName": "Phase Portrait Flow",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "streamline-drift",
     "displayName": "Streamline Drift",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pendulum-array",
     "displayName": "Pendulum Array",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "seismograph-trace",
     "displayName": "Seismograph Trace",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "contour-flow",
     "displayName": "Contour Flow",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bathymetric-tide",
     "displayName": "Bathymetric Tide",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hillshade-sweep",
     "displayName": "Hillshade Sweep",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "weather-front",
     "displayName": "Weather Front",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "isobar-drift",
     "displayName": "Isobar Drift",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "river-meander-flow",
     "displayName": "River Meander Flow",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "glacier-creep",
     "displayName": "Glacier Creep",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "thermal-plume",
     "displayName": "Thermal Plume",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "trace-pulse-flow",
     "displayName": "Trace Pulse Flow",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "blinking-node-grid",
     "displayName": "Blinking Node Grid",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "packet-burst-mesh",
     "displayName": "Packet Burst Mesh",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "scanline-sweep-circuit",
     "displayName": "Scanline Sweep Circuit",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "datarain-stream",
     "displayName": "Datarain Stream",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bus-traffic-lanes",
     "displayName": "Bus Traffic Lanes",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "signal-ripple-network",
     "displayName": "Signal Ripple Network",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "router-hop-pulse",
     "displayName": "Router Hop Pulse",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bit-shift-register",
     "displayName": "Bit Shift Register",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chip-clock-pulse",
     "displayName": "Chip Clock Pulse",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "refraction-shimmer-sweep",
     "displayName": "Refraction Shimmer Sweep",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "growing-crystal-bloom",
     "displayName": "Growing Crystal Bloom",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kintsugi-glow-travel",
     "displayName": "Kintsugi Glow Travel",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "glass-caustics-drift",
     "displayName": "Glass Caustics Drift",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sparkle-facet-twinkle",
     "displayName": "Sparkle Facet Twinkle",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "prism-facet-rotation",
     "displayName": "Prism Facet Rotation",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "geode-ring-pulse",
     "displayName": "Geode Ring Pulse",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "frost-bloom-spread",
     "displayName": "Frost Bloom Spread",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "opal-fire-shift",
     "displayName": "Opal Fire Shift",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "shard-glint-sweep",
     "displayName": "Shard Glint Sweep",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "halftone-dot-pulse",
     "displayName": "Halftone Dot Pulse",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dither-drift",
     "displayName": "Dither Drift",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "riso-jitter",
     "displayName": "Riso Jitter",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "halftone-sweep",
     "displayName": "Halftone Sweep",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cmyk-rosette-spin",
     "displayName": "CMYK Rosette Spin",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "screentone-wave",
     "displayName": "Screentone Wave",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-gain-bloom",
     "displayName": "Dot Gain Bloom",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "error-diffusion-march",
     "displayName": "Error Diffusion March",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "line-screen-roll",
     "displayName": "Line Screen Roll",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "soft-radial-bloom",
     "displayName": "Soft Radial Bloom",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diagonal-gradient-pan",
     "displayName": "Diagonal Gradient Pan",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "corner-glow-cycle",
     "displayName": "Corner Glow Cycle",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "spotlight-drift",
     "displayName": "Spotlight Drift",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "film-grain-wash",
     "displayName": "Film Grain Wash",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-halo",
     "displayName": "Breathing Halo",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "horizon-glow",
     "displayName": "Horizon Glow",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "duotone-breath",
     "displayName": "Duotone Breath",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bokeh-blob-drift",
     "displayName": "Bokeh Blob Drift",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "conic-tint-sweep",
     "displayName": "Conic Tint Sweep",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "temperature-wash",
     "displayName": "Temperature Wash",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "plasma-orb-tendrils",
     "displayName": "Plasma Orb Tendrils",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nebula-wisp-drift",
     "displayName": "Nebula Wisp Drift",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "aurora-curtain-veil",
     "displayName": "Aurora Curtain Veil",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "comet-streak-tails",
     "displayName": "Comet Streak Tails",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "liquid-metal-flow",
     "displayName": "Liquid Metal Flow",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bioluminescent-bloom",
     "displayName": "Bioluminescent Bloom",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ember-rise-fade",
     "displayName": "Ember Rise Fade",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "energy-vein-branch",
     "displayName": "Energy Vein Branch",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "solar-corona-flare",
     "displayName": "Solar Corona Flare",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cosmic-dust-swirl",
     "displayName": "Cosmic Dust Swirl",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gas-filament-glow",
     "displayName": "Gas Filament Glow",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grid-line-relay",
     "displayName": "Grid Line Relay",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "node-pulse-grid",
     "displayName": "Node Pulse Grid",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cell-sweep-highlight",
     "displayName": "Cell Sweep Highlight",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "warping-lattice",
     "displayName": "Warping Lattice",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dash-march-grid",
     "displayName": "Dash March Grid",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "isometric-drift",
     "displayName": "Isometric Drift",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "row-color-wave",
     "displayName": "Row Color Wave",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "concentric-spin-grid",
     "displayName": "Concentric Spin Grid",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grid-weight-breathe",
     "displayName": "Grid Weight Breathe",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-row-march",
     "displayName": "Check Row March",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "plaid-thread-cycle",
     "displayName": "Plaid Thread Cycle",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-wave-ripple",
     "displayName": "Check Wave Ripple",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-pulse-breathe",
     "displayName": "Check Pulse Breathe",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diagonal-check-crawl",
     "displayName": "Diagonal Check Crawl",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gingham-glow-pulse",
     "displayName": "Gingham Glow Pulse",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-square-twinkle",
     "displayName": "Check Square Twinkle",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "harlequin-diamond-shimmer",
     "displayName": "Harlequin Diamond Shimmer",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tartan-weave-glow",
     "displayName": "Tartan Weave Glow",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chevron-band-scroll",
     "displayName": "Chevron Band Scroll",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "zigzag-breathing-pulse",
     "displayName": "Zigzag Breathing Pulse",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "arrowhead-row-advance",
     "displayName": "Arrowhead Row Advance",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chevron-crest-wave",
     "displayName": "Chevron Crest Wave",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "flame-stitch-flicker",
     "displayName": "Flame Stitch Flicker",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chevron-zip-slide",
     "displayName": "Chevron Zip Slide",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nested-chevron-pulse",
     "displayName": "Nested Chevron Pulse",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vertical-zigzag-shift",
     "displayName": "Vertical Zigzag Shift",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sawtooth-ramp-scroll",
     "displayName": "Sawtooth Ramp Scroll",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "swell-roll-tide",
     "displayName": "Swell Roll Tide",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "scallop-cascade",
     "displayName": "Scallop Cascade",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "arch-breathing-row",
     "displayName": "Arch Breathing Row",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "crest-rise-swell",
     "displayName": "Crest Rise Swell",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ripple-ring-bloom",
     "displayName": "Ripple Ring Bloom",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ogee-sheen-sweep",
     "displayName": "Ogee Sheen Sweep",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dune-parallax-roll",
     "displayName": "Dune Parallax Roll",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ribbon-undulation-flow",
     "displayName": "Ribbon Undulation Flow",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cross-wave-moire",
     "displayName": "Cross Wave Moire",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "contour-drift",
     "displayName": "Contour Drift",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hillshade-orbit",
     "displayName": "Hillshade Orbit",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bathymetric-rise",
     "displayName": "Bathymetric Rise",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "isobar-system-drift",
     "displayName": "Isobar System Drift",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "river-meander-pulse",
     "displayName": "River Meander Pulse",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cold-front-sweep",
     "displayName": "Cold Front Sweep",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "choropleth-shimmer",
     "displayName": "Choropleth Shimmer",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "wind-barb-rotor",
     "displayName": "Wind Barb Rotor",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hachure-sun-shade",
     "displayName": "Hachure Sun Shade",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "over-strand-glow-run",
     "displayName": "Over-Strand Glow Run",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "plait-column-slide",
     "displayName": "Plait Column Slide",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "turks-head-roundel-spin",
     "displayName": "Turk’s-Head Roundel Spin",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "crossing-pulse-weave",
     "displayName": "Crossing Pulse Weave",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "interlace-band-march",
     "displayName": "Interlace Band March",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lattice-knot-breathe",
     "displayName": "Lattice Knot Breathe",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "twisting-ribbon-ripple-wave",
     "displayName": "Twisting Ribbon Ripple Wave",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sennit-runner-braid",
     "displayName": "Sennit Runner Braid",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "trefoil-knot-orbit-spin",
     "displayName": "Trefoil Knot Orbit Spin",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "radar-sweep-blip",
     "displayName": "Radar Sweep Blip",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pulse-wave-circle-grid",
     "displayName": "Pulse Wave Circle Grid",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "orbiting-satellite-dots",
     "displayName": "Orbiting Satellite Dots",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ripple-echo-rings",
     "displayName": "Ripple Echo Rings",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rotating-segment-dial",
     "displayName": "Rotating Segment Dial",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-bubble-cluster",
     "displayName": "Breathing Bubble Cluster",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ring-moire-drift",
     "displayName": "Ring Moiré Drift",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-vortex-spiral",
     "displayName": "Dot Vortex Spiral",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "meander-procession",
     "displayName": "Meander Procession",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "palmette-bloom",
     "displayName": "Palmette Bloom",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "guilloche-braid",
     "displayName": "Guilloche Braid",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "egg-and-dart-throb",
     "displayName": "Egg and Dart Throb",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "roundel-carousel",
     "displayName": "Roundel Carousel",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gilt-sheen-sweep",
     "displayName": "Gilt Sheen Sweep",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vitruvian-tide",
     "displayName": "Vitruvian Tide",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "acanthus-meander-drift",
     "displayName": "Acanthus Meander Drift",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "halftone-bloom-sweep",
     "displayName": "Halftone Bloom Sweep",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "moire-screen-drift",
     "displayName": "Moiré Screen Drift",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "riso-registration-wobble",
     "displayName": "Riso Registration Wobble",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-screen-orbit",
     "displayName": "Dot Screen Orbit",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "duotone-screen-scroll",
     "displayName": "Duotone Screen Scroll",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "stochastic-dither-boil",
     "displayName": "Stochastic Dither Boil",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rosette-pulse-grid",
     "displayName": "Rosette Pulse Grid",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "engrave-line-shimmer",
     "displayName": "Engrave Line Shimmer",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "weft-shuttle-pick-pass",
     "displayName": "Weft Shuttle Pick Pass",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "twill-diagonal-march",
     "displayName": "Twill Diagonal March",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "corduroy-wale-shimmer",
     "displayName": "Corduroy Wale Shimmer",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "damask-sheen-unfurl",
     "displayName": "Damask Sheen Unfurl",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "knit-row-cast-on",
     "displayName": "Knit Row Cast-On",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "warp-weft-loom-raise",
     "displayName": "Warp Weft Loom Raise",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "weave-thread-hue-drift",
     "displayName": "Weave Thread Hue Drift",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triquetra-spin",
     "displayName": "Triquetra Spin",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "celtic-spiral-current",
     "displayName": "Celtic Spiral Current",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "runic-band-shimmer",
     "displayName": "Runic Band Shimmer",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fair-isle-drift",
     "displayName": "Fair Isle Drift",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nordic-star-flicker",
     "displayName": "Nordic Star Flicker",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "valknut-wheel-turn",
     "displayName": "Valknut Wheel Turn",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "viking-knot-weave-flow",
     "displayName": "Viking Knot Weave Flow",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kente-strip-shuttle",
     "displayName": "Kente Strip Shuttle",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mudcloth-glyph-bloom",
     "displayName": "Mudcloth Glyph Bloom",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "adinkra-stamp-press",
     "displayName": "Adinkra Stamp Press",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ndebele-gable-ripple",
     "displayName": "Ndebele Gable Ripple",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "berber-diamond-pulse",
     "displayName": "Berber Diamond Pulse",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kuba-raffia-shift",
     "displayName": "Kuba Raffia Shift",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-tide-flip",
     "displayName": "Truchet Tide Flip",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maze-glow-trace",
     "displayName": "Maze Glow Trace",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "labyrinth-spark-run",
     "displayName": "Labyrinth Spark Run",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hex-truchet-shimmer",
     "displayName": "Hex Truchet Shimmer",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pipe-maze-pulse",
     "displayName": "Pipe Maze Pulse",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kolam-loop-trace",
     "displayName": "Kolam Loop Trace",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "paisley-river-drift",
     "displayName": "Paisley River Drift",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mandala-bloom-spin",
     "displayName": "Mandala Bloom Spin",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "jaali-light-shimmer",
     "displayName": "Jaali Light Shimmer",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "candy-stripe-scroll",
     "displayName": "Candy Stripe Scroll",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tapered-stripe-breathe",
     "displayName": "Tapered Stripe Breathe",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ribbon-fold-wave",
     "displayName": "Ribbon Fold Wave",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triangle-flip-cascade",
     "displayName": "Triangle Flip Cascade",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diamond-lattice-pulse-wave",
     "displayName": "Diamond Lattice Pulse Wave",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cube-illusion-tumble",
     "displayName": "Cube Illusion Tumble",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "parquet-block-rotate",
     "displayName": "Parquet Block Rotate",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hex-shimmer-cascade",
     "displayName": "Hex Shimmer Cascade",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "brick-course-roll",
     "displayName": "Brick Course Roll",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "quatrefoil-bloom",
     "displayName": "Quatrefoil Bloom",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "star-spark-cascade",
     "displayName": "Star Spark Cascade",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "drifting-perlin-haze",
     "displayName": "Drifting Perlin Haze",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ridged-ravine-scroll",
     "displayName": "Ridged Ravine Scroll",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "butterfly-curve-flutter",
     "displayName": "Butterfly Curve Flutter",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "worley-tide",
     "displayName": "Worley Tide",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "packet-relay-trace",
     "displayName": "Packet Relay Trace",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "strata-stack",
     "displayName": "Strata Stack",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "depth-drift-dots",
     "displayName": "Depth Drift Dots",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "layered-shift-grid",
     "displayName": "Layered Shift Grid",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "echelon-bars",
     "displayName": "Echelon Bars",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "parallax-curtain",
     "displayName": "Parallax Curtain",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "longshadow-blocks",
     "displayName": "Long-shadow Blocks",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "extruded-glyphs",
     "displayName": "Extruded Glyphs",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "riser-columns",
     "displayName": "Riser Columns",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "beveled-mosaic",
     "displayName": "Beveled Mosaic",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "solid-shadow-dots",
     "displayName": "Solid-shadow Dots",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "anaglyph-grid",
     "displayName": "Anaglyph Grid",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chroma-split-stripes",
     "displayName": "Chroma Split Stripes",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "stereo-rings",
     "displayName": "Stereo Rings",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ghosted-offset-tiles",
     "displayName": "Ghosted Offset Tiles",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rgb-shift-mesh",
     "displayName": "RGB Shift Mesh",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vanishing-floor",
     "displayName": "Vanishing Floor",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "receding-tiles",
     "displayName": "Receding Tiles",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "horizon-lattice",
     "displayName": "Horizon Lattice",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tilted-deck",
     "displayName": "Tilted Deck",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "depth-rows",
     "displayName": "Depth Rows",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "papercut-hills",
     "displayName": "Papercut Hills",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "stacked-arches",
     "displayName": "Stacked Arches",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "terrace-steps",
     "displayName": "Terrace Steps",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cutout-canyon",
     "displayName": "Cutout Canyon",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ridge-layers",
     "displayName": "Ridge Layers",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "floating-tiles",
     "displayName": "Floating Tiles",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hover-cards",
     "displayName": "Hover Cards",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "popout-studs",
     "displayName": "Pop-out Studs",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lifted-quilt",
     "displayName": "Lifted Quilt",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rivet-lift",
     "displayName": "Rivet Lift",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "barrel-ribs",
     "displayName": "Barrel Ribs",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rolling-cylinders",
     "displayName": "Rolling Cylinders",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rounded-rib-weave",
     "displayName": "Rounded Rib Weave",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "spool-bundle",
     "displayName": "Spool Bundle",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "curved-slat-wall",
     "displayName": "Curved Slat Wall",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "frame-tunnel",
     "displayName": "Frame Tunnel",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "card-stack-cascade",
     "displayName": "Card Stack Cascade",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "impossible-steps",
     "displayName": "Impossible Steps",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "boxed-recess-grid",
     "displayName": "Boxed Recess Grid",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cube-shelf",
     "displayName": "Cube Shelf",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lens-bulge-dots",
     "displayName": "Lens Bulge Dots",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sphere-stud-grid",
     "displayName": "Sphere Stud Grid",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dome-rivet-field",
     "displayName": "Dome Rivet Field",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gravity-dimple",
     "displayName": "Gravity Dimple",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fisheye-mesh",
     "displayName": "Fisheye Mesh",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "echo-trail-shards",
     "displayName": "Echo Trail Shards",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "speed-streak-grid",
     "displayName": "Speed Streak Grid",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "comet-trail-field",
     "displayName": "Comet Trail Field",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "motion-ghost-bars",
     "displayName": "Motion Ghost Bars",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "trailing-orbs",
     "displayName": "Trailing Orbs",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tartan-sett-weave",
     "displayName": "Tartan Sett Weave",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gingham-twin-check",
     "displayName": "Gingham Twin Check",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "argyle-diamond-lattice",
     "displayName": "Argyle Diamond Lattice",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "houndstooth-tooth-grid",
     "displayName": "Houndstooth Tooth Grid",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "buffalo-check-block",
     "displayName": "Buffalo Check Block",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tattersall-thin-line-grid",
     "displayName": "Tattersall Thin-Line Grid",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "harlequin-diamond-field",
     "displayName": "Harlequin Diamond Field",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pixel-check-mosaic",
     "displayName": "Pixel Check Mosaic",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nested-square-rings",
     "displayName": "Nested Square Rings",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "brick-offset-checks",
     "displayName": "Brick Offset Checks",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "windowpane-plaid-grid",
     "displayName": "Windowpane Plaid Grid",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "madras-plaid-blocks",
     "displayName": "Madras Plaid Blocks",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ripple-bloom-dots",
     "displayName": "Ripple Bloom Dots",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-firefly-twinkle",
     "displayName": "Dot Firefly Twinkle",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "confetti-fall-drift",
     "displayName": "Confetti Fall Drift",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-pulse-breathe",
     "displayName": "Dot Pulse Breathe",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "orbit-cluster-swirl",
     "displayName": "Orbit Cluster Swirl",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-blink-sequence",
     "displayName": "Dot Blink Sequence",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "jitter-scatter-dots",
     "displayName": "Jitter Scatter Dots",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-ring-breath",
     "displayName": "Dot Ring Breath",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "misty-depth-wash",
     "displayName": "Misty Depth Wash",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "twilight-gradient-band",
     "displayName": "Twilight Gradient Band",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "radial-color-burst",
     "displayName": "Radial Color Burst",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "soft-grain-veil",
     "displayName": "Soft Grain Veil",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dual-tone-horizon",
     "displayName": "Dual Tone Horizon",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "prismatic-edge-glow",
     "displayName": "Prismatic Edge Glow",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "velvet-corner-shade",
     "displayName": "Velvet Corner Shade",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ember-light-pool",
     "displayName": "Ember Light Pool",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "frosted-diagonal-sheen",
     "displayName": "Frosted Diagonal Sheen",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "halo-ring-wash",
     "displayName": "Halo Ring Wash",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sunset-temperature-ramp",
     "displayName": "Sunset Temperature Ramp",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "speckled-noise-field",
     "displayName": "Speckled Noise Field",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pinstripe-weave",
     "displayName": "Pinstripe Weave",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tapered-stripe-fan",
     "displayName": "Tapered Stripe Fan",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grouped-stripe-clusters",
     "displayName": "Grouped Stripe Clusters",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dashed-stripe-rows",
     "displayName": "Dashed Stripe Rows",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "candy-cane-stripes",
     "displayName": "Candy Cane Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ribbon-fold-bands",
     "displayName": "Ribbon Fold Bands",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fluted-column-relief",
     "displayName": "Fluted Column Relief",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "barcode-band-runs",
     "displayName": "Barcode Band Runs",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "awning-stripe-canopy",
     "displayName": "Awning Stripe Canopy",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "comb-tooth-rows",
     "displayName": "Comb Teeth Rows",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "morse-line-runs",
     "displayName": "Morse Line Runs",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pinstripe-double-rule",
     "displayName": "Pinstripe Double Rule",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "penny-dot-mosaic",
     "displayName": "Penny Dot Mosaic",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pin-dot-weave",
     "displayName": "Pin Dot Weave",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "polka-dot-cascade",
     "displayName": "Polka Dot Cascade",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stipple-shade-field",
     "displayName": "Stipple Shade Field",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-grid-cross-accent",
     "displayName": "Dot Grid Cross Accent",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-grid-ring-accent",
     "displayName": "Dot Grid Ring Accent",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dual-radius-dot-field",
     "displayName": "Dual Radius Dot Field",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "confetti-scatter-burst",
     "displayName": "Confetti Scatter Burst",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-spiral-galaxy",
     "displayName": "Dot Spiral Galaxy",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-gradient-field-fade",
     "displayName": "Dot Gradient Field Fade",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pearl-string-curtain",
     "displayName": "Pearl String Curtain",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ripple-dot-pulse-field",
     "displayName": "Ripple Dot Pulse Field",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mullioned-windowpane",
     "displayName": "Mullioned Windowpane",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "engineer-graph-grid",
     "displayName": "Engineer Graph Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "oblique-lattice-mesh",
     "displayName": "Oblique Lattice Mesh",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "crosshatch-double-weave",
     "displayName": "Crosshatch Double-Weave",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dotted-node-lattice",
     "displayName": "Dotted Node Lattice",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dashed-rule-grid",
     "displayName": "Dashed Rule Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ledger-ruled-lines",
     "displayName": "Ledger Ruled Lines",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "radial-polar-grid",
     "displayName": "Radial Polar Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "logarithmic-mesh-grid",
     "displayName": "Logarithmic Mesh Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nested-frame-lattice",
     "displayName": "Nested Frame Lattice",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "isometric-axis-grid",
     "displayName": "Isometric Axis Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bigrid-overlay-weave",
     "displayName": "Bigrid Overlay Weave",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nebula-drift-haze",
     "displayName": "Nebula Drift Haze",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "twilight-band-shift",
     "displayName": "Twilight Band Shift",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "radial-pulse-bloom",
     "displayName": "Radial Pulse Bloom",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hue-cycle-wash",
     "displayName": "Hue Cycle Wash",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "aurora-ribbon-drift",
     "displayName": "Aurora Ribbon Drift",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bokeh-lantern-drift",
     "displayName": "Bokeh Lantern Drift",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "edge-light-sweep",
     "displayName": "Edge Light Sweep",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "prism-tint-glow",
     "displayName": "Prism Tint Glow",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "barber-pole-helix-scroll",
     "displayName": "Barber Pole Helix Scroll",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "marching-ant-perimeter",
     "displayName": "Marching Ant Perimeter",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "wave-warp-ripple-lines",
     "displayName": "Wave Warp Ripple Lines",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-pinstripe-pulse",
     "displayName": "Breathing Pinstripe Pulse",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gradient-band-glide",
     "displayName": "Gradient Band Glide",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pinstripe-shimmer-glint",
     "displayName": "Pinstripe Shimmer Glint",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "accordion-pleat-breathe",
     "displayName": "Accordion Pleat Breathe",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dash-relay-marquee",
     "displayName": "Dash Relay Marquee",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-glide-shift",
     "displayName": "Check Glide Shift",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-swap-flash",
     "displayName": "Check Swap Flash",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-ripple-warp",
     "displayName": "Check Ripple Warp",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-diagonal-crawl",
     "displayName": "Check Diagonal Crawl",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-scale-breathe",
     "displayName": "Check Scale Breathe",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "check-gleam-shimmer",
     "displayName": "Check Gleam Shimmer",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gingham-fade-weave",
     "displayName": "Gingham Fade Weave",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tartan-glide-shift",
     "displayName": "Tartan Glide Shift",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lattice-scanbeam-sweep",
     "displayName": "Lattice Scanbeam Sweep",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mesh-grid-breath-pulse",
     "displayName": "Mesh Grid Breath Pulse",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lattice-node-flash-pulse",
     "displayName": "Lattice Node Flash Pulse",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lattice-ripple-undulate",
     "displayName": "Lattice Ripple Undulate",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grid-glint-shimmer-wave",
     "displayName": "Grid Glint Shimmer Wave",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lattice-trace-reveal",
     "displayName": "Lattice Trace Reveal",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lattice-dash-marquee",
     "displayName": "Lattice Dash Marquee",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grid-wipe-fade-sweep",
     "displayName": "Grid Wipe Fade Sweep",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triangle-half-drop-grid",
     "displayName": "Triangle Half-Drop Grid",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diamond-lattice-net",
     "displayName": "Diamond Lattice Net",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "isoceles-stack-rows",
     "displayName": "Isosceles Stack Rows",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pinwheel-triangle-tiles",
     "displayName": "Pinwheel Triangle Tiles",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nested-diamond-rings",
     "displayName": "Nested Diamond Rings",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triangle-stripe-weave",
     "displayName": "Triangle Stripe Weave",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diamond-split-checker",
     "displayName": "Diamond Split Checker",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "equilateral-tri-grid",
     "displayName": "Equilateral Triangle Grid",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diamond-trellis-grid",
     "displayName": "Diamond Trellis Grid",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triangle-fan-bands",
     "displayName": "Triangle Fan Bands",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rhombus-tessellation-field",
     "displayName": "Rhombus Tessellation Field",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diamond-dot-lattice",
     "displayName": "Diamond Dot Lattice",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triangle-glide-shift",
     "displayName": "Triangle Glide Shift",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diamond-scale-breathe",
     "displayName": "Diamond Scale Breathe",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triangle-flip-flash",
     "displayName": "Triangle Flip Flash",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diamond-ripple-warp",
     "displayName": "Diamond Ripple Warp",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triangle-march-crawl",
     "displayName": "Triangle March Crawl",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diamond-gleam-shimmer",
     "displayName": "Diamond Gleam Shimmer",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rhombus-sweep-fade",
     "displayName": "Rhombus Sweep Fade",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triangle-color-swap",
     "displayName": "Triangle Color Swap",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chevron-stacked-rows",
     "displayName": "Chevron Stacked Rows",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-line-bands",
     "displayName": "Zigzag Line Bands",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "herringbone-zigzag-weave",
     "displayName": "Herringbone Zigzag Weave",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-arrow-grid",
     "displayName": "Chevron Arrow Grid",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-ribbon-stripes",
     "displayName": "Zigzag Ribbon Stripes",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "nested-chevron-vees",
     "displayName": "Nested Chevron Vees",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sawtooth-edge-bands",
     "displayName": "Sawtooth Edge Bands",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-brick-offset",
     "displayName": "Chevron Brick Offset",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-lattice-net",
     "displayName": "Zigzag Lattice Net",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "double-chevron-columns",
     "displayName": "Double Chevron Columns",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "flame-stitch-bargello",
     "displayName": "Flame Stitch Bargello",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-dot-trail",
     "displayName": "Zigzag Dot Trail",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-glide-march",
     "displayName": "Chevron Glide March",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-wave-warp",
     "displayName": "Zigzag Wave Warp",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-flip-flash",
     "displayName": "Chevron Flip Flash",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-scroll-crawl",
     "displayName": "Zigzag Scroll Crawl",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-scale-breathe",
     "displayName": "Chevron Scale Breathe",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-gleam-shimmer",
     "displayName": "Zigzag Gleam Shimmer",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-sweep-fade",
     "displayName": "Chevron Sweep Fade",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-color-swap",
     "displayName": "Zigzag Color Swap",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-fish-scale-rows",
     "displayName": "Scallop Fish-Scale Rows",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "wave-sine-bands",
     "displayName": "Wave Sine Bands",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-shell-arc-grid",
     "displayName": "Scallop Shell Arc Grid",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ocean-swell-ripples",
     "displayName": "Ocean Swell Ripples",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-fan-tiles",
     "displayName": "Scallop Fan Tiles",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "undulating-wave-stripes",
     "displayName": "Undulating Wave Stripes",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "clamshell-scallop-stack",
     "displayName": "Clamshell Scallop Stack",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "wave-crest-contours",
     "displayName": "Wave Crest Contours",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-edge-trim-rows",
     "displayName": "Scallop Edge Trim Rows",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "double-wave-interleave",
     "displayName": "Double Wave Interleave",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-dot-arches",
     "displayName": "Scallop Dot Arches",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "rolling-wave-lattice",
     "displayName": "Rolling Wave Lattice",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "wave-scroll-drift",
     "displayName": "Wave Scroll Drift",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-scale-breathe",
     "displayName": "Scallop Scale Breathe",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "wave-ripple-warp",
     "displayName": "Wave Ripple Warp",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-glide-march",
     "displayName": "Scallop Glide March",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "wave-gleam-shimmer",
     "displayName": "Wave Gleam Shimmer",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-swell-pulse",
     "displayName": "Scallop Swell Pulse",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "wave-sweep-fade",
     "displayName": "Wave Sweep Fade",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-color-swap",
     "displayName": "Scallop Color Swap",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "concentric-ring-grid",
     "displayName": "Concentric Ring Grid",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "polka-ring-lattice",
     "displayName": "Polka Ring Lattice",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bullseye-target-rows",
     "displayName": "Bullseye Target Rows",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "halo-ring-scatter",
     "displayName": "Halo Ring Scatter",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dotted-circle-net",
     "displayName": "Dotted Circle Net",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "nested-circle-stack",
     "displayName": "Nested Circle Stack",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ring-chain-links",
     "displayName": "Ring Chain Links",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "circle-packing-rows",
     "displayName": "Circle Packing Rows",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "radial-ring-burst-grid",
     "displayName": "Radial Ring Burst Grid",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "donut-hole-tiles",
     "displayName": "Donut Hole Tiles",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "orbit-ring-bands",
     "displayName": "Orbit Ring Bands",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scattered-disc-field",
     "displayName": "Scattered Disc Field",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ring-ripple-pulse-glow",
     "displayName": "Ring Ripple Pulse Glow",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "circle-scale-breathe",
     "displayName": "Circle Scale Breathe",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ring-rotate-glide",
     "displayName": "Ring Rotate Glide",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "circle-gleam-shimmer",
     "displayName": "Circle Gleam Shimmer",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ring-expand-march",
     "displayName": "Ring Expand March",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "circle-swap-flash",
     "displayName": "Circle Swap Flash",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ring-sweep-fade",
     "displayName": "Ring Sweep Fade",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "circle-color-swap",
     "displayName": "Circle Color Swap",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "plus-cross-grid",
     "displayName": "Plus Cross Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "five-point-star-field",
     "displayName": "Five Point Star Field",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "greek-cross-lattice",
     "displayName": "Greek Cross Lattice",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sparkle-star-scatter",
     "displayName": "Sparkle Star Scatter",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "nordic-cross-rows",
     "displayName": "Nordic Cross Rows",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "eight-point-star-grid",
     "displayName": "Eight Point Star Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "x-cross-weave",
     "displayName": "X Cross Weave",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "starburst-tile-grid",
     "displayName": "Starburst Tile Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "swiss-cross-blocks",
     "displayName": "Swiss Cross Blocks",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "twinkle-star-net",
     "displayName": "Twinkle Star Net",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cross-stitch-dots",
     "displayName": "Cross Stitch Dots",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "asterisk-icon-grid",
     "displayName": "Asterisk Icon Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "star-twinkle-pulse",
     "displayName": "Star Twinkle Pulse",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cross-scale-breathe",
     "displayName": "Cross Scale Breathe",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "star-spin-glide",
     "displayName": "Star Spin Glide",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cross-gleam-shimmer",
     "displayName": "Cross Gleam Shimmer",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "star-burst-march",
     "displayName": "Star Burst March",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cross-swap-flash",
     "displayName": "Cross Swap Flash",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "star-sweep-fade",
     "displayName": "Star Sweep Fade",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cross-color-swap",
     "displayName": "Cross Color Swap",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "penrose-kite-dart",
     "displayName": "Penrose Kite & Dart",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pinwheel-fractal-tiling",
     "displayName": "Pinwheel Fractal Tiling",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "quasicrystal-octagonal-grid",
     "displayName": "Quasicrystal Octagonal Grid",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rhombitrihexagonal-mosaic",
     "displayName": "Rhombitrihexagonal Mosaic",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "snub-trihexagonal-weave",
     "displayName": "Snub Trihexagonal Weave",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "star-octagon-interlace",
     "displayName": "Star Octagon Interlace",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truncated-hexagonal-tiling",
     "displayName": "Truncated Hexagonal Tiling",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ammann-beenker-rhombi",
     "displayName": "Ammann–Beenker Rhombi",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cairo-pentagon-lattice",
     "displayName": "Cairo Pentagon Lattice",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "floret-hexagon-rosette",
     "displayName": "Floret Hexagon Rosette",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "escher-interlock-tiles",
     "displayName": "Escher Interlock Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hexagram-star-tessellation",
     "displayName": "Hexagram Star Tessellation",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tess-chroma-flow-wave",
     "displayName": "Tess Chroma Flow Wave",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tess-pinwheel-rotor-spin",
     "displayName": "Tess Pinwheel Rotor Spin",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tess-pulse-breathing-tiles",
     "displayName": "Tess Pulse Breathing Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tess-glint-shimmer-sweep",
     "displayName": "Tess Glint Shimmer Sweep",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tess-phason-flip-shuffle",
     "displayName": "Tess Phason Flip Shuffle",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tess-spectral-hue-cycle",
     "displayName": "Tess Spectral Hue Cycle",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tess-radial-ripple-rings",
     "displayName": "Tess Radial Ripple Rings",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tess-swirl-twist-vortex",
     "displayName": "Tess Swirl Twist Vortex",
     "family": "Tessellations & Tilings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "running-bond-brick",
     "displayName": "Running Bond Brick",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "stack-bond-brick",
     "displayName": "Stack Bond Brick",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "flemish-bond-brick",
     "displayName": "Flemish Bond Brick",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "herringbone-brick-weave",
     "displayName": "Herringbone Brick Weave",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "basketweave-tile-blocks",
     "displayName": "Basketweave Tile Blocks",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "subway-tile-bevel",
     "displayName": "Subway Tile Bevel",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "parquet-wood-blocks",
     "displayName": "Parquet Wood Blocks",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hex-mosaic-grout",
     "displayName": "Hex Mosaic Grout",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "glass-mosaic-shards",
     "displayName": "Glass Mosaic Shards",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "roof-tile-shingles",
     "displayName": "Roof Tile Shingles",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "crazy-paving-flagstones",
     "displayName": "Crazy Paving Flagstones",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "penny-round-mosaic",
     "displayName": "Penny Round Mosaic",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "brick-hue-rotate-wall",
     "displayName": "Brick Hue Rotate Wall",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tile-shimmer-diagonal-sweep",
     "displayName": "Tile Shimmer Diagonal Sweep",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "brick-stack-lay-on",
     "displayName": "Brick Stack Lay On",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "grout-line-breathe-pulse",
     "displayName": "Grout Line Breathe Pulse",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mosaic-crest-wave-glow",
     "displayName": "Mosaic Crest Wave Glow",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tile-spark-twinkle-grid",
     "displayName": "Tile Spark Twinkle Grid",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "subway-course-shift-marquee",
     "displayName": "Subway Course Shift Marquee",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "checker-tile-flip-cascade",
     "displayName": "Checker Tile Flip Cascade",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-arc-tangle",
     "displayName": "Truchet Arc Tangle",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-diagonal-slash",
     "displayName": "Truchet Diagonal Slash",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-hex-arc",
     "displayName": "Truchet Hex Arc",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-triangle-fan",
     "displayName": "Truchet Triangle Fan",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-quarter-weave",
     "displayName": "Truchet Quarter Weave",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maze-backtracker-walls",
     "displayName": "Maze Backtracker Walls",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maze-braid-loops",
     "displayName": "Maze Braid Loops",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maze-prim-frontier",
     "displayName": "Maze Prim Frontier",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "labyrinth-cretan-coil",
     "displayName": "Labyrinth Cretan Coil",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "labyrinth-roman-mosaic",
     "displayName": "Labyrinth Roman Mosaic",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pipe-maze-circuit",
     "displayName": "Pipe Maze Circuit",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "weave-maze-knot",
     "displayName": "Weave Maze Knot",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-river-flow",
     "displayName": "Truchet River Flow",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maze-ink-reveal",
     "displayName": "Maze Ink Reveal",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-pinwheel-spin",
     "displayName": "Truchet Pinwheel Spin",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "path-comet-runner",
     "displayName": "Path Comet Runner",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "truchet-hue-drift",
     "displayName": "Truchet Hue Drift",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maze-rover-trail",
     "displayName": "Maze Rover Trail",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "labyrinth-tide-ring",
     "displayName": "Labyrinth Tide Ring",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pipe-grid-scanline",
     "displayName": "Pipe Grid Scanline",
     "family": "Mazes, Truchet & Paths",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "plait-three-strand",
     "displayName": "Three-Strand Plait",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "turks-head-mat",
     "displayName": "Turk's-Head Mat",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "carrick-bend-knot",
     "displayName": "Carrick Bend Knot",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "endless-knot-band",
     "displayName": "Endless Knot",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "plaitwork-running-band",
     "displayName": "Plaitwork Band",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sennit-flat-braid",
     "displayName": "Sennit Braid",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "knotwork-roundel-disc",
     "displayName": "Knotwork Roundel",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "macrame-square-mesh",
     "displayName": "Macramé Mesh",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "interlace-lattice-grid",
     "displayName": "Interlace Lattice",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "celtic-overunder-band",
     "displayName": "Celtic Over-Under Band",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "double-weave-braid",
     "displayName": "Double-Weave Braid",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "josephine-knot-chain",
     "displayName": "Josephine Knot Chain",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "braid-luster-cascade",
     "displayName": "Braid Luster Cascade",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "strand-runner-halo",
     "displayName": "Strand Runner Halo",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "trefoil-gyre-spinner",
     "displayName": "Trefoil Gyre Spinner",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "weave-throb-lattice",
     "displayName": "Weave Throb Lattice",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "plait-glide-pillars",
     "displayName": "Plait Glide Pillars",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "interlace-surge-procession",
     "displayName": "Interlace Surge Procession",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "celtic-whirl-medallion",
     "displayName": "Celtic Whirl Medallion",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ribbon-coil-shimmer",
     "displayName": "Ribbon Coil Shimmer",
     "family": "Knots, Braids & Interlace",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "plain-weave-grid",
     "displayName": "Plain Weave Grid",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "twill-weave-bias",
     "displayName": "Twill Weave Bias",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "satin-float-weave",
     "displayName": "Satin Float Weave",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cable-knit-braid",
     "displayName": "Cable Knit Braid",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rib-knit-columns",
     "displayName": "Rib Knit Columns",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "garter-knit-ridges",
     "displayName": "Garter Knit Ridges",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "stockinette-stitch-field",
     "displayName": "Stockinette Stitch Field",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "corduroy-wale-ridge",
     "displayName": "Corduroy Wale Ridge",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "waffle-weave-cells",
     "displayName": "Waffle Weave Cells",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "damask-medallion-weave",
     "displayName": "Damask Medallion Weave",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ikat-blur-warp",
     "displayName": "Ikat Blur Warp",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "woven-patchwork-blocks",
     "displayName": "Woven Patchwork Blocks",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "loom-shuttle-glide-pass",
     "displayName": "Loom Shuttle Glide Pass",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "warp-shimmer-sweep-sheen",
     "displayName": "Warp Shimmer Sweep Sheen",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fiber-thread-spectrum-cycle",
     "displayName": "Fiber Thread Spectrum Cycle",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "purl-stitch-march-step",
     "displayName": "Purl Stitch March Step",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "textile-ripple-billow-wave",
     "displayName": "Textile Ripple Billow Wave",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "charmeuse-satin-sheen-glide",
     "displayName": "Charmeuse Satin Sheen Glide",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "heddle-loom-build-up",
     "displayName": "Heddle Loom Build Up",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rattan-basket-weave-pulse",
     "displayName": "Rattan Basket Weave Pulse",
     "family": "Textiles & Weaves",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hilbert-curve-weave",
     "displayName": "Hilbert Curve Weave",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dragon-fold-tiling",
     "displayName": "Dragon Fold Tiling",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gosper-island-mesh",
     "displayName": "Gosper Island Mesh",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sierpinski-carpet-lattice",
     "displayName": "Sierpinski Carpet Lattice",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "koch-edge-frieze",
     "displayName": "Koch Edge Frieze",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pythagoras-orchard",
     "displayName": "Pythagoras Orchard",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "vicsek-plus-weave",
     "displayName": "Vicsek Plus Weave",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cantor-grid-dust",
     "displayName": "Cantor Grid Dust",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "lsystem-bush-rows",
     "displayName": "L-System Bush Rows",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "rule90-triangle-field",
     "displayName": "Rule 90 Triangle Field",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "levy-c-tessellation",
     "displayName": "Lévy C Tessellation",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sierpinski-arrowhead-bands",
     "displayName": "Sierpinski Arrowhead Bands",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "fermat-spiral-bloom",
     "displayName": "Fermat Spiral Bloom",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "logarithmic-spiral-arms",
     "displayName": "Logarithmic Spiral Arms",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "archimedean-spiral-rings",
     "displayName": "Archimedean Spiral Rings",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rhodonea-rosette",
     "displayName": "Rhodonea Rosette",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lissajous-lattice-knit",
     "displayName": "Lissajous Lattice Knit",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cardioid-caustic-fan",
     "displayName": "Cardioid Caustic Fan",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "limacon-loop-nest",
     "displayName": "Limaçon Loop Nest",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "epitrochoid-gear-wreath",
     "displayName": "Epitrochoid Gear Wreath",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hypotrochoid-star-mesh",
     "displayName": "Hypotrochoid Star Mesh",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "clothoid-euler-ribbon",
     "displayName": "Clothoid Euler Ribbon",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sine-moire-interference",
     "displayName": "Sine Moiré Interference",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maurer-web-burst",
     "displayName": "Maurer Web Burst",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "voronoi-manhattan-cells",
     "displayName": "Voronoi Manhattan Cells",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "weighted-voronoi-shards",
     "displayName": "Weighted Voronoi Shards",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "centroidal-voronoi-relax",
     "displayName": "Centroidal Voronoi Relax",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "worley-cellular-noise",
     "displayName": "Worley Cellular Noise",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "delaunay-mesh-weave",
     "displayName": "Delaunay Mesh Weave",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "apollonian-pack",
     "displayName": "Apollonian Pack",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "random-circle-pack",
     "displayName": "Random Circle Pack",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "box-packing-cells",
     "displayName": "Box Packing Cells",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "poisson-disk-scatter",
     "displayName": "Poisson Disk Scatter",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "organic-foam-bubbles",
     "displayName": "Organic Foam Bubbles",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cracked-mud-cells",
     "displayName": "Cracked Mud Cells",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "hex-cell-jitter",
     "displayName": "Hex Cell Jitter",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "fbm-turbulence-field",
     "displayName": "fBm Turbulence Field",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "domain-warp-field",
     "displayName": "Domain-Warp Field",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "marble-vein-turbulence",
     "displayName": "Marble Vein Turbulence",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "wood-grain-rings",
     "displayName": "Wood-Grain Rings",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "flow-streamline-field",
     "displayName": "Flow Streamline Field",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "curl-noise-flow",
     "displayName": "Curl-Noise Flow",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ridged-multifractal",
     "displayName": "Ridged Multifractal",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "value-noise-contours",
     "displayName": "Value-Noise Contours",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "topographic-contour-bands",
     "displayName": "Topographic Contour Bands",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "smoke-cloud-wisps",
     "displayName": "Smoke / Cloud Wisps",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "watercolor-bleed-noise",
     "displayName": "Watercolor Bleed",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "reaction-diffusion-blobs",
     "displayName": "Reaction-Diffusion Blobs",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dragon-fold-shimmer",
     "displayName": "Dragon Fold Shimmer",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "fractal-branch-glint",
     "displayName": "Fractal Branch Glint",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "h-tree-radial-throb",
     "displayName": "H-Tree Radial Throb",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "koch-edge-bloom",
     "displayName": "Koch Edge Bloom",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "lsystem-fern-furl",
     "displayName": "L-System Fern Furl",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pythagoras-canopy-breathe",
     "displayName": "Pythagoras Canopy Breathe",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "recursive-square-spiral-drift",
     "displayName": "Recursive Square Spiral Drift",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sierpinski-spin-cascade",
     "displayName": "Sierpinski Spin Cascade",
     "family": "Fractals & L-Systems",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "guilloche-shimmer",
     "displayName": "Guilloché Shimmer",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "harmonograph-damped-sway",
     "displayName": "Harmonograph Damped-Sway",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "lissajous-phase-drift-moire",
     "displayName": "Lissajous Phase-Drift Moiré",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "logarithmic-spiral-pulse",
     "displayName": "Logarithmic Spiral Pulse",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "maurer-rose-morph",
     "displayName": "Maurer Rose Morph",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "rose-curve-petal-cycle",
     "displayName": "Rose Curve Petal-Cycle",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sine-interference-moire-drift",
     "displayName": "Sine Interference Moiré Drift",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "spirograph-trace-on",
     "displayName": "Spirograph Trace-On",
     "family": "Curves & Spirographs",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cellular-membrane-breathe",
     "displayName": "Cellular Membrane Breathe",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "circle-pack-jitter-bloom",
     "displayName": "Circle Pack Jitter Bloom",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cracked-cell-glow-cycle",
     "displayName": "Cracked Cell Glow Cycle",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "delaunay-edge-flow",
     "displayName": "Delaunay Edge Flow",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "foam-bubble-shimmer",
     "displayName": "Foam Bubble Shimmer",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "organic-cell-ripple",
     "displayName": "Organic Cell Ripple",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "voronoi-cell-pulse",
     "displayName": "Voronoi Cell Pulse",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "worley-noise-drift",
     "displayName": "Worley Noise Drift",
     "family": "Cells, Voronoi & Packing",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "domain-warp-flow",
     "displayName": "Domain Warp Flow",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "fbm-field-drift",
     "displayName": "FBM Field Drift",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "flow-field-streamline-march",
     "displayName": "Flow Field Streamline March",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "marble-vein-undulate",
     "displayName": "Marble Vein Undulate",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "curl-noise-eddy",
     "displayName": "Curl Noise Eddy",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ridged-multifractal-pulse",
     "displayName": "Ridged Multifractal Pulse",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "contour-band-scroll",
     "displayName": "Contour Band Scroll",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "smoke-wisp-billow",
     "displayName": "Smoke Wisp Billow",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "bauhaus-grid-blocks",
     "displayName": "Bauhaus Grid Blocks",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "memphis-confetti-toss",
     "displayName": "Memphis Confetti Toss",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "deco-fan-tiers",
     "displayName": "Deco Fan Tiers",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "destijl-color-grid",
     "displayName": "De Stijl Color Grid",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "popart-benday-dots",
     "displayName": "Pop-Art Ben-Day Dots",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "retro-sunset-bands",
     "displayName": "Retro Sunset Bands",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "constructivist-wedge",
     "displayName": "Constructivist Wedge",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "terrazzo-retro-chips",
     "displayName": "Terrazzo Retro Chips",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "suprematist-tilt-bars",
     "displayName": "Suprematist Tilt Bars",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vaporwave-sun-grid",
     "displayName": "Vaporwave Sun Grid",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "riso-duo-offset",
     "displayName": "Riso Duo Offset",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "opart-warp-grid",
     "displayName": "Op-Art Warp Grid",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bauhaus-shape-shuffle",
     "displayName": "Bauhaus Shape Shuffle",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "memphis-bounce-blocks",
     "displayName": "Memphis Bounce Blocks",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "deco-fan-sweep",
     "displayName": "Deco Fan Sweep",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "destijl-block-slide",
     "displayName": "De Stijl Block Slide",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "popart-dot-pulse",
     "displayName": "Pop-Art Dot Pulse",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "retro-sunray-spin",
     "displayName": "Retro Sunray Spin",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "constructivist-rotate",
     "displayName": "Constructivist Rotate",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vaporwave-drift",
     "displayName": "Vaporwave Drift",
     "family": "Art Movements & Retro",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "molecular-lattice-diagram",
     "displayName": "Molecular Lattice Diagram",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "iso-contour-plot",
     "displayName": "Iso Contour Plot",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "phase-diagram-regions",
     "displayName": "Phase Diagram Regions",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vector-field-quiver",
     "displayName": "Vector Field Quiver",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bohr-orbital-shells",
     "displayName": "Bohr Orbital Shells",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "crystallographic-net",
     "displayName": "Crystallographic Net",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "schematic-circuit-graph",
     "displayName": "Schematic Circuit Graph",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "feynman-vertex-lines",
     "displayName": "Feynman Vertex Lines",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ball-and-stick-model",
     "displayName": "Ball-and-Stick Model",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "energy-level-diagram",
     "displayName": "Energy Level Diagram",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "isosurface-bands",
     "displayName": "Isosurface Bands",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "node-edge-graph",
     "displayName": "Node-Edge Graph",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "orbital-electron-spin",
     "displayName": "Orbital Electron Spin",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "contour-line-morph",
     "displayName": "Contour Line Morph",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vector-field-flow",
     "displayName": "Vector Field Flow",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "waveform-scroll",
     "displayName": "Waveform Scroll",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "oscilloscope-trace",
     "displayName": "Oscilloscope Trace",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lattice-vibration",
     "displayName": "Lattice Vibration",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "signal-pulse",
     "displayName": "Signal Pulse",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "isobar-sweep",
     "displayName": "Isobar Sweep",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "contour-survey-lines",
     "displayName": "Contour Survey Lines",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bathy-depth-sounding",
     "displayName": "Bathy Depth Sounding",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "street-block-grid",
     "displayName": "Street Block Grid",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "braided-river-net",
     "displayName": "Braided River Net",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "relief-hachure-shade",
     "displayName": "Relief Hachure Shade",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hillshade-cast-glow",
     "displayName": "Hillshade Cast Glow",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "parcel-plat-map",
     "displayName": "Parcel Plat Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "elevation-tint-bands",
     "displayName": "Elevation Tint Bands",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ridgeline-crest-net",
     "displayName": "Ridgeline Crest Net",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "watershed-basin-net",
     "displayName": "Watershed Basin Net",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "contour-fill-bands",
     "displayName": "Contour Fill Bands",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "trail-route-map",
     "displayName": "Trail Route Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "contour-morph-drift",
     "displayName": "Contour Morph Drift",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tide-bathymetry-pulse",
     "displayName": "Tide Bathymetry Pulse",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "river-flow-channels",
     "displayName": "River Flow Channels",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "terrain-elevation-breathe",
     "displayName": "Terrain Elevation Breathe",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hillshade-light-sweep",
     "displayName": "Hillshade Light Sweep",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "isoline-ripple",
     "displayName": "Isoline Ripple",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "glacier-creep-flow",
     "displayName": "Glacier Creep Flow",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sediment-band-scroll",
     "displayName": "Sediment Band Scroll",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pcb-trace-routing",
     "displayName": "PCB Trace Routing",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "node-link-network",
     "displayName": "Node-Link Network",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "flow-graph-mesh",
     "displayName": "Flow Graph Mesh",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mesh-net-weave",
     "displayName": "Mesh Net Weave",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bus-routing-lanes",
     "displayName": "Bus Routing Lanes",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "via-grid-array",
     "displayName": "Via Grid Array",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dataflow-web",
     "displayName": "Dataflow Web",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "circuit-road-net",
     "displayName": "Circuit Road Net",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "circuit-board-tiles",
     "displayName": "Circuit Board Tiles",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chip-pad-array",
     "displayName": "Chip Pad Array",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ribbon-cable-bundle",
     "displayName": "Ribbon Cable Bundle",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "trace-fanout",
     "displayName": "Trace Fan-Out",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "circuit-current-flow",
     "displayName": "Circuit Current Flow",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "data-packet-travel",
     "displayName": "Data Packet Travel",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "node-pulse-network",
     "displayName": "Node Pulse Network",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "trace-glow-run",
     "displayName": "Trace Glow Run",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mesh-signal-ripple",
     "displayName": "Mesh Signal Ripple",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bus-blink-sequence",
     "displayName": "Bus Blink Sequence",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dataflow-sweep",
     "displayName": "Dataflow Sweep",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "network-bloom",
     "displayName": "Network Bloom",
     "family": "Circuits & Networks",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "marble-vein-swirl",
     "displayName": "Marble Vein Swirl",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "crystal-facet-shards",
     "displayName": "Crystal Facet Shards",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "geode-ring-halo",
     "displayName": "Geode Ring Halo",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "stained-glass-panes",
     "displayName": "Stained Glass Panes",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "terrazzo-chip-scatter",
     "displayName": "Terrazzo Chip Scatter",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "agate-band-layers",
     "displayName": "Agate Band Layers",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "quartz-cluster-spires",
     "displayName": "Quartz Cluster Spires",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "granite-grain-speckle",
     "displayName": "Granite Grain Speckle",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cut-glass-prism-field",
     "displayName": "Cut Glass Prism Field",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mosaic-glass-tiles",
     "displayName": "Mosaic Glass Tiles",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mineral-vein-tracery",
     "displayName": "Mineral Vein Tracery",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "polished-slab-streaks",
     "displayName": "Polished Slab Streaks",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "marble-vein-drift",
     "displayName": "Marble Vein Drift",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "crystal-grow-facets",
     "displayName": "Crystal Grow Facets",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "geode-shimmer-rings",
     "displayName": "Geode Shimmer Rings",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "stained-glass-light-shift",
     "displayName": "Stained Glass Light Shift",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "agate-band-drift",
     "displayName": "Agate Band Drift",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "prism-refraction-sweep",
     "displayName": "Prism Refraction Sweep",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "quartz-sparkle",
     "displayName": "Quartz Sparkle",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "terrazzo-settle",
     "displayName": "Terrazzo Settle",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "halftone-dot-shade",
     "displayName": "Halftone Dot Shade",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "halftone-line-screen",
     "displayName": "Halftone Line Screen",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ordered-bayer-dither",
     "displayName": "Ordered Bayer Dither",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "error-diffusion-stipple",
     "displayName": "Error-Diffusion Stipple",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "riso-misregistration",
     "displayName": "Riso Misregistration",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cmyk-separation",
     "displayName": "CMYK Separation",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "newsprint-screen",
     "displayName": "Newsprint Screen",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "crosshatch-print",
     "displayName": "Crosshatch Print",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "duotone-halftone",
     "displayName": "Duotone Halftone",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "diagonal-line-screen",
     "displayName": "Diagonal Line Screen",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dot-gain-gradient",
     "displayName": "Dot Gain Gradient",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "stochastic-dither",
     "displayName": "Stochastic Dither",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "halftone-dot-throb",
     "displayName": "Halftone Dot Throb",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cmyk-channel-drift",
     "displayName": "CMYK Channel Drift",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "risograph-shimmer",
     "displayName": "Risograph Shimmer",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dither-flow",
     "displayName": "Dither Flow",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "screen-angle-rotate",
     "displayName": "Screen Angle Rotate",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "error-diffusion-crawl",
     "displayName": "Error Diffusion Crawl",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "duotone-sweep",
     "displayName": "Duotone Sweep",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "newsprint-flicker",
     "displayName": "Newsprint Flicker",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "leopard-rosette-cluster",
     "displayName": "Leopard Rosette Cluster",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "zebra-dazzle-stripes",
     "displayName": "Zebra Dazzle Stripes",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "giraffe-patch-mosaic",
     "displayName": "Giraffe Patch Mosaic",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "snake-scale-diamond",
     "displayName": "Snake Scale Diamond",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "peacock-feather-eyes",
     "displayName": "Peacock Feather Eyes",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "leaf-vein-network",
     "displayName": "Leaf Vein Network",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fern-frond-spiral",
     "displayName": "Fern Frond Spiral",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "coral-fan-branches",
     "displayName": "Coral Fan Branches",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lily-pad-cluster",
     "displayName": "Lily Pad Cluster",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pinecone-spiral-scales",
     "displayName": "Pinecone Spiral Scales",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "seashell-nautilus-spiral",
     "displayName": "Seashell Nautilus Spiral",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "monstera-leaf-holes",
     "displayName": "Monstera Leaf Holes",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "frond-sway-breeze",
     "displayName": "Frond Sway Breeze",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "petal-bloom-unfurl",
     "displayName": "Petal Bloom Unfurl",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vine-tendril-creep",
     "displayName": "Vine Tendril Creep",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "coral-polyp-breathe",
     "displayName": "Coral Polyp Breathe",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "petal-drift-current",
     "displayName": "Petal Drift Current",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cell-membrane-pulse",
     "displayName": "Cell Membrane Pulse",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "butterfly-wing-flutter",
     "displayName": "Butterfly Wing Flutter",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "leopard-coat-shimmer",
     "displayName": "Leopard Coat Shimmer",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "moire-radial-rings",
     "displayName": "Moiré Radial Rings",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cafe-wall-stagger",
     "displayName": "Café Wall Stagger",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bulge-dot-grid",
     "displayName": "Bulge Dot Grid",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "twist-square-vortex",
     "displayName": "Twist Square Vortex",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fraser-spiral-bands",
     "displayName": "Fraser Spiral Bands",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "scintillating-dot-mesh",
     "displayName": "Scintillating Dot Mesh",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nested-rotating-frames",
     "displayName": "Nested Rotating Frames",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hering-radial-bow",
     "displayName": "Hering Radial Bow",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "zollner-hatch-tilt",
     "displayName": "Zöllner Hatch Tilt",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "wavy-checker-warp",
     "displayName": "Wavy Checker Warp",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "op-art-concentric-shift",
     "displayName": "Op-Art Concentric Shift",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ehrenstein-cross-grid",
     "displayName": "Ehrenstein Cross Grid",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "hypnotic-spin-disc",
     "displayName": "Hypnotic Spin Disc",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cafe-wall-shear",
     "displayName": "Café Wall Shear",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vortex-swirl-twist",
     "displayName": "Vortex Swirl Twist",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "breathing-moire-wave",
     "displayName": "Breathing Moiré Wave",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "scintillating-throb",
     "displayName": "Scintillating Throb",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pinna-illusion-drift",
     "displayName": "Pinna Illusion Drift",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rotating-square-shimmer",
     "displayName": "Rotating Square Shimmer",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "enigma-rotation",
     "displayName": "Enigma Rotation",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "iso-block-stairs",
     "displayName": "Iso Block Stairs",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cube-stack-towers",
     "displayName": "Cube Stack Towers",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pyramid-relief-grid",
     "displayName": "Pyramid Relief Grid",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "voxel-column-field",
     "displayName": "Voxel Column Field",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "terrace-contour-steps",
     "displayName": "Terrace Contour Steps",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "long-shadow-tiles",
     "displayName": "Long Shadow Tiles",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "extrude-bar-blocks",
     "displayName": "Extrude Bar Blocks",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "papercut-layers",
     "displayName": "Papercut Layers",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "anaglyph-depth-shards",
     "displayName": "Anaglyph Depth Shards",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dune-relief-bands",
     "displayName": "Dune Relief Bands",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "quilted-puff-grid",
     "displayName": "Quilted Puff Grid",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "stepwell-pit",
     "displayName": "Stepwell Pit",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "iso-cube-wave-roll",
     "displayName": "Iso Cube Wave Roll",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "wire-solid-tumble",
     "displayName": "Wire Solid Tumble",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "depth-tunnel-ribbed",
     "displayName": "Depth Tunnel (Ribbed)",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "retro-grid-drive",
     "displayName": "Retro Grid Drive",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "orbit-cube-swarm",
     "displayName": "Orbit Cube Swarm",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "parallax-layer-scroll",
     "displayName": "Parallax Layer Scroll",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "relief-ripple-roll",
     "displayName": "Relief Ripple Roll",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tube-weave-flow",
     "displayName": "Tube Weave Flow",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "plasma-field-static",
     "displayName": "Plasma Field",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nebula-cloud-banks",
     "displayName": "Nebula Cloud Banks",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "aurora-ribbon-glow",
     "displayName": "Aurora Ribbon Glow",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "neon-halo-rings",
     "displayName": "Neon Halo Rings",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "metaball-blob-merge",
     "displayName": "Metaball Blob Merge",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "lava-lamp-globules",
     "displayName": "Lava Lamp Globules",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "starfield-scatter-glow",
     "displayName": "Starfield Scatter Glow",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "caustic-water-mesh",
     "displayName": "Caustic Water Mesh",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "gradient-mesh-bloom",
     "displayName": "Gradient Mesh Bloom",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "energy-vein-network",
     "displayName": "Energy Vein Network",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cosmic-dust-haze",
     "displayName": "Cosmic Dust Haze",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "molten-core-veins",
     "displayName": "Molten Core Veins",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "plasma-flow-river",
     "displayName": "Plasma Flow River",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nebula-veil-drift",
     "displayName": "Nebula Veil Drift",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "aurora-borealis-waves",
     "displayName": "Aurora Borealis Waves",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "comet-shower-trails",
     "displayName": "Comet Shower Trails",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "liquid-chrome-ripple",
     "displayName": "Liquid Chrome Ripple",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "solar-flare-corona",
     "displayName": "Solar Flare Corona",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cosmic-dust-vortex",
     "displayName": "Cosmic Dust Vortex",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bioluminescent-tide",
     "displayName": "Bioluminescent Tide",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bishamon-koushi",
     "displayName": "Bishamon Koushi",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chidori",
     "displayName": "Chidori",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fundo-tsunagi",
     "displayName": "Fundo Tsunagi",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "genjiguruma",
     "displayName": "Genjiguruma",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ichimatsu-stagger",
     "displayName": "Ichimatsu Stagger",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "igeta",
     "displayName": "Igeta",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kanze-mizu",
     "displayName": "Kanze Mizu",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kosho",
     "displayName": "Kosho",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mokkou",
     "displayName": "Mokkou",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "screen-flash-burst",
     "displayName": "Screen Flash Burst",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tachiwaki",
     "displayName": "Tachiwaki",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "wachigai",
     "displayName": "Wachigai",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kikko-honeycomb-pulse",
     "displayName": "Kikko Honeycomb Pulse",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "uroko-scale-shimmer",
     "displayName": "Uroko Scale Shimmer",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "karakusa-vine-creep",
     "displayName": "Karakusa Vine Creep",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tachiwaki-steam-rise",
     "displayName": "Tachiwaki Steam Rise",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "inazuma-bolt-flicker",
     "displayName": "Inazuma Bolt Flicker",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mokko-petal-bloom",
     "displayName": "Mokko Petal Bloom",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "chidori-plover-drift",
     "displayName": "Chidori Plover Drift",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ryusui-stream-flow",
     "displayName": "Ryusui Stream Flow",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ablaq-voussoir",
     "displayName": "Ablaq Voussoir",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "eightfold-khatim-band",
     "displayName": "Eightfold Khatim Band",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fourteenfold-rosette",
     "displayName": "Fourteenfold Rosette",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "interlaced-octagon-tile",
     "displayName": "Interlaced Octagon Tile",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "knotted-tessellation",
     "displayName": "Knotted Tessellation",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mocarabe-cells",
     "displayName": "Mocarabe Cells",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "muqarnas-squinch",
     "displayName": "Muqarnas Squinch",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pierced-jali-star",
     "displayName": "Pierced Jali Star",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "radial-girih-burst",
     "displayName": "Radial Girih Burst",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sebka-net",
     "displayName": "Sebka Net",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "square-kufic-weave",
     "displayName": "Square Kufic Weave",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "star-and-cross-field",
     "displayName": "Star and Cross Field",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "decagram-radiance-pulse",
     "displayName": "Decagram Radiance Pulse",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kufic-band-march",
     "displayName": "Kufic Band March",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "eightfold-knot-drift",
     "displayName": "Eightfold Knot Drift",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tessellated-lattice-flow",
     "displayName": "Tessellated Lattice Flow",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "crescent-ripple-rings",
     "displayName": "Crescent Ripple Rings",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "zellige-mosaic-shift",
     "displayName": "Zellige Mosaic Shift",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sebka-diaper-scroll",
     "displayName": "Sebka Diaper Scroll",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "quatrefoil-bloom-cycle",
     "displayName": "Quatrefoil Bloom Cycle",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ashanti-gold-weights",
     "displayName": "Ashanti Gold Weights",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "berber-tattoo-glyphs",
     "displayName": "Berber Tattoo Glyphs",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bogolan-zigzag-bands",
     "displayName": "Bogolan Zigzag Bands",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dinka-beaded-corset",
     "displayName": "Dinka Beaded Corset",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fulani-blanket-stripe",
     "displayName": "Fulani Blanket Stripe",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kente-adweneasa",
     "displayName": "Kente Adweneasa",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kuba-shoowa-velvet",
     "displayName": "Kuba Shoowa Velvet",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ndebele-chevron-panels",
     "displayName": "Ndebele Chevron Panels",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "samakaka-lattice",
     "displayName": "Samakaka Lattice",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "shweshwe-paisley-stamp",
     "displayName": "Shweshwe Paisley Stamp",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "wodaabe-triangle-rows",
     "displayName": "Wodaabe Triangle Rows",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "zulu-ishlangu-shield",
     "displayName": "Zulu Ishlangu Shield",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kente-shuttle-march",
     "displayName": "Kente Shuttle March",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ndebele-wall-step",
     "displayName": "Ndebele Wall Step",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bogolan-mud-wash",
     "displayName": "Bogolan Mud Wash",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "samakaka-zigzag-drift",
     "displayName": "Samakaka Zigzag Drift",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "adinkra-ring-pulse",
     "displayName": "Adinkra Ring Pulse",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kuba-raffia-march",
     "displayName": "Kuba Raffia March",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tuareg-cross-grid",
     "displayName": "Tuareg Cross Grid",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "maasai-bead-rows",
     "displayName": "Maasai Bead Rows",
     "family": "African & Tribal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "balinese-poleng",
     "displayName": "Balinese Poleng",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "javanese-kawung",
     "displayName": "Javanese Kawung",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kalamkari-vine",
     "displayName": "Kalamkari Vine",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kolam-pulli-dots",
     "displayName": "Kolam Pulli Dots",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "madhubani-fish",
     "displayName": "Madhubani Fish",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "naga-scale",
     "displayName": "Naga Scale",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "phulkari-bagh",
     "displayName": "Phulkari Bagh",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "pichwai-lotus-pond",
     "displayName": "Pichwai Lotus Pond",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "sarong-pucuk-rebung",
     "displayName": "Sarong Pucuk Rebung",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "thai-lai-thai",
     "displayName": "Thai Lai Thai",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "warli-figures",
     "displayName": "Warli Figures",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "tingkep-weave",
     "displayName": "Tingkep Weave",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bandhani-dot-bloom",
     "displayName": "Bandhani Dot Bloom",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ikat-blur-march",
     "displayName": "Ikat Blur March",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "jaali-lattice-glow",
     "displayName": "Jaali Lattice Glow",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "kolam-weave-pulse",
     "displayName": "Kolam Weave Pulse",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mandala-petal-turn",
     "displayName": "Mandala Petal Turn",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "paisley-tide-roll",
     "displayName": "Paisley Tide Roll",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "rangoli-spoke-wheel",
     "displayName": "Rangoli Spoke Wheel",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "zari-thread-shimmer",
     "displayName": "Zari Thread Shimmer",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "carolingian-plaitwork",
     "displayName": "Carolingian Plaitwork",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "celtic-maze-border",
     "displayName": "Celtic Maze Border",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "double-spiral-newgrange",
     "displayName": "Newgrange Double Spiral",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "key-pattern-fret",
     "displayName": "Key Pattern Fret",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "mammen-foliage",
     "displayName": "Mammen Foliage",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "picts-z-rod",
     "displayName": "Pictish Z-Rod",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ringerike-tendril",
     "displayName": "Ringerike Tendril",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "urnes-beast-interlace",
     "displayName": "Urnes Beast Interlace",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "oseberg-gripping-beast",
     "displayName": "Oseberg Gripping Beast",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dragestil-scrollwork",
     "displayName": "Dragestil Scrollwork",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triskele-tile",
     "displayName": "Triskele Tile",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "step-fret-meander",
     "displayName": "Step Fret Meander",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "ogham-stroke-march",
     "displayName": "Ogham Stroke March",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "celtic-knot-pulse-weave",
     "displayName": "Celtic Knot Pulse Weave",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triskele-spin-drift",
     "displayName": "Triskele Spin Drift",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "runic-stave-scroll",
     "displayName": "Runic Stave Scroll",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fair-isle-band-march",
     "displayName": "Fair Isle Band March",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "valknut-orbit-cycle",
     "displayName": "Valknut Orbit Cycle",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "nordic-star-pulse-bloom",
     "displayName": "Nordic Star Pulse Bloom",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "interlace-ribbon-flow",
     "displayName": "Interlace Ribbon Flow",
     "family": "Celtic & Nordic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "anthemion-frieze",
     "displayName": "Anthemion Frieze",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "bead-and-reel",
     "displayName": "Bead and Reel",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "coffered-rosette-grid",
     "displayName": "Coffered Rosette Grid",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dentil-cornice",
     "displayName": "Dentil Cornice",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "fret-key-double",
     "displayName": "Fret Key Double",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "laurel-wreath-band",
     "displayName": "Laurel Wreath Band",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "scroll-rinceau",
     "displayName": "Scroll Rinceau",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "egg-and-dart-band",
     "displayName": "Egg and Dart Band",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "triglyph-metope-frieze",
     "displayName": "Triglyph and Metope Frieze",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "vitruvian-running-scroll",
     "displayName": "Vitruvian Running Scroll",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cosmati-star-inlay",
     "displayName": "Cosmati Star Inlay",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "palmette-lotus-grid",
     "displayName": "Palmette and Lotus Grid",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "anthemion-frieze-march",
     "displayName": "Anthemion Frieze March",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "meander-cascade",
     "displayName": "Meander Cascade",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "palmette-shimmer-band",
     "displayName": "Palmette Shimmer Band",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "guilloche-flow",
     "displayName": "Guilloche Flow",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "egg-and-dart-march",
     "displayName": "Egg and Dart March",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "cosmati-inlay-drift",
     "displayName": "Cosmati Inlay Drift",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "laurel-band-sway",
     "displayName": "Laurel Band Sway",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "dentil-march",
     "displayName": "Dentil March",
     "family": "Classical & Heritage Ornament",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-20",
+    "updatedDate": null
   },
   {
     "id": "same-komon",
     "displayName": "Same Komon",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kanoko-shibori",
     "displayName": "Kanoko Shibori",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tomoe-mitsudomoe",
     "displayName": "Mitsudomoe",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kiri-mon",
     "displayName": "Kiri Mon",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ume-komon",
     "displayName": "Ume Komon",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "matsuba",
     "displayName": "Matsuba",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "yoshiwara-tsunagi",
     "displayName": "Yoshiwara Tsunagi",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sakura-komon",
     "displayName": "Sakura Komon",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "manji-tsunagi",
     "displayName": "Manji Tsunagi",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sasa-bamboo",
     "displayName": "Sasa Bamboo",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "mitsudomoe-spin",
     "displayName": "Mitsudomoe Spin",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "same-komon-shimmer",
     "displayName": "Same Komon Shimmer",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kiri-mon-sway",
     "displayName": "Kiri Mon Sway",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ume-komon-twinkle",
     "displayName": "Ume Komon Twinkle",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "matsuba-drift",
     "displayName": "Matsuba Drift",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "karahana-rotate",
     "displayName": "Karahana Rotate",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "hishi-breathe",
     "displayName": "Hishi Breathe",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "koinobori-ripple",
     "displayName": "Koinobori Ripple",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kuyo-star-twinkle",
     "displayName": "Kuyo Star Twinkle",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ougi-fan-sway",
     "displayName": "Ougi Fan Sway",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chakra-wheel",
     "displayName": "Chakra Wheel",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "lehariya-waves",
     "displayName": "Lehariya Waves",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "toran-border",
     "displayName": "Toran Border",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kantha-stitch",
     "displayName": "Kantha Stitch",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gond-dotwork",
     "displayName": "Gond Dotwork",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "batik-truntum",
     "displayName": "Batik Truntum",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pua-kumbu",
     "displayName": "Pua Kumbu",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tampan-ship",
     "displayName": "Tampan Ship",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diya-lamp-grid",
     "displayName": "Diya Lamp Grid",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sanjhi-cut",
     "displayName": "Sanjhi Cut",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chakra-spin",
     "displayName": "Chakra Spin",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "lehariya-wave-flow",
     "displayName": "Leheriya Wave Flow",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "toran-sway",
     "displayName": "Toran Sway",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kantha-stitch-run",
     "displayName": "Kantha Stitch Run",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "peacock-plume-shimmer",
     "displayName": "Peacock Plume Shimmer",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diya-flicker",
     "displayName": "Diya Flicker",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "batik-truntum-twinkle",
     "displayName": "Batik Truntum Twinkle",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pua-weave-march",
     "displayName": "Pua Weave March",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "padma-lotus-bloom",
     "displayName": "Padma Lotus Bloom",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "naga-undulate",
     "displayName": "Naga Undulate",
     "family": "Indian & Southeast Asian",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "shamsa-rosette",
     "displayName": "Shamsa Rosette",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "persian-gereh",
     "displayName": "Persian Gereh",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "iznik-tulip",
     "displayName": "Iznik Tulip",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "iznik-carnation",
     "displayName": "Iznik Carnation",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "saz-leaf-scroll",
     "displayName": "Saz Leaf Scroll",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cintamani",
     "displayName": "Cintamani",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "timurid-star-tile",
     "displayName": "Timurid Star Tile",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "safavid-medallion",
     "displayName": "Safavid Medallion",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "nasrid-lattice",
     "displayName": "Nasrid Lattice",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kashan-arabesque",
     "displayName": "Kashan Arabesque",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "shamsa-radiate",
     "displayName": "Shamsa Radiate",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gereh-spin",
     "displayName": "Gereh Spin",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "iznik-tulip-sway",
     "displayName": "İznik Tulip Sway",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "saz-leaf-creep",
     "displayName": "Saz Leaf Creep",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cintamani-pulse",
     "displayName": "Çintamani Pulse",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "timurid-star-rotate",
     "displayName": "Timurid Star Rotate",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "safavid-medallion-bloom",
     "displayName": "Safavid Medallion Bloom",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "herati-boteh-drift",
     "displayName": "Herati Boteh Drift",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gul-breathe",
     "displayName": "Gül Breathe",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "qajar-arch-glow",
     "displayName": "Qajar Arch Glow",
     "family": "Islamic & Arabesque",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "linear-gradient-wash",
     "displayName": "Linear Gradient Wash",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "conic-foundation-wash",
     "displayName": "Conic Foundation Wash",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "radial-foundation-wash",
     "displayName": "Radial Foundation Wash",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "vignette-foundation-frame",
     "displayName": "Vignette Foundation Frame",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "duotone-foundation-field",
     "displayName": "Duotone Foundation Field",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "grain-foundation-wash",
     "displayName": "Grain Foundation Wash",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "bokeh-foundation-dots",
     "displayName": "Bokeh Foundation Dots",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "light-leak-foundation-streaks",
     "displayName": "Light Leak Foundation Streaks",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "stepped-foundation-gradient",
     "displayName": "Stepped Foundation Gradient",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "color-temp-foundation-gradient",
     "displayName": "Color Temperature Gradient",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "soft-spotlight-foundation",
     "displayName": "Soft Spotlight Foundation",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "mesh-blob-foundation-wash",
     "displayName": "Mesh Blob Foundation Wash",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gradient-drift-sweep",
     "displayName": "Gradient Drift Sweep",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "aurora-wash-flow",
     "displayName": "Aurora Wash Flow",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "vignette-breath-pulse",
     "displayName": "Vignette Breath Pulse",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "hue-drift-wash",
     "displayName": "Hue Drift Wash",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "glow-pulse-bloom",
     "displayName": "Glow Pulse Bloom",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "bokeh-drift-field",
     "displayName": "Bokeh Drift Field",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "light-leak-sweep",
     "displayName": "Light Leak Sweep",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "temperature-shift-wash",
     "displayName": "Temperature Shift Wash",
     "family": "Foundations",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pinstripe-rows",
     "displayName": "Pinstripe Rows",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "graduated-width-stripes",
     "displayName": "Graduated Width Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "candy-cane-bands",
     "displayName": "Candy Cane Bands",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "fade-gradient-stripes",
     "displayName": "Fade Gradient Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ledger-rule-lines",
     "displayName": "Ledger Rule Lines",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ticking-stripe-field",
     "displayName": "Ticking Stripe Field",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "awning-canopy-stripes",
     "displayName": "Awning Canopy Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "barcode-scan-lines",
     "displayName": "Barcode Scan Lines",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "double-rule-stripes",
     "displayName": "Double Rule Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tapered-wedge-stripes",
     "displayName": "Tapered Wedge Stripes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dashed-rule-lines",
     "displayName": "Dashed Rule Lines",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "hairline-bold-pairs",
     "displayName": "Hairline & Bold Pairs",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "marching-stripe-band",
     "displayName": "Marching Stripe Band",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "barberpole-helix-spin",
     "displayName": "Barber-Pole Helix Spin",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pinstripe-width-breathe",
     "displayName": "Pinstripe Width Breathe",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pinstripe-slide-shift",
     "displayName": "Pinstripe Slide Shift",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gradient-stripe-pan",
     "displayName": "Gradient Stripe Pan",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "stripe-tick-scroll",
     "displayName": "Stripe Tick Scroll",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "stripe-wave-warp",
     "displayName": "Stripe Wave Warp",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "stripe-hue-cycle",
     "displayName": "Stripe Hue Cycle",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "polka-bloom-grid",
     "displayName": "Polka Bloom Grid",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scatter-spot-drift",
     "displayName": "Scatter Spot Drift",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gradient-dot-haze",
     "displayName": "Gradient Dot Haze",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "concentric-dot-halo",
     "displayName": "Concentric Dot Halo",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "speckle-spray-burst",
     "displayName": "Speckle Spray Burst",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "confetti-toss-field",
     "displayName": "Confetti Toss Field",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "graduated-dot-ladder",
     "displayName": "Graduated Dot Ladder",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "jumbo-micro-dot-blend",
     "displayName": "Jumbo Micro Dot Blend",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ring-donut-grid",
     "displayName": "Ring Donut Grid",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "clustered-spot-nest",
     "displayName": "Clustered Spot Nest",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diagonal-dot-trellis",
     "displayName": "Diagonal Dot Trellis",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dot-size-cascade",
     "displayName": "Dot Size Cascade",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "polka-pulse-grid",
     "displayName": "Polka Pulse Grid",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dot-throb-lattice",
     "displayName": "Dot Throb Lattice",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scatter-drift-field",
     "displayName": "Scatter Drift Field",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ripple-dot-grid",
     "displayName": "Ripple Dot Grid",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "blink-dot-array",
     "displayName": "Blink Dot Array",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dot-wave-sweep",
     "displayName": "Dot Wave Sweep",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "growing-spot-bloom",
     "displayName": "Growing Spot Bloom",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "orbiting-dot-rings",
     "displayName": "Orbiting Dot Rings",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "square-grid-rule",
     "displayName": "Square Grid Rule",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "graph-paper-ruled",
     "displayName": "Graph Paper Ruled",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "windowpane-frame-grid",
     "displayName": "Windowpane Frame Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diagonal-lattice-cross",
     "displayName": "Diagonal Lattice Cross",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "mesh-net-screen",
     "displayName": "Mesh Net Screen",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dotted-node-grid",
     "displayName": "Dotted Node Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "woven-lattice-strips",
     "displayName": "Woven Lattice Strips",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "isometric-cube-grid",
     "displayName": "Isometric Cube Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "brick-offset-grid",
     "displayName": "Brick Offset Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "nested-subdivision-grid",
     "displayName": "Nested Subdivision Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "plus-node-lattice",
     "displayName": "Plus Node Lattice",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "blueprint-rule-grid",
     "displayName": "Blueprint Rule Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "grid-pulse-bloom",
     "displayName": "Grid Pulse Bloom",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "lattice-shimmer-drift",
     "displayName": "Lattice Shimmer Drift",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "mesh-wave-ripple",
     "displayName": "Mesh Wave Ripple",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scrolling-grid-march",
     "displayName": "Scrolling Grid March",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "windowpane-breathe",
     "displayName": "Windowpane Breathe",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "node-blink-grid",
     "displayName": "Node Blink Grid",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "warping-lattice-flow",
     "displayName": "Warping Lattice Flow",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "grid-sweep-band",
     "displayName": "Grid Sweep Band",
     "family": "Grids & Lattices",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gingham-woven-check",
     "displayName": "Gingham Woven Check",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "buffalo-check-blocks",
     "displayName": "Buffalo Check Blocks",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tartan-sett-bands",
     "displayName": "Tartan Sett Bands",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "windowpane-grid-lines",
     "displayName": "Windowpane Grid Lines",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tattersall-thin-check",
     "displayName": "Tattersall Thin Check",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "madras-color-block",
     "displayName": "Madras Color Block",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "basketweave-check-bands",
     "displayName": "Basketweave Check Bands",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "graph-ruled-check",
     "displayName": "Graph Ruled Check",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "shepherds-check-twill",
     "displayName": "Shepherd's Check Twill",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "overcheck-layered-plaid",
     "displayName": "Overcheck Layered Plaid",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pin-check-microgrid",
     "displayName": "Pin Check Microgrid",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "glen-prince-check",
     "displayName": "Glen Prince Check",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "plaid-warp-shift",
     "displayName": "Plaid Warp Shift",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gingham-fade-pulse-cycle",
     "displayName": "Gingham Fade Pulse Cycle",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "check-diagonal-sweep-glide",
     "displayName": "Check Diagonal Sweep Glide",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "weave-thread-shimmer-cross",
     "displayName": "Weave Thread Shimmer Cross",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "check-color-cycle-march",
     "displayName": "Check Color Cycle March",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tartan-band-slide-drift",
     "displayName": "Tartan Band Slide Drift",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "check-grid-pulse-breathe",
     "displayName": "Check Grid Pulse Breathe",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "warp-weave-bias-drift",
     "displayName": "Warp Weave Bias Drift",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "triangle-tiling-rows",
     "displayName": "Triangle Tiling Rows",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "harlequin-diamond-tiling",
     "displayName": "Harlequin Diamond Tiling",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diamond-grid-weave",
     "displayName": "Diamond Grid Weave",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "triangle-tessellation-flip",
     "displayName": "Triangle Tessellation Flip",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kite-tile-mosaic",
     "displayName": "Kite Tile Mosaic",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diamond-lattice-cross",
     "displayName": "Diamond Lattice Cross",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "half-triangle-block-tile",
     "displayName": "Half-Triangle Block Tile",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "nested-triangle-rings",
     "displayName": "Nested Triangle Rings",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "triangle-diamond-band",
     "displayName": "Triangle & Diamond Band",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "argyle-diamond-weave",
     "displayName": "Argyle Diamond Weave",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "equilateral-triangle-mesh",
     "displayName": "Equilateral Triangle Mesh",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diamond-checkerboard-tile",
     "displayName": "Diamond Checkerboard Tile",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "triangle-flip-shimmer",
     "displayName": "Triangle Flip Shimmer",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "harlequin-shimmer-drift",
     "displayName": "Harlequin Shimmer Drift",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diamond-pulse-bloom",
     "displayName": "Diamond Pulse Bloom",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "triangle-wave-sweep",
     "displayName": "Triangle Wave Sweep",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "rotating-triangle-pinwheel",
     "displayName": "Rotating Triangle Pinwheel",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diamond-grid-drift",
     "displayName": "Diamond Grid Drift",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tessellation-morph-flow",
     "displayName": "Tessellation Morph Flow",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kite-shimmer-fan",
     "displayName": "Kite Shimmer Fan",
     "family": "Triangles & Diamonds",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-band-stack",
     "displayName": "Chevron Band Stack",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-stripe-weave",
     "displayName": "Zigzag Stripe Weave",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "flame-stitch-loom",
     "displayName": "Flame Stitch Loom",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sawtooth-stripe-run",
     "displayName": "Sawtooth Stripe Run",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dagger-point-stripes",
     "displayName": "Dagger Point Stripes",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "nested-chevron-nest",
     "displayName": "Nested Chevron Nest",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "double-zigzag-twin",
     "displayName": "Double Zigzag Twin",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "herringbone-zigzag-break",
     "displayName": "Herringbone Zigzag Break",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "peak-valley-bands",
     "displayName": "Peak and Valley Bands",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "broken-zigzag-shards",
     "displayName": "Broken Zigzag Shards",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-arrow-march",
     "displayName": "Chevron Arrow March",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "lightning-zigzag-bolt",
     "displayName": "Lightning Zigzag Bolt",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-march-advance",
     "displayName": "Chevron March Advance",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-scroll-drift",
     "displayName": "Zigzag Scroll Drift",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-sweep-beam",
     "displayName": "Chevron Sweep Beam",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "flame-stitch-drift",
     "displayName": "Flame Stitch Drift",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "peak-pulse-bloom",
     "displayName": "Peak Pulse Bloom",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-wave-ripple",
     "displayName": "Zigzag Wave Ripple",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sliding-sawtooth-bands",
     "displayName": "Sliding Sawtooth Bands",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-color-cycle",
     "displayName": "Chevron Color Cycle",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-fan-rows",
     "displayName": "Scallop Fan Rows",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "seigaiha-tide-bands",
     "displayName": "Seigaiha Tide Bands",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "wavy-line-weave",
     "displayName": "Wavy Line Weave",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "undulating-swell-bands",
     "displayName": "Undulating Swell Bands",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "clamshell-tier-stack",
     "displayName": "Clamshell Tier Stack",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ricrac-zigzag-braid",
     "displayName": "Ric-Rac Zigzag Braid",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sine-stripe-cascade",
     "displayName": "Sine Stripe Cascade",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-arch-colonnade",
     "displayName": "Scallop Arch Colonnade",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "wave-crest-rollers",
     "displayName": "Wave Crest Rollers",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "layered-swell-curtain",
     "displayName": "Layered Swell Curtain",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-edge-ribbons",
     "displayName": "Scallop Edge Ribbons",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "double-curve-wave-rows",
     "displayName": "Double Curve Wave Rows",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "roller-wave-tide-scroll",
     "displayName": "Roller Wave Tide Scroll",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scallop-fan-shimmer-pulse",
     "displayName": "Scallop Fan Shimmer Pulse",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "fish-scale-drift-glint",
     "displayName": "Fish Scale Drift Glint",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "undertow-swell-heave",
     "displayName": "Undertow Swell Heave",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "clamshell-fan-pulse",
     "displayName": "Clamshell Fan Pulse",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ric-rac-zigzag-wave",
     "displayName": "Ric-Rac Zigzag Wave",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "breaker-crest-scroll",
     "displayName": "Breaker Crest Scroll",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tiered-swell-roll-drift",
     "displayName": "Tiered Swell Roll Drift",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "concentric-band-rings",
     "displayName": "Concentric Band Rings",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "bullseye-target-grid",
     "displayName": "Bullseye Target Grid",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "overlapping-circle-mesh",
     "displayName": "Overlapping Circle Mesh",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ripple-ring-field",
     "displayName": "Ripple Ring Field",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "halo-ring-stack",
     "displayName": "Halo Ring Stack",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "coin-row-stack",
     "displayName": "Coin Row Stack",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ring-lattice-weave",
     "displayName": "Ring Lattice Weave",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dotted-ring-array",
     "displayName": "Dotted Ring Array",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "annulus-band-rings",
     "displayName": "Annulus Band Rings",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "orbit-ring-cluster",
     "displayName": "Orbit Ring Cluster",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "polka-ring-grid",
     "displayName": "Polka Ring Grid",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "spiral-circle-coil",
     "displayName": "Spiral Circle Coil",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ripple-ring-pulse-relay",
     "displayName": "Ripple Ring Pulse Relay",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "bullseye-throb-pulse",
     "displayName": "Bullseye Throb Pulse",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "expanding-ring-emit",
     "displayName": "Expanding Ring Emit",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ring-rotation-spokes",
     "displayName": "Ring Rotation Spokes",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "halo-throb-glow",
     "displayName": "Halo Throb Glow",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "concentric-sweep-arc",
     "displayName": "Concentric Sweep Arc",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "orbit-drift-satellites",
     "displayName": "Orbit Drift Satellites",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ring-shimmer-twinkle",
     "displayName": "Ring Shimmer Twinkle",
     "family": "Circles & Rings",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "plus-sign-grid-field",
     "displayName": "Plus Sign Grid Field",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "greek-cross-tiling-block",
     "displayName": "Greek Cross Tiling Block",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "five-point-star-lattice",
     "displayName": "Five Point Star Lattice",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "asterisk-spoke-field",
     "displayName": "Asterisk Spoke Field",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "snowflake-motif-grid",
     "displayName": "Snowflake Motif Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "quatrefoil-clover-tiling",
     "displayName": "Quatrefoil Clover Tiling",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sparkle-scatter-glint",
     "displayName": "Sparkle Scatter Glint",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "four-point-star-weave",
     "displayName": "Four Point Star Weave",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "swiss-cross-block-grid",
     "displayName": "Swiss Cross Block Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "heart-icon-grid-stack",
     "displayName": "Heart Icon Grid Stack",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "starburst-icon-rosette",
     "displayName": "Starburst Icon Rosette",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cross-plus-checker-tiling",
     "displayName": "Cross Plus Checker Tiling",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "twinkling-star-field",
     "displayName": "Twinkling Star Field",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cross-pulse-grid",
     "displayName": "Cross Pulse Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sparkle-drift-veil",
     "displayName": "Sparkle Drift Veil",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "star-spin-orbit",
     "displayName": "Star Spin Orbit",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "plus-grid-blink",
     "displayName": "Plus Grid Blink",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "snowflake-shimmer-fall",
     "displayName": "Snowflake Shimmer Fall",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "asterisk-spin-burst",
     "displayName": "Asterisk Spin Burst",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "icon-throb-pulse",
     "displayName": "Icon Throb Pulse",
     "family": "Crosses, Stars & Icons",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "concentric-triangle-bands",
     "displayName": "Concentric Triangle Bands",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diamond-cross-hatch-lattice",
     "displayName": "Diamond Cross-Hatch Lattice",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "triangle-pennant-rows",
     "displayName": "Triangle Pennant Rows",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diamond-pinwheel-cluster",
     "displayName": "Diamond Pinwheel Cluster",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "interlocking-triangle-chevrons",
     "displayName": "Interlocking Triangle Chevrons",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "floating-diamond-confetti",
     "displayName": "Floating Diamond Confetti",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "offset-brick-lattice-grid",
     "displayName": "Offset Brick Lattice Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diagonal-crosshatch-grid",
     "displayName": "Diagonal Crosshatch Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "nested-square-ring-lattice",
     "displayName": "Nested Square Ring Lattice",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dotted-line-lattice-grid",
     "displayName": "Dotted Line Lattice Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "lattice-cell-window-grid",
     "displayName": "Lattice Cell Window Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "interleaved-double-grid",
     "displayName": "Interleaved Double Grid",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gear-cog-ring-grid",
     "displayName": "Gear Cog Ring Grid",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "eclipse-crescent-disc-grid",
     "displayName": "Eclipse Crescent Disc Grid",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "quartered-ring-pinwheel",
     "displayName": "Quartered Ring Pinwheel",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "radial-spoke-wheel-grid",
     "displayName": "Radial Spoke Wheel Grid",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "vesica-lens-circle-mesh",
     "displayName": "Vesica Lens Circle Mesh",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "peg-hole-ring-board",
     "displayName": "Peg Hole Ring Board",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "eight-point-compass-star-grid",
     "displayName": "Eight Point Compass Star Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "star-of-david-lattice",
     "displayName": "Star Of David Lattice",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pinwheel-star-spokes",
     "displayName": "Pinwheel Star Spokes",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "x-cross-checker-grid",
     "displayName": "X Cross Checker Grid",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cross-stitch-x-field",
     "displayName": "Cross Stitch X Field",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sparkle-twinkle-scatter-field",
     "displayName": "Sparkle Twinkle Scatter Field",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pyramid-stud-grid",
     "displayName": "Pyramid Stud Grid",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "iso-cube-cluster-pile",
     "displayName": "Iso Cube Cluster Pile",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "beveled-button-tiles",
     "displayName": "Beveled Button Tiles",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "extruded-hex-columns",
     "displayName": "Extruded Hex Columns",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-step-ribbons",
     "displayName": "Zigzag Step Ribbons",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "stacked-box-towers",
     "displayName": "Stacked Box Towers",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pinstripe-march-roll",
     "displayName": "Pinstripe March Roll",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "rule-line-scroll",
     "displayName": "Rule Line Scroll",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "band-pulse-glow",
     "displayName": "Band Pulse Glow",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "hatch-slide-shift",
     "displayName": "Hatch Slide Shift",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "double-line-drift",
     "displayName": "Double Line Drift",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "dot-color-cycle-grid",
     "displayName": "Dot Color Cycle Grid",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "radial-dot-ripple-pulse",
     "displayName": "Radial Dot Ripple Pulse",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "checker-dot-blink",
     "displayName": "Checker Dot Blink",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "wandering-dot-drift",
     "displayName": "Wandering Dot Drift",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scatter-dot-twinkle-wave",
     "displayName": "Scatter Dot Twinkle Wave",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gingham-weft-shift",
     "displayName": "Gingham Weft Shift",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "buffalo-check-pulse",
     "displayName": "Buffalo Check Pulse",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "plaid-thread-drift",
     "displayName": "Plaid Thread Drift",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tartan-sett-cycle",
     "displayName": "Tartan Sett Cycle",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "checker-breathe-zoom",
     "displayName": "Checker Breathe Zoom",
     "family": "Checks & Plaids",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "zigzag-marching-vee",
     "displayName": "Zigzag Marching Vee",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chevron-ripple-cascade",
     "displayName": "Chevron Ripple Cascade",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "herringbone-shift-weave",
     "displayName": "Herringbone Shift Weave",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "arrow-stream-flow",
     "displayName": "Arrow Stream Flow",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "flame-stitch-pulse-glow",
     "displayName": "Flame Stitch Pulse Glow",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "rolling-scallop-tide",
     "displayName": "Rolling Scallop Tide",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "seigaiha-drift-bands",
     "displayName": "Seigaiha Drift Bands",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "undulating-sine-curtain",
     "displayName": "Undulating Sine Curtain",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pulsing-ripple-bloom",
     "displayName": "Pulsing Ripple Bloom",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "swelling-wave-rows",
     "displayName": "Swelling Wave Rows",
     "family": "Waves & Scallops",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "moire-shift-grid",
     "displayName": "Moiré Shift Grid",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cafe-wall-breathe",
     "displayName": "Café Wall Breathe",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "op-bulge-drift",
     "displayName": "Op Bulge Drift",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "peripheral-drift-rotate",
     "displayName": "Peripheral Drift Rotate",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "scintillating-grid-pulse",
     "displayName": "Scintillating Grid Pulse",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kiku-bloom",
     "displayName": "Kiku Bloom",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ume-twinkle",
     "displayName": "Ume Twinkle",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "botan-unfurl",
     "displayName": "Botan Unfurl",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "fuji-cascade",
     "displayName": "Fuji Cascade",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tsubaki-fall",
     "displayName": "Tsubaki Fall",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "momiji-drift",
     "displayName": "Momiji Drift",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sasa-sway",
     "displayName": "Sasa Sway",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "yanagi-sway",
     "displayName": "Yanagi Sway",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "susuki-wave",
     "displayName": "Susuki Wave",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tsuta-creep",
     "displayName": "Tsuta Creep",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tombo-flit",
     "displayName": "Tombo Flit",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chou-flutter",
     "displayName": "Chou Flutter",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tsuru-glide",
     "displayName": "Tsuru Glide",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "koi-swim",
     "displayName": "Koi Swim",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kingyo-dart",
     "displayName": "Kingyo Dart",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tomoe-swirl",
     "displayName": "Tomoe Swirl",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tokusa-sway",
     "displayName": "Tokusa Sway",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "same-komon-pulse",
     "displayName": "Same Komon Pulse",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kanoko-breathe",
     "displayName": "Kanoko Breathe",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kuginuki-shift",
     "displayName": "Kuginuki Shift",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ajiro-weave-shift",
     "displayName": "Ajiro Weave Shift",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "higaki-drift",
     "displayName": "Higaki Drift",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "musubi-cinch",
     "displayName": "Musubi Cinch",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tama-glow",
     "displayName": "Tama Glow",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kasuri-flicker",
     "displayName": "Kasuri Flicker",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kasumi-drift",
     "displayName": "Kasumi Drift",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kumo-nagare",
     "displayName": "Kumo Nagare",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "suhama-tide",
     "displayName": "Suhama Tide",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "yukiwa-spin",
     "displayName": "Yukiwa Spin",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "shibori-ripple",
     "displayName": "Shibori Ripple",
     "family": "Japanese & Manga",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "marbled-ink-foundation",
     "displayName": "Marbled Ink Foundation",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "caustic-light-foundation",
     "displayName": "Caustic Light Foundation",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "interlaced-rule-weave",
     "displayName": "Interlaced Rule Weave",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "frequency-sweep-lines",
     "displayName": "Frequency Sweep Lines",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "voronoi-spot-mosaic",
     "displayName": "Voronoi Spot Mosaic",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "moire-dot-interference",
     "displayName": "Moiré Dot Interference",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "warped-bulge-lattice",
     "displayName": "Warped Bulge Lattice",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "rotated-overlay-lattice",
     "displayName": "Rotated Overlay Lattice",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tartan-overcheck-translucent",
     "displayName": "Tartan Overcheck (Translucent)",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "irregular-gingham-jitter-grid",
     "displayName": "Irregular Gingham (Jitter Grid)",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "triangle-subdivision-fractal",
     "displayName": "Triangle Subdivision Fractal",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "gradient-diamond-lattice",
     "displayName": "Gradient Diamond Lattice",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "concentric-chevron-rings",
     "displayName": "Concentric Chevron Rings",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "interleaved-frequency-chevrons",
     "displayName": "Interleaved Frequency Chevrons",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "interlocking-scale-imbrication",
     "displayName": "Interlocking Scale Imbrication",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "twin-sine-interference-bands",
     "displayName": "Twin Sine Interference Bands",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "dashed-ring-field",
     "displayName": "Dashed Ring Field",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "concentric-gradient-discs",
     "displayName": "Concentric Gradient Discs",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pinwheel-cross-weave",
     "displayName": "Pinwheel Cross Weave",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "graded-sparkle-constellation",
     "displayName": "Graded Sparkle Constellation",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kisrhombille",
     "displayName": "Kisrhombille Tiling",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "prismatic-pentagon-tiling",
     "displayName": "Prismatic Pentagon Tiling",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "diamond-harlequin-tile",
     "displayName": "Harlequin Diamond Tile",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "octagon-square-tile",
     "displayName": "Octagon & Square Tile",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "truchet-nested-square",
     "displayName": "Nested Square Truchet",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "maze-spiral-corridors",
     "displayName": "Spiral Corridor Maze",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "solomons-knot-grid",
     "displayName": "Solomon's Knot Grid",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "figure-eight-knot-chain",
     "displayName": "Figure-Eight Knot Chain",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tweed-fleck-weave",
     "displayName": "Tweed Fleck Weave",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "brocade-supplementary-float",
     "displayName": "Brocade Supplementary Float",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "heighway-twindragon",
     "displayName": "Heighway Twindragon",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sierpinski-arrowhead-curve",
     "displayName": "Sierpinski Arrowhead Curve",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "trefoil-knot-weave",
     "displayName": "Trefoil Knot Weave",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "talbot-curve-loops",
     "displayName": "Talbot Curve Loops",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "radial-voronoi-fracture",
     "displayName": "Radial Voronoi Fracture",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "weighted-disc-mosaic",
     "displayName": "Weighted Disc Mosaic",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "marble-fracture-vein",
     "displayName": "Marble Fracture Vein",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "noise-stratified-terraces",
     "displayName": "Noise Stratified Terraces",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "turtle-shell-scutes",
     "displayName": "Turtle Shell Scutes",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "birch-bark-lenticels",
     "displayName": "Birch Bark Lenticels",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "munker-white-bands",
     "displayName": "Munker White Bands",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "titchener-circles",
     "displayName": "Titchener Circles",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "embossed-ring-tiles",
     "displayName": "Embossed Ring Tiles",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "extruded-cross-lattice",
     "displayName": "Extruded Cross Lattice",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "crystal-shard-glow",
     "displayName": "Crystal Shard Glow",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ink-bloom-diffuse",
     "displayName": "Ink Bloom Diffuse",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "kasuri-ikat",
     "displayName": "Kasuri Ikat",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "mameshibori",
     "displayName": "Mameshibori Bean Dots",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "octofoil-medallion-grid",
     "displayName": "Octofoil Medallion Grid",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "pinwheel-girih-knot",
     "displayName": "Pinwheel Girih Knot",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "maasai-shuka-plaid",
     "displayName": "Maasai Shúkà Plaid",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "xhosa-beadwork-grid",
     "displayName": "Xhosa Beadwork Grid",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "canting-wax-dots",
     "displayName": "Canting Wax Dots",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "sona-kolam-loops",
     "displayName": "Sona Kolam Loops",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "viking-ring-chain",
     "displayName": "Viking Ring-Chain",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "nordic-weave-cross",
     "displayName": "Nordic Weave-Cross",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "fluted-pilaster-frieze",
     "displayName": "Fluted Pilaster Frieze",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "patera-disc-frieze",
     "displayName": "Patera Disc Frieze",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "atomic-starburst-clock",
     "displayName": "Atomic Starburst Clock",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "cubist-facet-shards",
     "displayName": "Cubist Facet Shards",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "chromatography-bands",
     "displayName": "Chromatography Bands",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "titration-curve-grid",
     "displayName": "Titration Curve Grid",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "isohyet-precip-map",
     "displayName": "Isohyet Precipitation Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "fault-block-mosaic",
     "displayName": "Fault-Block Mosaic",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "manhattan-routing-grid",
     "displayName": "Manhattan Routing Grid",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "subway-transit-lines",
     "displayName": "Subway Transit Lines",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "obsidian-conchoidal-fracture",
     "displayName": "Obsidian Conchoidal Fracture",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "tourmaline-cross-section",
     "displayName": "Tourmaline Cross-Section",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "clustered-dot-dither",
     "displayName": "Clustered-Dot Dither",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "mezzotint-grain",
     "displayName": "Mezzotint Grain",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-21",
+    "updatedDate": null
   },
   {
     "id": "ternary-composition-plot",
     "displayName": "Ternary Composition Plot",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "smith-chart-impedance-grid",
     "displayName": "Smith Chart Impedance Grid",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "spectrogram-waterfall-ridges",
     "displayName": "Spectrogram Waterfall Ridges",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "phase-space-poincare-map",
     "displayName": "Phase-Space Poincare Map",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "polarimetric-stress-field",
     "displayName": "Polarimetric Stress Field",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "isogonic-declination-lines",
     "displayName": "Isogonic Declination Lines",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "nautical-current-rose",
     "displayName": "Nautical Current Rose",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "seismic-fault-trace-map",
     "displayName": "Seismic Fault Trace Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "glacier-crevasse-map",
     "displayName": "Glacier Crevasse Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "soil-survey-polygons",
     "displayName": "Soil Survey Polygons",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "thin-section-birefringence",
     "displayName": "Thin-Section Birefringence",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "labradorite-schiller-flash",
     "displayName": "Labradorite Schiller Flash",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "travertine-pore-bands",
     "displayName": "Travertine Pore Bands",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "cracked-ice-floe",
     "displayName": "Cracked Ice Floe",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "mica-cleavage-flakes",
     "displayName": "Mica Cleavage Flakes",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "letterpress-debossed-type",
     "displayName": "Letterpress Debossed Type",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "woodcut-gouge-field",
     "displayName": "Woodcut Gouge Field",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "cyanotype-blueprint-wash",
     "displayName": "Cyanotype Blueprint Wash",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "drypoint-burr-lines",
     "displayName": "Drypoint Burr Lines",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "screenprint-ink-trap",
     "displayName": "Screenprint Ink Trap",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "breadboard-hole-matrix",
     "displayName": "Breadboard Hole Matrix",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "bga-solder-ball-array",
     "displayName": "BGA Solder Ball Array",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "patch-panel-cable-loops",
     "displayName": "Patch Panel Cable Loops",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "fiber-optic-strand-bundle",
     "displayName": "Fiber-Optic Strand Bundle",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "switch-matrix-crosspoints",
     "displayName": "Switch Matrix Crosspoints",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "kanizsa-triangle-field",
     "displayName": "Kanizsa Triangle Field",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "bezold-effect-bars",
     "displayName": "Bezold Effect Bars",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "mach-band-steps",
     "displayName": "Mach Band Steps",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "impossible-fork-tiles",
     "displayName": "Impossible Fork Tiles",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "schroeder-staircase-grid",
     "displayName": "Schroeder Staircase Grid",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "kirakira-star-confetti",
     "displayName": "Kirakira Star Confetti",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "long-ray-sparkle-field",
     "displayName": "Long-Ray Sparkle Field",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "starlet-size-ladder",
     "displayName": "Starlet Size Ladder",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "constellation-glint-arcs",
     "displayName": "Constellation Glint Arcs",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "sparkle-border-corners",
     "displayName": "Sparkle Border Corners",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "haloed-sparkle-medley",
     "displayName": "Haloed Sparkle Medley",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "ribbon-trail-sparkles",
     "displayName": "Ribbon Trail Sparkles",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "edge-fall-twinkles",
     "displayName": "Edge-Fall Twinkles",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "micro-glitter-dust",
     "displayName": "Micro Glitter Dust",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "luxury-diamond-sparkles",
     "displayName": "Luxury Diamond Sparkles",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "photo-safe-sparkle-veil",
     "displayName": "Photo-Safe Sparkle Veil",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "soft-bokeh-sparkle-wash",
     "displayName": "Soft Bokeh Sparkle Wash",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "corner-light-kirakira",
     "displayName": "Corner Light Kirakira",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "diagonal-sheen-sparkles",
     "displayName": "Diagonal Sheen Sparkles",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "center-quiet-glitter-frame",
     "displayName": "Center-Quiet Glitter Frame",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "pastel-kirakira-wallpaper",
     "displayName": "Pastel Kirakira Wallpaper",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "shojo-sparkle-screentone",
     "displayName": "Shojo Sparkle Screentone",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "manga-kira-speed-glints",
     "displayName": "Manga Kira Speed Glints",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "kira-dot-tone-clouds",
     "displayName": "Kira Dot-Tone Clouds",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "panel-edge-spark-burst",
     "displayName": "Panel Edge Spark Burst",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "dreamy-shojo-star-curtain",
     "displayName": "Dreamy Shojo Star Curtain",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "cosmic-kirakira-mist",
     "displayName": "Cosmic Kirakira Mist",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "lens-flare-sparkle-array",
     "displayName": "Lens-Flare Sparkle Array",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "aurora-glitter-ribbon",
     "displayName": "Aurora Glitter Ribbon",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "floating-glint-orbs",
     "displayName": "Floating Glint Orbs",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "crystal-facet-sparkles",
     "displayName": "Crystal Facet Sparkles",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "prism-chip-glitter",
     "displayName": "Prism Chip Glitter",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "cut-glass-star-scatter",
     "displayName": "Cut-Glass Star Scatter",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "halftone-sparkle-screen",
     "displayName": "Halftone Sparkle Screen",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "risograph-glitter-speckle",
     "displayName": "Risograph Glitter Speckle",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-09",
+    "updatedDate": null
   },
   {
     "id": "hyperbolic-disk-lattice",
     "displayName": "Hyperbolic Disk Lattice",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "aztec-diamond-shuffle",
     "displayName": "Aztec Diamond Domino Shuffle",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "abelian-sandpile-mandala",
     "displayName": "Abelian Sandpile",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "percolation-cluster-dots",
     "displayName": "Percolation Cluster Dots",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "differential-growth-meander",
     "displayName": "Differential Growth Meander",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "soap-film-iridescence",
     "displayName": "Soap Film Iridescence",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "fingerprint-ridge-dislocations",
     "displayName": "Fingerprint Ridge Dislocations",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "kelvin-wake-wedges",
     "displayName": "Kelvin Wake Wedges",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "double-contour-tint",
     "displayName": "Double-Contour Tint",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "lenslet-inversion-array",
     "displayName": "Lenslet Inversion Array",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "karesansui-rake-gravel",
     "displayName": "Karesansui Raked Gravel",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "mashrabiya-bobbin-screen",
     "displayName": "Mashrabiya Bobbin Screen",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "ebru-marbling-comb",
     "displayName": "Ebru Marbling Comb",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "sri-yantra-tri-lattice",
     "displayName": "Sri Yantra Triangle Lattice",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "viking-pattern-weld",
     "displayName": "Viking Pattern-Welded Blade",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "bubble-chamber-tracks",
     "displayName": "Bubble Chamber Tracks",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "gravitational-lens-arcs",
     "displayName": "Gravitational Lens Arcs",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "widmanstatten-bands",
     "displayName": "Widmanstätten Bands",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "globe-gore-strips",
     "displayName": "Globe Gore Strips",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "core-memory-plane",
     "displayName": "Core Memory Plane",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-17",
+    "updatedDate": null
   },
   {
     "id": "astrolabe-rete-plate",
     "displayName": "Astrolabe Rete Plate",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "nomogram-calibrated-scales",
     "displayName": "Nomogram Calibrated Scales",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "four-bar-coupler-atlas",
     "displayName": "Four-Bar Coupler Atlas",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "portolan-rhumb-chart",
     "displayName": "Portolan Rhumb Chart",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "railway-switchyard-plan",
     "displayName": "Railway Switchyard Plan",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "honeycomb-smocking-relief",
     "displayName": "Honeycomb Smocking Relief",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "cuneiform-wedge-impressions",
     "displayName": "Cuneiform Wedge Impressions",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "tetrapod-breakwater-scatter",
     "displayName": "Tetrapod Breakwater Scatter",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "jamming-force-chain-pack",
     "displayName": "Jamming Force-Chain Pack",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "shark-denticle-microtexture",
     "displayName": "Shark Denticle Microtexture",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "reciprocal-frame-lattice",
     "displayName": "Reciprocal Frame Lattice",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "saffman-taylor-fingering",
     "displayName": "Saffman-Taylor Fingering",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "schlieren-shock-cells",
     "displayName": "Schlieren Shock Cells",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "breeze-block-shadow-screen",
     "displayName": "Breeze-Block Shadow Screen",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "split-flap-board-mosaic",
     "displayName": "Split-Flap Board Mosaic",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "pentomino-exact-cover",
     "displayName": "Pentomino Exact Cover",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "pianola-roll-perforations",
     "displayName": "Pianola Roll Perforations",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "semaphore-signal-field",
     "displayName": "Semaphore Signal Field",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "sewing-pattern-tissue-overlay",
     "displayName": "Sewing Pattern Tissue Overlay",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "torn-poster-layers",
     "displayName": "Torn Poster Layers",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "varve-core-chronology",
     "displayName": "Varve Core Chronology",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "microplate-assay-array",
     "displayName": "Microplate Assay Array",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "loom-drawdown-draft",
     "displayName": "Loom Drawdown Draft",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "opus-reticulatum-wall",
     "displayName": "Opus Reticulatum Wall",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "dead-end-pruning-maze",
     "displayName": "Dead-End Pruning Maze",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "monkey-fist-cutaway",
     "displayName": "Monkey Fist Cutaway",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "tablet-weaving-cards",
     "displayName": "Tablet Weaving Cards",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "involute-gear-construction",
     "displayName": "Involute Gear Construction",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "weaire-phelan-cell-atlas",
     "displayName": "Weaire–Phelan Cell Atlas",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "feather-barbule-zipper",
     "displayName": "Feather Barbule Zipper",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "poggendorff-occlusion-grid",
     "displayName": "Poggendorff Occlusion Grid",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "tensegrity-prism-array",
     "displayName": "Tensegrity Prism Array",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "talking-drum-lacing",
     "displayName": "Talking Drum Lacing",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "tongkonan-facade-panels",
     "displayName": "Tongkonan Facade Panels",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "rusticated-arch-masonry",
     "displayName": "Rusticated Arch Masonry",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "phenakistoscope-slits",
     "displayName": "Phenakistoscope Slits",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "bastion-fort-plan",
     "displayName": "Bastion Fort Plan",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "relay-ladder-logic",
     "displayName": "Relay Ladder Logic",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "cone-crack-section",
     "displayName": "Cone Crack Section",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "stencil-bridge-letterforms",
     "displayName": "Stencil Bridge Letterforms",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-07-19",
+    "updatedDate": null
   },
   {
     "id": "thought-cloud-puff",
     "displayName": "Thought Cloud Puff",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "dream-cloud-drift",
     "displayName": "Dream Cloud Drift",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "radiant-thought-rays",
     "displayName": "Radiant Thought Rays",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "mellow-cloud-balloon",
     "displayName": "Mellow Cloud Balloon",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "balloon-tail-pointers",
     "displayName": "Balloon Tail Pointers",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "sparkle-kirakira",
     "displayName": "Sparkle Kirakira",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "emotion-sweatdrop",
     "displayName": "Emotion Sweatdrop",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "impact-star-balloon",
     "displayName": "Impact Star Balloon",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "flash-ring-balloon",
     "displayName": "Flash Ring Balloon",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "comic-balloon-collage",
     "displayName": "Comic Balloon Collage",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "speech-balloon-breathe",
     "displayName": "Speech Balloon Breathe",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "dialogue-grid-pulse",
     "displayName": "Dialogue Grid Pulse",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "ink-balloon-throb",
     "displayName": "Ink Balloon Throb",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "thought-cloud-swell",
     "displayName": "Thought Cloud Swell",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "speech-balloon-scatter",
     "displayName": "Speech Balloon Scatter",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "dialogue-tile-grid",
     "displayName": "Dialogue Tile Grid",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ink-balloon-double",
     "displayName": "Ink Balloon Double",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "comic-chatter-chain",
     "displayName": "Comic Chatter Chain",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "caption-box-frames",
     "displayName": "Caption Box Frames",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "shout-burst-balloon",
     "displayName": "Shout Burst Balloon",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "anger-spike-bubble",
     "displayName": "Anger Spike Bubble",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "wobble-weak-voice",
     "displayName": "Wobble Weak Voice",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "whisper-dashed-balloon",
     "displayName": "Whisper Dashed Balloon",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "radio-signal-balloon",
     "displayName": "Radio Signal Balloon",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "balloon-popin-stagger",
     "displayName": "Balloon Pop-in Stagger",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "chatter-bounce",
     "displayName": "Chatter Bounce",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "caption-slide-shimmer",
     "displayName": "Caption Slide Shimmer",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "comic-balloon-pop-grid",
     "displayName": "Comic Balloon Pop Grid",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "shout-burst-throb",
     "displayName": "Shout Burst Throb",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "anger-spike-jitter",
     "displayName": "Anger Spike Jitter",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "weak-voice-wobble",
     "displayName": "Weak Voice Wobble",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "radio-signal-flicker",
     "displayName": "Radio Signal Flicker",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "dream-cloud-float",
     "displayName": "Dream Cloud Float",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "thought-puff-rise",
     "displayName": "Thought Puff Rise",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "mellow-cloud-sway",
     "displayName": "Mellow Cloud Sway",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "radiant-rays-rotate",
     "displayName": "Radiant Rays Rotate",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "sparkle-twinkle",
     "displayName": "Sparkle Twinkle",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "sweatdrop-drip",
     "displayName": "Sweatdrop Drip",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "impact-star-flash",
     "displayName": "Impact Star Flash",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "flash-ring-pulse",
     "displayName": "Flash Ring Pulse",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-06-24",
+    "updatedDate": null
   },
   {
     "id": "lenticular-palette-flip",
     "displayName": "Lenticular Palette Flip",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "microprism-foil-sweep",
     "displayName": "Microprism Foil Sweep",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "nacre-growth-terraces",
     "displayName": "Nacre Growth Terraces",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "retroreflective-bead-sheet",
     "displayName": "Retroreflective Bead Sheet",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "anodized-interference-bands",
     "displayName": "Anodized Interference Bands",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "chromatic-penumbra-lattice",
     "displayName": "Chromatic Penumbra Lattice",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "sea-surface-sunglint",
     "displayName": "Sea Surface Sunglint",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "frost-thaw-windows",
     "displayName": "Frost Thaw Windows",
     "family": "Stone, Crystal & Glass",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "kelvin-helmholtz-billow-train",
     "displayName": "Kelvin–Helmholtz Billow Train",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "lagrangian-dye-fold",
     "displayName": "Lagrangian Dye Fold",
     "family": "Noise, Flow & Marble",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "rayleigh-benard-cell-map",
     "displayName": "Rayleigh–Bénard Cell Map",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "taylor-couette-vortex-section",
     "displayName": "Taylor–Couette Vortex Section",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "electrostatic-equipotential-drift",
     "displayName": "Electrostatic Equipotential Drift",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "hall-effect-current-map",
     "displayName": "Hall Effect Current Map",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "magnetic-domain-wall-creep",
     "displayName": "Magnetic Domain Wall Creep",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "polarization-ellipse-tiles",
     "displayName": "Polarization Ellipse Tiles",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "capillary-soak-front",
     "displayName": "Capillary Soak Front",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "contour-basin-fill-tide",
     "displayName": "Contour Basin Fill Tide",
     "family": "Maps & Terrain",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "interferometer-fringe-shear",
     "displayName": "Interferometer Fringe Shear",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "marangoni-cell-mosaic",
     "displayName": "Marangoni Cell Mosaic",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "e-ink-refresh-front",
     "displayName": "E-Ink Refresh Front",
     "family": "Print, Halftone & Dither",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "flip-dot-ripple-wall",
     "displayName": "Flip-Dot Ripple Wall",
     "family": "Dots & Spots",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "subpixel-moire-screen",
     "displayName": "Subpixel Moire Screen",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "thermal-printer-ghost-roll",
     "displayName": "Thermal Printer Ghost Roll",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "codec-motion-vector-blocks",
     "displayName": "Codec Motion Vector Blocks",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "stereographic-circle-net",
     "displayName": "Stereographic Circle Net",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "venetian-slat-depth-wave",
     "displayName": "Venetian Slat Depth Wave",
     "family": "Stripes & Lines",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "zipper-color-exchange",
     "displayName": "Zipper Color Exchange",
     "family": "Zigzag & Chevron",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "clifford-torus-projection",
     "displayName": "Clifford Torus Projection",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "conformal-square-disk-flow",
     "displayName": "Conformal Square-Disk Flow",
     "family": "Optical Illusions",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "mobius-ribbon-conveyor",
     "displayName": "Möbius Ribbon Conveyor",
     "family": "3D & Dimensional",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "quaternion-julia-slice",
     "displayName": "Quaternion Julia Slice",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "cephalopod-chromatophore-wave",
     "displayName": "Cephalopod Chromatophore Wave",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "ctenophore-comb-pulse",
     "displayName": "Ctenophore Comb Pulse",
     "family": "Nature, Botanical & Animal",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "radiolarian-silica-atlas",
     "displayName": "Radiolarian Silica Atlas",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "siphonophore-bell-chain",
     "displayName": "Siphonophore Bell Chain",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "acoustic-levitation-node-drift",
     "displayName": "Acoustic Levitation Node Drift",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "acoustic-metamaterial-cells",
     "displayName": "Acoustic Metamaterial Cells",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "nematic-director-defect-drift",
     "displayName": "Nematic Director Defect Drift",
     "family": "Science & Diagrams",
-    "kind": "animated"
+    "kind": "animated",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "photonic-crystal-defect-waveguide",
     "displayName": "Photonic Crystal Defect Waveguide",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-08-31",
+    "updatedDate": null
   },
   {
     "id": "dry-brush-plaid",
     "displayName": "Dry Brush Plaid",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "enso-brush-rings",
     "displayName": "Enso Brush Rings",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "gouache-dab-foliage",
     "displayName": "Gouache Dab Foliage",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "ink-splatter-bursts",
     "displayName": "Ink Splatter Bursts",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "sumi-brush-sweeps",
     "displayName": "Sumi Brush Sweeps",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "chalkboard-doodles",
     "displayName": "Chalkboard Doodles",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "crayon-scribble-blocks",
     "displayName": "Crayon Scribble Blocks",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "marker-swipe-overlaps",
     "displayName": "Marker Swipe Overlaps",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "one-line-faces",
     "displayName": "One Line Faces",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "pencil-hatch-patches",
     "displayName": "Pencil Hatch Patches",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "organic-cutout-fronds",
     "displayName": "Organic Cutout Fronds",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "origami-crane-toss",
     "displayName": "Origami Crane Toss",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "sticker-sheet-peel",
     "displayName": "Sticker Sheet Peel",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "torn-paper-strips",
     "displayName": "Torn Paper Strips",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "washi-tape-collage",
     "displayName": "Washi Tape Collage",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "ditsy-floral-toss",
     "displayName": "Ditsy Floral Toss",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "eucalyptus-garlands",
     "displayName": "Eucalyptus Garlands",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "mushroom-forest-floor",
     "displayName": "Mushroom Forest Floor",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "poppy-field-layers",
     "displayName": "Poppy Field Layers",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "wildflower-meadow",
     "displayName": "Wildflower Meadow",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "jellyfish-lanterns",
     "displayName": "Jellyfish Lanterns",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "moth-specimen-board",
     "displayName": "Moth Specimen Board",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "napping-cat-loaves",
     "displayName": "Napping Cat Loaves",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "sardine-school-swirl",
     "displayName": "Sardine School Swirl",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "swallow-flock-arcs",
     "displayName": "Swallow Flock Arcs",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "citrus-slice-toss",
     "displayName": "Citrus Slice Toss",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "coffee-ring-stains",
     "displayName": "Coffee Ring Stains",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "sushi-counter-rows",
     "displayName": "Sushi Counter Rows",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "vegetable-crosscuts",
     "displayName": "Vegetable Crosscuts",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "wrapped-candy-toss",
     "displayName": "Wrapped Candy Toss",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "hillside-rooftop-town",
     "displayName": "Hillside Rooftop Town",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "night-window-facade",
     "displayName": "Night Window Facade",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "puffy-cloud-stack",
     "displayName": "Puffy Cloud Stack",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "sailboat-regatta",
     "displayName": "Sailboat Regatta",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "umbrella-crossing",
     "displayName": "Umbrella Crossing",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "cassette-mixtape-grid",
     "displayName": "Cassette Mixtape Grid",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "jigsaw-puzzle-pieces",
     "displayName": "Jigsaw Puzzle Pieces",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "pixel-creature-parade",
     "displayName": "Pixel Creature Parade",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "postage-stamp-sheet",
     "displayName": "Postage Stamp Sheet",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "stationery-flatlay",
     "displayName": "Stationery Flatlay",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "asemic-handwriting-lines",
     "displayName": "Asemic Handwriting Lines",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "giant-letter-crops",
     "displayName": "Giant Letter Crops",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "modular-alphabet-blocks",
     "displayName": "Modular Alphabet Blocks",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "punctuation-parade",
     "displayName": "Punctuation Parade",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "striped-numeral-lines",
     "displayName": "Striped Numeral Lines",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "corner-blob-bloom",
     "displayName": "Corner Blob Bloom",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "grainy-gradient-orbs",
     "displayName": "Grainy Gradient Orbs",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "oversized-arc-overlap",
     "displayName": "Oversized Arc Overlap",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "shape-pile-bottom",
     "displayName": "Shape Pile Bottom",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "sprig-wreath-frame",
     "displayName": "Sprig Wreath Frame",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "paint-drip-curtain",
     "displayName": "Paint Drip Curtain",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "palette-knife-impasto",
     "displayName": "Palette Knife Impasto",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "scratch-art-reveal",
     "displayName": "Scratch Art Reveal",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "spray-stencil-layers",
     "displayName": "Spray Stencil Layers",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "wax-resist-wash",
     "displayName": "Wax Resist Wash",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "kirigami-slit-lattice",
     "displayName": "Kirigami Slit Lattice",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "miura-fold-sheet",
     "displayName": "Miura Fold Sheet",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "papel-picado-banners",
     "displayName": "Papel Picado Banners",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "paper-quilling-coils",
     "displayName": "Paper Quilling Coils",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "suminagashi-ink-rings",
     "displayName": "Suminagashi Ink Rings",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "birds-on-wires",
     "displayName": "Birds on Wires",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "chameleon-camouflage",
     "displayName": "Chameleon Camouflage",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "dachshund-tangle",
     "displayName": "Dachshund Tangle",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "flamingo-neck-curves",
     "displayName": "Flamingo Neck Curves",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "octopus-tentacle-weave",
     "displayName": "Octopus Tentacle Weave",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "ant-farm-tunnels",
     "displayName": "Ant Farm Tunnels",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "constellation-creatures",
     "displayName": "Constellation Creatures",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "jewel-beetle-parade",
     "displayName": "Jewel Beetle Parade",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "snow-track-crossings",
     "displayName": "Snow Track Crossings",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "yokai-night-parade",
     "displayName": "Yokai Night Parade",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "city-lights-aerial",
     "displayName": "City Lights Aerial",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "coral-atoll-islands",
     "displayName": "Coral Atoll Islands",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "pivot-irrigation-fields",
     "displayName": "Pivot Irrigation Fields",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "salt-evaporation-ponds",
     "displayName": "Salt Evaporation Ponds",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "treasure-map-isles",
     "displayName": "Treasure Map Isles",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "beach-day-overhead",
     "displayName": "Beach Day Overhead",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "cutaway-house-rooms",
     "displayName": "Cutaway House Rooms",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "parking-lot-overhead",
     "displayName": "Parking Lot Overhead",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "pool-lane-swimmers",
     "displayName": "Pool Lane Swimmers",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "sports-court-lines",
     "displayName": "Sports Court Lines",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "bookshelf-spines",
     "displayName": "Bookshelf Spines",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "domino-chain-topple",
     "displayName": "Domino Chain Topple",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "laundry-line-breeze",
     "displayName": "Laundry Line Breeze",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "marble-run-ramps",
     "displayName": "Marble Run Ramps",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "tangram-figures",
     "displayName": "Tangram Figures",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "balance-mobile-shapes",
     "displayName": "Balance Mobile Shapes",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "flowing-music-staves",
     "displayName": "Flowing Music Staves",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "retro-desktop-windows",
     "displayName": "Retro Desktop Windows",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "roller-coaster-loops",
     "displayName": "Roller Coaster Loops",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "xray-luggage-scan",
     "displayName": "X-Ray Luggage Scan",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "flip-sequin-swipe",
     "displayName": "Flip Sequin Swipe",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "granny-square-blanket",
     "displayName": "Granny Square Blanket",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "lace-doily-overlap",
     "displayName": "Lace Doily Overlap",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "mizuhiki-cord-knots",
     "displayName": "Mizuhiki Cord Knots",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "temari-thread-balls",
     "displayName": "Temari Thread Balls",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "flower-power-daisies",
     "displayName": "Flower Power Daisies",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "geometric-face-tiles",
     "displayName": "Geometric Face Tiles",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "nouveau-whiplash-lilies",
     "displayName": "Nouveau Whiplash Lilies",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "psychedelic-poster-swirls",
     "displayName": "Psychedelic Poster Swirls",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "supergraphic-stripe-bends",
     "displayName": "Supergraphic Stripe Bends",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "bubble-wrap-sheet",
     "displayName": "Bubble Wrap Sheet",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "cats-eye-marbles",
     "displayName": "Cat's Eye Marbles",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "crumpled-paper-folds",
     "displayName": "Crumpled Paper Folds",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "inflated-foil-shapes",
     "displayName": "Inflated Foil Shapes",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "stained-paper-lanterns",
     "displayName": "Stained Paper Lanterns",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "carved-stamp-prints",
     "displayName": "Carved Stamp Prints",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "double-exposure-portraits",
     "displayName": "Double Exposure Portraits",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "masking-tape-painting",
     "displayName": "Masking Tape Painting",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "paint-by-number-partial",
     "displayName": "Paint by Number, Half Finished",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "plasticine-garden",
     "displayName": "Plasticine Garden",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "bumblebee-garden-flights",
     "displayName": "Bumblebee Garden Flights",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "dewdrop-spiderwebs",
     "displayName": "Dewdrop Spiderwebs",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "owl-hollow-trees",
     "displayName": "Owl Hollow Trees",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "penguin-huddle",
     "displayName": "Penguin Huddle",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "sleeping-fox-dens",
     "displayName": "Sleeping Fox Dens",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "cactus-pot-parade",
     "displayName": "Cactus Pot Parade",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "firewood-log-stack",
     "displayName": "Firewood Log Stack",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "stacked-stone-cairns",
     "displayName": "Stacked Stone Cairns",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "tide-pool-treasures",
     "displayName": "Tide Pool Treasures",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "underground-garden-section",
     "displayName": "Underground Garden Section",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cable-car-peaks",
     "displayName": "Cable Car Peaks",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "hot-air-balloon-drift",
     "displayName": "Hot-Air Balloon Drift",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "kite-festival-tails",
     "displayName": "Kite Festival Tails",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "lighthouse-beam-coast",
     "displayName": "Lighthouse Beam Coast",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "paper-plane-loops",
     "displayName": "Paper Plane Loops",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "bicycle-parade",
     "displayName": "Bicycle Parade",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "container-port-stacks",
     "displayName": "Container Port Stacks",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "ferris-wheel-lights",
     "displayName": "Ferris Wheel Lights",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "suspension-bridge-spans",
     "displayName": "Suspension Bridge Spans",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "train-window-views",
     "displayName": "Train Window Views",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "bento-box-compartments",
     "displayName": "Bento Box Compartments",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "ice-cream-parlour",
     "displayName": "Ice Cream Parlour",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "pasta-shape-toss",
     "displayName": "Pasta Shape Toss",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "pomegranate-seed-bursts",
     "displayName": "Pomegranate Seed Bursts",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "teacup-stack-towers",
     "displayName": "Teacup Stack Towers",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "nesting-doll-lineup",
     "displayName": "Nesting Doll Lineup",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "playing-card-fans",
     "displayName": "Playing Card Fans",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sewing-button-jar",
     "displayName": "Sewing Button Jar",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "vinyl-record-crate",
     "displayName": "Vinyl Record Crate",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "yarn-ball-knitting",
     "displayName": "Yarn Ball Knitting",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "exploded-view-parts",
     "displayName": "Exploded View Parts",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "motion-study-frames",
     "displayName": "Motion Study Frames",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "neon-sign-tubes",
     "displayName": "Neon Sign Tubes",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "side-scroller-level",
     "displayName": "Side-Scroller Level",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "theatre-audience-rows",
     "displayName": "Theatre Audience Rows",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-24",
+    "updatedDate": null
   },
   {
     "id": "delft-picture-tiles",
     "displayName": "Delft Picture Tiles",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "hanabi-festival-night",
     "displayName": "Hanabi Festival Night",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "midcentury-boomerangs",
     "displayName": "Midcentury Boomerangs",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "wagashi-sweets-tray",
     "displayName": "Wagashi Sweets Tray",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "willow-bough-wallpaper",
     "displayName": "Willow Bough Wallpaper",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "iceberg-undersides",
     "displayName": "Iceberg Undersides",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "puddle-reflections",
     "displayName": "Puddle Reflections",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "rain-on-window-bokeh",
     "displayName": "Rain on Window Bokeh",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "snow-globe-shelf",
     "displayName": "Snow Globe Shelf",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "thunderstorm-towers",
     "displayName": "Thunderstorm Towers",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "desert-caravan-dunes",
     "displayName": "Desert Caravan Dunes",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "kelp-forest-sunbeams",
     "displayName": "Kelp Forest Sunbeams",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "moonlit-lake-ripples",
     "displayName": "Moonlit Lake Ripples",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "snow-monkey-hot-spring",
     "displayName": "Snow Monkey Hot Spring",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "waterfall-gorge-steps",
     "displayName": "Waterfall Gorge Steps",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "denim-patch-jacket",
     "displayName": "Denim Patch Jacket",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "embroidery-hoop-samplers",
     "displayName": "Embroidery Hoop Samplers",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "masquerade-masks",
     "displayName": "Masquerade Masks",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sneaker-lineup",
     "displayName": "Sneaker Lineup",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "zipper-reveals",
     "displayName": "Zipper Reveals",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "applique-animal-quilt",
     "displayName": "Applique Animal Quilt",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "carousel-horses",
     "displayName": "Carousel Horses",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "folding-fan-scatter",
     "displayName": "Folding Fan Scatter",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "gemstone-necklace-drapes",
     "displayName": "Gemstone Necklace Drapes",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "millefleur-tapestry-hunt",
     "displayName": "Millefleur Tapestry Hunt",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "clockwork-movements",
     "displayName": "Clockwork Movements",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "dinosaur-fossil-dig",
     "displayName": "Dinosaur Fossil Dig",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "laboratory-glassware",
     "displayName": "Laboratory Glassware",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "planet-cutaways",
     "displayName": "Planet Cutaways",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "rocket-blueprint-sheets",
     "displayName": "Rocket Blueprint Sheets",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "isometric-room-boxes",
     "displayName": "Isometric Room Boxes",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pinball-playfield",
     "displayName": "Pinball Playfield",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "robot-assembly-line",
     "displayName": "Robot Assembly Line",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "vending-machine-night",
     "displayName": "Vending Machine Night",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "voxel-island-dioramas",
     "displayName": "Voxel Island Dioramas",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "celestial-card-spread",
     "displayName": "Celestial Card Spread",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cloud-dragon-coils",
     "displayName": "Cloud Dragon Coils",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "fairytale-forest-cutouts",
     "displayName": "Fairytale Forest Cutouts",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "greek-vase-friezes",
     "displayName": "Greek Vase Friezes",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "marginalia-vine-beasts",
     "displayName": "Marginalia Vine Beasts",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "chess-midgame-board",
     "displayName": "Chess Midgame Board",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "curiosity-cabinet-drawers",
     "displayName": "Curiosity Cabinet Drawers",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "leaded-glass-birds",
     "displayName": "Leaded Glass Birds",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "lucky-charm-steps",
     "displayName": "Lucky Charm Steps",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "roman-mosaic-sea",
     "displayName": "Roman Mosaic Sea",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "bird-to-fish-morph",
     "displayName": "Bird to Fish Morph",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "engraved-celestial-chart",
     "displayName": "Engraved Celestial Chart",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "halftone-eye-closeups",
     "displayName": "Halftone Eye Close-Ups",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "ticket-stub-collage",
     "displayName": "Ticket Stub Collage",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "zebra-herd-illusion",
     "displayName": "Zebra Herd Illusion",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "graffiti-wall-burst",
     "displayName": "Graffiti Wall Burst",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "hedge-maze-gardens",
     "displayName": "Hedge Maze Gardens",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "manga-action-panels",
     "displayName": "Manga Action Panels",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "matchbox-label-wall",
     "displayName": "Matchbox Label Wall",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sailor-knot-board",
     "displayName": "Sailor Knot Board",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "frost-fern-panes",
     "displayName": "Frost Fern Panes",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "leaf-vein-skeletons",
     "displayName": "Leaf Vein Skeletons",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "mushroom-gill-undersides",
     "displayName": "Mushroom Gill Undersides",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "nautilus-shell-cutaways",
     "displayName": "Nautilus Shell Cutaways",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "romanesco-spiral-heads",
     "displayName": "Romanesco Spiral Heads",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "deep-sea-lantern-fish",
     "displayName": "Deep Sea Lantern Fish",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "honeycomb-bee-city",
     "displayName": "Honeycomb Bee City",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "slot-canyon-walls",
     "displayName": "Slot Canyon Walls",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "soap-foam-rainbows",
     "displayName": "Soap Foam Rainbows",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "turing-fish-skins",
     "displayName": "Turing Fish Skins",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "beaded-collar-rings",
     "displayName": "Beaded Collar Rings",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "carved-beast-doors",
     "displayName": "Carved Beast Doors",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "painted-house-fronts",
     "displayName": "Painted House Fronts",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "viking-longship-fleet",
     "displayName": "Viking Longship Fleet",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "wax-print-bird-cloth",
     "displayName": "Wax Print Bird Cloth",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "festival-elephant-procession",
     "displayName": "Festival Elephant Procession",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "painted-dome-looking-up",
     "displayName": "Painted Dome Looking Up",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pierced-screen-gardens",
     "displayName": "Pierced Screen Gardens",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "shadow-puppet-theatre",
     "displayName": "Shadow Puppet Theatre",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "tiled-stair-risers",
     "displayName": "Tiled Stair Risers",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "harlequin-acrobat-towers",
     "displayName": "Harlequin Acrobat Towers",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "impossible-staircase-town",
     "displayName": "Impossible Staircase Town",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "jigsaw-picture-partial",
     "displayName": "Half-Done Jigsaw Picture",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "origami-animal-folds",
     "displayName": "Origami Animal Folds",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "picture-in-picture-frames",
     "displayName": "Picture in Picture Frames",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "hamster-tunnel-city",
     "displayName": "Hamster Tunnel City",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "headphone-cord-tangle",
     "displayName": "Headphone Cord Tangle",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "modular-synth-patchbay",
     "displayName": "Modular Synth Patchbay",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "plumbing-pipe-maze",
     "displayName": "Plumbing Pipe Maze",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pretzel-knot-bakery",
     "displayName": "Pretzel Knot Bakery",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "deckchair-canvas-rows",
     "displayName": "Deckchair Canvas Rows",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "drum-kit-overhead",
     "displayName": "Drum Kit Overhead",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "ladybird-leaf-walk",
     "displayName": "Ladybird Leaf Walk",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "picnic-blanket-spread",
     "displayName": "Picnic Blanket Spread",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "terrier-tartan-coats",
     "displayName": "Terrier Tartan Coats",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "chimney-pot-rooftops",
     "displayName": "Chimney Pot Rooftops",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "scaffold-building-site",
     "displayName": "Scaffold Building Site",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "ski-slope-zigzags",
     "displayName": "Ski Slope Zigzags",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "surfers-curling-waves",
     "displayName": "Surfers in Curling Waves",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "victorian-glasshouse-palms",
     "displayName": "Victorian Glasshouse Palms",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "animal-speech-chorus",
     "displayName": "Animal Speech Chorus",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "crayon-kid-drawings",
     "displayName": "Crayon Kid Drawings",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "megaphone-shout-bursts",
     "displayName": "Megaphone Shout Bursts",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sketchbook-bird-studies",
     "displayName": "Sketchbook Bird Studies",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "thought-bubble-dreams",
     "displayName": "Thought Bubble Dreams",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "broken-china-mosaic",
     "displayName": "Broken China Mosaic",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "love-letter-envelopes",
     "displayName": "Love Letter Envelopes",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "painted-postcard-journeys",
     "displayName": "Painted Postcard Journeys",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "paper-doll-wardrobe",
     "displayName": "Paper Doll Wardrobe",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pressed-flower-pages",
     "displayName": "Pressed Flower Pages",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "advent-window-houses",
     "displayName": "Advent Window Houses",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "carp-streamer-sky",
     "displayName": "Carp Streamer Sky",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "gingerbread-house-street",
     "displayName": "Gingerbread House Street",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pumpkin-lantern-porch",
     "displayName": "Pumpkin Lantern Porch",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "wish-paper-bamboo",
     "displayName": "Wish Paper Bamboo",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "bauble-mirror-tree",
     "displayName": "Bauble Mirror Tree",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "ice-palace-halls",
     "displayName": "Ice Palace Halls",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "maypole-ribbon-dance",
     "displayName": "Maypole Ribbon Dance",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "painted-egg-baskets",
     "displayName": "Painted Egg Baskets",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "rangoli-powder-courtyard",
     "displayName": "Rangoli Powder Courtyard",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cheese-counter-holes",
     "displayName": "Cheese Counter with Holes",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "chocolate-box-assortment",
     "displayName": "Chocolate Box Assortment",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sandwich-layer-towers",
     "displayName": "Sandwich Layer Towers",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "spice-market-cones",
     "displayName": "Spice Market Cones",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "waffle-syrup-pools",
     "displayName": "Waffles and Syrup Pools",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cake-piping-rosettes",
     "displayName": "Cakes with Piped Rosettes",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fruit-crate-market",
     "displayName": "Fruit Crate Market",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "honey-dipper-drips",
     "displayName": "Honey Dippers and Golden Drips",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "noodle-bowl-swirls",
     "displayName": "Noodle Bowls with Swirls",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pizza-table-overhead",
     "displayName": "Pizza Table from Above",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "bird-egg-collection",
     "displayName": "Bird Egg Collection",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "butterfly-wing-closeups",
     "displayName": "Butterfly Wing Close-ups",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "feather-study-plates",
     "displayName": "Feather Study Plates",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pond-life-microscope",
     "displayName": "Pond Life Microscope",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "tree-ring-stories",
     "displayName": "Tree Ring Stories",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "beehive-to-meadow-map",
     "displayName": "Beehive to Meadow Map",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "crystal-cave-explorers",
     "displayName": "Crystal Cave Explorers",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "iron-filing-fields",
     "displayName": "Iron Filing Fields",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "mountain-trail-map",
     "displayName": "Mountain Trail Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "snail-garden-spirals",
     "displayName": "Snail Garden Spirals",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "gumball-machine-globes",
     "displayName": "Gumball Machine Globes",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pick-up-sticks-scatter",
     "displayName": "Pick-Up Sticks Scatter",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "rubber-duck-armada",
     "displayName": "Rubber Duck Armada",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "spring-toy-staircase",
     "displayName": "Spring Toy Staircase",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "toy-train-tracks",
     "displayName": "Toy Train Tracks",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "brass-band-horns",
     "displayName": "Brass Band Horns",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "climbing-wall-holds",
     "displayName": "Climbing Wall Holds",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "juggling-arc-circus",
     "displayName": "Juggling Arc Circus",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "marionette-string-stage",
     "displayName": "Marionette String Stage",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "skatepark-bowl-lines",
     "displayName": "Skatepark Bowl Lines",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cellophane-shape-overlaps",
     "displayName": "Cellophane Shape Overlaps",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "concrete-stair-shadows",
     "displayName": "Concrete Stair Shadows",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "glass-brick-refraction",
     "displayName": "Glass Brick Refraction",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "lace-curtain-window",
     "displayName": "Lace Curtain Window",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sun-through-blinds",
     "displayName": "Sun Through Blinds",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "carved-gourd-bands",
     "displayName": "Carved Gourd Bands",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "monster-roar-balloons",
     "displayName": "Monster Roar Balloons",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "painted-folk-cupboards",
     "displayName": "Painted Folk Cupboards",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "painted-truck-panels",
     "displayName": "Painted Truck Panels",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "persian-garden-carpet",
     "displayName": "Persian Garden Carpet",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "airport-apron-overhead",
     "displayName": "Airport Apron Overhead",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "campfire-tent-circles",
     "displayName": "Campfire Tent Circles",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "canal-market-boats",
     "displayName": "Canal Market Boats",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "floating-island-kingdoms",
     "displayName": "Floating Island Kingdoms",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "moon-base-domes",
     "displayName": "Moon Base Domes",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "escalator-crossing-halls",
     "displayName": "Escalator Crossing Halls",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "spiral-stairwell-views",
     "displayName": "Spiral Stairwell Views",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "subway-line-creatures",
     "displayName": "Subway Line Creatures",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "treehouse-village-bridges",
     "displayName": "Treehouse Village Bridges",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "volcano-lava-cutaways",
     "displayName": "Volcano Lava Cutaways",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cardboard-box-cats",
     "displayName": "Cardboard Box Cats",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "dalmatian-spot-mixup",
     "displayName": "Dalmatian Spot Mixup",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "hedgehog-leaf-rolls",
     "displayName": "Hedgehog Leaf Rolls",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sheep-fence-jumpers",
     "displayName": "Sheep Fence Jumpers",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sloth-vine-hammocks",
     "displayName": "Sloth Vine Hammocks",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "hanging-bat-rafters",
     "displayName": "Hanging Bat Rafters",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "hermit-crab-homes",
     "displayName": "Hermit Crab Homes",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "starling-shape-clouds",
     "displayName": "Starling Shape Clouds",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "turtle-garden-shells",
     "displayName": "Turtle Garden Shells",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "whale-song-rings",
     "displayName": "Whale Song Rings",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "enamel-pin-boards",
     "displayName": "Enamel Pin Boards",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "fuse-bead-boards",
     "displayName": "Fuse Bead Boards",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "marquetry-wood-inlays",
     "displayName": "Marquetry Wood Inlays",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pop-up-book-spreads",
     "displayName": "Pop-up Book Spreads",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sand-bottle-pictures",
     "displayName": "Sand Bottle Pictures",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "balloon-animal-parade",
     "displayName": "Balloon Animal Parade",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "blown-glass-shelf",
     "displayName": "Blown Glass Shelf",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "knitted-jumper-wall",
     "displayName": "Knitted Jumper Wall",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "macrame-plant-hangers",
     "displayName": "Macrame Plant Hangers",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "photogram-object-shadows",
     "displayName": "Photogram Object Shadows",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cave-wall-herds",
     "displayName": "Cave Wall Herds",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "heraldic-shield-hall",
     "displayName": "Heraldic Shield Hall",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "nile-reed-wall-paintings",
     "displayName": "Nile Reed Wall Paintings",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "stepped-temple-serpents",
     "displayName": "Stepped Temple Serpents",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "world-tree-interlace",
     "displayName": "World Tree Interlace",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "astrolabe-brass-dials",
     "displayName": "Astrolabe Brass Dials",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "caravanserai-courtyards",
     "displayName": "Caravanserai Courtyards",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "deco-cinema-fronts",
     "displayName": "Deco Cinema Fronts",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "mola-layered-animals",
     "displayName": "Mola Layered Animals",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "unrolled-story-scrolls",
     "displayName": "Unrolled Story Scrolls",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "fractal-tree-village",
     "displayName": "Fractal Tree Village",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "interlocking-dancer-tiles",
     "displayName": "Interlocking Dancer Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pavement-chalk-illusions",
     "displayName": "Pavement Chalk Illusions",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "vase-or-faces-shelf",
     "displayName": "Vase or Faces Shelf",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "weather-in-jars",
     "displayName": "Weather in Jars",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "breakfast-machine-chain",
     "displayName": "Breakfast Machine Chain",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cafe-chatter-tables",
     "displayName": "Cafe Chatter Tables",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "ninja-rooftop-chase",
     "displayName": "Ninja Rooftop Chase",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "painted-pirogue-beach",
     "displayName": "Painted Pirogue Beach",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "patchwork-farm-fields",
     "displayName": "Patchwork Farm Fields",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "aquarium-tunnel-visitors",
     "displayName": "Aquarium Tunnel Visitors",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "capsule-hotel-pods",
     "displayName": "Capsule Hotel Pods",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "lamp-shop-glow",
     "displayName": "Lamp Shop Glow",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "laundromat-drum-rows",
     "displayName": "Laundromat Drum Rows",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "library-ladder-halls",
     "displayName": "Library Ladder Halls",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "bamboo-grove-paths",
     "displayName": "Bamboo Grove Paths",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "mangrove-root-tangle",
     "displayName": "Mangrove Root Tangle",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "mineral-spring-pools",
     "displayName": "Mineral Spring Pools",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "rice-terrace-mirrors",
     "displayName": "Rice Terrace Mirrors",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "seabird-cliff-colonies",
     "displayName": "Seabird Cliff Colonies",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "folding-screen-cranes",
     "displayName": "Folding Screen Cranes",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "fortune-teller-folds",
     "displayName": "Fortune Teller Folds",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "kaleidoscope-bead-chambers",
     "displayName": "Kaleidoscope Bead Chambers",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "key-and-lock-cabinet",
     "displayName": "Key and Lock Cabinet",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "music-box-discs",
     "displayName": "Music Box Discs",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "amber-insect-drops",
     "displayName": "Amber Insect Drops",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "fruit-in-ice-cubes",
     "displayName": "Fruit in Ice Cubes",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "gargoyle-copper-roofs",
     "displayName": "Gargoyle Copper Roofs",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "melted-candle-clusters",
     "displayName": "Melted Candle Clusters",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "paint-box-pans",
     "displayName": "Paint Box Pans",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "crocodile-river-logs",
     "displayName": "Crocodile River Logs",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "frog-pond-lifecycle",
     "displayName": "Frog Pond Lifecycle",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "giraffe-neck-weave",
     "displayName": "Giraffe Neck Weave",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "moth-lamp-orbits",
     "displayName": "Moth Lamp Orbits",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pangolin-scale-balls",
     "displayName": "Pangolin Scale Balls",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "bonsai-tree-shelves",
     "displayName": "Bonsai Tree Shelves",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "dandelion-seed-travellers",
     "displayName": "Dandelion Seed Travellers",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "overgrown-column-ruins",
     "displayName": "Overgrown Column Ruins",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pitcher-plant-jungle",
     "displayName": "Pitcher Plant Jungle",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "seed-pod-catalogue",
     "displayName": "Seed Pod Catalogue",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "braided-hair-patterns",
     "displayName": "Braided Hair Patterns",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "crowd-hats-overhead",
     "displayName": "Crowd of Hats Overhead",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "dance-step-footprints",
     "displayName": "Dance Step Footprints",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "synchro-swimmer-rosettes",
     "displayName": "Synchro Swimmer Rosettes",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "window-cleaner-tower",
     "displayName": "Window Cleaner Tower",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "balloon-creature-talk",
     "displayName": "Balloon Creature Talk",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "samurai-armour-lacing",
     "displayName": "Samurai Armour Lacing",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "signal-flag-ships",
     "displayName": "Signal Flag Ships",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "telephone-line-gossip",
     "displayName": "Telephone Line Gossip",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "tuk-tuk-traffic-jam",
     "displayName": "Tuk-tuk Traffic Jam",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cobblestone-fan-plaza",
     "displayName": "Cobblestone Fan Plaza",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "crochet-coral-reef",
     "displayName": "Crochet Coral Reef",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "hidden-animal-dot-plates",
     "displayName": "Hidden Animal Dot Plates",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "hidden-figure-stripes",
     "displayName": "Hidden Figure Stripes",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "one-path-garden",
     "displayName": "One Path Garden",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "embroidered-saga-cloth",
     "displayName": "Embroidered Saga Cloth",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "mosque-lamp-garlands",
     "displayName": "Mosque Lamp Garlands",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pneumatic-tube-post",
     "displayName": "Pneumatic Tube Post",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "riso-overprint-fruit",
     "displayName": "Riso Overprint Fruit",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "stacked-chair-towers",
     "displayName": "Stacked Chair Towers",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "braided-river-delta",
     "displayName": "Braided River Delta",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "ice-fishing-aurora",
     "displayName": "Ice Fishing Aurora",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sandflat-tide-ripples",
     "displayName": "Sandflat Tide Ripples",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "tornado-farm-spirals",
     "displayName": "Tornado Farm Spirals",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "tulip-field-windmills",
     "displayName": "Tulip Field Windmills",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "giant-lily-pad-pond",
     "displayName": "Giant Lily Pad Pond",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "glacier-crevasse-ropes",
     "displayName": "Glacier Crevasse Ropes",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "glowing-bay-kayaks",
     "displayName": "Glowing Bay Kayaks",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "hoodoo-rock-towers",
     "displayName": "Hoodoo Rock Towers",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "solar-farm-sheep",
     "displayName": "Solar Farm Sheep",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "accordion-bellows-band",
     "displayName": "Accordion Bellows Band",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "bell-tower-ringers",
     "displayName": "Bell Tower Ringers",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "jacquard-punch-cards",
     "displayName": "Jacquard Punch Cards",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pipe-organ-fronts",
     "displayName": "Pipe Organ Fronts",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "ship-in-bottle-shelf",
     "displayName": "Ship in Bottle Shelf",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "film-strip-stories",
     "displayName": "Film Strip Stories",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "pottery-wheel-studio",
     "displayName": "Pottery Wheel Studio",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "radio-mast-waves",
     "displayName": "Radio Mast Waves",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "spark-coil-laboratory",
     "displayName": "Spark Coil Laboratory",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "type-case-ornaments",
     "displayName": "Type Case Ornaments",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "beaver-dam-lodge",
     "displayName": "Beaver Dam and Lodge",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cow-patch-atlas",
     "displayName": "Cow Patch Atlas",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "goose-chevron-journey",
     "displayName": "Goose Chevron Journey",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "interlocking-cat-tiles",
     "displayName": "Interlocking Cat Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sea-otter-rafts",
     "displayName": "Sea Otter Rafts",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "cricket-orchestra-meadow",
     "displayName": "Cricket Orchestra Meadow",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sardine-tin-beds",
     "displayName": "Sardine Tin Beds",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "seahorse-seagrass-curls",
     "displayName": "Seahorse Seagrass Curls",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "snake-knot-garden",
     "displayName": "Snake Knot Garden",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "tanuki-moon-party",
     "displayName": "Tanuki Moon Party",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "chilli-garland-walls",
     "displayName": "Chilli Garland Walls",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "scored-bread-loaves",
     "displayName": "Scored Bread Loaves",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "soda-fountain-fizz",
     "displayName": "Soda Fountain Fizz",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "steamer-basket-towers",
     "displayName": "Steamer Basket Towers",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sushi-belt-loops",
     "displayName": "Sushi Belt Loops",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "circus-tent-tops",
     "displayName": "Circus Tent Tops",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "flower-market-buckets",
     "displayName": "Flower Market Buckets",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "paper-boat-gutters",
     "displayName": "Paper Boat Gutters",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "sari-drying-river",
     "displayName": "Sari Drying River",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "soapbox-race-checkers",
     "displayName": "Soapbox Race Checkers",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "adobe-granary-village",
     "displayName": "Clay Granary Village",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "castle-wall-secrets",
     "displayName": "Castle Wall Secrets",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "engraved-coffee-trays",
     "displayName": "Engraved Coffee Trays",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "museum-statues-at-night",
     "displayName": "Museum Statues at Night",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "stave-church-roofs",
     "displayName": "Dragon Gable Halls",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "haunted-house-whispers",
     "displayName": "Haunted House Whispers",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "moire-parasol-crowd",
     "displayName": "Moiré Parasol Crowd",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "steam-shape-teapots",
     "displayName": "Steam Shape Teapots",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "waterslide-tower-tangle",
     "displayName": "Waterslide Tower Tangle",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "woodcut-forest-beasts",
     "displayName": "Woodcut Forest Beasts",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-25",
+    "updatedDate": null
   },
   {
     "id": "fjord-village-ferries",
     "displayName": "Fjord Village Ferries",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ice-rink-loops",
     "displayName": "Ice Rink Loops",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "monsoon-umbrella-street",
     "displayName": "Monsoon Umbrella Street",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "savanna-waterhole-dusk",
     "displayName": "Savanna Waterhole at Dusk",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stone-circle-gatherings",
     "displayName": "Stone Circle Gatherings",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "astronaut-radio-balloons",
     "displayName": "Astronaut Radio Balloons",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cloud-factory-chimneys",
     "displayName": "Cloud Factory Chimneys",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "snow-folk-gathering",
     "displayName": "Snow Folk Gathering",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "star-fishing-boats",
     "displayName": "Star Fishing Boats",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "yurt-lattice-camp",
     "displayName": "Yurt Lattice Camp",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "perfume-bottle-counter",
     "displayName": "Perfume Bottle Counter",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tattoo-flash-wall",
     "displayName": "Tattoo Flash Wall",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tile-setter-courtyards",
     "displayName": "Tile Setter Courtyards",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "violin-maker-bench",
     "displayName": "Violin Maker's Bench",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "whale-skeleton-hall",
     "displayName": "Whale Skeleton Hall",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "crosshatched-city-canyons",
     "displayName": "Crosshatched City Canyons",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "light-bulb-gardens",
     "displayName": "Light Bulb Gardens",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "net-mender-harbour",
     "displayName": "Net Mender Harbour",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "teddy-hospital-wards",
     "displayName": "Teddy Hospital Wards",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "weather-vane-rooftops",
     "displayName": "Weather Vane Rooftops",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "caterpillar-leaf-cafe",
     "displayName": "Caterpillar Leaf Cafe",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hummingbird-trumpet-vines",
     "displayName": "Hummingbird Trumpet Vines",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lemur-tail-queues",
     "displayName": "Lemur Tail Queues",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "raccoon-bin-raid",
     "displayName": "Raccoon Bin Raid",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "weaver-bird-villages",
     "displayName": "Weaver Bird Villages",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "elephant-bath-splash",
     "displayName": "Elephant Bath Splash",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fox-and-goose-tiles",
     "displayName": "Fox and Goose Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "puffer-fish-pop",
     "displayName": "Puffer Fish Pop",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "squirrel-winter-larder",
     "displayName": "Squirrel Winter Larder",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "topiary-animal-park",
     "displayName": "Topiary Animal Park",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bumper-car-bash",
     "displayName": "Bumper Car Bash",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mirror-ball-dance-floor",
     "displayName": "Mirror Ball Dance Floor",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pinata-fringe-party",
     "displayName": "Piñata Fringe Party",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "popcorn-burst-pans",
     "displayName": "Popcorn Burst Pans",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "slide-and-ladder-boards",
     "displayName": "Slide and Ladder Boards",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bubble-gum-blowers",
     "displayName": "Bubble Gum Blowers",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "flying-carpet-traffic",
     "displayName": "Flying Carpet Traffic",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pillow-fort-builders",
     "displayName": "Pillow Fort Builders",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "polite-giant-monsters",
     "displayName": "Polite Giant Monsters",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "talking-drum-circle",
     "displayName": "Talking Drum Circle",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bent-wire-figures",
     "displayName": "Bent Wire Figures",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "geometric-stage-puppets",
     "displayName": "Geometric Stage Puppets",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "gossiping-door-knockers",
     "displayName": "Gossiping Door Knockers",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pencil-rubbing-finds",
     "displayName": "Pencil Rubbing Finds",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sliding-puzzle-pictures",
     "displayName": "Sliding Puzzle Pictures",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "card-house-builders",
     "displayName": "Card House Builders",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "circle-becomes-everything",
     "displayName": "Circle Becomes Everything",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "dot-to-dot-adventures",
     "displayName": "Dot to Dot Adventures",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mirror-maze-visitors",
     "displayName": "Mirror Maze Visitors",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "unravelling-tapestry-mice",
     "displayName": "Unravelling Tapestry Mice",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "elevator-tower-shafts",
     "displayName": "Elevator Tower Shafts",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fire-escape-neighbours",
     "displayName": "Fire Escape Neighbours",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "parachute-drop-canopies",
     "displayName": "Parachute Drop Canopies",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tightrope-town-lines",
     "displayName": "Tightrope Town Lines",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "water-clock-automata",
     "displayName": "Water Clock Automata",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "aqueduct-arch-traffic",
     "displayName": "Aqueduct Arch Traffic",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "baobab-tree-markets",
     "displayName": "Baobab Tree Markets",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bricklayer-bond-walls",
     "displayName": "Bricklayer Bond Walls",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "canal-lock-staircase",
     "displayName": "Canal Lock Staircase",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "troll-bridge-tolls",
     "displayName": "Troll Bridge Tolls",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "garden-hose-tangles",
     "displayName": "Garden Hose Tangles",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "moustache-curl-contest",
     "displayName": "Moustache Curl Contest",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "photo-booth-strips",
     "displayName": "Photo Booth Strips",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "queue-rope-mazes",
     "displayName": "Queue Rope Mazes",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "switchboard-operators",
     "displayName": "Switchboard Operators",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lost-property-shelves",
     "displayName": "Lost Property Shelves",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pancake-flip-kitchens",
     "displayName": "Pancake Flip Kitchens",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "powdered-wig-salon",
     "displayName": "Powdered Wig Salon",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tartan-piper-parade",
     "displayName": "Tartan Piper Parade",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "yarn-bombed-street",
     "displayName": "Yarn-Bombed Street",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "kangaroo-pouch-post",
     "displayName": "Kangaroo Pouch Post",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "llama-blanket-caravan",
     "displayName": "Llama Blanket Caravan",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ostrich-race-day",
     "displayName": "Ostrich Race Day",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pelican-bill-cargo",
     "displayName": "Pelican Bill Cargo",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "walrus-beach-lounge",
     "displayName": "Walrus Beach Lounge",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "antler-forest-crowns",
     "displayName": "Antler Forest Crowns",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "gecko-ceiling-chases",
     "displayName": "Gecko Ceiling Chases",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hare-tortoise-tiles",
     "displayName": "Hare and Tortoise Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "parrot-echo-balloons",
     "displayName": "Parrot Echo Balloons",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "rhino-mud-spa",
     "displayName": "Rhino Mud Spa",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cheese-hill-chase",
     "displayName": "Cheese Hill Chase",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "giant-cat-town",
     "displayName": "Giant Cat Town",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ribbon-gymnast-loops",
     "displayName": "Ribbon Gymnast Loops",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "trampoline-net-jumpers",
     "displayName": "Trampoline Net Jumpers",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "wooden-block-cities",
     "displayName": "Wooden Block Cities",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "dragon-scale-roofs",
     "displayName": "Dragon Scale Roofs",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mango-orchard-ladders",
     "displayName": "Mango Orchard Ladders",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "scarecrow-tea-parties",
     "displayName": "Scarecrow Tea Parties",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "star-cookie-bakers",
     "displayName": "Star Cookie Bakers",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "wishing-well-lights",
     "displayName": "Wishing Well Lights",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "body-works-cutaways",
     "displayName": "Body Works Cutaways",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fingerprint-creatures",
     "displayName": "Fingerprint Creatures",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hand-shadow-zoo",
     "displayName": "Hand Shadow Zoo",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ice-sculptor-gardens",
     "displayName": "Ice Sculptor Gardens",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "teacup-sea-storms",
     "displayName": "Teacup Sea Storms",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "doors-to-elsewhere",
     "displayName": "Doors to Elsewhere",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "drive-in-screen-nights",
     "displayName": "Drive-In Screen Nights",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "jelly-mould-banquet",
     "displayName": "Jelly Mould Banquet",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pencil-eraser-duel",
     "displayName": "Pencil Eraser Duel",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sock-puppet-choir",
     "displayName": "Sock Puppet Choir",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "gusty-day-street",
     "displayName": "Gusty Day Street",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pigeon-tower-spirals",
     "displayName": "Pigeon Tower Spirals",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "salmon-leap-bears",
     "displayName": "Salmon Leap Bears",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sleeping-giant-hills",
     "displayName": "Sleeping Giant Hills",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stepwell-mirror-stairs",
     "displayName": "Stepwell Mirror Stairs",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "broccoli-forest-hikers",
     "displayName": "Broccoli Forest Hikers",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cloud-animal-gazers",
     "displayName": "Cloud Animal Gazers",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "gnome-porridge-barns",
     "displayName": "Gnome Porridge Barns",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hairpin-road-rally",
     "displayName": "Hairpin Road Rally",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sea-serpent-loops",
     "displayName": "Sea Serpent Loops",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cuckoo-clock-quarrels",
     "displayName": "Cuckoo Clock Quarrels",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "giant-vegetable-show",
     "displayName": "Giant Vegetable Show",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "octopus-chef-kitchens",
     "displayName": "Octopus Chef Kitchens",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "spectacle-shop-lenses",
     "displayName": "Spectacle Shop Lenses",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tiny-tailor-workshop",
     "displayName": "Tiny Tailor Workshop",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bubble-tea-pearls",
     "displayName": "Bubble Tea Pearls",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "moon-phase-workshop",
     "displayName": "Moon Phase Workshop",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "noren-curtain-alley",
     "displayName": "Noren Curtain Alley",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tiled-stove-corners",
     "displayName": "Tiled Stove Corners",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "useless-invention-sheets",
     "displayName": "Useless Invention Sheets",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cannonball-circus-arcs",
     "displayName": "Cannonball Circus Arcs",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "chain-swing-flyers",
     "displayName": "Chain Swing Flyers",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "kitchen-floor-curling",
     "displayName": "Kitchen Floor Curling",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "rowing-crew-rhythms",
     "displayName": "Rowing Crew Rhythms",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tug-of-war-knots",
     "displayName": "Tug of War Knots",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bath-tub-regatta",
     "displayName": "Bath Tub Regatta",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "friendly-joust-lists",
     "displayName": "Friendly Joust Lists",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hide-and-seek-park",
     "displayName": "Hide and Seek Park",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sandcastle-tide-siege",
     "displayName": "Sandcastle Tide Siege",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "yo-yo-string-tricks",
     "displayName": "Yo-Yo String Tricks",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ant-picnic-heist",
     "displayName": "Ant Picnic Heist",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "egg-carton-characters",
     "displayName": "Egg Carton Characters",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "puppy-basket-heap",
     "displayName": "Puppy Basket Heap",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "whale-and-ship-tiles",
     "displayName": "Whale and Ship Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "wire-toy-car-rally",
     "displayName": "Wire Toy Car Rally",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "geode-creature-nursery",
     "displayName": "Geode Creature Nursery",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "goldfish-scoop-pools",
     "displayName": "Goldfish Scoop Pools",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mouse-wall-passages",
     "displayName": "Mouse Wall Passages",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "robot-gardener-rows",
     "displayName": "Robot Gardener Rows",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stilt-walker-parade",
     "displayName": "Stilt Walker Parade",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "glass-floor-soles",
     "displayName": "Glass Floor Soles",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "halftone-detective-night",
     "displayName": "Halftone Detective Night",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "squares-learn-to-dance",
     "displayName": "Squares Learn to Dance",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "topsy-turvy-faces",
     "displayName": "Topsy-Turvy Faces",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "whisper-chain-mixups",
     "displayName": "Whisper Chain Mix-ups",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "evening-long-shadows",
     "displayName": "Evening Long Shadows",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "holiday-photo-album",
     "displayName": "Holiday Photo Album",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "paper-snowflake-cutters",
     "displayName": "Paper Snowflake Cutters",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "rainbow-repair-crews",
     "displayName": "Rainbow Repair Crews",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "treasure-coin-faces",
     "displayName": "Treasure Coin Faces",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bear-hug-heap",
     "displayName": "Bear Hug Heap",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "dragonfly-pond-patrol",
     "displayName": "Dragonfly Pond Patrol",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hippo-yawn-dentists",
     "displayName": "Hippo Yawn Dentists",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "nudibranch-garden-parade",
     "displayName": "Nudibranch Garden Parade",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "starfish-yoga-class",
     "displayName": "Starfish Yoga Class",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "animal-shaped-islands",
     "displayName": "Animal-Shaped Islands",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "electric-eel-lamps",
     "displayName": "Electric Eel Lamps",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "frog-wrestling-ring",
     "displayName": "Frog Wrestling Ring",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "interlace-heron-marsh",
     "displayName": "Interlaced Heron Marsh",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "silkworm-cocoon-looms",
     "displayName": "Silkworm Cocoon Looms",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "barber-shop-mirrors",
     "displayName": "Barber Shop Mirrors",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "drystone-wall-sheep",
     "displayName": "Drystone Wall Sheep",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "insect-hotel-lodgers",
     "displayName": "Insect Hotel Lodgers",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "packed-suitcase-puzzle",
     "displayName": "Packed Suitcase Puzzle",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "roundabout-merry-traffic",
     "displayName": "Merry Roundabouts",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "camel-library-caravan",
     "displayName": "Camel Library Caravan",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cutlery-drawer-dances",
     "displayName": "Cutlery Drawer Dances",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "longhouse-feast-night",
     "displayName": "Longhouse Feast Night",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "wind-tower-rooftops",
     "displayName": "Wind Tower Rooftops",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "witch-broom-parking",
     "displayName": "Witch Broom Parking",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "amphitheatre-comedy-steps",
     "displayName": "Amphitheatre Comedy Steps",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "black-hole-odd-socks",
     "displayName": "Black Hole Odd Socks",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "conductor-baton-swirls",
     "displayName": "Conductor Baton Swirls",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "dazzle-ship-harbour",
     "displayName": "Dazzle Ship Harbour",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "porthole-ocean-views",
     "displayName": "Porthole Ocean Views",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lightning-harvest-night",
     "displayName": "Lightning Harvest Night",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "long-hair-rivers",
     "displayName": "Long Hair Rivers",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mountain-echo-balloons",
     "displayName": "Mountain Echo Balloons",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sledge-hill-tracks",
     "displayName": "Sledge Hill Tracks",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "submarine-cutaway-crew",
     "displayName": "Submarine Cutaway Crew",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cats-cradle-hands",
     "displayName": "Cat's Cradle Hands",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "herbal-drawer-cabinet",
     "displayName": "Herbal Drawer Cabinet",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "invented-banknote-animals",
     "displayName": "Invented Banknote Animals",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pencil-shaving-skirts",
     "displayName": "Pencil Shaving Skirts",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sugar-cube-architects",
     "displayName": "Sugar Cube Architects",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "copy-machine-cats",
     "displayName": "Copy Machine Cats",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hourglass-tiny-deserts",
     "displayName": "Hourglass Tiny Deserts",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pointillist-riverbank",
     "displayName": "Pointillist Riverbank",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "shape-orchestra-pit",
     "displayName": "Shape Orchestra Pit",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "termite-tower-cities",
     "displayName": "Termite Tower Cities",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "crossword-cat-naps",
     "displayName": "Crossword Cat Naps",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "family-tree-portraits",
     "displayName": "Family Tree Portraits",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lever-net-lagoon",
     "displayName": "Lever Net Lagoon",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tea-hill-pickers",
     "displayName": "Tea Hill Pickers",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "wax-print-dress-shop",
     "displayName": "Wax Print Dress Shop",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "chandelier-mice-balls",
     "displayName": "Chandelier Mice Balls",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mole-tunnel-express",
     "displayName": "Mole Tunnel Express",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "scribble-monster-parade",
     "displayName": "Scribble Monster Parade",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "seal-and-penguin-tiles",
     "displayName": "Seal and Penguin Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "still-life-table-mischief",
     "displayName": "Still Life Table Mischief",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fly-fishing-loops",
     "displayName": "Fly Fishing Loops",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "goat-ledge-zigzags",
     "displayName": "Goat Ledge Zigzags",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lazy-river-floaters",
     "displayName": "Lazy River Floaters",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mountain-railway-tunnels",
     "displayName": "Mountain Railway Tunnels",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "snow-shovel-mazes",
     "displayName": "Snow Shovel Mazes",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cave-river-explorers",
     "displayName": "Cave River Explorers",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fog-valley-bridges",
     "displayName": "Fog Valley Bridges",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "rolling-hill-bus",
     "displayName": "Rolling Hill Bus",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "signpost-crossroads-lost",
     "displayName": "Signpost Crossroads Lost",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stable-door-horses",
     "displayName": "Stable Door Horses",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cake-layer-geology",
     "displayName": "Cake Layer Geology",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "kitchen-order-balloons",
     "displayName": "Kitchen Order Balloons",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "log-cabin-bears",
     "displayName": "Log Cabin Bears",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "toolbox-menagerie",
     "displayName": "Toolbox Menagerie",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "wedding-cake-ballrooms",
     "displayName": "Wedding Cake Ballrooms",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "confetti-sweepers",
     "displayName": "Confetti Sweepers",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "gramophone-flower-garden",
     "displayName": "Gramophone Flower Garden",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lumberjack-shirt-forest",
     "displayName": "Lumberjack Shirt Forest",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "painted-horse-fair",
     "displayName": "Painted Horse Fair",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ribbon-shop-rolls",
     "displayName": "Ribbon Shop Rolls",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fairy-light-tangles",
     "displayName": "Fairy Light Tangles",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "planet-ring-racers",
     "displayName": "Planet Ring Racers",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "snail-speed-laboratory",
     "displayName": "Snail Speed Laboratory",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "space-station-gardeners",
     "displayName": "Space Station Gardeners",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sponge-cube-hotel",
     "displayName": "Sponge Cube Hotel",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "caryatid-coffee-break",
     "displayName": "Caryatid Coffee Break",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "colour-mixing-pipes",
     "displayName": "Colour Mixing Pipes",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "glow-worm-cave-boats",
     "displayName": "Glow-Worm Cave Boats",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "star-tile-menagerie",
     "displayName": "Star Tile Menagerie",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "steam-bath-domes",
     "displayName": "Steam Bath Domes",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "aquatint-rain-harbour",
     "displayName": "Aquatint Rain Harbour",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cardboard-city-collage",
     "displayName": "Cardboard City Collage",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cubist-cafe-tables",
     "displayName": "Cubist Cafe Tables",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ink-blot-creatures",
     "displayName": "Ink Blot Creatures",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "marbled-paper-fish",
     "displayName": "Marbled Paper Fish",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "block-printer-courtyard",
     "displayName": "Block Printer Courtyard",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "frogspawn-nursery",
     "displayName": "Frogspawn Nursery",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "kimono-rack-landscapes",
     "displayName": "Kimono Rack Landscapes",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "knotwork-hound-chase",
     "displayName": "Knotwork Hound Chase",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "strip-loom-weavers",
     "displayName": "Strip Loom Weavers",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "impossible-box-cats",
     "displayName": "Impossible Box Cats",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lawn-mower-drawings",
     "displayName": "Lawn Mower Drawings",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mouse-and-cheese-tiles",
     "displayName": "Mouse and Cheese Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "seesaw-balance-pairs",
     "displayName": "Seesaw Balance Pairs",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "skipping-rope-arcs",
     "displayName": "Skipping Rope Arcs",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "centipede-shoe-shop",
     "displayName": "Centipede Shoe Shop",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "knitted-landscape-hills",
     "displayName": "Knitted Landscape Hills",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "motorway-interchange-knots",
     "displayName": "Motorway Interchange Knots",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "painted-pebble-beach",
     "displayName": "Painted Pebble Beach",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "silent-library-thoughts",
     "displayName": "Silent Library Thoughts",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "animal-xray-surprises",
     "displayName": "Animal X-Ray Surprises",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bat-and-owl-tiles",
     "displayName": "Bat and Owl Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "comet-tail-surfers",
     "displayName": "Comet Tail Surfers",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "forced-perspective-tourists",
     "displayName": "Forced Perspective Tourists",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "meerkat-lookout-mounds",
     "displayName": "Meerkat Lookout Mounds",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fish-bubble-talk",
     "displayName": "Fish Bubble Talk",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lantern-snow-huts",
     "displayName": "Lantern Snow Huts",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "magpie-jewel-nests",
     "displayName": "Magpie Jewel Nests",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mushroom-root-telegraph",
     "displayName": "Mushroom Root Telegraph",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sheep-shearing-day",
     "displayName": "Sheep Shearing Day",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bouncy-castle-jumpers",
     "displayName": "Bouncy Castle Jumpers",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hopscotch-court-chains",
     "displayName": "Hopscotch Court Chains",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hula-hoop-orbits",
     "displayName": "Hula Hoop Orbits",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "litho-strongman-show",
     "displayName": "Litho Strongman Show",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "paper-pinwheel-garden",
     "displayName": "Paper Pinwheel Garden",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "checkered-ballroom-dancers",
     "displayName": "Checkered Ballroom Dancers",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "dice-tumble-circus",
     "displayName": "Dice Tumble Circus",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "roller-disco-loops",
     "displayName": "Roller Disco Loops",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stair-race-waiters",
     "displayName": "Stair Race Waiters",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tilt-board-marbles",
     "displayName": "Tilt Board Marbles",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "baggage-carousel-mixups",
     "displayName": "Baggage Carousel Mixups",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "checkered-taxi-jam",
     "displayName": "Checkered Taxi Jam",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "letterbox-wall-stories",
     "displayName": "Letterbox Wall Stories",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "piano-hoist-movers",
     "displayName": "Piano Hoist Movers",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "roof-ridge-cats",
     "displayName": "Roof Ridge Cats",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "crowded-tram-windows",
     "displayName": "Crowded Tram Windows",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "long-arm-embraces",
     "displayName": "Long Arm Embraces",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "minotaur-knitting-maze",
     "displayName": "Minotaur Knitting Maze",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "open-window-interiors",
     "displayName": "Open Window Interiors",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "road-rug-toy-cars",
     "displayName": "Road Rug Toy Cars",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "banyan-root-classroom",
     "displayName": "Banyan Root Classroom",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "courtyard-fountain-cats",
     "displayName": "Courtyard Fountain Cats",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "market-head-carriers",
     "displayName": "Market Head Carriers",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "rover-red-planet-tracks",
     "displayName": "Rover Red Planet Tracks",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "wooden-horse-surprise",
     "displayName": "Wooden Horse Surprise",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "folded-dragon-parade",
     "displayName": "Folded Dragon Parade",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "line-becomes-journey",
     "displayName": "Line Becomes Journey",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "magic-mug-mirrors",
     "displayName": "Magic Mug Mirrors",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sauna-lake-cabins",
     "displayName": "Sauna Lake Cabins",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stunt-plane-ribbons",
     "displayName": "Stunt Plane Ribbons",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "coffee-foam-pictures",
     "displayName": "Coffee Foam Pictures",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cut-paper-jungle",
     "displayName": "Cut Paper Jungle",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "dumpling-pleat-makers",
     "displayName": "Dumpling Pleat Makers",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "rice-ball-alpinists",
     "displayName": "Rice Ball Alpinists",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stitched-village-samplers",
     "displayName": "Stitched Village Samplers",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bead-curtain-doorways",
     "displayName": "Bead Curtain Doorways",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bell-jar-gardens",
     "displayName": "Bell Jar Gardens",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fireplace-ember-sprites",
     "displayName": "Fireplace Ember Sprites",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mammoth-hair-salon",
     "displayName": "Mammoth Hair Salon",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "zigzag-scarf-knitters",
     "displayName": "Zigzag Scarf Knitters",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "boomerang-beach-throws",
     "displayName": "Boomerang Beach Throws",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "crowded-nest-chicks",
     "displayName": "Crowded Chick Nests",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "guinea-fowl-yard",
     "displayName": "Guinea Fowl Yard",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "narwhal-ice-fencers",
     "displayName": "Narwhal Fencing Club",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "toucan-bill-stripes",
     "displayName": "Toucan Bill Contest",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ball-pit-divers",
     "displayName": "Ball Pit Swimming Pool",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "chameleon-tongue-arcs",
     "displayName": "Chameleon Tongue Arcs",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "igloo-block-builders",
     "displayName": "Igloo Block Builders",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "propeller-seed-pilots",
     "displayName": "Propeller Seed Pilots",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "wolf-moon-choir",
     "displayName": "Wolf Choir Practice",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "antenna-roof-birds",
     "displayName": "Antenna Roof Birds",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "city-tram-wires",
     "displayName": "City Tram Wires",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "gingham-jam-lids",
     "displayName": "Gingham Jam Lids",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "market-haggle-balloons",
     "displayName": "Market Haggle Balloons",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "window-box-balconies",
     "displayName": "Window Box Balconies",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "commuter-train-doze",
     "displayName": "Commuter Train Doze",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "letter-sorting-racks",
     "displayName": "Letter Sorting Racks",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "moving-day-lorries",
     "displayName": "Moving Day Lorries",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "night-shift-windows",
     "displayName": "Night Shift Windows",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "roof-slate-swallows",
     "displayName": "Roof Slate Swallows",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "chariot-race-snails",
     "displayName": "Chariot Race with Snails",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "colossus-foot-picnics",
     "displayName": "Picnics at the Colossus",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "dragon-egg-clutch",
     "displayName": "Dragon Egg Clutch",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "interlaced-otter-rings",
     "displayName": "Interlaced Otter Rings",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "viking-ship-builders",
     "displayName": "Viking Ship Builders",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "carved-stone-mountains",
     "displayName": "Mountains Carved from One Stone",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "compass-rose-winds",
     "displayName": "Compass Roses and Their Winds",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "robot-suit-hangar",
     "displayName": "Hangar of the Gentle Robots",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "snowflake-coast-castles",
     "displayName": "Castles on the Snowflake Coast",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stone-skipping-ponds",
     "displayName": "Stone Skipping Evening",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "brushstroke-cat-studies",
     "displayName": "Brushstroke Cat Studies",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "halftone-ocean-dives",
     "displayName": "Halftone Ocean Dives",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "paper-chain-dancers",
     "displayName": "Paper Chain Dancers",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "potato-print-farm",
     "displayName": "Potato Print Farm",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "primary-shape-zoo",
     "displayName": "Primary Shape Zoo",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "impossible-plant-plates",
     "displayName": "Impossible Plant Plates",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "peephole-door-lenses",
     "displayName": "Peephole Door Lenses",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pleated-paper-theatre",
     "displayName": "Pleated Paper Theatre",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pulley-lever-circus",
     "displayName": "Pulley Lever Circus",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tilted-house-street",
     "displayName": "Tilted House Street",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "allotment-patch-rows",
     "displayName": "Allotment Patch Rows",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "brick-oven-bakehouse",
     "displayName": "Brick Oven Bakehouse",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "marigold-garland-makers",
     "displayName": "Marigold Garland Makers",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "painted-water-jars",
     "displayName": "Painted Water Jars",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sweet-shop-pyramids",
     "displayName": "Sweet Shop Pyramids",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "archive-corridor-clerks",
     "displayName": "Archive Corridor Clerks",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "clothes-peg-acrobats",
     "displayName": "Clothes Peg Acrobats",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lantern-walk-evening",
     "displayName": "Lantern Walk Evening",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lava-oven-bakers",
     "displayName": "Lava Oven Bakers",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pocket-creature-patches",
     "displayName": "Pocket Creature Patches",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "armadillo-ball-rollers",
     "displayName": "Armadillo Ball Rollers",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fern-curl-nursery",
     "displayName": "Fern Curl Nursery",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "koala-eucalyptus-naps",
     "displayName": "Koala Eucalyptus Naps",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "leopard-spot-tailors",
     "displayName": "Leopard Spot Tailors",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stick-insect-disguise",
     "displayName": "Stick Insect Disguise",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bird-and-leaf-tiles",
     "displayName": "Bird and Leaf Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fir-tree-nursery",
     "displayName": "Fir Tree Nursery",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ink-in-water-dancers",
     "displayName": "Ink in Water Dancers",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "manta-ray-gliders",
     "displayName": "Manta Ray Gliders",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "snow-drift-foxes",
     "displayName": "Snow Drift Foxes",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "archery-target-day",
     "displayName": "Archery Target Day",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bowling-alley-lanes",
     "displayName": "Bowling Alley Lanes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "harp-string-rain",
     "displayName": "Harp String Rain",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pedalboard-cable-band",
     "displayName": "Pedalboard Cable Band",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "record-groove-ants",
     "displayName": "Record Groove Ants",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "checkerboard-frog-leaps",
     "displayName": "Checkerboard Frog Leaps",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "retro-diner-counters",
     "displayName": "Retro Diner Counters",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "shark-fin-pool-party",
     "displayName": "Shark Fin Pool Party",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ship-rigging-climbers",
     "displayName": "Ship Rigging Climbers",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "shoelace-knot-academy",
     "displayName": "Shoelace Knot Academy",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fresco-garden-birds",
     "displayName": "Fresco Garden Birds",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lute-rosette-workshop",
     "displayName": "Lute Rosette Workshop",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "oasis-well-gardens",
     "displayName": "Oasis Well Gardens",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "songbird-cage-arches",
     "displayName": "Songbird Cage Arches",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sundial-garden-hours",
     "displayName": "Sundial Garden Hours",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hornbill-fruit-feast",
     "displayName": "Hornbill Fruit Feast",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "reindeer-lichen-herds",
     "displayName": "Reindeer Lichen Herds",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "thumb-piano-porch",
     "displayName": "Thumb Piano Porch",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tiger-grass-stripes",
     "displayName": "Tiger Grass Stripes",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "turf-roof-goats",
     "displayName": "Turf Roof Goats",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "charcoal-dance-studies",
     "displayName": "Charcoal Dance Studies",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "etched-beetle-cabinet",
     "displayName": "Etched Beetle Cabinet",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "linocut-kitchen-garden",
     "displayName": "Linocut Kitchen Garden",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tissue-paper-fish",
     "displayName": "Tissue Paper Fish",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "travel-poster-peaks",
     "displayName": "Travel Poster Peaks",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "horizon-line-commuters",
     "displayName": "Horizon Line Commuters",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "magnifying-glass-insects",
     "displayName": "Magnifying Glass Insects",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "positive-negative-birds",
     "displayName": "Positive Negative Birds",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "river-branch-harbours",
     "displayName": "River Branch Harbours",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "triangle-gasket-theatre",
     "displayName": "Triangle Gasket Theatre",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "dotted-pyjama-sleepover",
     "displayName": "Dotted Pyjama Sleepover",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hotel-corridor-suitcases",
     "displayName": "Hotel Corridor Suitcases",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "night-light-bedrooms",
     "displayName": "Night Light Bedrooms",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sleep-talk-dormitory",
     "displayName": "Sleep Talk Dormitory",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sleeping-bag-campers",
     "displayName": "Sleeping Bag Campers",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "carpet-roll-bazaar",
     "displayName": "Carpet Roll Bazaar",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "folded-map-hikers",
     "displayName": "Folded Map Hikers",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "haystack-roll-fields",
     "displayName": "Haystack Roll Fields",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sea-glass-finds",
     "displayName": "Sea Glass Finds",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "turned-wood-skittles",
     "displayName": "Turned Wood Skittles",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cat-dog-argument",
     "displayName": "Cat and Dog Argument",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "crested-crane-dance",
     "displayName": "Crested Crane Dance",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "party-hat-animals",
     "displayName": "Party Hat Animals",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tree-stump-council",
     "displayName": "Tree Stump Council",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "zebra-crossing-ducklings",
     "displayName": "Zebra Crossing Ducklings",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bangle-stall-rings",
     "displayName": "Bangle Stall Rings",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "junk-shop-windows",
     "displayName": "Junk Shop Windows",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "melon-pile-market",
     "displayName": "Melon Pile Market",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "mitten-pattern-market",
     "displayName": "Mitten Pattern Market",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "paperclip-chain-animals",
     "displayName": "Paperclip Chain Animals",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "flannel-bed-mountains",
     "displayName": "Flannel Bed Mountains",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "kitten-yarn-house",
     "displayName": "Kitten Yarn House",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "orange-peel-spirals",
     "displayName": "Orange Peel Spirals",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "plaited-bread-bakers",
     "displayName": "Plaited Bread Bakers",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "round-table-dinners",
     "displayName": "Round Table Dinners",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "paper-bag-puppets",
     "displayName": "Paper Bag Puppets",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pompom-factory",
     "displayName": "Pompom Factory",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "school-bag-spill",
     "displayName": "School Bag Spill",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "school-rooftop-lunch",
     "displayName": "School Rooftop Lunch",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "swimming-locker-mixups",
     "displayName": "Swimming Locker Mixups",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cloud-staircase-sleepwalkers",
     "displayName": "Cloud Staircase Sleepwalkers",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "glowing-mushroom-dance",
     "displayName": "Glowing Mushroom Dance",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "monotype-night-swimmers",
     "displayName": "Monotype Night Swimmers",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "observatory-dome-nights",
     "displayName": "Observatory Dome Nights",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sparkler-night-drawings",
     "displayName": "Sparkler Night Drawings",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bazaar-light-beams",
     "displayName": "Bazaar Light Beams",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lamp-light-solids",
     "displayName": "Lamp Light Solids",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "silent-film-chases",
     "displayName": "Silent Film Chases",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "spinning-top-colours",
     "displayName": "Spinning Top Colours",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "wind-bell-porches",
     "displayName": "Wind Bell Porches",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bird-migration-routes",
     "displayName": "Bird Migration Routes",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "outrigger-sail-race",
     "displayName": "Outrigger Sail Race",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "rapids-raft-zigzags",
     "displayName": "Rapids Raft Zigzags",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "stilt-house-lagoon",
     "displayName": "Stilt House Lagoon",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "turtle-and-ray-tiles",
     "displayName": "Turtle and Ray Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cloud-shadow-fields",
     "displayName": "Cloud Shadow Fields",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cloud-type-atlas",
     "displayName": "Cloud Type Atlas",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "desert-wind-scarves",
     "displayName": "Desert Wind Scarves",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "nested-tent-camp",
     "displayName": "Nested Tent Camp",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "star-fruit-orchard",
     "displayName": "Star Fruit Orchard",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "ivy-wall-windows",
     "displayName": "Ivy Wall Windows",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "marble-quarry-sculptors",
     "displayName": "Marble Quarry Sculptors",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "toadstool-cap-town",
     "displayName": "Toadstool Cap Town",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "vase-painter-workshop",
     "displayName": "Vase Painter Workshop",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "wood-grain-creatures",
     "displayName": "Wood Grain Creatures",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "colour-chart-birds",
     "displayName": "Colour Chart Birds",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "deco-diver-towers",
     "displayName": "Deco Diver Towers",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "robot-heart-repair",
     "displayName": "Robot Heart Repair",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "singing-glass-band",
     "displayName": "Singing Glass Band",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "theatre-curtain-folds",
     "displayName": "Theatre Curtain Folds",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "hamster-wheel-power",
     "displayName": "Hamster Wheel Power",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "paper-cup-pyramids",
     "displayName": "Paper Cup Pyramids",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "rooftop-sport-courts",
     "displayName": "Rooftop Sport Courts",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "swing-boat-fair",
     "displayName": "Swing Boat Fair",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "windup-toy-insides",
     "displayName": "Wind-up Toy Insides",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "candy-stick-makers",
     "displayName": "Candy Stick Makers",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "market-scale-weighings",
     "displayName": "Market Scale Weighings",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "necktie-knot-shop",
     "displayName": "Necktie Knot Shop",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sandal-maker-soles",
     "displayName": "Sandal Maker Soles",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "shell-shop-scallops",
     "displayName": "Shell Shop Scallops",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "blueberry-bucket-bears",
     "displayName": "Blueberry Bucket Bears",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fishbone-cat-dreams",
     "displayName": "Fishbone Cat Dreams",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "lasagne-bed-layers",
     "displayName": "Lasagne Bed Layers",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pizza-slice-sails",
     "displayName": "Pizza Slice Sails",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "rabbit-and-carrot-tiles",
     "displayName": "Rabbit and Carrot Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "baby-babble-balloons",
     "displayName": "Baby Babble Balloons",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bathroom-shelf-skyline",
     "displayName": "Bathroom Shelf Skyline",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bubble-bath-crowd",
     "displayName": "Bubble Bath Crowd",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "phone-chat-stacks",
     "displayName": "Phone Chat Stacks",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "towel-fold-animals",
     "displayName": "Towel Fold Animals",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "autumn-leaf-river",
     "displayName": "Autumn Leaf River",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "beach-hut-holidays",
     "displayName": "Beach Hut Holidays",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "cherry-picnic-sheets",
     "displayName": "Cherry Picnic Sheets",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "coconut-palm-climbers",
     "displayName": "Coconut Palm Climbers",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "snow-angel-field",
     "displayName": "Snow Angel Field",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "beaver-canal-maze",
     "displayName": "Beaver Canal Maze",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "elephant-trunk-knots",
     "displayName": "Elephant Trunk Knots",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "fern-leaf-railways",
     "displayName": "Fern Leaf Railways",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "paving-weed-gardens",
     "displayName": "Paving Weed Gardens",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "picket-fence-dogs",
     "displayName": "Picket Fence Dogs",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "bottle-wall-houses",
     "displayName": "Bottle Wall Houses",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "candle-smoke-spirits",
     "displayName": "Candle Smoke Spirits",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "paper-door-silhouettes",
     "displayName": "Paper Door Silhouettes",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "sun-catcher-windows",
     "displayName": "Sun Catcher Windows",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "water-glass-bends",
     "displayName": "Water Glass Bends",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "constructivist-circus-cats",
     "displayName": "Constructivist Circus Cats",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "folding-square-creatures",
     "displayName": "Folding Square Creatures",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "magnet-mishaps-lab",
     "displayName": "Magnet Mishaps Lab",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "misprint-monster-comics",
     "displayName": "Misprint Monster Comics",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "odd-evolution-lines",
     "displayName": "Odd Evolution Lines",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "chess-piece-holidays",
     "displayName": "Chess Piece Holidays",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "dungeon-cleaning-day",
     "displayName": "Dungeon Cleaning Day",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "open-birdcage-doors",
     "displayName": "Open Birdcage Doors",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "pyramid-builder-picnic",
     "displayName": "Pyramid Builder Picnic",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "seabed-wreck-chart",
     "displayName": "Seabed Wreck Chart",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "carpet-loom-dreams",
     "displayName": "Carpet Loom Dreams",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "friendship-bracelet-loom",
     "displayName": "Friendship Bracelet Loom",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "isometric-market-stalls",
     "displayName": "Isometric Market Stalls",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "tent-panel-stitchers",
     "displayName": "Tent Panel Stitchers",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "watercolour-picnic-blots",
     "displayName": "Watercolour Picnic Blots",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-26",
+    "updatedDate": "2026-12-26"
   },
   {
     "id": "corduroy-hill-farms",
     "displayName": "Corduroy Hill Farms",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lasso-rodeo-loops",
     "displayName": "Lasso Rodeo Loops",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "long-horn-cattle-crowns",
     "displayName": "Long Horn Cattle Crowns",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "racing-flag-tortoises",
     "displayName": "Racing Flag Tortoises",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "ski-grandmother-slopes",
     "displayName": "Ski Grandmother Slopes",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cornfield-lost-cows",
     "displayName": "Cornfield Lost Cows",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "giraffe-scarf-weather",
     "displayName": "Giraffe Scarf Weather",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mountain-hut-network",
     "displayName": "Mountain Hut Network",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "peat-fog-herons",
     "displayName": "Peat Fog Herons",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pinwheel-toy-meadow",
     "displayName": "Pinwheel Toy Meadow",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "hardware-shop-drawers",
     "displayName": "Hardware Shop Drawers",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "jelly-bean-jar-divers",
     "displayName": "Jelly Bean Jar Divers",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "laurel-wreath-barbers",
     "displayName": "Laurel Wreath Barbers",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "manhole-cover-periscopes",
     "displayName": "Manhole Cover Periscopes",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "platypus-puzzle-office",
     "displayName": "Platypus Puzzle Office",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chemistry-soup-lab",
     "displayName": "Chemistry Soup Lab",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "kitchen-gadget-gossip",
     "displayName": "Kitchen Gadget Gossip",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "layer-cake-architects",
     "displayName": "Layer Cake Architects",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pop-art-grocery-shelves",
     "displayName": "Pop Art Grocery Shelves",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sewing-machine-race",
     "displayName": "Sewing Machine Race",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "coffee-house-storytellers",
     "displayName": "Coffee House Storytellers",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "firefly-lantern-train",
     "displayName": "Firefly Lantern Train",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "owl-and-mouse-tiles",
     "displayName": "Owl and Mouse Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "stalactite-organ-cave",
     "displayName": "Stalactite Organ Cave",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "under-bed-monster-talks",
     "displayName": "Under-Bed Monster Talks",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chimney-sweep-flues",
     "displayName": "Chimney Sweep Flues",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "coral-branch-cities",
     "displayName": "Coral Branch Cities",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "screenprint-concert-nights",
     "displayName": "Screenprint Concert Nights",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "snow-country-trains",
     "displayName": "Snow Country Trains",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "spotty-monster-clinic",
     "displayName": "Spotty Monster Clinic",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chalk-playground-adventures",
     "displayName": "Chalk Playground Adventures",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "folding-rule-animals",
     "displayName": "Folding Rule Animals",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "ice-cube-tray-penguins",
     "displayName": "Ice Cube Tray Penguins",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sandwich-triangle-stacks",
     "displayName": "Sandwich Triangle Stacks",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "wandering-line-story",
     "displayName": "Wandering Line Story",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "finger-paint-parade",
     "displayName": "Finger Paint Parade",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mirror-maze-clowns",
     "displayName": "Mirror Maze Clowns",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "morning-after-confetti",
     "displayName": "Morning After Confetti",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "paper-plane-pilots",
     "displayName": "Paper Plane Pilots",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "plate-spinner-variety",
     "displayName": "Plate Spinner Variety",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "climbing-rope-monkeys",
     "displayName": "Climbing Rope Monkeys",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cricket-match-lanes",
     "displayName": "Cricket Match Lanes",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fisherman-tall-tales",
     "displayName": "Fisherman Tall Tales",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "rainy-bus-stop-queue",
     "displayName": "Rainy Bus Stop Queue",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "surfing-grandmothers",
     "displayName": "Surfing Grandmothers",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "barrel-rolling-race",
     "displayName": "Barrel Rolling Race",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "festival-float-pullers",
     "displayName": "Festival Float Pullers",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "gem-cutter-raccoons",
     "displayName": "Gem Cutter Raccoons",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lace-maker-spiders",
     "displayName": "Lace Maker Spiders",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "piano-key-cats",
     "displayName": "Piano Key Cats",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cracked-mud-frogs",
     "displayName": "Cracked Mud Frogs",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "dapper-sunday-strollers",
     "displayName": "Dapper Sunday Strollers",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "nouveau-lamp-garden",
     "displayName": "Nouveau Lamp Garden",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "patio-tile-painters",
     "displayName": "Patio Tile Painters",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "wool-spinning-ravens",
     "displayName": "Wool Spinning Ravens",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "kitchen-floor-mouse-ball",
     "displayName": "Kitchen Floor Mouse Ball",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "plumbing-band-leaks",
     "displayName": "Plumbing Band Leaks",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pumpkin-patch-squeeze",
     "displayName": "Pumpkin Patch Squeeze",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "star-lamp-lighters",
     "displayName": "Star Lamp Lighters",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "statue-beauty-salon",
     "displayName": "Statue Beauty Salon",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "balanced-stone-shapes",
     "displayName": "Balanced Stone Shapes",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "french-horn-tangle",
     "displayName": "French Horn Tangle",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "instrument-arguments",
     "displayName": "Instrument Arguments",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pea-pod-canteen",
     "displayName": "Pea Pod Canteen",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "snowmen-of-snowmen",
     "displayName": "Snowmen of Snowmen",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "advent-door-houses",
     "displayName": "Advent Door Houses",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "disco-ball-menagerie",
     "displayName": "Disco Ball Menagerie",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "garden-table-breakfast",
     "displayName": "Garden Table Breakfast",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "rooftop-kite-battles",
     "displayName": "Rooftop Kite Battles",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sticky-note-office",
     "displayName": "Sticky Note Office",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "astronomer-tower-stars",
     "displayName": "Astronomer Tower Stars",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "basket-snake-lodgers",
     "displayName": "Basket Snake Lodgers",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "canal-town-gondolas",
     "displayName": "Canal Town Gondolas",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "giant-daikon-delivery",
     "displayName": "Giant Daikon Delivery",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "skating-lake-from-above",
     "displayName": "Skating Lake from Above",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "anteater-vacuum-day",
     "displayName": "Anteater Vacuum Day",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "food-chain-dinner-table",
     "displayName": "Food Chain Dinner Table",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "honey-river-bears",
     "displayName": "Honey River Bears",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "stencil-wall-animals",
     "displayName": "Stencil Wall Animals",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tourist-perspective-tricks",
     "displayName": "Tourist Perspective Tricks",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "barcode-savanna",
     "displayName": "Barcode Savanna",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pebble-tower-balance",
     "displayName": "Pebble Tower Balance",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "soap-bar-carvings",
     "displayName": "Soap Bar Carvings",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sock-drawer-society",
     "displayName": "Sock Drawer Society",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "swan-and-cloud-tiles",
     "displayName": "Swan and Cloud Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "accordion-street-players",
     "displayName": "Accordion Street Players",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "beadwork-lizard-walls",
     "displayName": "Beadwork Lizard Walls",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "bunting-mouse-walk",
     "displayName": "Bunting Mouse Walk",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "jelly-wobble-band",
     "displayName": "Jelly Wobble Band",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sixties-scooter-outings",
     "displayName": "Sixties Scooter Outings",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "clock-face-gardeners",
     "displayName": "Clock Face Gardeners",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cobblestone-tortoise-crossing",
     "displayName": "Cobblestone Tortoise Crossing",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "owl-tree-knotwork",
     "displayName": "Owl Tree Knotwork",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tea-towel-yacht-race",
     "displayName": "Tea Towel Yacht Race",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "telegraph-office-frogs",
     "displayName": "Telegraph Office Frogs",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "olive-harvest-columns",
     "displayName": "Olive Harvest Columns",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "raindrop-umbrella-dots",
     "displayName": "Raindrop Umbrella Dots",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "snowflake-postal-service",
     "displayName": "Snowflake Postal Service",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "three-colours-meet",
     "displayName": "Three Colours Meet",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "vine-swing-monkeys",
     "displayName": "Vine Swing Monkeys",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cave-bat-bundles",
     "displayName": "Cave Bat Bundles",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "harp-carving-beasts",
     "displayName": "Harp Carving Beasts",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "market-bus-roof-loads",
     "displayName": "Market Bus Roof Loads",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mid-century-gadget-kitchens",
     "displayName": "Mid-Century Gadget Kitchens",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "toy-brick-dinosaurs",
     "displayName": "Toy Brick Dinosaurs",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "atlas-figures-on-break",
     "displayName": "Atlas Figures On Break",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "attic-train-set-wires",
     "displayName": "Attic Train Set Wires",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "first-aid-kit-mice",
     "displayName": "First Aid Kit Mice",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "porridge-bowl-bears",
     "displayName": "Porridge Bowl Bears",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tablecloth-tug-diners",
     "displayName": "Tablecloth Tug Diners",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "dot-wants-out",
     "displayName": "Dot Wants Out",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "shelf-in-shelf-library",
     "displayName": "Shelf in Shelf Library",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "spotlight-stage-dots",
     "displayName": "Spotlight Stage Dots",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "weather-gossip-clouds",
     "displayName": "Weather Gossip Clouds",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "whipped-cream-mountaineers",
     "displayName": "Whipped Cream Mountaineers",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "bus-seat-neighbours",
     "displayName": "Bus Seat Neighbours",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "campfire-ghost-tales",
     "displayName": "Campfire Ghost Tales",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "coffee-stain-creatures",
     "displayName": "Coffee Stain Creatures",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fridge-door-diary",
     "displayName": "Fridge Door Diary",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "rickshaw-jam-songs",
     "displayName": "Rickshaw Jam Songs",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cat-swordsman-dojo",
     "displayName": "Cat Swordsman Dojo",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "courtyard-stork-nests",
     "displayName": "Courtyard Stork Nests",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "office-cubicle-safari",
     "displayName": "Office Cubicle Safari",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "village-fair-plan",
     "displayName": "Village Fair Plan",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "willow-fence-weavers",
     "displayName": "Willow Fence Weavers",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "crab-claw-barbers",
     "displayName": "Crab Claw Barbers",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "felt-cloud-shepherds",
     "displayName": "Felt Cloud Shepherds",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "insect-suit-catalogue",
     "displayName": "Insect Suit Catalogue",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "letterpress-ornament-zoo",
     "displayName": "Letterpress Ornament Zoo",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "shrinking-room-tea-party",
     "displayName": "Shrinking Room Tea Party",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cheese-wedge-houses",
     "displayName": "Cheese Wedge Houses",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "dog-and-bone-tiles",
     "displayName": "Dog and Bone Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "felt-hat-makers",
     "displayName": "Felt Hat Makers",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "glass-marble-worlds",
     "displayName": "Glass Marble Worlds",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "striped-tent-siesta",
     "displayName": "Striped Tent Siesta",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cloud-sea-ferries",
     "displayName": "Cloud Sea Ferries",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "gourd-bird-houses",
     "displayName": "Gourd Bird Houses",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "skate-ramp-zigzags",
     "displayName": "Skate Ramp Zigzags",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "surreal-furniture-beach",
     "displayName": "Surreal Furniture Beach",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "watermelon-slice-boats",
     "displayName": "Watermelon Slice Boats",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "bath-mosaic-octopus",
     "displayName": "Bath Mosaic Octopus",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "drum-skin-dancers",
     "displayName": "Drum Skin Dancers",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "midsummer-lake-bonfires",
     "displayName": "Midsummer Lake Bonfires",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pyjama-check-parade",
     "displayName": "Pyjama Check Parade",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "soap-film-theatre",
     "displayName": "Soap Film Theatre",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "corkscrew-pigtail-parade",
     "displayName": "Corkscrew Pigtail Parade",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "doorbell-wire-chain",
     "displayName": "Doorbell Wire Chain",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "jacks-game-scatter",
     "displayName": "Jacks Game Scatter",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "snowball-fight-dots",
     "displayName": "Snowball Fight Dots",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "temple-cat-tourists",
     "displayName": "Temple Cat Tourists",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "candle-boat-river",
     "displayName": "Candle Boat River",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fan-chant-stands",
     "displayName": "Fan Chant Stands",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "laundry-basket-avalanche",
     "displayName": "Laundry Basket Avalanche",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "newspaper-hat-navy",
     "displayName": "Newspaper Hat Navy",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "stacked-crate-cats",
     "displayName": "Stacked Crate Cats",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "morning-radio-exercises",
     "displayName": "Morning Radio Exercises",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "peacock-rain-dance",
     "displayName": "Peacock Rain Dance",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pretzel-gymnasts",
     "displayName": "Pretzel Gymnasts",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "rosewater-distillers",
     "displayName": "Rosewater Distillers",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sunday-park-from-above",
     "displayName": "Sunday Park From Above",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "peacock-eye-watchers",
     "displayName": "Peacock Eye Watchers",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sea-foam-horses",
     "displayName": "Sea Foam Horses",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "supermarket-aisle-hunt",
     "displayName": "Supermarket Aisle Hunt",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "woodblock-rain-walk",
     "displayName": "Woodblock Rain Walk",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "woodpecker-drum-band",
     "displayName": "Woodpecker Drum Band",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "dinosaur-museum-night",
     "displayName": "Dinosaur Museum Night",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "horse-and-rider-tiles",
     "displayName": "Horse and Rider Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lighthouse-lens-keepers",
     "displayName": "Lighthouse Lens Keepers",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "silk-scarf-horses",
     "displayName": "Silk Scarf Horses",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "venetian-blind-peek",
     "displayName": "Venetian Blind Peek",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "corrugated-tin-town",
     "displayName": "Corrugated Tin Town",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fir-cone-hotels",
     "displayName": "Fir Cone Hotels",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mountain-goat-peaks",
     "displayName": "Mountain Goat Peaks",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "stair-sofa-movers",
     "displayName": "Stair Sofa Movers",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "suitcase-tower-travellers",
     "displayName": "Suitcase Tower Travellers",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "big-and-small-friends",
     "displayName": "Big and Small Friends",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "flower-shop-confessions",
     "displayName": "Flower Shop Confessions",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "neon-fish-market",
     "displayName": "Neon Fish Market",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "picture-lotto-cards",
     "displayName": "Picture Lotto Cards",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "snail-in-snail-parade",
     "displayName": "Snail in Snail Parade",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "ballpoint-boredom-doodles",
     "displayName": "Ballpoint Boredom Doodles",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "camel-saddle-weavers",
     "displayName": "Camel Saddle Weavers",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "coral-island-post-boats",
     "displayName": "Coral Island Post Boats",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "flat-pack-furniture-fights",
     "displayName": "Flat Pack Furniture Fights",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "umbrella-spirit-parade",
     "displayName": "Umbrella Spirit Parade",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "badger-burrow-party",
     "displayName": "Badger Burrow Party",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "hedgehog-night-routes",
     "displayName": "Hedgehog Night Routes",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "penguin-pebble-gifts",
     "displayName": "Penguin Pebble Gifts",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sailor-beard-knots",
     "displayName": "Sailor Beard Knots",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "steam-bath-dragons",
     "displayName": "Steam Bath Dragons",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "gravity-apple-tests",
     "displayName": "Gravity Apple Tests",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "hand-and-glove-tiles",
     "displayName": "Hand and Glove Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "impossible-shelf-librarians",
     "displayName": "Impossible Shelf Librarians",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "knitting-needle-fencers",
     "displayName": "Knitting Needle Fencers",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "newspaper-photo-heroes",
     "displayName": "Newspaper Photo Heroes",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chip-thief-gulls",
     "displayName": "Chip Thief Gulls",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "clay-pot-faces",
     "displayName": "Clay Pot Faces",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "crocodile-teeth-cleaners",
     "displayName": "Crocodile Teeth Cleaners",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "steamroller-lullaby-streets",
     "displayName": "Steamroller Lullaby Streets",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "treasure-cross-diggers",
     "displayName": "Treasure Cross Diggers",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "deckchair-wind-chase",
     "displayName": "Deckchair Wind Chase",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fishing-basket-river",
     "displayName": "Fishing Basket River",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mud-wall-painters",
     "displayName": "Mud Wall Painters",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sea-monster-tug",
     "displayName": "Sea Monster Tug",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "windy-hair-parade",
     "displayName": "Windy Hair Parade",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "moose-commuter-road",
     "displayName": "Moose Commuter Road",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "peephole-moon-ladder",
     "displayName": "Peephole Moon Ladder",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pirate-atlas-quarrel",
     "displayName": "Pirate Atlas Quarrel",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "smoke-ring-cooks",
     "displayName": "Smoke Ring Cooks",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "two-way-stair-parade",
     "displayName": "Two-Way Stair Parade",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "art-deco-lift-lobby",
     "displayName": "Art Deco Lift Lobby",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chequered-cafe-floor",
     "displayName": "Chequered Cafe Floor",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "crowded-lift-people",
     "displayName": "Crowded Lift People",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "house-plant-hospital",
     "displayName": "House Plant Hospital",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "phone-box-secrets",
     "displayName": "Phone Box Secrets",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "block-city-gardeners",
     "displayName": "Block City Gardeners",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "darning-mushroom-village",
     "displayName": "Darning Mushroom Village",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "museum-guard-naps",
     "displayName": "Museum Guard Naps",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pigeonhole-hotel",
     "displayName": "Pigeonhole Hotel",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "zebra-tailor-shop",
     "displayName": "Zebra Tailor Shop",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "asterisk-insects",
     "displayName": "Asterisk Insects",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "coral-cable-divers",
     "displayName": "Coral Cable Divers",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "kiln-tile-tortoises",
     "displayName": "Kiln Tile Tortoises",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "soap-foam-otters",
     "displayName": "Soap Foam Otters",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "spider-web-tailors",
     "displayName": "Spider Web Tailors",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "concert-hall-crickets",
     "displayName": "Concert Hall Crickets",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "ladybird-paint-shop",
     "displayName": "Ladybird Paint Shop",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "marble-run-snails",
     "displayName": "Marble Run Snails",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "saw-tooth-carpenters",
     "displayName": "Saw Tooth Carpenters",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "wombat-burrow-shops",
     "displayName": "Wombat Burrow Shops",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chess-player-doubts",
     "displayName": "Chess Player Doubts",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "collage-moon-voyage",
     "displayName": "Collage Moon Voyage",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "hidden-face-orchard",
     "displayName": "Hidden Face Orchard",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lithograph-circus-bears",
     "displayName": "Lithograph Circus Bears",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "torn-magazine-cooks",
     "displayName": "Torn Magazine Cooks",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cat-and-cushion-tiles",
     "displayName": "Cat and Cushion Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cinema-seat-audience",
     "displayName": "Cinema Seat Audience",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "paper-model-village",
     "displayName": "Paper Model Village",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "spirograph-pen-crew",
     "displayName": "Spirograph Pen Crew",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "starfish-hotel-pool",
     "displayName": "Starfish Hotel Pool",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "brass-lamp-polishers",
     "displayName": "Brass Lamp Polishers",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pomegranate-courtyard",
     "displayName": "Pomegranate Courtyard",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sento-bath-capybaras",
     "displayName": "Sento Bath Capybaras",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "stained-window-cleaners",
     "displayName": "Stained Window Cleaners",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "star-milk-dairy",
     "displayName": "Star Milk Dairy",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "boat-lullaby-harbour",
     "displayName": "Boat Lullaby Harbour",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "caravan-star-readers",
     "displayName": "Caravan Star Readers",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "kathputli-puppet-street",
     "displayName": "Kathputli Puppet Street",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "stacked-teacup-tower",
     "displayName": "Stacked Teacup Tower",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tent-peak-foxes",
     "displayName": "Tent Peak Foxes",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "brick-wall-snails",
     "displayName": "Brick Wall Snails",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "elk-antler-laundry",
     "displayName": "Elk Antler Laundry",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "jazz-age-swimmers",
     "displayName": "Jazz Age Swimmers",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "stool-carver-yard",
     "displayName": "Stool Carver Yard",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "walnut-shell-rooms",
     "displayName": "Walnut Shell Rooms",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "bicycle-wheel-workshop",
     "displayName": "Bicycle Wheel Workshop",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chicken-coop-flats",
     "displayName": "Chicken Coop Flats",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "plaid-shopping-trolleys",
     "displayName": "Plaid Shopping Trolleys",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tea-stall-rain",
     "displayName": "Tea Stall Rain",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tin-can-telephones",
     "displayName": "Tin Can Telephones",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "gift-ribbon-chaos",
     "displayName": "Gift Ribbon Chaos",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "octopus-knot-lesson",
     "displayName": "Octopus Knot Lesson",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "philosopher-staircase",
     "displayName": "Philosopher Staircase",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "square-family-picnic",
     "displayName": "Square Family Picnic",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "windmill-sail-cleaners",
     "displayName": "Windmill Sail Cleaners",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chocolate-river-boats",
     "displayName": "Chocolate River Boats",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "firework-factory-frogs",
     "displayName": "Firework Factory Frogs",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "roof-tile-repair-storks",
     "displayName": "Roof Tile Repair Storks",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sleep-talking-fish",
     "displayName": "Sleep Talking Fish",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "umbrella-in-umbrella",
     "displayName": "Umbrella in Umbrella",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "floating-cube-cats",
     "displayName": "Floating Cube Cats",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "garden-ant-map",
     "displayName": "Garden Ant Map",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "heron-umbrella-shade",
     "displayName": "Heron Umbrella Shade",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "museum-night-maze",
     "displayName": "Museum Night Maze",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "rubber-stamp-postmen",
     "displayName": "Rubber Stamp Postmen",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "candy-stripe-lighthouses",
     "displayName": "Candy Stripe Lighthouses",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "frog-and-lily-tiles",
     "displayName": "Frog and Lily Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "ice-palace-builders",
     "displayName": "Ice Palace Builders",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "skeleton-dance-class",
     "displayName": "Skeleton Dance Class",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "whipped-duvet-geese",
     "displayName": "Whipped Duvet Geese",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "box-fort-children",
     "displayName": "Box Fort Children",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fan-shell-orchestra",
     "displayName": "Fan Shell Orchestra",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mermaid-scale-salon",
     "displayName": "Mermaid Scale Salon",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mountain-switchback-cyclists",
     "displayName": "Mountain Switchback Cyclists",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pine-triangle-owls",
     "displayName": "Pine Triangle Owls",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lost-sock-search",
     "displayName": "Lost Sock Search",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "nesting-bowl-bakers",
     "displayName": "Nesting Bowl Bakers",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pencil-line-builders",
     "displayName": "Pencil Line Builders",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "polka-dot-elephants",
     "displayName": "Polka Dot Elephants",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "torn-map-tailor",
     "displayName": "Torn Map Tailor",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "aurora-curtain-tailors",
     "displayName": "Aurora Curtain Tailors",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "caravan-carpet-beds",
     "displayName": "Caravan Carpet Beds",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "ninja-laundry-roofs",
     "displayName": "Ninja Laundry Roofs",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "spice-boat-harbour",
     "displayName": "Spice Boat Harbour",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tanuki-tea-kettle",
     "displayName": "Tanuki Tea Kettle",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "broken-mirror-birds",
     "displayName": "Broken Mirror Birds",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "candle-lift-moths",
     "displayName": "Candle Lift Moths",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cloud-machine-manual",
     "displayName": "Cloud Machine Manual",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "corner-hiding-shapes",
     "displayName": "Corner Hiding Shapes",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "hammock-weaver-beach",
     "displayName": "Hammock Weaver Beach",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "baobab-story-night",
     "displayName": "Baobab Story Night",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "castle-block-children",
     "displayName": "Castle Block Children",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "seventies-wallpaper-hideout",
     "displayName": "Seventies Wallpaper Hideout",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "spiral-hill-hares",
     "displayName": "Spiral Hill Hares",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "turtle-shell-gardens",
     "displayName": "Turtle Shell Gardens",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "amphora-ship-cargo",
     "displayName": "Amphora Ship Cargo",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "flannel-shirt-campers",
     "displayName": "Flannel Shirt Campers",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "irrigation-ditch-ducks",
     "displayName": "Irrigation Ditch Ducks",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "onion-ring-lifebuoys",
     "displayName": "Onion Ring Lifebuoys",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "paper-star-folders",
     "displayName": "Paper Star Folders",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "berry-picker-dots",
     "displayName": "Berry Picker Dots",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "line-dog-walkers",
     "displayName": "Line Dog Walkers",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pigeon-post-messages",
     "displayName": "Pigeon Post Messages",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "river-delta-otters",
     "displayName": "River Delta Otters",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "spaghetti-fork-swirls",
     "displayName": "Spaghetti Fork Swirls",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "charcoal-cat-alley",
     "displayName": "Charcoal Cat Alley",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "dentist-waiting-room",
     "displayName": "Dentist Waiting Room",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lava-lamp-lounge",
     "displayName": "Lava Lamp Lounge",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mango-orchard-parrots",
     "displayName": "Mango Orchard Parrots",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "seed-tray-nursery",
     "displayName": "Seed Tray Nursery",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "calligrapher-birds",
     "displayName": "Calligrapher Birds",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "onigiri-train-lunch",
     "displayName": "Onigiri Train Lunch",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pipe-slide-park",
     "displayName": "Pipe Slide Park",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "rope-bridge-goats",
     "displayName": "Rope Bridge Goats",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "zoo-plan-escape",
     "displayName": "Zoo Plan Escape",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "hummingbird-tea-party",
     "displayName": "Hummingbird Tea Party",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "oil-puddle-ducks",
     "displayName": "Oil Puddle Ducks",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pulley-elephant-lift",
     "displayName": "Pulley Elephant Lift",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "seaside-photo-boards",
     "displayName": "Seaside Photo Boards",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "wobbly-tile-waiters",
     "displayName": "Wobbly Tile Waiters",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chandelier-monkey-polish",
     "displayName": "Chandelier Monkey Polish",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "drawer-stair-cats",
     "displayName": "Drawer Stair Cats",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "elephant-and-mouse-tiles",
     "displayName": "Elephant and Mouse Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "striped-sock-snakes",
     "displayName": "Striped Sock Snakes",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "yarn-dye-courtyard",
     "displayName": "Yarn Dye Courtyard",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "kite-maker-loft",
     "displayName": "Kite Maker Loft",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lightning-bolt-tailors",
     "displayName": "Lightning Bolt Tailors",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "teapot-family-tree",
     "displayName": "Teapot Family Tree",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tree-crown-choir",
     "displayName": "Tree Crown Choir",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "wave-rider-otters",
     "displayName": "Wave Rider Otters",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "beaded-crown-makers",
     "displayName": "Beaded Crown Makers",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "knight-check-stables",
     "displayName": "Knight Check Stables",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "nesting-doll-quarrel",
     "displayName": "Nesting Doll Quarrel",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "rune-stone-picnic",
     "displayName": "Rune Stone Picnic",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "switch-panel-monkeys",
     "displayName": "Switch Panel Monkeys",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "button-eyed-dolls",
     "displayName": "Button Eyed Dolls",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "calendar-weather-house",
     "displayName": "Calendar Weather House",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chocolate-moon-mice",
     "displayName": "Chocolate Moon Mice",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "ice-dancer-traces",
     "displayName": "Ice Dancer Traces",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lung-tree-breezes",
     "displayName": "Lung Tree Breezes",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "bread-crumb-caves",
     "displayName": "Bread Crumb Caves",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fountain-mosaic-fish",
     "displayName": "Fountain Mosaic Fish",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "gourd-rattle-dancers",
     "displayName": "Gourd Rattle Dancers",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "op-art-dress-dance",
     "displayName": "Op Art Dress Dance",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sweater-yoke-singers",
     "displayName": "Sweater Yoke Singers",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "olive-oil-press",
     "displayName": "Olive Oil Press",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "radio-tower-gossip",
     "displayName": "Radio Tower Gossip",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "telescope-mirror-polishers",
     "displayName": "Telescope Mirror Polishers",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "trampoline-park-cats",
     "displayName": "Trampoline Park Cats",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "window-pane-spiders",
     "displayName": "Window Pane Spiders",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "circle-triangle-circus",
     "displayName": "Circle, Triangle, Circus",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "family-tree-owls",
     "displayName": "Family Tree Owls",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pea-shooter-target",
     "displayName": "Pea Shooter Target",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "plus-sign-gardeners",
     "displayName": "Plus Sign Gardeners",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "roller-coaster-cats",
     "displayName": "Roller Coaster Cats",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "breakfast-table-chaos",
     "displayName": "Breakfast Table Chaos",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "egg-carton-choir",
     "displayName": "Egg Carton Choir",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mountain-yodel-shouts",
     "displayName": "Mountain Yodel Shouts",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "neon-bicycle-night",
     "displayName": "Neon Bicycle Night",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tape-robot-family",
     "displayName": "Tape Robot Family",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "daruma-paint-room",
     "displayName": "Daruma Paint Room",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "elephant-bath-river",
     "displayName": "Elephant Bath River",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "geometric-garden-builders",
     "displayName": "Geometric Garden Builders",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "headphone-cable-snakes",
     "displayName": "Headphone Cable Snakes",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "underwater-valley-chart",
     "displayName": "Underwater Valley Chart",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "capybara-spa-friends",
     "displayName": "Capybara Spa Friends",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "endless-ladder-painters",
     "displayName": "Endless Ladder Painters",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "hotel-corridor-ghosts",
     "displayName": "Hotel Corridor Ghosts",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mole-gardener-war",
     "displayName": "Mole Gardener War",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "silk-scarf-storm",
     "displayName": "Silk Scarf Storm",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "dotty-comic-kisses",
     "displayName": "Dotty Comic Kisses",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "millstone-mouse-bakers",
     "displayName": "Millstone Mouse Bakers",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "planet-orbit-joggers",
     "displayName": "Planet Orbit Joggers",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "railway-sleeper-ants",
     "displayName": "Railway Sleeper Ants",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "volcano-model-school",
     "displayName": "Volcano Model School",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "bird-and-cloud-tiles",
     "displayName": "Bird and Cloud Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "button-shop-counter",
     "displayName": "Button Shop Counter",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "harlequin-diamond-troupe",
     "displayName": "Harlequin Diamond Troupe",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pop-up-book-forest",
     "displayName": "Pop-Up Book Forest",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "quilt-bed-landscape",
     "displayName": "Quilt Bed Landscape",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "castle-secret-stairs",
     "displayName": "Castle Secret Stairs",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "crayon-dinosaur-class",
     "displayName": "Crayon Dinosaur Class",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "elevator-pet-meeting",
     "displayName": "Elevator Pet Meeting",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "roof-scallop-pigeons",
     "displayName": "Roof Scallop Pigeons",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "zigzag-stair-llamas",
     "displayName": "Zigzag Stair Llamas",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "celtic-hair-braiders",
     "displayName": "Celtic Hair Braiders",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "firefly-river-children",
     "displayName": "Firefly River Children",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "paper-hole-peepers",
     "displayName": "Paper Hole Peepers",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "silent-movie-quarrels",
     "displayName": "Silent Movie Quarrels",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tree-ring-dancers",
     "displayName": "Tree Ring Dancers",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "circuit-board-town",
     "displayName": "Circuit Board Town",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "icicle-xylophone-band",
     "displayName": "Icicle Xylophone Band",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mancala-board-rivals",
     "displayName": "Mancala Board Rivals",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "moth-cinema-light",
     "displayName": "Moth Cinema Light",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "vine-knot-tigers",
     "displayName": "Vine Knot Tigers",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "aquarium-shop-tanks",
     "displayName": "Aquarium Shop Tanks",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "bee-jumper-knitters",
     "displayName": "Bee Jumper Knitters",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mountain-pass-yaks",
     "displayName": "Mountain Pass Yaks",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "muse-rehearsal-rooms",
     "displayName": "Muse Rehearsal Rooms",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "yam-festival-march",
     "displayName": "Yam Festival March",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "balcony-orchestra-evening",
     "displayName": "Balcony Orchestra Evening",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lavender-maze-bees",
     "displayName": "Lavender Maze Bees",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lucky-clover-hunters",
     "displayName": "Lucky Clover Hunters",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "rainbow-road-rollers",
     "displayName": "Rainbow Road Rollers",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "typewriter-office-ballet",
     "displayName": "Typewriter Office Ballet",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "bookworm-tunnel-maze",
     "displayName": "Bookworm Tunnel Maze",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "crab-and-starfish-tiles",
     "displayName": "Crab and Starfish Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pebble-path-layers",
     "displayName": "Pebble Path Layers",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "postage-stamp-ships",
     "displayName": "Postage Stamp Ships",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "snail-trail-painters",
     "displayName": "Snail Trail Painters",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "button-mushroom-pickers",
     "displayName": "Button Mushroom Pickers",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "coral-polyp-flats",
     "displayName": "Coral Polyp Flats",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sock-monkey-factory",
     "displayName": "Sock Monkey Factory",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sofa-cushion-cavers",
     "displayName": "Sofa Cushion Cavers",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sparrow-puddle-baths",
     "displayName": "Sparrow Puddle Baths",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chocolate-drop-bakers",
     "displayName": "Chocolate Drop Bakers",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fjord-whale-singers",
     "displayName": "Fjord Whale Singers",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mattress-stack-sleepers",
     "displayName": "Mattress Stack Sleepers",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sand-dune-surfers",
     "displayName": "Sand Dune Surfers",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "window-seat-dreamers",
     "displayName": "Window Seat Dreamers",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "isometric-bakery-floors",
     "displayName": "Isometric Bakery Floors",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "knotted-beard-contest",
     "displayName": "Knotted Beard Contest",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "one-stripe-tiger",
     "displayName": "One Stripe Tiger",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "snake-boat-rowers",
     "displayName": "Snake Boat Rowers",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "upside-down-cafe",
     "displayName": "Upside Down Cafe",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "diamond-scale-dragons",
     "displayName": "Diamond Scale Dragons",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "draughts-board-penguins",
     "displayName": "Draughts Board Penguins",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "mirror-hall-dancers",
     "displayName": "Mirror Hall Dancers",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "spiral-tunnel-mice",
     "displayName": "Spiral Tunnel Mice",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "teapot-in-teapot-party",
     "displayName": "Teapot In Teapot Party",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "goat-opera-balloons",
     "displayName": "Goat Opera Balloons",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "gong-orchestra-rings",
     "displayName": "Gong Orchestra Rings",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "ink-stamp-octopus",
     "displayName": "Ink Stamp Octopus",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "ramen-stall-ghosts",
     "displayName": "Ramen Stall Ghosts",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "scallop-cake-ladies",
     "displayName": "Scallop Cake Ladies",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "bonsai-gardener-duels",
     "displayName": "Bonsai Gardener Duels",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "karaoke-box-balloons",
     "displayName": "Karaoke Box Balloons",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "pinking-shear-birds",
     "displayName": "Pinking Shear Birds",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "sleep-wave-laboratory",
     "displayName": "Sleep Wave Laboratory",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "toaster-cable-rebellion",
     "displayName": "Toaster Cable Rebellion",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "bark-cloth-beaters",
     "displayName": "Bark Cloth Beaters",
     "family": "African & Tribal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "gladiator-gym-class",
     "displayName": "Gladiator Gym Class",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "rope-net-acrobats",
     "displayName": "Rope Net Acrobats",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "salt-crystal-miners",
     "displayName": "Salt Crystal Miners",
     "family": "Stone, Crystal & Glass",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "satellite-repair-picnic",
     "displayName": "Satellite Repair Picnic",
     "family": "Glow, Liquid & Cosmic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "centaur-dressage-class",
     "displayName": "Centaur Dressage Class",
     "family": "Classical & Heritage Ornament",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "jukebox-bubble-dancers",
     "displayName": "Jukebox Bubble Dancers",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "parking-tower-puzzle",
     "displayName": "Parking Tower Puzzle",
     "family": "Grids & Lattices",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "rooftop-map-cats",
     "displayName": "Rooftop Map Cats",
     "family": "Maps & Terrain",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "striped-straw-divers",
     "displayName": "Striped Straw Divers",
     "family": "Stripes & Lines",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "arcade-cabinet-knights",
     "displayName": "Arcade Cabinet Knights",
     "family": "Art Movements & Retro",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "arrow-sign-confusion",
     "displayName": "Arrow Sign Confusion",
     "family": "Crosses, Stars & Icons",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "carpet-maze-beetles",
     "displayName": "Carpet Maze Beetles",
     "family": "Mazes, Truchet & Paths",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fox-and-grape-tiles",
     "displayName": "Fox and Grape Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "woven-paper-tigers",
     "displayName": "Woven Paper Tigers",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "camel-and-dune-tiles",
     "displayName": "Camel and Dune Tiles",
     "family": "Tessellations & Tilings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "chalk-menu-chefs",
     "displayName": "Chalk Menu Chefs",
     "family": "Hand-Drawn & Collage",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "flamingo-ballet-lake",
     "displayName": "Flamingo Ballet Lake",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "swan-neck-ballet",
     "displayName": "Swan Neck Ballet",
     "family": "Curves & Spirographs",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "swimming-pool-tilers",
     "displayName": "Swimming Pool Tilers",
     "family": "Bricks, Tiles & Mosaic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "beetle-wrestling-logs",
     "displayName": "Beetle Wrestling Logs",
     "family": "Nature, Botanical & Animal",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "coin-fountain-wishes",
     "displayName": "Coin Fountain Wishes",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "hair-salon-dryers",
     "displayName": "Hair Salon Dryers",
     "family": "Illustrated Everyday",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "hot-air-balloon-crush",
     "displayName": "Hot-Air Balloon Crush",
     "family": "Cells, Voronoi & Packing",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tapestry-knight-escape",
     "displayName": "Tapestry Knight Escape",
     "family": "Textiles & Weaves",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "butter-churn-trolls",
     "displayName": "Butter Churn Trolls",
     "family": "Celtic & Nordic",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "foghorn-harbour-mist",
     "displayName": "Foghorn Harbour Mist",
     "family": "Noise, Flow & Marble",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "gift-box-avalanche",
     "displayName": "Gift Box Avalanche",
     "family": "3D & Dimensional",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "henna-hand-gardens",
     "displayName": "Henna Hand Gardens",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "snow-dot-owls",
     "displayName": "Snow Dot Owls",
     "family": "Dots & Spots",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "dot-and-line-wedding",
     "displayName": "Dot and Line Wedding",
     "family": "Foundations",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "harbour-check-containers",
     "displayName": "Harbour Check Containers",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "shadow-mismatch-street",
     "displayName": "Shadow Mismatch Street",
     "family": "Optical Illusions",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "spice-grinder-kitchens",
     "displayName": "Spice Grinder Kitchens",
     "family": "Indian & Southeast Asian",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "tortilla-chip-beach",
     "displayName": "Tortilla Chip Beach",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "cactus-arm-towers",
     "displayName": "Cactus Arm Towers",
     "family": "Fractals & L-Systems",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "checked-suit-detectives",
     "displayName": "Checked Suit Detectives",
     "family": "Checks & Plaids",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fig-tree-scholars",
     "displayName": "Fig Tree Scholars",
     "family": "Islamic & Arabesque",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "linocut-wolf-concert",
     "displayName": "Linocut Wolf Concert",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "witch-hat-shop",
     "displayName": "Witch Hat Shop",
     "family": "Triangles & Diamonds",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "engraved-balloon-voyage",
     "displayName": "Engraved Balloon Voyage",
     "family": "Print, Halftone & Dither",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "fox-wedding-rain",
     "displayName": "Fox Wedding Rain",
     "family": "Japanese & Manga",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "inflatable-ring-river",
     "displayName": "Inflatable Ring River",
     "family": "Circles & Rings",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "lost-tourist-questions",
     "displayName": "Lost Tourist Questions",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "wave-comb-mermen",
     "displayName": "Wave Comb Mermen",
     "family": "Waves & Scallops",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "park-bench-spies",
     "displayName": "Park Bench Spies",
     "family": "Fukidashi (Speech Bubbles)",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "scarf-tangle-skaters",
     "displayName": "Scarf Tangle Skaters",
     "family": "Knots, Braids & Interlace",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "water-cycle-theatre",
     "displayName": "Water Cycle Theatre",
     "family": "Science & Diagrams",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "water-wheel-chain",
     "displayName": "Water Wheel Chain",
     "family": "Circuits & Networks",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   },
   {
     "id": "zigzag-queue-airport",
     "displayName": "Zigzag Queue Airport",
     "family": "Zigzag & Chevron",
-    "kind": "static"
+    "kind": "static",
+    "createdDate": "2026-12-27",
+    "updatedDate": "2026-12-27"
   }
 ] as const;

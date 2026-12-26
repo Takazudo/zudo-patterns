@@ -2837,7 +2837,7 @@ export const PATTERN_CATALOG_KINDS: readonly (readonly [id: string, kind: Patter
   ["roof-tile-shingles","static","2.5801349bbd"],
   ["roof-tiles","static","2.73520deb5c"],
   ["rooftop-kite-battles","static","2.1970f95654"],
-  ["rooftop-map-cats","static","2.8ad4d0aaab"],
+  ["rooftop-map-cats","static","2.55b4102414"],
   ["rooftop-sport-courts","static","2.7f79ec5708"],
   ["rope-bridge-goats","static","2.04488789cb"],
   ["rope-net-acrobats","static","2.8d7c49ed55"],
