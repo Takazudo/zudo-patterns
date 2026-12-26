@@ -21932,5 +21932,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Treasure Cross Diggers",
     "family": "Crosses, Stars & Icons",
     "kind": "static"
+  },
+  {
+    "id": "deckchair-wind-chase",
+    "displayName": "Deckchair Wind Chase",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "fishing-basket-river",
+    "displayName": "Fishing Basket River",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "mud-wall-painters",
+    "displayName": "Mud Wall Painters",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "sea-monster-tug",
+    "displayName": "Sea Monster Tug",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "windy-hair-parade",
+    "displayName": "Windy Hair Parade",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "moose-commuter-road",
+    "displayName": "Moose Commuter Road",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "peephole-moon-ladder",
+    "displayName": "Peephole Moon Ladder",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "pirate-atlas-quarrel",
+    "displayName": "Pirate Atlas Quarrel",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "smoke-ring-cooks",
+    "displayName": "Smoke Ring Cooks",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "two-way-stair-parade",
+    "displayName": "Two-Way Stair Parade",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "art-deco-lift-lobby",
+    "displayName": "Art Deco Lift Lobby",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "chequered-cafe-floor",
+    "displayName": "Chequered Cafe Floor",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "crowded-lift-people",
+    "displayName": "Crowded Lift People",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "house-plant-hospital",
+    "displayName": "House Plant Hospital",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "phone-box-secrets",
+    "displayName": "Phone Box Secrets",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "block-city-gardeners",
+    "displayName": "Block City Gardeners",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "darning-mushroom-village",
+    "displayName": "Darning Mushroom Village",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "museum-guard-naps",
+    "displayName": "Museum Guard Naps",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "pigeonhole-hotel",
+    "displayName": "Pigeonhole Hotel",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "zebra-tailor-shop",
+    "displayName": "Zebra Tailor Shop",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "asterisk-insects",
+    "displayName": "Asterisk Insects",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "coral-cable-divers",
+    "displayName": "Coral Cable Divers",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "kiln-tile-tortoises",
+    "displayName": "Kiln Tile Tortoises",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "soap-foam-otters",
+    "displayName": "Soap Foam Otters",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "spider-web-tailors",
+    "displayName": "Spider Web Tailors",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "concert-hall-crickets",
+    "displayName": "Concert Hall Crickets",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "ladybird-paint-shop",
+    "displayName": "Ladybird Paint Shop",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "marble-run-snails",
+    "displayName": "Marble Run Snails",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "saw-tooth-carpenters",
+    "displayName": "Saw Tooth Carpenters",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "wombat-burrow-shops",
+    "displayName": "Wombat Burrow Shops",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "chess-player-doubts",
+    "displayName": "Chess Player Doubts",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "collage-moon-voyage",
+    "displayName": "Collage Moon Voyage",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "hidden-face-orchard",
+    "displayName": "Hidden Face Orchard",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "lithograph-circus-bears",
+    "displayName": "Lithograph Circus Bears",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "torn-magazine-cooks",
+    "displayName": "Torn Magazine Cooks",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "cat-and-cushion-tiles",
+    "displayName": "Cat and Cushion Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "cinema-seat-audience",
+    "displayName": "Cinema Seat Audience",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "paper-model-village",
+    "displayName": "Paper Model Village",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "spirograph-pen-crew",
+    "displayName": "Spirograph Pen Crew",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "starfish-hotel-pool",
+    "displayName": "Starfish Hotel Pool",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "brass-lamp-polishers",
+    "displayName": "Brass Lamp Polishers",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "pomegranate-courtyard",
+    "displayName": "Pomegranate Courtyard",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "sento-bath-capybaras",
+    "displayName": "Sento Bath Capybaras",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "stained-window-cleaners",
+    "displayName": "Stained Window Cleaners",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "star-milk-dairy",
+    "displayName": "Star Milk Dairy",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "boat-lullaby-harbour",
+    "displayName": "Boat Lullaby Harbour",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "caravan-star-readers",
+    "displayName": "Caravan Star Readers",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "kathputli-puppet-street",
+    "displayName": "Kathputli Puppet Street",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "stacked-teacup-tower",
+    "displayName": "Stacked Teacup Tower",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "tent-peak-foxes",
+    "displayName": "Tent Peak Foxes",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
   }
 ] as const;
