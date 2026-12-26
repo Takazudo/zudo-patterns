@@ -531,7 +531,17 @@ export const anteaterPicnicTongues: PatternGenerator = {
           const far = own[5] < 0.3 && !small; // as far as the next blanket
           const end: Dot = far ? [1.36, -0.24] : [1.0, -0.22];
           const cloth = distinct(meadow, [brights[Math.floor(own[6] * 6)], ...brights], 60);
-          p.at(end[0], 0.0, 0.95, (q) => TREATS[cake](q, hues, cloth), 0);
+          if (far) {
+            // Two share a noodle: it ends in the mouth of the next one
+            const next = (rolls(cellAt(row, col + way), 1)[0] < 0.18 ? 0.72 : 0.98) * animalSize;
+            const mouth: Dot = [across + 0.74 * next, -0.36 * next];
+            const noodle = Array.from({ length: 25 }, (_, i): Dot => {
+              const t = i / 24;
+              return [mix(end[0], mouth[0], t), mix(end[1], mouth[1], t) + Math.sin(t * Math.PI) * 0.16 + Math.sin(t * TAU * 4) * 0.028];
+            });
+            p.line(deep(look, gold, 0.6), 0.056, ...noodle);
+            p.line(lerpColor(gold, white, 0.35), 0.034, ...noodle);
+          } else p.at(end[0], 0.0, 0.95, (q) => TREATS[cake](q, hues, cloth), 0);
           const steps = tongueCurves * 22 + 8;
           const loop = 0.13 + 0.05 / tongueCurves;
           const text: Dot[] = Array.from({ length: steps + 1 }, (_, i) => {
