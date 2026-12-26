@@ -1062,8 +1062,8 @@ export const carpetRollBazaar: PatternGenerator = {
       const ground = hue(k * 3 + Math.floor(k / 3));
       const field = distinct(ground, [hue(k * 3 + Math.floor(k / 3) + 1 + (k % 2)), pale, ink], 85);
       const rest = [pale, ...hues, ink].filter((color) => color !== ground && color !== field);
-      const first = distinct(ground, k % 2 ? rest : rest.slice(1), 95);
-      const second = distinct(field, rest.filter((color) => color !== first), 85);
+      const first = distinct(ground, k % 2 || rest.length < 2 ? rest : rest.slice(1), 95);
+      const second = distinct(field, [...rest.filter((color) => color !== first), pale, ink], 85);
       return {
         ground,
         field,
