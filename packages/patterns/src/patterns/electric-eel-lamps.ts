@@ -638,7 +638,7 @@ export const electricEelLamps: PatternGenerator = {
     const eels = range(0, 7).map((i): Eel => {
       const main = toned(look, nth(brights, i + shift), (look.single ? [0.72, 0.86, 0.6, 0.8] : [0.62, 0.7, 0.54, 0.76])[i % 4]);
       const others = range(1, brights.length - 1).map((k) => nth(brights, i + shift + k));
-      return { main, belly: light(look, main, 0.6), spot: distinct(main, [...others.map((color) => toned(look, color, i % 2 ? 0.3 : 0.4)), ink, pale], 130), fin: distinct(main, others.map((color) => toned(look, color, 0.66)), 80), design: i % 5 };
+      return { main, belly: light(look, main, 0.6), spot: distinct(main, [...others.map((color) => toned(look, color, i % 2 ? 0.3 : 0.4)), ink, pale], 130), fin: distinct(main, [...others.map((color) => toned(look, color, 0.66)), light(look, main, 0.6), ink], 80), design: i % 5 };
     });
     const coatOf = (i: number): Otter => {
       const coat = toned(look, nth(brights, i + shift), [0.6, 0.78, 0.5][wrapIndex(i, 3)]);
