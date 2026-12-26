@@ -699,7 +699,7 @@ function drawPerson(pen: Pen, wear: Wear, pose: Pose, extra: Extras = {}) {
   pen.limb(skin, [on(0.04, 0), [neck[0] + Math.sin(lean) * 0.03, neck[1] - 0.04]], [0.03, 0.029], 0);
   const size = child ? 0.13 : 0.103;
   const tilt = lean * 0.6 + nod;
-  pen.at(neck[0] + Math.sin(tilt) * size * 1.15 + face * 0.014, neck[1] + 0.012 - Math.cos(tilt) * size * 1.15, size, (head) => drawHead(head, wear, face, back, mood, extra.head), tilt, false, Math.max(0.1, pen.rim / size));
+  pen.at(neck[0] + Math.sin(tilt) * size * 1.15 + face * 0.014, neck[1] + 0.012 - Math.cos(tilt) * size * 1.15, size, (head) => drawHead(head, child ? { ...wear, beard: 0, style: wear.style === 6 ? 4 : wear.style } : wear, face, back, mood, extra.head), tilt, false, Math.max(0.1, pen.rim / size));
   if (!back) {
     if (!face) arm(0, false);
     arm(face ? near1 : 1, false);
