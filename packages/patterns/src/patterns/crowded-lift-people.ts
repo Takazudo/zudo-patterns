@@ -46,6 +46,8 @@ interface Look {
   night: boolean;
   skins: string[];
   hairs: string[];
+  /** Darker tones that were mixed already: every rim needs one */
+  mixed: Map<string, string>;
 }
 
 function lookOf(bg: string, fgColors: readonly string[]): Look {
@@ -68,10 +70,19 @@ function lookOf(bg: string, fgColors: readonly string[]): Look {
     night,
     skins: warm ? ['#f2c6a4', '#c98c61', '#8f5c40', '#e5ae86', '#7d4e37'] : tones([0.98, 0.72, 0.86]),
     hairs: warm ? ['#3a2a24', '#6b4027', '#26211f', '#b06a35', '#d9a24e'] : tones(night ? [0.3, 0.46, 0.22] : [0.08, 0.3, 0.02]),
+    mixed: new Map(),
   };
 }
 
-const deep = (look: Look, color: string, by = 0.3) => lerpColor(color, look.ink, by);
+function deep({ ink, mixed }: Look, color: string, by = 0.3): string {
+  const key = `${color}${by}`;
+  const known = mixed.get(key);
+  if (known) return known;
+  const tone = lerpColor(color, ink, by);
+  mixed.set(key, tone);
+  return tone;
+}
+
 const light = (look: Look, color: string, by = 0.35) => lerpColor(color, look.pale, by);
 
 /** Any colour with a brightness between ink (0) and pale (1) */
@@ -903,7 +914,9 @@ export const crowdedLiftPeople: PatternGenerator = {
 
     const look = lookOf(bg, fgColors);
     const { ink, pale, single, night } = look;
-    const { pen, halfX, halfY, unit } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.2, 42, 0.022);
+    const { pen, halfX, halfY, unit } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.21, 34, 0.022);
+    /** People of a few pixels need no necks and fewer prints */
+    const far = unit < 40;
     const [slideX, slideY, firstTale, firstHue] = rolls(forkRand(rand), 4);
     const cabinAt = forkPlaces(rand);
     const wearAt = forkPlaces(rand);
@@ -936,7 +949,7 @@ export const crowdedLiftPeople: PatternGenerator = {
         // Steel frame and the lamps above it: this lift is for eight
         pen.box(steel, x0 - W / 2 - 0.13, floor - H - 0.13, W + 0.26, H + 0.15, 0.05);
         pen.box(lerpColor(ink, pale, 0.16), x0 - 0.62, floor - H - 0.36, 1.24, 0.2, 0.06);
-        for (let k = 0; k < 8; k++) {
+        for (let k = 0; k < 8 && floor - H < halfY + 0.4; k++) {
           const lx = x0 - 0.5 + k * 0.143;
           pen.disc(gold, lx, floor - H - 0.295, 0.028);
           pen.form(gold, (c) => {
@@ -996,13 +1009,14 @@ export const crowdedLiftPeople: PatternGenerator = {
             c.closePath();
           };
           pen.form(wear.top, shape);
-          if (s.print < PRINTS.length) pen.clip(shape, () => pen.at(x, y - 0.02, 0.86 * P, (p) => PRINTS[s.print](p, wear.trim, distinct(wear.top, [lerpColor(wear.trim, wear.top, 0.4), pale], 40))));
-          pen.stroke(deep(look, wear.top, 0.72), 0.022, shape);
+          const printed = s.print < PRINTS.length && (!far || s.roll > 0.55);
+          if (printed) pen.clip(shape, () => pen.at(x, y - 0.02, 0.86 * P, (p) => PRINTS[s.print](p, wear.trim, distinct(wear.top, [lerpColor(wear.trim, wear.top, 0.4), pale], 40))));
+          if (printed) pen.stroke(deep(look, wear.top, 0.72), 0.022, shape);
         };
         const face = (s: Squeezed, mood = s.mood, wear = s.wear, size = 1, more?: (p: Pen) => void) => {
           const r = headR * size * (wear.beast ? 1.08 : 1);
           const [hx, hy] = [s.x + Math.sin(s.tilt) * r * 0.9, s.y - Math.cos(s.tilt) * r * 0.86];
-          pen.limb(wear.skin, [[s.x, s.y + 0.03 * P], [hx, hy]], [0.07 * P, 0.07 * P]);
+          if (!far) pen.limb(wear.skin, [[s.x, s.y + 0.03 * P], [hx, hy]], [0.07 * P, 0.07 * P]);
           pen.at(hx, hy, r, (head) => {
             // Cheek to cheek
             head.ctx.scale(1 - squeeze * 0.1, 1 + squeeze * 0.05);
@@ -1034,6 +1048,7 @@ export const crowdedLiftPeople: PatternGenerator = {
             const next = j < lines - 1 ? rows[j + 1][0].y : floor;
             const last = j === lines - 1;
             const hero = Math.min(line.length - 2, 1 + Math.floor(a * (line.length - 2)));
+            if (line[0].y - 0.9 * P > halfY || next + 0.6 * P < -halfY) continue;
             for (const s of line) if (s.right > -halfX && s.left < halfX) {
               if (last) {
                 // Legs of the front row

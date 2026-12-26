@@ -46,6 +46,8 @@ interface Look {
   night: boolean;
   skins: string[];
   hairs: string[];
+  /** Darker tones that were mixed already: every rim needs one */
+  mixed: Map<string, string>;
 }
 
 function lookOf(bg: string, fgColors: readonly string[]): Look {
@@ -68,10 +70,19 @@ function lookOf(bg: string, fgColors: readonly string[]): Look {
     night,
     skins: warm ? ['#f2c6a4', '#c98c61', '#8f5c40', '#e5ae86', '#7d4e37'] : tones([0.98, 0.72, 0.86]),
     hairs: warm ? ['#3a2a24', '#6b4027', '#26211f', '#b06a35', '#d9a24e'] : tones(night ? [0.3, 0.46, 0.22] : [0.08, 0.3, 0.02]),
+    mixed: new Map(),
   };
 }
 
-const deep = (look: Look, color: string, by = 0.3) => lerpColor(color, look.ink, by);
+function deep({ ink, mixed }: Look, color: string, by = 0.3): string {
+  const key = `${color}${by}`;
+  const known = mixed.get(key);
+  if (known) return known;
+  const tone = lerpColor(color, ink, by);
+  mixed.set(key, tone);
+  return tone;
+}
+
 const light = (look: Look, color: string, by = 0.35) => lerpColor(color, look.pale, by);
 
 /** Any colour with a brightness between ink (0) and pale (1) */
