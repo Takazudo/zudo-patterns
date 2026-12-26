@@ -47,6 +47,21 @@ describe('grid entries', () => {
     const [broken] = gridEntries(library, [info('night-sky', { error: 'broken' })]);
     expect(broken).toMatchObject({ displayName: 'Night Sky', family: 'Glow', animated: true, changed: true });
   });
+  it('orders filtered rows independently, keeping ties stable and unknowns last', () => {
+    const rows = gridEntries([
+      { ...library[0], createdDate: '2026-01-01', updatedDate: '2026-03-01' },
+      { ...library[1], createdDate: '2026-02-01', updatedDate: '2026-02-01' },
+      { ...library[2], createdDate: '2026-01-01', updatedDate: null },
+    ], [info('unknown'), info('night-sky', { gpu: true })]);
+    const sorted = (order: GridFilter['order'], query = '') =>
+      filterGrid(rows, { order, query, family: 'all', kind: 'all', changedOnly: false }).map(({ slug }) => slug);
+    expect(sorted('created-asc')).toEqual(['night-sky', 'sky-dots', 'plain-dots', 'unknown']);
+    expect(sorted('created-desc')).toEqual(['plain-dots', 'night-sky', 'sky-dots', 'unknown']);
+    expect(sorted('updated-asc')).toEqual(['plain-dots', 'night-sky', 'unknown', 'sky-dots']);
+    expect(sorted('updated-desc')).toEqual(['night-sky', 'plain-dots', 'unknown', 'sky-dots']);
+    expect(sorted('updated-asc', 'sky')).toEqual(['night-sky', 'sky-dots']);
+    expect(sorted('standard')).toEqual(rows.map(({ slug }) => slug));
+  });
   it('filters by name, family, kind and change', () => {
     expect(slugs({ query: 'dots SKY' })).toEqual(['sky-dots']);
     expect(slugs({ query: 'renamed' })).toEqual(['plain-dots']);
