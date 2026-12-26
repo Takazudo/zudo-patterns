@@ -1,0 +1,1184 @@
+import type { ParamDef, PatternGenerator, PatternOptions } from '@takazudo/zudo-patterns-sdk';
+import { contrastRatio, getOversampleScale, getParam, getStaticParamKeys, hexToRgb, lerpColor, randomizeDefaults, withAlpha } from '@takazudo/zudo-patterns-sdk';
+import { contrastingColor, enterVisibleFrame, forkPlaces, forkRand, hasWarmth, nearestHue, withoutColor, type Rand } from '@takazudo/zudo-patterns-sdk/illustration';
+import { granularityParam, setupPatternRender, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
+
+const paramDefs: ParamDef[] = [
+  { type: 'slider', key: 'sheetSize', label: 'Sheet Size', min: 0.8, max: 1.25, step: 0.05, defaultValue: 1 },
+  { type: 'slider', key: 'blossom', label: 'Blossom', min: 0.2, max: 1, step: 0.05, defaultValue: 0.75 },
+  { type: 'slider', key: 'company', label: 'Company', min: 0.4, max: 1, step: 0.05, defaultValue: 0.95 },
+  granularityParam({ min: 0.75 }),
+];
+
+type Ctx = CanvasRenderingContext2D;
+type Dot = readonly [number, number];
+const TAU = Math.PI * 2;
+const pick = <T,>(list: readonly T[], roll: number): T => list[Math.min(list.length - 1, Math.floor(roll * list.length))];
+const rolls = (rand: Rand, count: number) => Array.from({ length: count }, rand);
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const between = (a: Dot, b: Dot, t: number): Dot => [mix(a[0], b[0], t), mix(a[1], b[1], t)];
+const polar = (r: number, angle: number, x = 0, y = 0): Dot => [x + Math.cos(angle) * r, y + Math.sin(angle) * r];
+const lightness = (color: string) => contrastRatio(color, '#000000');
+
+/**
+ * Pixels per drawing unit, when a unit is `share` of the picture's short side.
+ * Motifs shrink more slowly than the granularity grows and hardly below `smallest`
+ * pixels, so they stay readable. The backing scale is taken out here, so the
+ * oversample law is `none`.
+ */
+function unitOf(options: PatternOptions, granularity: number, share: number, smallest: number): number {
+  const full = (Math.min(options.width, options.height) / getOversampleScale(options)) * share;
+  // At least seven tenths of the full size, so that the granularity still works on small pictures
+  return Math.max(full / (granularity > 1 ? granularity ** 0.68 : granularity), Math.min(full * 0.7, smallest));
+}
+
+// ── Colours ─────────
+
+interface Look {
+  bg: string;
+  ink: string;
+  pale: string;
+  /** Strong colours, never empty */
+  brights: string[];
+  /** Only one foreground colour */
+  single: boolean;
+  night: boolean;
+  skins: string[];
+  hairs: string[];
+}
+
+function lookOf(bg: string, fgColors: readonly string[]): Look {
+  const all = [bg, ...fgColors];
+  // A palette without any contrast gets black or white as its second tone
+  const flat = all.every((color) => contrastRatio(color, bg) < 1.4);
+  const byLight = (flat ? [...all, contrastingColor(bg, ['#ffffff', '#111111'])] : all).sort((a, b) => lightness(b) - lightness(a));
+  const [pale, ink] = [byLight[0], byLight[byLight.length - 1]];
+  const strong = withoutColor(withoutColor(fgColors, ink), pale).filter((color) => contrastRatio(color, bg) >= 1.3);
+  const single = strong.every((color) => color === ink || color === pale);
+  const warm = hasWarmth(fgColors) && !single;
+  const tones = (steps: readonly number[]) => steps.map((by) => lerpColor(ink, pale, by));
+  return {
+    bg,
+    ink,
+    pale,
+    brights: single ? tones([0.62, 0.34, 0.8]) : strong,
+    single,
+    night: lightness(bg) < contrastRatio(bg, '#ffffff'),
+    skins: warm ? ['#f2c6a4', '#c98c61', '#8f5c40', '#e5ae86', '#7d513a'] : tones([0.96, 0.76, 0.6, 0.86, 0.68]),
+    hairs: warm ? ['#3a2a24', '#6b4027', '#1f1d1f', '#b06a35', '#d9a24e', '#cfc6bd'] : tones([0.08, 0.3, 0.02, 0.4, 0.18, 0.5]),
+  };
+}
+
+const deep = (look: Look, color: string, by = 0.3) => lerpColor(color, look.ink, by);
+const light = (look: Look, color: string, by = 0.35) => lerpColor(color, look.pale, by);
+
+/** Any colour with a brightness between ink (0) and pale (1) */
+function toned({ ink, pale }: Look, color: string, level: number): string {
+  const span = Math.log(lightness(pale) / lightness(ink));
+  if (span < 0.05) return color;
+  const now = Math.max(0, Math.min(1, Math.log(lightness(color) / lightness(ink)) / span));
+  return now < level ? lerpColor(color, pale, ((level - now) / Math.max(0.01, 1 - now)) ** 1.15) : lerpColor(color, ink, ((now - level) / Math.max(0.01, now)) ** 0.8);
+}
+
+/** The palette's colour closest to a hue, at a given brightness */
+const near = (look: Look, hue: number, level: number) => toned(look, look.single ? look.brights[0] : nearestHue(look.brights, hue), level);
+
+/** The first colour that is easy to tell from `base`, by hue or by brightness */
+function distinct(base: string, candidates: readonly string[], far = 105): string {
+  const [r, g, b] = hexToRgb(base);
+  const distance = (color: string) => {
+    const [r2, g2, b2] = hexToRgb(color);
+    return Math.hypot(r - r2, g - g2, b - b2);
+  };
+  return candidates.find((color) => distance(color) >= far) ?? contrastingColor(base, candidates);
+}
+
+// ── Drawing ─────────
+
+/** Adds a smooth line through the points, closed or open. */
+function traceSmooth(ctx: Ctx, points: readonly Dot[], closed = true) {
+  const n = points.length;
+  const at = (i: number) => (closed ? points[(i + n) % n] : points[Math.max(0, Math.min(n - 1, i))]);
+  ctx.moveTo(...points[0]);
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    ctx.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]);
+  }
+  if (closed) ctx.closePath();
+}
+
+/** Points along a smooth line, with a width at each of them. */
+function sampleLimb(points: readonly Dot[], widths: readonly number[], steps: number): [number, number, number][] {
+  const at = <T,>(list: readonly T[], i: number) => list[Math.max(0, Math.min(list.length - 1, i))];
+  const result: [number, number, number][] = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const [a, b, c, d] = [at(points, i - 1), at(points, i), at(points, i + 1), at(points, i + 2)];
+    for (let s = 0; s < steps; s++) {
+      const t = s / steps;
+      const spline = (k: 0 | 1) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t);
+      result.push([spline(0), spline(1), mix(at(widths, i), at(widths, i + 1), t)]);
+    }
+  }
+  const last = points.length - 1;
+  result.push([points[last][0], points[last][1], at(widths, last)]);
+  return result;
+}
+
+/** Draws things about their own origin, with a dark rim that never gets thinner than a pixel. */
+class Pen {
+  constructor(
+    readonly ctx: Ctx,
+    readonly look: Look,
+    /** Pixels per unit of the thing */
+    readonly pixel: number,
+    readonly rim = 0.03,
+    /** Draws everything in this one colour, for shadows */
+    readonly flatColor?: string,
+  ) {}
+  /** The same drawing plane moved, turned and scaled */
+  at(x: number, y: number, size: number, draw: (pen: Pen) => void, turn = 0, mirror = false, rim = this.rim) {
+    const { ctx, look, pixel, flatColor } = this;
+    ctx.save();
+    ctx.translate(x, y);
+    if (turn) ctx.rotate(turn);
+    ctx.scale(mirror ? -size : size, size);
+    draw(new Pen(ctx, look, pixel * size, rim, flatColor));
+    ctx.restore();
+  }
+  form(color: string | CanvasGradient, trace: (ctx: Ctx) => void, rim = this.rim, edge?: string) {
+    const { ctx, look, pixel, flatColor } = this;
+    ctx.beginPath();
+    trace(ctx);
+    if (rim > 0 && !flatColor) {
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(rim, 1.2 / pixel);
+      ctx.strokeStyle = edge ?? (typeof color === 'string' && color.startsWith('#') ? deep(look, color, 0.72) : look.ink);
+      ctx.stroke();
+    }
+    ctx.fillStyle = flatColor ?? color;
+    ctx.fill();
+  }
+  box(color: string | CanvasGradient, x: number, y: number, w: number, h: number, r: number | number[] = 0, rim?: number) {
+    this.form(color, (ctx) => ctx.roundRect(x, y, w, h, r), rim);
+  }
+  poly(color: string | CanvasGradient, points: readonly Dot[], rim?: number) {
+    this.form(
+      color,
+      (ctx) => {
+        for (const point of points) ctx.lineTo(...point);
+        ctx.closePath();
+      },
+      rim,
+    );
+  }
+  blob(color: string | CanvasGradient, points: readonly Dot[], rim?: number) {
+    this.form(color, (ctx) => traceSmooth(ctx, points), rim);
+  }
+  ball(color: string | CanvasGradient, x: number, y: number, rx: number, ry = rx, turn = 0, rim?: number) {
+    this.form(color, (ctx) => ctx.ellipse(x, y, rx, ry, turn, 0, TAU), rim);
+  }
+  flat(color: string | CanvasGradient, x: number, y: number, w: number, h: number, r: number | number[] = 0) {
+    this.box(color, x, y, w, h, r, 0);
+  }
+  disc(color: string | CanvasGradient, x: number, y: number, rx: number, ry = rx, turn = 0) {
+    this.ball(color, x, y, rx, ry, turn, 0);
+  }
+  facet(color: string | CanvasGradient, ...points: Dot[]) {
+    this.poly(color, points, 0);
+  }
+  /** Arms, legs, tails: half widths at each point, round ends */
+  limb(color: string, points: readonly Dot[], widths: readonly number[], rim = this.rim) {
+    const { ctx, look, pixel, flatColor } = this;
+    const spots = sampleLimb(points, widths, points.length < 3 ? 1 : pixel > 110 ? 9 : pixel > 50 ? 6 : 3);
+    const last = spots.length - 1;
+    const heading = spots.map((_, i) => {
+      const [a, b] = [spots[Math.max(0, i - 1)], spots[Math.min(last, i + 1)]];
+      return Math.atan2(b[1] - a[1], b[0] - a[0]);
+    });
+    const trace = (more: number) => {
+      ctx.beginPath();
+      spots.forEach(([x, y, w], i) => ctx.lineTo(x + Math.sin(heading[i]) * (w + more), y - Math.cos(heading[i]) * (w + more)));
+      const [x1, y1, w1] = spots[last];
+      ctx.arc(x1, y1, w1 + more, heading[last] - Math.PI / 2, heading[last] + Math.PI / 2);
+      for (let i = last; i >= 0; i--) {
+        const [x, y, w] = spots[i];
+        ctx.lineTo(x - Math.sin(heading[i]) * (w + more), y + Math.cos(heading[i]) * (w + more));
+      }
+      const [x0, y0, w0] = spots[0];
+      ctx.arc(x0, y0, w0 + more, heading[0] + Math.PI / 2, heading[0] + Math.PI * 1.5);
+      ctx.closePath();
+      ctx.fill();
+    };
+    if (rim > 0 && !flatColor) {
+      ctx.fillStyle = color.startsWith('#') ? deep(look, color, 0.72) : look.ink;
+      trace(Math.max(rim, 1.2 / pixel) / 2);
+    }
+    ctx.fillStyle = flatColor ?? color;
+    trace(0);
+  }
+  line(color: string, width: number, ...points: Dot[]) {
+    this.stroke(color, width, (ctx) => {
+      for (const point of points) ctx.lineTo(...point);
+    });
+  }
+  curve(color: string, width: number, points: readonly Dot[], closed = false) {
+    this.stroke(color, width, (ctx) => traceSmooth(ctx, points, closed));
+  }
+  arc(color: string, width: number, x: number, y: number, r: number, from: number, to: number) {
+    this.stroke(color, width, (ctx) => ctx.arc(x, y, r, from, to));
+  }
+  stroke(color: string, width: number, trace: (ctx: Ctx) => void) {
+    const { ctx } = this;
+    ctx.strokeStyle = this.flatColor ?? color;
+    ctx.lineWidth = Math.max(width, 0.7 / this.pixel);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    trace(ctx);
+    ctx.stroke();
+  }
+  /** Ornament inside an outline */
+  clip(trace: (ctx: Ctx) => void, draw: () => void) {
+    const { ctx } = this;
+    ctx.save();
+    ctx.beginPath();
+    trace(ctx);
+    ctx.clip();
+    draw();
+    ctx.restore();
+  }
+}
+
+/** Where a limb bends so that both of its parts keep their length */
+function elbow(from: Dot, to: Dot, upper: number, lower: number, side: number): Dot {
+  const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
+  const far = Math.max(0.001, Math.hypot(dx, dy));
+  const reach = Math.min(far, (upper + lower) * 0.999);
+  const along = (upper * upper - lower * lower + reach * reach) / (2 * reach);
+  const out = Math.sqrt(Math.max(0, upper * upper - along * along)) * side;
+  return [from[0] + (dx * along - dy * out) / far, from[1] + (dy * along + dx * out) / far];
+}
+
+// ── People, one unit tall, feet at y = 0 ─────────
+
+interface Wear {
+  skin: string;
+  hair: string;
+  top: string;
+  low: string;
+  trim: string;
+  shoe: string;
+  /** Hair: 0 short, 1 bun, 2 long, 3 tails, 4 curls, 5 bob, 6 bald with a fringe of hair, 7 side parting */
+  style: number;
+  /** 0 none, 1 moustache, 2 full, 3 none but the mouth sits lower */
+  beard: number;
+  cut: 'trousers' | 'skirt' | 'dress' | 'coat' | 'shorts';
+  /** 0 plain, 1 stripes, 2 dots, 3 waistcoat, 4 one broad stripe, 5 checks, 6 zigzag */
+  cloth: number;
+  /** Width of the body, 1 is slim */
+  wide: number;
+  child: boolean;
+  specs: boolean;
+  /** Mittens or gloves */
+  glove?: string;
+}
+
+/** Clothes that stand out from the skin and from what lies behind */
+function wearOf(look: Look, rand: Rand, behind: string, colors: readonly string[] = look.brights): Wear {
+  const own = rolls(rand, 16);
+  const { pale, ink } = look;
+  const clear = (color: string) => contrastRatio(color, behind) >= 1.3;
+  const shown = colors.filter(clear);
+  const pool = shown.length > 0 ? shown : [clear(pale) ? pale : ink];
+  const skin = distinct(behind, [pick(look.skins, own[0]), ...look.skins], 40);
+  const top = distinct(skin, [pick(pool, own[1]), pick(pool, own[2]), ...pool, pale, ink], 92);
+  const low = distinct(top, [pick(pool, own[3]), clear(ink) ? lerpColor(ink, pale, 0.12) : pale, pick(pool, own[4]), pale, ink], 85);
+  const cut = pick(['trousers', 'trousers', 'skirt', 'dress', 'coat', 'trousers'] as const, own[8]);
+  const child = own[11] < 0.22;
+  return {
+    skin,
+    hair: distinct(skin, [pick(look.hairs, own[5]), ...look.hairs, ink], 55),
+    top,
+    low,
+    trim: distinct(top, [pick(pool, own[6]), pale, ink], 85),
+    shoe: distinct(low, [clear(ink) ? ink : pale, pick(pool, own[7]), pale], 60),
+    style: Math.floor(own[9] * 8),
+    beard: cut === 'trousers' && !child && own[12] < 0.4 ? 1 + Math.floor(own[13] * 2) : 0,
+    cut,
+    cloth: Math.floor(own[10] * 7),
+    wide: 0.95 + own[14] * 0.4,
+    child,
+    specs: own[15] < 0.16,
+  };
+}
+
+interface Pose {
+  hip: Dot;
+  neck: Dot;
+  /** The hand on the left (or behind), then the one on the right (or in front) */
+  hands: readonly [Dot, Dot];
+  feet: readonly [Dot, Dot];
+  /** -1 looks left, 0 at us, 1 right */
+  face: number;
+  /** Seen from behind */
+  back?: boolean;
+  nod?: number;
+  /** Which way elbows and knees bend, 1 or -1 */
+  arms?: readonly [number, number];
+  legs?: readonly [number, number];
+  /** Where the knees are, for those who sit with crossed legs */
+  knees?: readonly [Dot, Dot];
+  /** Skirts and coats spread on the ground instead of hanging down */
+  seated?: boolean;
+}
+
+const STAND: Pose = { hip: [0, -0.47], neck: [0, -0.79], hands: [[-0.14, -0.46], [0.14, -0.46]], feet: [[-0.06, 0], [0.06, 0]], face: 0, arms: [1, -1], legs: [0, 0] };
+const posed = (change: Partial<Pose>, base: Pose = STAND): Pose => ({ ...base, ...change });
+type Mood = 'smile' | 'open' | 'closed' | 'sour' | 'laugh' | 'calm';
+
+interface Extras {
+  mood?: Mood;
+  /** Drawn on the head (radius one), on the chest, or in the hands; the pen stands at that place */
+  hat?: (pen: Pen) => void;
+  torso?: (pen: Pen) => void;
+  held?: readonly [((pen: Pen) => void) | null, ((pen: Pen) => void) | null];
+  /** Between the body and the arm in front */
+  lap?: (pen: Pen) => void;
+}
+
+/** A head of radius one. `face` turns it from -1 to 1. */
+function drawHead(pen: Pen, wear: Pick<Wear, 'skin' | 'hair' | 'style' | 'beard' | 'specs'>, face: number, back: boolean, mood: Mood, hat?: (pen: Pen) => void) {
+  const { look } = pen;
+  const { skin, hair, style, beard, specs } = wear;
+  const way = face < 0 ? -1 : 1;
+  const sheen = light(look, hair, 0.22);
+  if (style === 1) pen.ball(hair, -face * 0.5, -1.16, 0.46, 0.42);
+  if (style === 3) for (const side of face ? [-way] : [-1, 1]) {
+    pen.blob(hair, [[side * 0.8, -0.35], [side * 1.5, -0.45], [side * 1.72, 0.3], [side * 1.42, 0.95], [side * 1.05, 0.3]]);
+    pen.ball(look.pale, side * 0.98, -0.16, 0.16, 0.2, 0, 0.05);
+  }
+  if (!back) {
+    if (style === 2) pen.blob(hair, [[0, -1.1], [1.06, -0.6], [1.18, 0.5], [1.06, 1.36], [0, 1.2], [-1.06, 1.36], [-1.18, 0.5], [-1.06, -0.6]]);
+    if (style === 5) pen.blob(hair, [[0, -1.1], [1.06, -0.6], [1.22, 0.2], [1.02, 0.72], [-1.02, 0.72], [-1.22, 0.2], [-1.06, -0.6]]);
+    if (style === 4) for (let i = 0; i < 11; i++) pen.ball(hair, Math.cos(i * 0.4 + 2.72) * 0.94, -0.16 + Math.sin(i * 0.4 + 2.72) * 0.94, 0.38, 0.38, 0, pen.rim * 0.8);
+  }
+  for (const side of [-1, 1]) if (!face || side !== way) pen.ball(skin, side * 0.96 - face * 0.16, 0.1, 0.17, 0.22);
+  pen.blob(skin, [[0, -1], [0.78, -0.68], [0.96, 0.06], [0.68, 0.74], [0, 1.02], [-0.68, 0.74], [-0.96, 0.06], [-0.78, -0.68]]);
+  if (back) {
+    const drop = style === 2 ? 1.36 : style === 5 ? 0.8 : style === 6 ? 0.5 : 0.62;
+    if (style === 4) for (const [x, y, r] of [[-0.6, -0.6, 0.5], [0, -0.82, 0.52], [0.6, -0.6, 0.5], [-0.84, 0, 0.42], [0.84, 0, 0.42], [-0.5, 0.42, 0.44], [0.5, 0.42, 0.44], [0, 0.1, 0.7]]) pen.ball(hair, x, y, r, r, 0, pen.rim * 0.8);
+    else pen.blob(hair, [[0, -1.12], [0.86, -0.74], [1.05, 0], [0.9, drop * 0.8], [0, drop], [-0.9, drop * 0.8], [-1.05, 0], [-0.86, -0.74]]);
+    if (style !== 4) for (const x of [-0.45, 0, 0.45]) pen.curve(sheen, 0.06, [[x * 0.5, -0.8], [x * 1.3, -0.1], [x * 1.2, drop * 0.72]]);
+    hat?.(pen);
+    return;
+  }
+  const s = face * 0.3;
+  if (style === 6) for (const side of [-1, 1]) pen.blob(hair, [[side * 0.86, -0.4], [side * 1.12, 0], [side * 1.0, 0.36], [side * 0.8, 0.1]]);
+  else pen.form(hair, (c) => {
+    c.moveTo(-1.02, 0.08);
+    c.bezierCurveTo(-1.2, -1.38, 1.2, -1.38, 1.02, 0.08);
+    if (style === 7) {
+      c.quadraticCurveTo(0.94, -0.36, 0.72, -0.44);
+      c.quadraticCurveTo(0, -0.34, -0.4 + s, -0.74);
+      c.quadraticCurveTo(-0.86, -0.4, -1.02, 0.08);
+    } else {
+      c.quadraticCurveTo(0.9, -0.36, 0.42 + s, -0.5);
+      c.quadraticCurveTo(-0.5 + s, -0.56, -0.8 + s * 0.6, -0.24);
+      c.quadraticCurveTo(-0.94, -0.12, -1.02, 0.08);
+    }
+  });
+  const line = distinct(skin, [look.ink, look.pale], 55);
+  const blush = lerpColor(skin, look.single ? look.ink : near(look, 6, 0.5), 0.24);
+  const [a, b] = [s - 0.35 * (1 + (face > 0 ? 0 : -Math.abs(face) * 0.3)), s + 0.35 * (1 + (face < 0 ? 0 : -Math.abs(face) * 0.3))];
+  const eyeY = 0.02;
+  for (const x of [a, b]) {
+    pen.disc(blush, x + (x < s ? -0.2 : 0.2) * (1 - Math.abs(face) * 0.5), 0.36, 0.17, 0.12);
+    if (mood === 'closed' || mood === 'laugh') pen.arc(line, 0.09, x, eyeY + (mood === 'laugh' ? 0.08 : -0.06), 0.14, (mood === 'laugh' ? 1.1 : 0.1) * Math.PI, (mood === 'laugh' ? 1.9 : 0.9) * Math.PI);
+    else pen.disc(line, x, eyeY, 0.1, 0.13);
+    if (specs) {
+      pen.form(withAlpha(near(look, 200, 0.75), 0.45), (c) => c.ellipse(x, eyeY + 0.02, 0.26, 0.26, 0, 0, TAU), 0.09, line);
+    }
+  }
+  if (specs) pen.line(line, 0.08, [a + 0.24, eyeY], [b - 0.24, eyeY]);
+  pen.disc(lerpColor(skin, look.ink, 0.2), s * 1.35, 0.22, 0.1, 0.075);
+  const y = beard ? 0.7 : 0.56;
+  if (beard === 2) {
+    pen.blob(hair, [[-0.96, 0.16], [-0.66, 0.5], [s, 0.36], [0.66, 0.5], [0.96, 0.16], [0.84, 0.94], [s, 1.4], [-0.84, 0.94]]);
+    pen.disc(skin, s, 0.68, 0.3, 0.17);
+  }
+  if (beard === 1) for (const side of [-1, 1]) pen.limb(hair, [[s + side * 0.05, 0.4], [s + side * 0.34, 0.46], [s + side * 0.6, 0.26]], [0.12, 0.12, 0.04], 0.05);
+  if (mood === 'open') pen.disc(line, s, y + 0.02, 0.15, 0.17);
+  else if (mood === 'laugh') pen.form(line, (c) => {
+    c.moveTo(s - 0.3, y - 0.1);
+    c.quadraticCurveTo(s, y - 0.02, s + 0.3, y - 0.1);
+    c.quadraticCurveTo(s, y + 0.44, s - 0.3, y - 0.1);
+  }, 0);
+  else if (mood === 'sour') pen.arc(line, 0.09, s, y + 0.2, 0.22, 1.2 * Math.PI, 1.8 * Math.PI);
+  else if (mood === 'calm') pen.line(line, 0.09, [s - 0.16, y], [s + 0.16, y]);
+  else pen.arc(line, 0.09, s, y - 0.2, 0.26, 0.16 * Math.PI, 0.84 * Math.PI);
+  hat?.(pen);
+}
+
+function drawPerson(pen: Pen, wear: Wear, pose: Pose, extra: Extras = {}) {
+  const { look } = pen;
+  const { skin, top, low, trim, shoe, cut, cloth, wide, child } = wear;
+  const { hip, neck, hands, feet, face, back = false, nod = 0, arms = [1, -1], legs = [-1, -1], knees, seated = false } = pose;
+  const [ux, uy] = [hip[0] - neck[0], hip[1] - neck[1]];
+  const spine = Math.hypot(ux, uy) || 1;
+  /** A place on the torso: along the spine from neck (0) to hip (1), and across it */
+  const on = (along: number, across: number): Dot => [neck[0] + ux * along + (uy / spine) * across * wide, neck[1] + uy * along - (ux / spine) * across * wide];
+  const slim = 1 - Math.abs(face) * 0.3;
+  const lean = Math.atan2(-ux, uy);
+  const bare = cut === 'skirt' || cut === 'dress' || cut === 'shorts';
+  const leg = (i: 0 | 1) => {
+    const start = on(1, (i ? 1 : -1) * 0.036);
+    const foot: Dot = [feet[i][0], feet[i][1] - 0.035];
+    const knee = knees ? knees[i] : legs[i] ? elbow(start, foot, 0.225, 0.225, legs[i]) : between(start, foot, 0.5);
+    pen.limb(bare ? skin : low, [start, knee, foot], bare ? [0.036, 0.031, 0.024] : [0.054, 0.046, 0.036]);
+    if (cut === 'shorts') pen.limb(low, [start, between(start, knee, 0.8)], [0.056, 0.056]);
+    const [x, y] = foot;
+    if (Math.abs(face) < 0.3) pen.ball(shoe, x + (i ? 0.012 : -0.012), y + 0.014, 0.048, 0.03);
+    else pen.form(shoe, (c) => {
+      const w = face < 0 ? -1 : 1;
+      c.moveTo(x - w * 0.042, y - 0.01);
+      c.lineTo(x + w * 0.02, y - 0.014);
+      c.quadraticCurveTo(x + w * 0.095, y, x + w * 0.09, y + 0.035);
+      c.lineTo(x - w * 0.042, y + 0.035);
+      c.closePath();
+    });
+  };
+  const arm = (i: 0 | 1) => {
+    const start = on(0.14, (i ? 1 : -1) * 0.076 * slim);
+    const joint = elbow(start, hands[i], 0.16, 0.16, arms[i]);
+    const reach = Math.min(1, 0.318 / Math.max(0.01, Math.hypot(hands[i][0] - start[0], hands[i][1] - start[1])));
+    const hand = between(start, hands[i], reach);
+    pen.limb(face && i === (face > 0 ? 0 : 1) ? deep(look, top, 0.16) : top, [start, joint, between(joint, hand, 0.74)], [0.042, 0.035, 0.031]);
+    pen.ball(wear.glove ?? skin, hand[0], hand[1], wear.glove ? 0.037 : 0.031);
+    const held = extra.held?.[i];
+    if (held) pen.at(hand[0], hand[1], 1, held);
+  };
+  const [rear, front] = (face < 0 ? [1, 0] : [0, 1]) as [0 | 1, 0 | 1];
+  if (back) {
+    arm(0);
+    arm(1);
+  } else if (face) arm(rear);
+  leg(rear);
+  leg(front);
+  const [w0, w1] = [0.078 * slim, 0.072 * slim];
+  const hem = (cut === 'dress' ? 0.3 : cut === 'coat' ? 0.24 : cut === 'skirt' ? 0.22 : 0) * (seated ? 0.3 : 1);
+  const flare = seated ? 0.2 : cut === 'coat' ? 0.105 : 0.16;
+  const sway = (feet[0][0] + feet[1][0]) / 2 - hip[0];
+  const skirt = (c: Ctx, from: number) => {
+    const y = hip[1] + hem;
+    c.moveTo(...on(from, -w1 * 0.95));
+    c.quadraticCurveTo(hip[0] - 0.085 * wide, hip[1] + 0.02, hip[0] - flare * wide + sway * 0.6, y);
+    c.quadraticCurveTo(hip[0] + sway * 0.6, y + 0.04, hip[0] + flare * wide + sway * 0.6, y);
+    c.quadraticCurveTo(hip[0] + 0.085 * wide, hip[1] + 0.02, ...on(from, w1 * 0.95));
+    c.closePath();
+  };
+  const shoulders = (c: Ctx) => {
+    c.moveTo(...on(0.06, -w0));
+    c.quadraticCurveTo(...on(-0.02, -w0 * 0.9), ...on(-0.03, -0.026));
+    c.lineTo(...on(-0.03, 0.026));
+    c.quadraticCurveTo(...on(-0.02, w0 * 0.9), ...on(0.06, w0));
+  };
+  const trunk = (c: Ctx) => {
+    shoulders(c);
+    if (hem && cut !== 'skirt') {
+      const [y, mid] = [hip[1] + hem, hip[0] + sway * 0.6];
+      c.quadraticCurveTo(...on(0.5, w0 * 1.02), ...on(0.74, w1 * 0.94));
+      c.quadraticCurveTo(hip[0] + 0.088 * wide, hip[1] + 0.03, mid + flare * wide, y);
+      c.quadraticCurveTo(mid, y + 0.04, mid - flare * wide, y);
+      c.quadraticCurveTo(hip[0] - 0.088 * wide, hip[1] + 0.03, ...on(0.74, -w1 * 0.94));
+    } else {
+      c.quadraticCurveTo(...on(0.5, w0 * 1.04), ...on(1.04, w1 * 1.04));
+      c.quadraticCurveTo(...on(1.1, 0), ...on(1.04, -w1 * 1.04));
+    }
+    c.quadraticCurveTo(...on(0.5, -w0 * 1.02), ...on(0.06, -w0));
+    c.closePath();
+  };
+  pen.form(top, trunk);
+  if (pen.pixel > 45) pen.clip(trunk, () => {
+    if (cloth === 1) for (const t of [0.2, 0.44, 0.68, 0.92]) pen.line(trim, 0.026, on(t, -0.13), on(t, 0.13));
+    if (cloth === 2) for (let i = 0; i < 15; i++) pen.disc(trim, ...on(0.12 + Math.floor(i / 3) * 0.21, ((i % 3) - 1) * 0.055 + (Math.floor(i / 3) % 2) * 0.026), 0.012);
+    if (cloth === 3 && !back) pen.facet(trim, on(0, -0.045 + face * 0.02), on(0, 0.045 + face * 0.02), on(0.6, face * 0.03));
+    if (cloth === 5) {
+      for (const t of [0.25, 0.75]) pen.line(trim, 0.036, on(t, -0.13), on(t, 0.13));
+      for (const x of [-0.045, 0.045]) pen.line(trim, 0.024, on(0, x), on(1.1, x));
+    }
+    if (cloth === 6) for (const t of [0.24, 0.6]) pen.line(trim, 0.024, ...[-3, -2, -1, 0, 1, 2, 3].map((k) => on(t + (k % 2 ? 0.14 : 0), k * 0.036)));
+    if (cloth === 4) pen.facet(trim, on(0.32, -0.13), on(0.32, 0.13), on(0.56, 0.13), on(0.56, -0.13));
+  });
+  if (cut === 'skirt') pen.form(low, (c) => skirt(c, 0.78));
+  if (cut === 'dress') pen.clip(trunk, () => pen.curve(trim, 0.024, [[hip[0] - flare * wide * 1.1 + sway * 0.6, hip[1] + hem - 0.035], [hip[0] + sway * 0.6, hip[1] + hem - 0.012], [hip[0] + flare * wide * 1.1 + sway * 0.6, hip[1] + hem - 0.035]]));
+  if (cut === 'coat') {
+    pen.line(deep(look, top, 0.45), 0.012, on(0.7, 0), [hip[0] + sway * 0.6, hip[1] + hem + 0.015]);
+    pen.line(trim, 0.024, on(0.86, -w1), on(0.86, w1));
+  }
+  if (extra.torso) pen.at(neck[0], neck[1], 1, extra.torso, lean);
+  extra.lap?.(pen);
+  pen.limb(skin, [on(0.04, 0), [neck[0] + Math.sin(lean) * 0.03, neck[1] - 0.04]], [0.028, 0.027], 0);
+  const size = child ? 0.128 : 0.1;
+  const tilt = lean * 0.6 + nod;
+  const crown = (): void => pen.at(neck[0] + Math.sin(tilt) * size * 1.15 + face * 0.014, neck[1] + 0.012 - Math.cos(tilt) * size * 1.15, size, (head) => drawHead(head, wear, face, back, extra.mood ?? 'smile', extra.hat), tilt, false, Math.max(0.1, pen.rim / size));
+  crown();
+  if (!back) {
+    if (!face) arm(0);
+    arm(face ? front : 1);
+  }
+}
+
+// ── Poses ─────────
+
+/** Cross-legged on the ground, seen from the front */
+const CROSSED: Pose = { hip: [0, -0.1], neck: [0, -0.42], hands: [[-0.17, -0.13], [0.17, -0.13]], feet: [[0.1, 0.015], [-0.08, 0.02]], knees: [[-0.2, -0.05], [0.2, -0.05]], face: 0, arms: [1, -1], seated: true };
+
+/** On the ground with the legs straight out to the right */
+const LEGS_OUT: Pose = { hip: [-0.02, -0.075], neck: [-0.07, -0.39], hands: [[0.08, -0.16], [0.14, -0.2]], feet: [[0.38, 0.0], [0.42, 0.02]], face: 0.75, arms: [-1, -1], legs: [-1, -1], seated: true };
+
+/** On the knees, turned to the right */
+const KNEELS: Pose = { hip: [-0.08, -0.14], neck: [-0.02, -0.46], hands: [[0.12, -0.2], [0.15, -0.18]], feet: [[-0.16, 0.0], [-0.14, 0.01]], knees: [[0.14, -0.045], [0.15, -0.035]], face: 0.75, arms: [-1, -1], seated: true };
+
+/** Side view, sits, looks right, one unit is the height of a grown-up person */
+function sittingDog(pen: Pen, fur: string, patch: string, collar: string, mood: 'calm' | 'happy' = 'happy') {
+  const { look } = pen;
+  pen.limb(fur, [[-0.16, -0.04], [-0.28, -0.08], [-0.3, -0.2]], [0.026, 0.024, 0.014]);
+  pen.blob(fur, [[-0.18, 0], [-0.2, -0.14], [-0.08, -0.32], [0.06, -0.34], [0.12, -0.16], [0.09, 0]]);
+  pen.ball(fur, -0.09, -0.07, 0.1, 0.075);
+  for (const x of [0.02, 0.08]) pen.limb(fur, [[x, -0.2], [x + 0.02, -0.02]], [0.034, 0.03]);
+  pen.limb(collar, [[-0.06, -0.33], [0.09, -0.31]], [0.026, 0.026]);
+  pen.at(0.03, -0.44, 1, (p) => {
+    p.blob(fur, [[-0.11, -0.11], [0.03, -0.14], [0.1, -0.05], [0.21, 0], [0.2, 0.07], [0.05, 0.1], [-0.09, 0.09]]);
+    if (mood === 'happy') p.blob(near(look, 355, 0.6), [[0.09, 0.07], [0.15, 0.07], [0.15, 0.14], [0.11, 0.14]], 0.008);
+    p.blob(patch, [[-0.07, -0.12], [0.0, -0.09], [-0.01, 0.09], [-0.09, 0.12], [-0.13, 0.0]]);
+    p.disc(look.ink, 0.205, 0.015, 0.026, 0.022);
+    p.disc(look.ink, 0.065, -0.035, 0.016, 0.02);
+    p.arc(look.ink, 0.012, 0.13, 0.035, 0.045, 0.2, 2.2);
+  });
+}
+
+/** Sits and looks at us */
+function sittingCat(pen: Pen, fur: string, stripes: string, awake = true) {
+  const { look } = pen;
+  pen.limb(fur, [[-0.12, -0.03], [-0.25, -0.03], [-0.27, -0.15], [-0.2, -0.22]], [0.026, 0.026, 0.022, 0.018]);
+  pen.blob(fur, [[-0.15, 0], [-0.16, -0.18], [-0.06, -0.34], [0.07, -0.34], [0.13, -0.15], [0.12, 0]]);
+  for (const x of [0.02, 0.085]) pen.limb(fur, [[x, -0.14], [x + 0.005, -0.015]], [0.027, 0.026]);
+  for (const y of [-0.11, -0.18, -0.25]) pen.curve(stripes, 0.02, [[-0.15, y], [-0.09, y - 0.02], [-0.045, y + 0.01]]);
+  pen.at(0.04, -0.43, 0.125, (h) => {
+    for (const s of [-1, 1]) h.poly(fur, [[s * 0.9, -0.4], [s * 0.86, -1.36], [s * 0.2, -0.86]], 0.1);
+    h.ball(fur, 0, 0, 1.06, 0.92, 0, 0.1);
+    for (const x of [-0.3, 0, 0.3]) h.line(stripes, 0.13, [x, -0.84], [x * 0.8, -0.5]);
+    for (const s of [-1, 1]) {
+      if (awake) h.disc(look.ink, s * 0.42, -0.08, 0.12, 0.17);
+      else h.arc(look.ink, 0.12, s * 0.42, -0.1, 0.17, 0.1 * Math.PI, 0.9 * Math.PI);
+    }
+    h.disc(look.ink, 0, 0.2, 0.12, 0.09);
+    h.curve(look.ink, 0.09, [[-0.26, 0.42], [-0.1, 0.46], [0, 0.32], [0.1, 0.46], [0.26, 0.42]]);
+  });
+}
+
+/** Makes somebody a child: a large head and no grey hair */
+const young = (look: Look, wear: Wear, change: Partial<Wear> = {}): Wear => {
+  const hairs = look.hairs.slice(0, -1);
+  return { ...wear, hair: distinct(wear.skin, [hairs[(wear.style * 3) % hairs.length], ...hairs], 55), child: true, beard: 0, specs: false, ...change };
+};
+
+type Tint = (hue: number, level: number) => string;
+
+/** Half the width and half the depth of a sheet on the page, and how far it leans */
+const WIDE = 1.2;
+const DEEP = 0.47;
+const LEAN = 0.2;
+
+/** Ornaments of the cloth, drawn on a square from -1 to 1 that is WIDE / DEEP times too narrow */
+const CLOTHS: readonly ((p: Pen, a: string, b: string) => void)[] = [
+  (p, _a, b) => { // Tarpaulin with folds
+    for (const x of [-0.34, 0.33]) p.line(b, 0.02, [x, -1], [x, 1]);
+    p.line(b, 0.03, [-1, 0.02], [1, 0.02]);
+  },
+  (p, _a, b) => {
+    for (let i = -6; i < 6; i++) p.flat(b, i * 0.17 + 0.02, -1, 0.085, 2);
+  },
+  (p, _a, b) => { // Chequered
+    for (let i = 0; i < 10; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) p.flat(b, -1 + i * 0.2, -1 + j * 0.5, 0.2, 0.5);
+  },
+  (p, a, b) => { // Waves
+    for (let j = 0; j < 6; j++) for (let i = 0; i < 9; i++) {
+      const [x, y] = [-1 + i * 0.25 + (j % 2) * 0.125, -1 + j * 0.42];
+      for (const [k, r] of [1, 0.66, 0.34].entries()) p.form(k % 2 ? a : b, (c) => c.ellipse(x, y + 0.42, 0.125 * r, 0.4 * r, 0, Math.PI, TAU), 0);
+    }
+  },
+  (p, _a, b) => { // Fish scales in triangles
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 9; i++) {
+      const [x, y] = [-1 + i * 0.25 - (j % 2) * 0.125, -1 + j * 0.5];
+      p.facet(b, [x, y + 0.5], [x + 0.125, y], [x + 0.25, y + 0.5]);
+    }
+  },
+  (p, a, b) => { // Tied dots
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 9; i++) {
+      const [x, y] = [-0.94 + i * 0.235 + (j % 2) * 0.117, -0.76 + j * 0.5];
+      p.disc(b, x, y, 0.066, 0.17);
+      p.disc(a, x, y, 0.024, 0.06);
+    }
+  },
+  (p, _a, b) => { // Arrow feathers
+    for (let i = 0; i < 10; i++) for (let j = -1; j < 4; j++) {
+      const [x, y, s] = [-1 + i * 0.2, -1 + j * 0.6 + (i % 2) * 0.3, i % 2 ? 1 : -1];
+      p.facet(b, [x + 0.012, y], [x + 0.1, y + s * 0.2], [x + 0.188, y], [x + 0.188, y + 0.3], [x + 0.1, y + 0.3 + s * 0.2], [x + 0.012, y + 0.3]);
+    }
+  },
+  (p, _a, b) => { // Checked blanket
+    for (let i = 0; i < 6; i++) p.flat(withAlpha(b, 0.55), -0.95 + i * 0.35, -1, 0.17, 2);
+    for (let j = 0; j < 3; j++) p.flat(withAlpha(b, 0.55), -1, -0.85 + j * 0.7, 2, 0.34);
+  },
+];
+
+interface Party {
+  pen: Pen;
+  /** Colour for notes and strokes in the air */
+  mark: string;
+  tint: Tint;
+  rand: Rand;
+  cloth: string;
+  company: number;
+  guest: (change?: Partial<Wear>) => Wear;
+  /** A place on the sheet: both from -1 to 1 */
+  on: (u: number, v: number) => Dot;
+  /** Somebody or something at a place, drawn upright in the order of depth */
+  put: (u: number, v: number, draw: (pen: Pen) => void, options?: { size?: number; mirror?: boolean; turn?: number; spare?: boolean }) => void;
+}
+
+/** One petal with its notch; it points away from the origin */
+function petal(c: Ctx, x: number, y: number, r: number, turn: number) {
+  const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+  const at = (a: number, b: number): Dot => [x + (a * cos - b * sin) * r, y + (a * sin + b * cos) * r];
+  c.moveTo(...at(0, 0));
+  c.bezierCurveTo(...at(0.25, -0.62), ...at(0.8, -0.55), ...at(1.06, -0.16));
+  c.lineTo(...at(0.86, 0));
+  c.lineTo(...at(1.06, 0.16));
+  c.bezierCurveTo(...at(0.8, 0.55), ...at(0.25, 0.62), ...at(0, 0));
+  c.closePath();
+}
+function flower(pen: Pen, color: string, heart: string, x: number, y: number, r: number, turn: number, rim = 0.008) {
+  pen.form(color, (c) => {
+    for (let k = 0; k < 5; k++) petal(c, x, y, r, turn + (k * TAU) / 5);
+  }, rim);
+  if (r * pen.pixel < 7) return;
+  for (let k = 0; k < 5; k++) pen.line(heart, r * 0.07, [x, y], polar(r * 0.42, turn + (k + 0.5) * (TAU / 5), x, y));
+  pen.disc(heart, x, y, r * 0.16);
+}
+
+// ── Things to eat, to drink and to play with ─────────
+
+const bottle = (p: Pen, color: string, label: string) => {
+  p.box(color, -0.04, -0.2, 0.08, 0.2, 0.02);
+  p.box(color, -0.018, -0.28, 0.036, 0.1, 0.01);
+  p.flat(label, -0.04, -0.14, 0.08, 0.08);
+};
+const cup = (p: Pen, color: string) => p.poly(color, [[-0.032, -0.07], [0.032, -0.07], [0.024, 0], [-0.024, 0]]);
+/** Lacquer boxes with a bit of everything */
+function lunchBox(p: Pen, tint: Tint, storeys = 2) {
+  const { look } = p;
+  const lacquer = tint(4, 0.44);
+  for (let i = 0; i < storeys; i++) {
+    p.box(i % 2 ? deep(look, lacquer, 0.35) : lacquer, -0.18, -0.09 * (i + 1), 0.36, 0.09, 0.012);
+    p.line(tint(45, 0.75), 0.01, [-0.17, -0.09 * i - 0.02], [0.17, -0.09 * i - 0.02]);
+  }
+  const y = -0.09 * storeys;
+  p.poly(deep(look, lacquer, 0.55), [[-0.18, y], [-0.14, y - 0.09], [0.22, y - 0.09], [0.18, y]]);
+  for (const [x, hue, level] of [[-0.1, 48, 0.8], [-0.02, 130, 0.5], [0.06, 12, 0.6], [0.13, 48, 0.86]] as const) p.ball(tint(hue, level), x, y - 0.045, 0.035, 0.027, 0, 0.008);
+}
+const riceBall = (p: Pen) => {
+  p.form(p.look.pale, (c) => {
+    c.moveTo(-0.07, -0.01);
+    c.quadraticCurveTo(-0.05, -0.1, 0, -0.12);
+    c.quadraticCurveTo(0.05, -0.1, 0.07, -0.01);
+    c.closePath();
+  });
+  p.flat(p.look.ink, -0.028, -0.05, 0.056, 0.045);
+};
+const dumplings = (p: Pen, tint: Tint) => {
+  p.line(tint(35, 0.5), 0.014, [-0.09, 0], [0.12, -0.06]);
+  for (const [i, color] of [tint(345, 0.72), p.look.pale, tint(120, 0.6)].entries()) p.ball(color, -0.05 + i * 0.06, -0.012 - i * 0.017, 0.032, 0.032, 0, 0.009);
+};
+const cushion = (p: Pen, color: string) => {
+  p.blob(color, [[-0.2, 0.0], [-0.17, -0.05], [0, -0.06], [0.17, -0.05], [0.2, 0.0], [0.16, 0.05], [0, 0.06], [-0.16, 0.05]]);
+  p.disc(deep(p.look, color, 0.4), 0, 0, 0.016, 0.01);
+};
+/** Small drops or strokes around somebody who feels a lot */
+const rays = (p: Pen, color: string, x: number, y: number, r: number, from: number, to: number, count: number) => {
+  for (let i = 0; i < count; i++) {
+    const a = mix(from, to, i / (count - 1));
+    p.line(color, 0.02, polar(r, a, x, y), polar(r * (i % 2 ? 1.32 : 1.2), a, x, y));
+  }
+};
+const note = (p: Pen, color: string, x: number, y: number, size: number, turn: number) =>
+  p.at(x, y, size, (q) => {
+    q.ball(color, 0, 0, 0.06, 0.045, -0.4, 0);
+    q.line(color, 0.024, [0.052, -0.01], [0.07, -0.22], [0.15, -0.17]);
+  }, turn);
+
+/** Collar and sash of a kimono; the pen stands at the neck */
+const sash = (color: string, trim: string) => (p: Pen) => {
+  p.line(trim, 0.026, [-0.045, 0], [0.012, 0.12]);
+  p.line(trim, 0.026, [0.045, 0], [-0.03, 0.14]);
+  p.box(color, -0.088, 0.15, 0.176, 0.1, 0.012);
+  p.line(trim, 0.014, [-0.08, 0.2], [0.08, 0.2]);
+};
+/** The tie moves to the forehead when work is over */
+const tieBand = (color: string) => (h: Pen) => {
+  h.limb(color, [[0.86, -0.42], [1.3, -0.3], [1.42, 0.3]], [0.12, 0.13, 0.2], 0.1);
+  h.line(color, 0.26, [-0.92, -0.42], [0, -0.52], [0.92, -0.42]);
+};
+const sunHat = (color: string, band: string) => (h: Pen) => {
+  h.ball(color, 0, -0.55, 1.55, 0.36);
+  h.form(color, (c) => c.ellipse(0, -0.62, 0.86, 0.72, 0, Math.PI, TAU));
+  h.line(band, 0.18, [-0.84, -0.68], [0.84, -0.68]);
+};
+
+// ── The parties ─────────
+
+const PARTIES: readonly ((s: Party) => void)[] = [
+  ({ pen, mark, tint, guest, put }) => { // Singing is not for everybody
+    const { look } = pen;
+    put(-0.62, 0.1, (p) => {
+      drawPerson(p, guest(), { ...CROSSED, hands: [[-0.125, -0.52], [0.125, -0.52]], arms: [-1, 1] }, { mood: 'sour' });
+      rays(p, mark, 0, -0.56, 0.2, -2.6, -0.5, 6);
+    });
+    put(0.02, -0.28, (p) => {
+      drawPerson(p, guest({ child: false, cut: 'trousers' }), posed({ hands: [[-0.28, -0.98], [0.07, -0.78]], feet: [[-0.12, 0], [0.1, 0]], arms: [-1, -1], nod: -0.12 }), {
+        mood: 'laugh',
+        held: [null, (h) => { h.line(look.ink, 0.034, [0, 0.03], [-0.02, -0.05]); h.ball(tint(210, 0.55), -0.025, -0.075, 0.036); }],
+      });
+      for (const [x, y, size, turn] of [[-0.42, -1.12, 1, -0.5], [0.3, -1.14, 1.2, 0.4], [0.42, -0.82, 0.85, 0.9], [-0.44, -0.72, 0.8, -1.1]]) note(p, mark, x, y, size, turn);
+      p.curve(mark, 0.016, [[0.2, -0.98], [0.26, -1.03], [0.24, -0.93], [0.32, -0.98]]);
+    });
+    put(0.4, -0.62, (p) => {
+      p.box(tint(280, 0.4), -0.13, -0.32, 0.26, 0.32, 0.02);
+      p.ball(look.ink, 0, -0.12, 0.08);
+      p.disc(tint(45, 0.75), 0, -0.12, 0.035);
+      for (const x of [-0.06, 0, 0.06]) p.disc(tint(130, 0.7), x, -0.26, 0.016);
+    });
+    put(0.74, 0.0, (p) => drawPerson(p, guest({ cut: 'trousers' }), { ...CROSSED, hands: [[-0.125, -0.51], [0.125, -0.51]], arms: [-1, 1], nod: 0.1 }, { mood: 'closed' }));
+    put(0.36, 0.55, (p) => sittingCat(p, tint(30, 0.62), deep(look, tint(30, 0.62), 0.5), false), { mirror: true });
+    put(-0.22, 0.6, (p) => { bottle(p, tint(140, 0.4), look.pale); p.at(0.1, 0.02, 1, (q) => cup(q, tint(4, 0.5))); }, { spare: true });
+  },
+  ({ pen, mark, tint, guest, put }) => { // Grandfather sleeps. The youngest decorate.
+    const { look } = pen;
+    const old = guest({ cut: 'trousers', style: 6, beard: 1, child: false, specs: false, cloth: 5, wide: 1.25 });
+    const grey = lerpColor(look.pale, look.ink, 0.18);
+    put(-0.6, -0.5, (p) => drawPerson(p, guest({ child: true, beard: 0, style: 3 }), { ...KNEELS, hands: [[0.14, -0.3], [0.22, -0.32]] }, { mood: 'laugh', held: [null, (h) => h.form(tint(345, 0.74), (c) => petal(c, 0, 0, 0.07, -0.6), 0.01)] }));
+    put(-0.52, 0.18, (p) => {
+      p.ball(tint(210, 0.72), -0.02, 0.0, 0.17, 0.12);
+      p.at(1.0, 0.04, 1.04, (q) => drawPerson(q, { ...old, hair: grey }, { ...STAND, hands: [[-0.07, -0.56], [0.07, -0.6]], feet: [[-0.09, 0], [0.09, -0.01]], arms: [1, -1] }, { mood: 'closed' }), -Math.PI / 2);
+      for (const [x, y, a] of [[-0.03, 0.02, 0.4], [0.02, -0.03, 1.9], [-0.07, 0.07, 3.4], [-0.1, -0.05, 5]]) p.form(tint(345, 0.74), (c) => petal(c, x, y, 0.05, a), 0.008);
+      p.ball(withAlpha(tint(205, 0.85), 0.7), 0.12, -0.1, 0.075, 0.075, 0, 0.012);
+    });
+    put(0.18, -0.62, (p) => drawPerson(p, guest({ child: true, beard: 0, style: 5 }), { ...KNEELS, hands: [[0.1, -0.24], [0.2, -0.2]] }, { mood: 'open' }), { mirror: true, spare: true });
+    put(0.74, -0.35, (p) => {
+      const wear = guest({ cut: 'coat', style: 1, beard: 0, child: false, cloth: 2 });
+      drawPerson(p, { ...wear, hair: grey }, { ...KNEELS, hands: [[0.1, -0.33], [0.15, -0.33]] }, { mood: 'closed', torso: sash(tint(45, 0.7), look.pale), held: [null, (h) => cup(h, tint(130, 0.45))] });
+    }, { mirror: true });
+    put(0.56, 0.62, (p) => dumplings(p, tint));
+  },
+  ({ pen, mark, tint, guest, put }) => { // The office fights for the last bean, with chopsticks
+    const { look } = pen;
+    const suit = tint(215, 0.32);
+    const office = () => guest({ cut: 'trousers', top: look.pale, low: suit, trim: suit, cloth: 0, child: false, beard: 0 });
+    const tie = [tint(4, 0.5), tint(130, 0.45), tint(45, 0.7)];
+    const fighter = (p: Pen, i: number) => {
+      drawPerson(p, office(), { ...KNEELS, neck: [0.05, -0.44], hands: [[0.14, -0.2], [0.27, -0.44]] }, {
+        mood: i ? 'sour' : 'open',
+        hat: tieBand(tie[i]),
+        held: [null, (h) => { h.line(tint(30, 0.45), 0.02, [-0.03, 0.02], [0.3, -0.1]); h.line(tint(30, 0.45), 0.02, [-0.03, 0.05], [0.3, -0.04]); }],
+      });
+    };
+    put(-0.6, -0.05, (p) => fighter(p, 0));
+    put(0.36, -0.05, (p) => fighter(p, 1), { mirror: true });
+    put(-0.115, -0.05, (p) => {
+      p.ball(tint(40, 0.66), 0, -0.55, 0.045, 0.036);
+      rays(p, mark, 0, -0.55, 0.13, 0, TAU * 0.92, 12);
+    });
+    put(-0.12, -0.72, (p) => drawPerson(p, office(), { ...CROSSED, hands: [[-0.24, -0.62], [0.24, -0.62]], arms: [-1, 1] }, { mood: 'laugh', hat: tieBand(tie[2]) }));
+    put(0.82, 0.25, (p) => {
+      drawPerson(p, office(), { ...CROSSED, hands: [[-0.05, -0.2], [0.05, -0.2]], nod: 0.35 }, { mood: 'closed' });
+      p.poly(deep(look, look.pale, 0.35), [[-0.13, -0.1], [0.13, -0.1], [0.16, 0.02], [-0.16, 0.02]]);
+    }, { spare: true });
+    put(-0.16, 0.62, (p) => lunchBox(p, tint, 1));
+    put(-0.52, 0.66, (p) => { bottle(p, tint(30, 0.4), look.pale); p.at(0.12, 0, 1, (q) => bottle(q, tint(140, 0.4), tint(45, 0.8))); });
+  },
+  ({ pen, mark, tint, guest, put }) => { // The dog has the best lunch
+    const { look } = pen;
+    const fur = tint(35, 0.72);
+    put(-0.72, 0.05, (p) => {
+      drawPerson(p, guest({ cut: 'trousers' }), { ...CROSSED, hands: [[-0.06, -0.22], [0.08, -0.24]], nod: 0.12, face: 0.4 }, { mood: 'sour' });
+      p.at(0, -0.17, 1, riceBall);
+    });
+    put(-0.24, -0.62, (p) => {
+      drawPerson(p, guest({ child: true, beard: 0 }), { ...CROSSED, hands: [[-0.07, -0.24], [0.07, -0.24]], face: 0.4 }, { mood: 'open' });
+      p.at(0, -0.17, 0.8, riceBall);
+    });
+    put(0.62, -0.1, (p) => {
+      sittingDog(p, fur, deep(look, fur, 0.55), tint(4, 0.5));
+      p.poly(look.pale, [[-0.06, -0.33], [0.13, -0.31], [0.05, -0.16]]);
+    }, { size: 1.5, mirror: true });
+    put(0.18, 0.4, (p) => lunchBox(p, tint, 3), { size: 1.25 });
+    put(-0.18, 0.66, (p) => dumplings(p, tint));
+    put(0.86, 0.6, (p) => { p.ball(look.pale, 0, 0, 0.12, 0.05); p.at(-0.03, 0, 0.8, riceBall); p.at(0.05, 0.01, 0.8, riceBall); }, { spare: true });
+  },
+  ({ pen, mark, tint, guest, put }) => { // Tea under the big red umbrella
+    const { look } = pen;
+    const red = tint(4, 0.5);
+    put(0.0, -0.75, (p) => {
+      p.line(deep(look, red, 0.6), 0.03, [0, 0.1], [0, -1.12]);
+      p.form(red, (c) => {
+        c.moveTo(-0.72, -0.92);
+        c.quadraticCurveTo(-0.3, -1.3, 0, -1.34);
+        c.quadraticCurveTo(0.3, -1.3, 0.72, -0.92);
+        c.quadraticCurveTo(0, -0.76, -0.72, -0.92);
+      });
+      for (const x of [-0.72, -0.48, -0.24, 0, 0.24, 0.48, 0.72]) p.curve(deep(look, red, 0.5), 0.014, [[0, -1.34], [x * 0.6, -1.15 + Math.abs(x) * 0.08], [x, -0.92 + (0.72 - Math.abs(x)) * 0.11]]);
+      p.curve(look.pale, 0.03, [[-0.56, -0.97], [0, -0.9], [0.56, -0.97]]);
+      p.ball(tint(45, 0.75), 0, -1.35, 0.04);
+    });
+    const lady = guest({ cut: 'coat', style: 1, beard: 0, child: false, cloth: 2 });
+    put(-0.45, -0.12, (p) => {
+      drawPerson(p, lady, { ...KNEELS, hands: [[0.16, -0.24], [0.2, -0.27]] }, { mood: 'closed', torso: sash(tint(130, 0.45), look.pale), held: [null, (h) => h.line(tint(40, 0.75), 0.034, [0, -0.02], [0.015, 0.08])] });
+      p.box(tint(150, 0.35), 0.17, -0.12, 0.13, 0.09, 0.03);
+    });
+    put(0.5, -0.05, (p) => drawPerson(p, guest({ cut: 'coat', style: 1, child: false, beard: 0, cloth: 6 }), { ...KNEELS, neck: [0.14, -0.38], hands: [[0.22, -0.04], [0.26, -0.03]], nod: 0.3 }, { mood: 'closed', torso: sash(red, look.pale) }), { mirror: true });
+    put(0.86, 0.3, (p) => drawPerson(p, guest({ child: true, beard: 0, cut: 'coat' }), { ...CROSSED, hands: [[-0.1, -0.34], [0.12, -0.5]], face: -0.4, arms: [1, 1] }, { mood: 'laugh', held: [null, (h) => dumplings(h, tint)] }), { spare: true });
+    put(-0.86, 0.35, (p) => { p.box(look.ink, -0.09, -0.16, 0.18, 0.13, 0.05); p.arc(look.ink, 0.02, 0, -0.16, 0.08, Math.PI, TAU); p.line(look.ink, 0.03, [0.09, -0.12], [0.15, -0.16]); });
+    put(0.1, 0.55, (p) => { p.ball(look.pale, 0, 0, 0.13, 0.05); for (const [x, hue] of [[-0.05, 345], [0.05, 120]] as const) p.ball(tint(hue, 0.7), x, -0.025, 0.05, 0.036); });
+  },
+  ({ pen, mark, tint, guest, put }) => { // Four old friends, and no reason needed
+    const { look } = pen;
+    const grey = [lerpColor(look.pale, look.ink, 0.1), lerpColor(look.pale, look.ink, 0.35)];
+    const friend = (p: Pen, i: number, reach: Dot) => drawPerson(p, { ...guest({ style: i % 2 ? 1 : 4, beard: 0, child: false, cut: 'dress', cloth: [2, 5, 6, 1][i] }), hair: grey[i % 2], specs: i === 1 }, { ...CROSSED, hands: [[-0.17, -0.13], reach], arms: [1, -1] }, { mood: 'laugh', held: [null, (h) => cup(h, tint(4, 0.5))] });
+    put(-0.66, -0.12, (p) => friend(p, 0, [0.26, -0.5]));
+    put(-0.1, -0.66, (p) => friend(p, 1, [0.12, -0.62]));
+    put(0.62, -0.12, (p) => friend(p, 2, [0.26, -0.5]), { mirror: true });
+    put(-0.02, 0.12, (p) => { p.at(-0.12, 0, 1, (q) => bottle(q, tint(210, 0.45), look.pale)); p.at(0.14, 0.08, 1, (q) => lunchBox(q, tint, 1)); });
+    put(0.1, -0.02, (p) => rays(p, mark, 0, -0.72, 0.09, -2.7, -0.4, 5));
+    put(0.76, 0.62, (p) => cushion(p, tint(280, 0.5)), { spare: true });
+    put(-0.6, 0.66, (p) => dumplings(p, tint));
+  },
+  ({ pen, mark, tint, guest, put }) => { // Has kept this place free since six in the morning
+    const { look } = pen;
+    put(-0.1, 0.02, (p) => {
+      drawPerson(p, guest({ cut: 'trousers', child: false, beard: 0 }), { ...LEGS_OUT, hands: [[0.1, -0.3], [0.15, -0.32]] }, { mood: 'closed', hat: (h) => sunHat(tint(45, 0.78), tint(4, 0.5))(h) });
+      p.poly(tint(210, 0.5), [[0.13, -0.46], [0.28, -0.42], [0.27, -0.24], [0.12, -0.27]]);
+      p.line(look.pale, 0.014, [0.16, -0.38], [0.25, -0.36]);
+    }, { size: 1.05 });
+    put(-0.72, -0.2, (p) => { // Clock
+      p.ball(tint(4, 0.5), 0, -0.13, 0.12);
+      p.ball(look.pale, 0, -0.13, 0.085, 0.085, 0, 0.012);
+      p.line(look.ink, 0.018, [0, -0.19], [0, -0.13], [0.0, -0.08]);
+      for (const s of [-1, 1]) { p.ball(tint(45, 0.7), s * 0.08, -0.25, 0.04, 0.03); p.line(look.ink, 0.024, [s * 0.07, -0.03], [s * 0.09, 0]); }
+    });
+    for (const [u, v, hue] of [[-0.78, 0.6, 285], [0.45, -0.6, 45], [0.78, 0.05, 130], [0.42, 0.62, 210]] as const) put(u, v, (p) => cushion(p, tint(hue, 0.55)));
+    put(0.78, -0.55, (p) => { // A crow has reserved something too
+      const black = distinct(tint(60, 0.8), [look.ink, look.pale], 60);
+      for (const x of [-0.02, 0.05]) p.line(black, 0.018, [x, -0.08], [x, 0]);
+      p.blob(black, [[-0.27, -0.09], [-0.1, -0.24], [0.06, -0.27], [0.12, -0.16], [0.02, -0.07], [-0.14, -0.08]]);
+      p.ball(black, 0.12, -0.3, 0.08, 0.07);
+      p.poly(tint(40, 0.6), [[0.18, -0.34], [0.31, -0.28], [0.18, -0.26]]);
+      p.disc(look.pale, 0.14, -0.315, 0.013);
+      p.limb(tint(8, 0.55), [[0.24, -0.25], [0.34, -0.31]], [0.03, 0.03]);
+    });
+  },
+  ({ pen, mark, tint, guest, put }) => { // Everybody else knows the words
+    const { look } = pen;
+    put(-0.1, -0.35, (p) => {
+      const wood = tint(30, 0.56);
+      drawPerson(p, guest({ cut: 'trousers', child: false, style: 2, cloth: 1 }), { ...CROSSED, hands: [[0.03, -0.24], [0.3, -0.4]], arms: [1, -1] }, {
+        mood: 'open',
+        lap: (q) => q.at(0, -0.23, 1, (g) => {
+          g.limb(deep(look, wood, 0.4), [[0.08, 0], [0.42, 0]], [0.02, 0.022]);
+          g.box(deep(look, wood, 0.4), 0.4, -0.04, 0.1, 0.08, 0.01);
+          g.blob(wood, [[-0.22, -0.1], [-0.1, -0.12], [-0.02, -0.075], [0.07, -0.09], [0.12, 0], [0.07, 0.09], [-0.02, 0.075], [-0.1, 0.12], [-0.22, 0.1], [-0.26, 0]]);
+          g.disc(look.ink, 0, 0, 0.042);
+          g.line(look.pale, 0.008, [-0.16, 0], [0.42, 0]);
+        }, -0.42),
+      });
+      note(p, mark, 0.3, -0.72, 1, 0.2);
+      note(p, mark, -0.32, -0.66, 0.8, -0.3);
+    });
+    put(-0.72, 0.05, (p) => drawPerson(p, guest({ cut: 'dress', beard: 0 }), { ...CROSSED, hands: [[-0.05, -0.36], [0.05, -0.36]], arms: [1, -1], face: 0.4 }, { mood: 'laugh' }));
+    put(0.68, 0.0, (p) => drawPerson(p, guest(), { ...CROSSED, hands: [[-0.22, -0.6], [0.22, -0.6]], arms: [-1, 1], face: -0.4 }, { mood: 'open' }));
+    put(0.2, 0.55, (p) => { p.ball(look.pale, 0, 0, 0.14, 0.055); p.at(-0.06, 0, 0.8, riceBall); p.at(0.05, 0.01, 0.8, riceBall); });
+    put(-0.3, 0.62, (p) => bottle(p, tint(4, 0.5), look.pale), { spare: true });
+  },
+  ({ pen, mark, tint, guest, put }) => { // The baby has other plans
+    const { look } = pen;
+    const baby = guest({ child: true, cut: 'trousers', style: 0, beard: 0, specs: false, cloth: 2 });
+    put(-0.68, -0.2, (p) => drawPerson(p, guest({ cut: 'trousers', child: false }), { ...KNEELS, hands: [[0.1, -0.54], [0.15, -0.54]] }, {
+      mood: 'smile',
+      held: [null, (h) => { h.box(look.ink, -0.05, -0.06, 0.13, 0.1, 0.02); h.ball(tint(205, 0.7), 0.055, -0.01, 0.034); }],
+    }));
+    put(0.12, 0.05, (p) => p.at(0.1, -0.1, 0.62, (q) => {
+      q.limb(baby.low, [[-0.1, 0.0], [-0.02, 0.14], [-0.2, 0.15]], [0.075, 0.06, 0.045]);
+      q.limb(baby.top, [[0.18, -0.02], [0.26, 0.14]], [0.05, 0.04]);
+      q.blob(baby.top, [[-0.18, -0.07], [0.02, -0.14], [0.24, -0.1], [0.24, 0.05], [0, 0.09], [-0.17, 0.09]]);
+      q.limb(baby.top, [[0.16, -0.02], [0.3, 0.05], [0.42, -0.04]], [0.05, 0.045, 0.04]);
+      q.ball(baby.skin, 0.45, -0.06, 0.045);
+      q.at(0.28, -0.24, 0.17, (h) => drawHead(h, baby, 0.6, false, 'laugh'));
+    }));
+    put(0.42, 0.35, (p) => { p.ball(look.pale, 0, 0, 0.17, 0.07); p.box(look.pale, -0.12, -0.13, 0.24, 0.12, 0.02); p.flat(tint(345, 0.66), -0.12, -0.09, 0.24, 0.035); for (const x of [-0.07, 0, 0.07]) p.ball(tint(4, 0.52), x, -0.15, 0.026, 0.026, 0, 0.008); });
+    put(0.74, -0.42, (p) => drawPerson(p, guest({ cut: 'dress', beard: 0, child: false, style: 2 }), { ...KNEELS, neck: [0.06, -0.44], hands: [[0.28, -0.4], [0.32, -0.34]] }, { mood: 'open' }), { mirror: true });
+    put(-0.3, 0.6, (p) => { p.ball(tint(130, 0.5), 0, -0.07, 0.08); p.line(look.pale, 0.02, [-0.07, -0.08], [0.07, -0.05]); }, { spare: true });
+  },
+];
+
+/** What does not fit on the sheet */
+const PROPS: readonly ((p: Pen, tint: Tint, hue: number) => void)[] = [
+  (p, tint, hue) => { // Cool box
+    const color = tint(hue * 360, 0.5);
+    p.disc(withAlpha(p.look.ink, 0.2), 0.03, 0.0, 0.2, 0.05);
+    p.box(color, -0.16, -0.2, 0.32, 0.2, 0.025);
+    p.box(p.look.pale, -0.175, -0.26, 0.35, 0.075, 0.025);
+    p.arc(p.look.ink, 0.022, 0, -0.25, 0.1, Math.PI, TAU);
+  },
+  (p, tint, hue) => { // Rucksack
+    const color = tint(hue * 360, 0.46);
+    p.disc(withAlpha(p.look.ink, 0.2), 0.03, 0.0, 0.17, 0.045);
+    p.arc(p.look.ink, 0.022, 0, -0.34, 0.045, Math.PI, TAU);
+    p.box(color, -0.13, -0.35, 0.26, 0.35, [0.1, 0.1, 0.03, 0.03]);
+    p.box(light(p.look, color, 0.35), -0.09, -0.16, 0.18, 0.13, 0.03);
+    p.line(tint(45, 0.75), 0.018, [-0.09, -0.2], [0.09, -0.2]);
+  },
+  (p, tint, hue) => { // Pram, with somebody asleep in it
+    const color = tint(hue * 360, 0.5);
+    p.disc(withAlpha(p.look.ink, 0.2), 0.02, 0.02, 0.24, 0.05);
+    p.line(p.look.ink, 0.022, [-0.12, -0.16], [0.1, -0.05]);
+    p.line(p.look.ink, 0.022, [0.12, -0.16], [-0.1, -0.05]);
+    for (const x of [-0.12, 0.12]) { p.ball(p.look.ink, x, -0.045, 0.055, 0.055, 0, 0); p.disc(p.look.pale, x, -0.045, 0.025); }
+    p.form(color, (c) => { c.moveTo(-0.22, -0.32); c.lineTo(0.22, -0.32); c.quadraticCurveTo(0.2, -0.13, 0, -0.13); c.quadraticCurveTo(-0.2, -0.13, -0.22, -0.32); });
+    p.form(deep(p.look, color, 0.3), (c) => { c.moveTo(0, -0.32); c.lineTo(-0.22, -0.32); c.arc(0, -0.32, 0.22, Math.PI, Math.PI * 1.5); c.closePath(); });
+    p.curve(p.look.ink, 0.024, [[0.22, -0.32], [0.32, -0.42], [0.38, -0.42]]);
+  },
+  (p, tint) => { // Paper lantern on a post
+    p.line(tint(22, 0.3), 0.03, [-0.1, 0.02], [-0.1, -0.72], [0.1, -0.72]);
+    p.ball(tint(4, 0.52), 0.1, -0.52, 0.115, 0.14);
+    for (const y of [-0.6, -0.52, -0.44]) p.curve(light(p.look, tint(4, 0.52), 0.6), 0.014, [[0.0, y], [0.1, y + 0.02], [0.2, y]]);
+    for (const y of [-0.67, -0.39]) p.box(p.look.ink, 0.045, y - 0.012, 0.11, 0.03, 0.008, 0);
+  },
+];
+
+/** A pair of shoes, toes away from the sheet or neatly turned round */
+function shoes(pen: Pen, tint: Tint, x: number, y: number, kind: number, hue: number, size: number) {
+  const { look } = pen;
+  const color = tint(hue * 360, 0.36 + kind * 0.3);
+  pen.at(x, y, size, (p) => {
+    for (const s of [-1, 1]) p.at(s * 0.042, 0, 1, (q) => {
+      if (kind < 0.25) { // Wooden sandals
+        q.box(tint(32, 0.66), -0.03, -0.075, 0.06, 0.15, 0.018, 0.012);
+        q.line(tint(4, 0.5), 0.018, [-0.024, 0.02], [0, -0.03], [0.024, 0.02]);
+      } else {
+        q.blob(color, [[-0.032, 0.06], [-0.036, -0.03], [0, -0.085], [0.036, -0.03], [0.032, 0.06], [0, 0.075]], 0.012);
+        q.disc(deep(look, color, 0.6), 0, 0.03, 0.021, 0.032);
+        if (kind > 0.6) for (const ly of [-0.02, -0.04]) q.line(look.pale, 0.01, [-0.014, ly], [0.014, ly]);
+      }
+    }, s * 0.08);
+  });
+}
+
+// scheme-mode: semantic — bg for the lawn, foregrounds for cloth, clothes and blossom
+export const cherryPicnicSheets: PatternGenerator = {
+  name: 'cherry-picnic-sheets',
+  displayName: 'Cherry Picnic Sheets',
+  description:
+    'Groups sit on bold sheets under cherry trees, with their shoes in line at the edge: a singer who cannot sing, a grandfather with petals on his nose, colleagues who duel with chopsticks and a dog that has the best lunch.',
+  paramDefs,
+
+  generate(ctx, options) {
+    const { rand } = options;
+    options = randomizeDefaults(options, paramDefs, rand, getStaticParamKeys(paramDefs));
+    const { bg, fgColors } = setupPatternRender(ctx, options);
+    const sheetSize = getParam(options, paramDefs, 'sheetSize');
+    const blossom = getParam(options, paramDefs, 'blossom');
+    const company = getParam(options, paramDefs, 'company');
+
+    const look = lookOf(bg, fgColors);
+    const { ink, pale, night, single } = look;
+    const grow = Math.sqrt(sheetSize);
+    const unit = unitOf(options, getParam(options, paramDefs, 'granularity'), 0.25 * grow, 82);
+    const tint: Tint = (hue, level) => near(look, hue, level);
+    const [slideX, slideY, partyCut, clothCut, breeze] = rolls(forkRand(rand), 5);
+    const cellAt = forkPlaces(rand);
+    const lawnAt = forkPlaces(rand);
+    const branchRand = forkRand(rand);
+    const fallAt = forkPlaces(rand);
+
+    const pink = night ? tint(345, 0.72) : single ? lerpColor(pale, ink, 0.2) : lerpColor(tint(345, 0.72), pale, 0.2);
+    const blush = single ? lerpColor(pale, ink, night ? 0.05 : 0.08) : lerpColor(pink, pale, 0.6);
+    const lawn = night ? lerpColor(ink, tint(140, 0.4), 0.45) : lerpColor(pale, tint(130, 0.55), single ? 0.2 : 0.36);
+    const mark = night ? pale : ink;
+    const tone = night ? lerpColor(lawn, ink, 0.5) : lerpColor(lawn, tint(140, 0.4), 0.42);
+
+    const frame = enterVisibleFrame(ctx, options);
+    ctx.fillStyle = lawn;
+    ctx.fillRect(-1, -1, frame.width + 2, frame.height + 2);
+    ctx.translate(frame.width / 2, frame.height / 2);
+    ctx.scale(unit, unit);
+    const pen = new Pen(ctx, look, unit, 0.014);
+    const [halfX, halfY] = [frame.width / 2 / unit, frame.height / 2 / unit];
+
+    // ── The lawn: dotted shade, like a printed page
+    const cell = 0.062;
+    if (cell * unit > 4.5) pen.form(tone, (c) => {
+      for (let j = Math.floor(-halfY / cell); j <= halfY / cell; j++) for (let i = Math.floor(-halfX / cell); i <= halfX / cell; i++) {
+        const [x, y] = [(i + (j % 2) * 0.5) * cell, j * cell];
+        const level = Math.sin(x * 1.1 + slideX * 9 + Math.sin(y * 1.7)) + Math.sin(y * 1.9 + slideY * 9 + Math.sin(x * 0.8) * 1.2);
+        const r = Math.min(0.42, (level - 0.35) * 0.34) * cell;
+        if (r * unit < 0.7) continue;
+        c.moveTo(x + r, y);
+        c.arc(x, y, r, 0, TAU);
+      }
+    }, 0);
+    for (let j = Math.floor(-halfY / 0.5) - 1; j <= halfY / 0.5 + 1; j++) for (let i = Math.floor(-halfX / 0.5) - 1; i <= halfX / 0.5 + 1; i++) {
+      const [dx, dy, kind] = rolls(lawnAt(i, j), 3);
+      const [x, y] = [(i + dx) * 0.5, (j + dy) * 0.5];
+      if (kind < 0.4) for (const a of [-0.5, 0, 0.5]) pen.line(tone, 0.014, [x, y], [x + a * 0.07, y - 0.075 + Math.abs(a) * 0.04]);
+    }
+
+    // ── The sheets, row by row from the back
+    const stepX = 2.86 * grow;
+    const stepY = 1.72 * grow;
+    const rowsOut = Math.ceil(halfY / stepY) + 1;
+    const colsOut = Math.ceil(halfX / stepX) + 1;
+    for (let row = -rowsOut; row <= rowsOut; row++) {
+      const shift = (wrapIndex(row, 2) * 0.5 + (slideX - 0.5) * 0.5) * stepX;
+      for (let col = -colsOut - 1; col <= colsOut; col++) {
+        const own = cellAt(col, row);
+        const [dx, dy, tilt, shoesRoll, flip] = rolls(own, 5);
+        const party = forkRand(own);
+        const crumbs = forkRand(own);
+        const [x, y] = [col * stepX + shift + (dx - 0.5) * 0.2, row * stepY + (slideY - 0.5) * 0.5 + (dy - 0.5) * 0.12 + 0.2];
+        if (Math.abs(x) > halfX + 1.7 * grow || y < -halfY - 1 || y > halfY + 1.6 * grow) continue;
+        const way = flip < 0.5 ? -1 : 1;
+        const [w, d, slope, lean] = [WIDE * grow, DEEP * grow, (tilt - 0.5) * 0.13, LEAN * way];
+        const on = (u: number, v: number): Dot => [x + u * w + v * d * lean * 2, y + v * d + u * slope];
+
+        // Steps of 2 and 3 through lists of 9 and 8, so that no neighbours are alike
+        const which = wrapIndex(col * 2 + row * 5 + Math.floor(partyCut * 9), PARTIES.length);
+        const clothAt = wrapIndex(col * 3 + row * 5 + Math.floor(clothCut * 8), CLOTHS.length);
+        const blue = wrapIndex(col + row, 2) === 0;
+        const cloth = which === 4 ? tint(4, 0.5) : blue ? tint(215, night ? 0.55 : 0.46) : clothAt % 3 === 0 ? tint(4, 0.5) : tint(pickHue(clothAt), 0.6);
+        const second = distinct(cloth, [pale, ink], 90);
+        const outline = [on(-1, -1), on(1, -1), on(1, 1), on(-1, 1)];
+        pen.poly(night ? lerpColor(lawn, ink, 0.6) : lerpColor(lawn, tone, 0.8), outline.map(([px, py]): Dot => [px + 0.05, py + 0.06]), 0);
+        pen.poly(cloth, outline);
+        pen.clip((c) => {
+          for (const point of outline) c.lineTo(...point);
+          c.closePath();
+        }, () => {
+          ctx.save();
+          ctx.transform(w, slope, d * lean * 2, d, x, y);
+          if (which !== 4) CLOTHS[clothAt](new Pen(ctx, look, unit, 0), cloth, clothAt === 0 ? deep(look, cloth, 0.25) : lerpColor(second, cloth, 0.12));
+          ctx.restore();
+          pen.line(light(look, cloth, 0.75), 0.05, on(-1, -1), on(1, -1), on(1, 1), on(-1, 1), on(-1, -1));
+        });
+        for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) pen.ball(lerpColor(pale, ink, 0.25), ...on(u * 0.97, v * 0.93), 0.036, 0.026, 0, 0.01);
+
+        // Shoes in line along the front, or some of them not at all in line
+        const pairs = 3 + Math.floor(shoesRoll * 3);
+        for (let i = 0; i < 6; i++) {
+          const [hue, kind, off] = rolls(crumbs, 3);
+          if (i >= pairs) continue;
+          const [px, py] = on(-0.82 + (i * 1.5) / 5 + (shoesRoll - 0.5) * 0.2, 1);
+          shoes(pen, tint, px, py + 0.13 + (off > 0.85 ? 0.06 : 0), kind, hue, i === 1 ? 0.78 : 1.05);
+        }
+
+        // Petals lie where the wind has left them
+        for (let i = 0; i < 26; i++) {
+          const [u, v, size, turn] = rolls(crumbs, 4);
+          if (i > 26 * blossom || unit < 60) continue;
+          const [px, py] = on((u * 2 - 1) * 0.98, 0.9 - v * v * 1.7);
+          pen.form(i % 3 ? pink : blush, (c) => petal(c, px, py, 0.034 + size * 0.02, turn * TAU), 0.005);
+        }
+
+        const [propX, propY] = [x + stepX / 2 + d * lean, y + d * 0.55];
+        const [propRoll, propHue] = rolls(crumbs, 2);
+        if (propRoll < 0.3 + company * 0.5) pen.at(propX, propY, 0.95, (p) => PROPS[Math.floor(propHue * 97) % PROPS.length](p, tint, propHue), 0, propRoll < 0.3);
+
+        const list: { depth: number; draw: () => void }[] = [];
+        const put: Party['put'] = (u, v, draw, { size = 1, mirror = false, turn = 0, spare = false } = {}) => {
+          const shown = crumbs() < 0.1 + company;
+          if ((spare && company < 0.7) || (!shown && list.length > 1)) return;
+          const [px, py] = on(u * way, v);
+          list.push({ depth: py, draw: () => {
+            pen.disc(withAlpha(ink, 0.2), px + 0.02, py + 0.01, 0.2 * size, 0.055 * size);
+            pen.at(px, py, size, draw, turn, way < 0 ? !mirror : mirror);
+          } });
+        };
+        const guest: Party['guest'] = (change = {}) => {
+          const wear = wearOf(look, party, cloth);
+          return change.child ? young(look, wear, change) : { ...wear, ...change };
+        };
+        PARTIES[which]({ pen, mark, tint, rand: party, cloth, company, guest, on, put });
+        list.sort((a, b) => a.depth - b.depth).forEach(({ draw }) => draw());
+      }
+    }
+
+    // ── Petals in the air
+    const flakes = 0.36;
+    for (let j = Math.floor(-halfY / flakes); j <= halfY / flakes; j++) for (let i = Math.floor(-halfX / flakes); i <= halfX / flakes; i++) {
+      const [show, dx, dy, size, turn] = rolls(fallAt(i, j), 5);
+      if (show > blossom * 0.5) continue;
+      const r = 0.036 + size * 0.034;
+      if (r * unit < 2) continue;
+      pen.form(i % 2 ? pink : blush, (c) => petal(c, (i + dx) * flakes, (j + dy) * flakes, r, turn * TAU), 0.007);
+    }
+
+    // ── Branches frame the view
+    const bark = night ? lerpColor(ink, tint(20, 0.5), 0.55) : tint(18, 0.24);
+    const clusters: [number, number, number][] = [];
+    const branch = (x: number, y: number, heading: number, length: number, width: number, level: number, r: Rand) => {
+      const [bend, forkRoll] = rolls(r, 2);
+      const points: Dot[] = [[x, y]];
+      let [px, py, a] = [x, y, heading];
+      for (let i = 0; i < 4; i++) {
+        a += (bend - 0.5) * 0.5 + (i % 2 ? 0.22 : -0.22);
+        px += (Math.cos(a) * length) / 4;
+        py += (Math.sin(a) * length) / 4;
+        points.push([px, py]);
+        const side = i % 2 ? 1 : -1;
+        const twig = forkRand(r);
+        if (level > 0 && i > 0) branch(px, py, a + side * (0.7 + forkRoll * 0.4), length * 0.5, width * 0.55, level - 1, twig);
+        if (level < 2) clusters.push([px, py, 0.1 + 0.05 * bend + level * 0.03]);
+      }
+      pen.limb(bark, points, points.map((_, i) => width * (1 - i * 0.17)));
+    };
+    const gap = 2.9;
+    const count = Math.max(1, Math.round((halfX * 2) / gap));
+    for (let i = 0; i < count; i++) {
+      const own = forkRand(branchRand);
+      const [bx, lengthRoll, headRoll] = rolls(own, 3);
+      const side = (i + 0.5) / count < 0.5 ? 1 : -1;
+      const edge = i === 0 || i === count - 1;
+      const x = edge ? -side * (halfX + 0.05) : -halfX + ((i + 0.5 + (bx - 0.5) * 0.5) / count) * halfX * 2;
+      branch(x, edge ? -halfY + 0.02 : -halfY - 0.16, side > 0 ? 0.12 + headRoll * 0.28 : Math.PI - 0.12 - headRoll * 0.28, (edge ? 1.15 : 0.75) + lengthRoll * 0.4, 0.07, 1, own);
+    }
+    for (const side of [-1, 1]) {
+      const own = forkRand(branchRand);
+      branch(side * (halfX + 0.05), halfY + 0.05 - breeze * 0.3, side < 0 ? -0.45 : Math.PI + 0.45, 0.72, 0.055, 1, own);
+    }
+    const bloom = forkRand(branchRand);
+    const heart = tint(4, 0.45);
+    const reach = 0.6 + blossom * 0.5;
+    for (const [x, y, r] of clusters) pen.disc(night ? lerpColor(pink, ink, 0.3) : lerpColor(pink, tint(345, 0.5), 0.35), x + 0.01, y + 0.02, r * reach * 1.15, r * reach);
+    for (const [x, y, r] of clusters) {
+      const own = forkRand(bloom);
+      for (let k = 0; k < 7; k++) {
+        const [a, far, size, turn] = rolls(own, 4);
+        if (k > 1 + blossom * 6) continue;
+        const [fx, fy] = polar(r * reach * 1.45 * Math.sqrt(far), (k + a * 0.7) * 0.9 + a * 2, x, y);
+        flower(pen, k % 3 === 1 ? blush : k % 3 ? pink : light(look, pink, 0.35), heart, fx, fy, 0.085 + size * 0.045, turn * TAU);
+      }
+    }
+    ctx.restore();
+  },
+};
+
+const pickHue = (at: number) => [45, 285, 130, 345, 30][at % 5];
