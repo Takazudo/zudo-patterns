@@ -19532,5 +19532,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Zigzag Scarf Knitters",
     "family": "Zigzag & Chevron",
     "kind": "static"
+  },
+  {
+    "id": "boomerang-beach-throws",
+    "displayName": "Boomerang Beach Throws",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "crowded-nest-chicks",
+    "displayName": "Crowded Chick Nests",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "guinea-fowl-yard",
+    "displayName": "Guinea Fowl Yard",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "narwhal-ice-fencers",
+    "displayName": "Narwhal Fencing Club",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "toucan-bill-stripes",
+    "displayName": "Toucan Bill Contest",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "ball-pit-divers",
+    "displayName": "Ball Pit Swimming Pool",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "chameleon-tongue-arcs",
+    "displayName": "Chameleon Tongue Arcs",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "igloo-block-builders",
+    "displayName": "Igloo Block Builders",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "propeller-seed-pilots",
+    "displayName": "Propeller Seed Pilots",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "wolf-moon-choir",
+    "displayName": "Wolf Choir Practice",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "antenna-roof-birds",
+    "displayName": "Antenna Roof Birds",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "city-tram-wires",
+    "displayName": "City Tram Wires",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "gingham-jam-lids",
+    "displayName": "Gingham Jam Lids",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "market-haggle-balloons",
+    "displayName": "Market Haggle Balloons",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "window-box-balconies",
+    "displayName": "Window Box Balconies",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "commuter-train-doze",
+    "displayName": "Commuter Train Doze",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "letter-sorting-racks",
+    "displayName": "Letter Sorting Racks",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "moving-day-lorries",
+    "displayName": "Moving Day Lorries",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "night-shift-windows",
+    "displayName": "Night Shift Windows",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "roof-slate-swallows",
+    "displayName": "Roof Slate Swallows",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "chariot-race-snails",
+    "displayName": "Chariot Race with Snails",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "colossus-foot-picnics",
+    "displayName": "Picnics at the Colossus",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "dragon-egg-clutch",
+    "displayName": "Dragon Egg Clutch",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "interlaced-otter-rings",
+    "displayName": "Interlaced Otter Rings",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "viking-ship-builders",
+    "displayName": "Viking Ship Builders",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "carved-stone-mountains",
+    "displayName": "Mountains Carved from One Stone",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "compass-rose-winds",
+    "displayName": "Compass Roses and Their Winds",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "robot-suit-hangar",
+    "displayName": "Hangar of the Gentle Robots",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "snowflake-coast-castles",
+    "displayName": "Castles on the Snowflake Coast",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "stone-skipping-ponds",
+    "displayName": "Stone Skipping Evening",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "brushstroke-cat-studies",
+    "displayName": "Brushstroke Cat Studies",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "halftone-ocean-dives",
+    "displayName": "Halftone Ocean Dives",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "paper-chain-dancers",
+    "displayName": "Paper Chain Dancers",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "potato-print-farm",
+    "displayName": "Potato Print Farm",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "primary-shape-zoo",
+    "displayName": "Primary Shape Zoo",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "impossible-plant-plates",
+    "displayName": "Impossible Plant Plates",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "peephole-door-lenses",
+    "displayName": "Peephole Door Lenses",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "pleated-paper-theatre",
+    "displayName": "Pleated Paper Theatre",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "pulley-lever-circus",
+    "displayName": "Pulley Lever Circus",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "tilted-house-street",
+    "displayName": "Tilted House Street",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "allotment-patch-rows",
+    "displayName": "Allotment Patch Rows",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "brick-oven-bakehouse",
+    "displayName": "Brick Oven Bakehouse",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "marigold-garland-makers",
+    "displayName": "Marigold Garland Makers",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "painted-water-jars",
+    "displayName": "Painted Water Jars",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "sweet-shop-pyramids",
+    "displayName": "Sweet Shop Pyramids",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "archive-corridor-clerks",
+    "displayName": "Archive Corridor Clerks",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "clothes-peg-acrobats",
+    "displayName": "Clothes Peg Acrobats",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "lantern-walk-evening",
+    "displayName": "Lantern Walk Evening",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "lava-oven-bakers",
+    "displayName": "Lava Oven Bakers",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "pocket-creature-patches",
+    "displayName": "Pocket Creature Patches",
+    "family": "Textiles & Weaves",
+    "kind": "static"
   }
 ] as const;
