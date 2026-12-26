@@ -304,7 +304,7 @@ interface Colours {
 }
 
 /** A lock of current: a pale vein and the colour in it, thin at the end, where it curls */
-function lock(pen: Pen, color: string, vein: string, from: Dot, heading: number, long: number, curl: number, width: number, steps = 11) {
+function lock(pen: Pen, color: string, vein: string, from: Dot, heading: number, long: number, curl: number, width: number, steps: number) {
   const points: Dot[] = [from];
   let [x, y] = from;
   for (let i = 1; i <= steps; i++) {
@@ -336,18 +336,21 @@ function drawFish(pen: Pen, breed: Breed, { main, second, third, vein, dark, gol
   const tones = [main, second, third, main];
 
   // The tail is a swirl
-  const locks = small ? 3 : 6;
+  const tiny = pen.pixel < 45;
+  // Joints of one lock: a few are enough where it is only some pixels long
+  const joints = tiny ? 3 : pen.pixel > (small ? 60 : 130) ? 11 : 5;
+  const locks = tiny ? 2 : small ? 3 : 6;
   for (const s of [-1, 1]) for (let i = locks - 1; i >= 0; i--) {
     const t = i / (locks - 1);
-    lock(pen, nth(tones, i + (s > 0 ? 1 : 0)), vein, [root[0] + 0.03, root[1]], back - s * spread * (0.12 + t * 0.62), tail * (1.05 - Math.abs(t - 0.62) * 0.42), -s * (0.5 + t * 1.5) * (1 + spread * 0.3), small ? 0.055 : 0.043);
+    lock(pen, nth(tones, i + (s > 0 ? 1 : 0)), vein, [root[0] + 0.03, root[1]], back - s * spread * (0.12 + t * 0.62), tail * (1.05 - Math.abs(t - 0.62) * 0.42), -s * (0.5 + t * 1.5) * (1 + spread * 0.3), small ? 0.055 : 0.043, joints);
   }
   // Fins on the back and under it
-  const spines = small ? 3 : 7;
+  const spines = tiny ? 2 : small ? 3 : 7;
   for (const s of [-1, 1]) for (let i = spines - 1; i >= 0; i--) {
     const t = i / (spines - 1);
     const u = s > 0 ? 0.26 + t * 0.46 : 0.62 + t * 0.2;
     const size = (s > 0 ? Math.sin(Math.PI * (0.2 + t * 0.7)) : 0.6) * dorsal * wide * 1.15;
-    lock(pen, nth(tones, i + 2), vein, at(u, s * 0.82), back - s * 0.85, size, s * 1.1, small ? 0.036 : 0.03, 7);
+    lock(pen, nth(tones, i + 2), vein, at(u, s * 0.82), back - s * 0.85, size, s * 1.1, small ? 0.036 : 0.03, Math.min(7, joints));
   }
 
   const outline = [...Array.from({ length: 19 }, (_, i) => at(0.002 + (i / 18) * 0.998, 1)), ...Array.from({ length: 19 }, (_, i) => at(1 - (i / 18) * 0.998, -1))];
@@ -359,7 +362,7 @@ function drawFish(pen: Pen, breed: Breed, { main, second, third, vein, dark, gol
     const gill = 0.3;
     // Bands of colour, combed towards the tail. The first one lies under all others.
     const band = (color: string, u: number, k: number, reach: number) => {
-      const n = rows * (pen.pixel > 90 ? 9 : 5);
+      const n = rows * (pen.pixel > 130 ? 9 : pen.pixel > 45 ? 5 : 3);
       pen.facet(color, at(-0.05, -1.2), ...Array.from({ length: n + 1 }, (_, i): Dot => {
         const v = -1.15 + (2.3 * i) / n;
         const lap = (v * rows) / 2 + (skin === 'feather' ? 0 : (k % 2) / 2);
@@ -367,12 +370,12 @@ function drawFish(pen: Pen, breed: Breed, { main, second, third, vein, dark, gol
         return at(u + reach * wave, v);
       }), at(-0.05, 1.2));
     };
-    const count = small ? 6 : 15;
+    const count = tiny ? 4 : small ? 6 : pen.pixel > 130 ? 15 : 8;
     const step = (1.06 - gill) / count;
     for (let k = 0; k < count; k++) {
       const u = 1.06 - k * step;
       const reach = step * (0.7 + combing * 1.5);
-      band(vein, u, k, reach);
+      if (!tiny) band(vein, u, k, reach);
       band(nth([main, second, main, third], k), u - step * 0.2, k, reach);
       if (!small && k % 2 === 0) band(deep(pen.look, nth([main, second, main, third], k), 0.22), u - step * 0.62, k, reach * 0.8);
     }
@@ -381,8 +384,9 @@ function drawFish(pen: Pen, breed: Breed, { main, second, third, vein, dark, gol
       for (const [r, color] of [[0.075, vein], [0.064, second], [0.046, vein], [0.036, third], [0.018, dark]] as const) pen.disc(color, x, y, r * (0.8 + (i % 3) * 0.16), r * (0.7 + (i % 3) * 0.16), i);
     }
     // The head: currents bend round the gill
-    const cheek = (u: number, color: string) => pen.facet(color, at(-0.05, -1.3), ...Array.from({ length: 15 }, (_, i): Dot => {
-      const v = -1.2 + (i / 14) * 2.4;
+    const bends = pen.pixel > (small ? 60 : 130) ? 14 : 8;
+    const cheek = (u: number, color: string) => pen.facet(color, at(-0.05, -1.3), ...Array.from({ length: bends + 1 }, (_, i): Dot => {
+      const v = -1.2 + (i / bends) * 2.4;
       return at(u - 0.085 * v * v + 0.03, v);
     }), at(-0.05, 1.3));
     for (const [k, u] of [gill + 0.05, gill + 0.024, gill - 0.014, gill - 0.03, gill - 0.07].entries()) cheek(u, nth([vein, dark, vein, second, main], k));
@@ -394,7 +398,7 @@ function drawFish(pen: Pen, breed: Breed, { main, second, third, vein, dark, gol
   pen.disc(vein, ex + r * 0.12, ey - r * 0.16, r * 0.14);
   pen.curve(dark, 0.013, [at(0.012, -0.5), at(0.06, -0.62), at(0.1, -0.5)]);
   // One fin on the side
-  for (let i = small ? 1 : 3; i >= 0; i--) lock(pen, nth(tones, i), vein, at(0.36, -0.28), back + 0.25 + i * 0.27, wide * (1.35 - i * 0.12), -0.9, 0.028, 7);
+  for (let i = tiny ? 0 : small ? 1 : 3; i >= 0; i--) lock(pen, nth(tones, i), vein, at(0.36, -0.28), back + 0.25 + i * 0.27, wide * (1.35 - i * 0.12), -0.9, 0.028, Math.min(7, joints));
 }
 
 const ACROSS = 3.15;
@@ -509,7 +513,7 @@ export const marbledPaperFish: PatternGenerator = {
     const grain = Math.max(needle / 8, 3 / unit);
     const columns = Math.ceil((halfX + 0.7) / grain);
     const thick = Math.max(0.115, 7 / unit);
-    const longest = Math.max(0.05, 6 / unit);
+    const longest = Math.max(0.05, 10 / unit);
     /** The line stays smooth where a drop has pulled it far */
     const fill = (points: Dot[], from: Dot, to: Dot, source: (t: number) => Dot, t0: number, t1: number, depth: number) => {
       if (depth > 0 && Math.hypot(to[0] - from[0], to[1] - from[1]) > longest) {
@@ -594,6 +598,8 @@ export const marbledPaperFish: PatternGenerator = {
 
     // ── The fish ─────────
     for (const { x, y, size, heading, breed, paint, bend, flip, small } of near_) {
+      // Nothing of a fish is further from its middle than its own length and a bit
+      if (Math.abs(x) > halfX + size * 1.15 || Math.abs(y) > halfY + size * 1.15) continue;
       if (strips.some((s) => Math.abs(s.x - x) < size * 1.2)) pen.clip(strip, () => pen.at(x + 0.05, y + 0.08, size, (p) => {
         p.disc(withAlpha(ink, 0.32), 0.04, 0, 0.46, nth(BREEDS, breed).wide * 0.95);
       }, heading));
