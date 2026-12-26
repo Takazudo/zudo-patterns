@@ -595,7 +595,7 @@ function drawPerson(pen: Pen, wear: Wear, pose: Pose, extra: Extras = {}) {
   const size = wear.child ? 0.128 : 0.106;
   const lean = axis * 0.75 + nod;
   pen.at(neck[0] + Math.sin(lean) * (size + 0.012), neck[1] - Math.cos(lean) * (size + 0.012), size, (head) => {
-    drawHead(head, wear, face, mood);
+    drawHead(head, wear.child && wear.style === 6 ? { ...wear, style: 7 } : wear, face, mood);
     extra.head?.(head);
   }, lean, false, 0.13);
   arm(1);
