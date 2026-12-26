@@ -21332,5 +21332,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Vine Swing Monkeys",
     "family": "Curves & Spirographs",
     "kind": "static"
+  },
+  {
+    "id": "cave-bat-bundles",
+    "displayName": "Cave Bat Bundles",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "harp-carving-beasts",
+    "displayName": "Harp Carving Beasts",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "market-bus-roof-loads",
+    "displayName": "Market Bus Roof Loads",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "mid-century-gadget-kitchens",
+    "displayName": "Mid-Century Gadget Kitchens",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "toy-brick-dinosaurs",
+    "displayName": "Toy Brick Dinosaurs",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "atlas-figures-on-break",
+    "displayName": "Atlas Figures On Break",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "attic-train-set-wires",
+    "displayName": "Attic Train Set Wires",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "first-aid-kit-mice",
+    "displayName": "First Aid Kit Mice",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "porridge-bowl-bears",
+    "displayName": "Porridge Bowl Bears",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "tablecloth-tug-diners",
+    "displayName": "Tablecloth Tug Diners",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "dot-wants-out",
+    "displayName": "Dot Wants Out",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "shelf-in-shelf-library",
+    "displayName": "Shelf in Shelf Library",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "spotlight-stage-dots",
+    "displayName": "Spotlight Stage Dots",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "weather-gossip-clouds",
+    "displayName": "Weather Gossip Clouds",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "whipped-cream-mountaineers",
+    "displayName": "Whipped Cream Mountaineers",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "bus-seat-neighbours",
+    "displayName": "Bus Seat Neighbours",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "campfire-ghost-tales",
+    "displayName": "Campfire Ghost Tales",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "coffee-stain-creatures",
+    "displayName": "Coffee Stain Creatures",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "fridge-door-diary",
+    "displayName": "Fridge Door Diary",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "rickshaw-jam-songs",
+    "displayName": "Rickshaw Jam Songs",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "cat-swordsman-dojo",
+    "displayName": "Cat Swordsman Dojo",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "courtyard-stork-nests",
+    "displayName": "Courtyard Stork Nests",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "office-cubicle-safari",
+    "displayName": "Office Cubicle Safari",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "village-fair-plan",
+    "displayName": "Village Fair Plan",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "willow-fence-weavers",
+    "displayName": "Willow Fence Weavers",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "crab-claw-barbers",
+    "displayName": "Crab Claw Barbers",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "felt-cloud-shepherds",
+    "displayName": "Felt Cloud Shepherds",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "insect-suit-catalogue",
+    "displayName": "Insect Suit Catalogue",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "letterpress-ornament-zoo",
+    "displayName": "Letterpress Ornament Zoo",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "shrinking-room-tea-party",
+    "displayName": "Shrinking Room Tea Party",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "cheese-wedge-houses",
+    "displayName": "Cheese Wedge Houses",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "dog-and-bone-tiles",
+    "displayName": "Dog and Bone Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "felt-hat-makers",
+    "displayName": "Felt Hat Makers",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "glass-marble-worlds",
+    "displayName": "Glass Marble Worlds",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "striped-tent-siesta",
+    "displayName": "Striped Tent Siesta",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "cloud-sea-ferries",
+    "displayName": "Cloud Sea Ferries",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "gourd-bird-houses",
+    "displayName": "Gourd Bird Houses",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "skate-ramp-zigzags",
+    "displayName": "Skate Ramp Zigzags",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "surreal-furniture-beach",
+    "displayName": "Surreal Furniture Beach",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "watermelon-slice-boats",
+    "displayName": "Watermelon Slice Boats",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "bath-mosaic-octopus",
+    "displayName": "Bath Mosaic Octopus",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "drum-skin-dancers",
+    "displayName": "Drum Skin Dancers",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "midsummer-lake-bonfires",
+    "displayName": "Midsummer Lake Bonfires",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "pyjama-check-parade",
+    "displayName": "Pyjama Check Parade",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "soap-film-theatre",
+    "displayName": "Soap Film Theatre",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "corkscrew-pigtail-parade",
+    "displayName": "Corkscrew Pigtail Parade",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "doorbell-wire-chain",
+    "displayName": "Doorbell Wire Chain",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "jacks-game-scatter",
+    "displayName": "Jacks Game Scatter",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "snowball-fight-dots",
+    "displayName": "Snowball Fight Dots",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "temple-cat-tourists",
+    "displayName": "Temple Cat Tourists",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
   }
 ] as const;
