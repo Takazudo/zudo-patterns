@@ -20432,5 +20432,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Theatre Curtain Folds",
     "family": "Waves & Scallops",
     "kind": "static"
+  },
+  {
+    "id": "hamster-wheel-power",
+    "displayName": "Hamster Wheel Power",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "paper-cup-pyramids",
+    "displayName": "Paper Cup Pyramids",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "rooftop-sport-courts",
+    "displayName": "Rooftop Sport Courts",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "swing-boat-fair",
+    "displayName": "Swing Boat Fair",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "windup-toy-insides",
+    "displayName": "Wind-up Toy Insides",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "candy-stick-makers",
+    "displayName": "Candy Stick Makers",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "market-scale-weighings",
+    "displayName": "Market Scale Weighings",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "necktie-knot-shop",
+    "displayName": "Necktie Knot Shop",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "sandal-maker-soles",
+    "displayName": "Sandal Maker Soles",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "shell-shop-scallops",
+    "displayName": "Shell Shop Scallops",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "blueberry-bucket-bears",
+    "displayName": "Blueberry Bucket Bears",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "fishbone-cat-dreams",
+    "displayName": "Fishbone Cat Dreams",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "lasagne-bed-layers",
+    "displayName": "Lasagne Bed Layers",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "pizza-slice-sails",
+    "displayName": "Pizza Slice Sails",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "rabbit-and-carrot-tiles",
+    "displayName": "Rabbit and Carrot Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "baby-babble-balloons",
+    "displayName": "Baby Babble Balloons",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "bathroom-shelf-skyline",
+    "displayName": "Bathroom Shelf Skyline",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "bubble-bath-crowd",
+    "displayName": "Bubble Bath Crowd",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "phone-chat-stacks",
+    "displayName": "Phone Chat Stacks",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "towel-fold-animals",
+    "displayName": "Towel Fold Animals",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "autumn-leaf-river",
+    "displayName": "Autumn Leaf River",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "beach-hut-holidays",
+    "displayName": "Beach Hut Holidays",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "cherry-picnic-sheets",
+    "displayName": "Cherry Picnic Sheets",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "coconut-palm-climbers",
+    "displayName": "Coconut Palm Climbers",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "snow-angel-field",
+    "displayName": "Snow Angel Field",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "beaver-canal-maze",
+    "displayName": "Beaver Canal Maze",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "elephant-trunk-knots",
+    "displayName": "Elephant Trunk Knots",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "fern-leaf-railways",
+    "displayName": "Fern Leaf Railways",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "paving-weed-gardens",
+    "displayName": "Paving Weed Gardens",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "picket-fence-dogs",
+    "displayName": "Picket Fence Dogs",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "bottle-wall-houses",
+    "displayName": "Bottle Wall Houses",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "candle-smoke-spirits",
+    "displayName": "Candle Smoke Spirits",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "paper-door-silhouettes",
+    "displayName": "Paper Door Silhouettes",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "sun-catcher-windows",
+    "displayName": "Sun Catcher Windows",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "water-glass-bends",
+    "displayName": "Water Glass Bends",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "constructivist-circus-cats",
+    "displayName": "Constructivist Circus Cats",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "folding-square-creatures",
+    "displayName": "Folding Square Creatures",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "magnet-mishaps-lab",
+    "displayName": "Magnet Mishaps Lab",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "misprint-monster-comics",
+    "displayName": "Misprint Monster Comics",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "odd-evolution-lines",
+    "displayName": "Odd Evolution Lines",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "chess-piece-holidays",
+    "displayName": "Chess Piece Holidays",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "dungeon-cleaning-day",
+    "displayName": "Dungeon Cleaning Day",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "open-birdcage-doors",
+    "displayName": "Open Birdcage Doors",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "pyramid-builder-picnic",
+    "displayName": "Pyramid Builder Picnic",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "seabed-wreck-chart",
+    "displayName": "Seabed Wreck Chart",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "carpet-loom-dreams",
+    "displayName": "Carpet Loom Dreams",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "friendship-bracelet-loom",
+    "displayName": "Friendship Bracelet Loom",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "isometric-market-stalls",
+    "displayName": "Isometric Market Stalls",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "tent-panel-stitchers",
+    "displayName": "Tent Panel Stitchers",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "watercolour-picnic-blots",
+    "displayName": "Watercolour Picnic Blots",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
   }
 ] as const;
