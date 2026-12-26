@@ -307,6 +307,16 @@ function wearOf(look: Look, rand: Rand, behind: string, colors: readonly string[
   };
 }
 
+/** The same person as a child: no beard, no bald head and no grey hair */
+const asChild = (look: Look, wear: Wear, change: Partial<Wear> = {}): Wear => ({
+  ...wear,
+  child: true,
+  beard: 0,
+  style: wear.style === 6 ? 0 : wear.style,
+  hair: wear.hair === lerpColor(look.ink, look.pale, 0.78) ? distinct(wear.skin, [...look.hairs, look.ink], 55) : wear.hair,
+  ...change,
+});
+
 interface Pose {
   hip: Dot;
   neck: Dot;
@@ -1346,7 +1356,7 @@ export const barberShopMirrors: PatternGenerator = {
         const x = shift + (col + 0.5) * across + (dx - 0.5) * 0.1;
         const cloth = distinct(wall, [colors[Math.floor(tint * colors.length)], ...colors], 80);
         if (what === 0) {
-          const child = { ...wearOf(look, own, dado), child: true, beard: 0 };
+          const child = asChild(look, wearOf(look, own, dado));
           pen.at(x, ground + 0.2, 0.86, (p) => {
             p.blob(distinct(tile, [look.hairs[0], ink], 60), [[0.24, 0.02], [0.3, -0.06], [0.42, -0.08], [0.52, -0.03], [0.54, 0.03]]);
             drawPerson(p, child, posed({ face: 0.7, hands: [[0.1, -0.5], [0.2, -0.62]], feet: [[-0.09, 0], [0.06, 0]], arms: [-1, -1], neck: [0.02, -0.78] }), {
