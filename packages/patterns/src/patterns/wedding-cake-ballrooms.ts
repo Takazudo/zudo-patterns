@@ -45,6 +45,8 @@ interface Look {
   night: boolean;
   skins: string[];
   hairs: string[];
+  /** Darker tones that were mixed before, because every rim needs one */
+  mixed: Map<string, string>;
 }
 
 function lookOf(bg: string, fgColors: readonly string[]): Look {
@@ -67,10 +69,18 @@ function lookOf(bg: string, fgColors: readonly string[]): Look {
     night,
     skins: warm ? ['#f2c6a4', '#c98c61', '#8f5c40', '#e5ae86', '#7d4e37'] : tones([0.98, 0.72, 0.86]),
     hairs: warm ? ['#3a2a24', '#6b4027', '#26211f', '#b06a35', '#d9a24e'] : tones(night ? [0.3, 0.46, 0.22] : [0.08, 0.3, 0.02]),
+    mixed: new Map(),
   };
 }
 
-const deep = (look: Look, color: string, by = 0.3) => lerpColor(color, look.ink, by);
+function deep({ ink, mixed }: Look, color: string, by = 0.3): string {
+  const key = color + by;
+  const known = mixed.get(key);
+  if (known) return known;
+  const tone = lerpColor(color, ink, by);
+  mixed.set(key, tone);
+  return tone;
+}
 const light = (look: Look, color: string, by = 0.35) => lerpColor(color, look.pale, by);
 
 /** Any colour with a brightness between ink (0) and pale (1) */
@@ -124,6 +134,9 @@ function sampleLimb(points: readonly Dot[], widths: readonly number[], steps: nu
   result.push([points[last][0], points[last][1], at(widths, last)]);
   return result;
 }
+
+/** People of fewer pixels than this lose what would be smaller than a pixel */
+const TINY = 25;
 
 /** Draws things about their own origin, with a dark rim that never gets thinner than a pixel. */
 class Pen {
@@ -188,7 +201,8 @@ class Pen {
   /** Arms, legs, tails: half widths at each point, round ends */
   limb(color: string, points: readonly Dot[], widths: readonly number[], rim = this.rim) {
     const { ctx, look, pixel } = this;
-    const spots = sampleLimb(points, widths, points.length < 3 ? 1 : pixel > 110 ? 9 : pixel > 50 ? 6 : 3);
+    const long = points.reduce((sum, [x, y], i) => (i ? sum + Math.hypot(x - points[i - 1][0], y - points[i - 1][1]) : 0), 0) * pixel;
+    const spots = sampleLimb(points, widths, points.length < 3 || long < 7 ? 1 : pixel > 110 ? 9 : pixel > 50 ? 6 : 3);
     const last = spots.length - 1;
     const heading = spots.map((_, i) => {
       const [a, b] = [spots[Math.max(0, i - 1)], spots[Math.min(last, i + 1)]];
@@ -346,6 +360,7 @@ function drawHead(pen: Pen, { skin, hair, style, hat, hatColor }: Pick<Wear, 'sk
   }
   const { look } = pen;
   const front = face === 0;
+  const tiny = pen.pixel < TINY * 0.128;
   const under = hat === 'baker' || hat === 'helmet' || hat === 'turban';
   // What hangs down behind
   if (hat === 'veil') pen.blob(hatColor, [[0.3, -1.2], [-0.9, -1.05], [-1.35, 0], [-1.45, 1.5], [-0.5, 1.9], [front ? 0.5 : 0, 1.5], [front ? 1.35 : 0.6, 0.6], [front ? 1.3 : 0.8, -0.6]]);
@@ -355,7 +370,7 @@ function drawHead(pen: Pen, { skin, hair, style, hat, hatColor }: Pick<Wear, 'sk
   else if (style === 3) pen.limb(hair, front ? [[0.5, -0.7], [1.25, -0.4], [1.3, 0.6]] : [[-0.7, -0.5], [-1.5, -0.3], [-1.6, 0.7]], [0.3, 0.36, 0.1]);
   else if (style === 5) for (const side of front ? [-1, 1] : [-1]) pen.limb(hair, [[side * 0.75, 0.1], [side * 1.12, 0.7], [side * 1.05, 1.45]], [0.3, 0.27, 0.12]);
   if (style === 4 && !under) for (let i = 0; i < 9; i++) pen.ball(hair, ...polar(0.92, Math.PI * (0.86 + i * 0.16), front ? 0 : -0.14, -0.1), 0.36);
-  if (front) for (const side of [-1, 1]) pen.ball(skin, side * 0.98, 0.12, 0.18, 0.24);
+  if (front && !tiny) for (const side of [-1, 1]) pen.ball(skin, side * 0.98, 0.12, 0.18, 0.24);
   pen.ball(skin, 0, 0, 0.96, 1);
   // Hair over the forehead
   if (style === 6) {
@@ -387,6 +402,10 @@ function drawHead(pen: Pen, { skin, hair, style, hat, hatColor }: Pick<Wear, 'sk
     c.quadraticCurveTo(-0.6, -1.2, 0.08, -1.13);
     c.quadraticCurveTo(0.7, -1.05, 0.86, -0.5);
   });
+  if (tiny) {
+    drawHat(pen, hat, hatColor, front);
+    return;
+  }
   if (!front) pen.disc(deep(look, skin, 0.12), -0.3, 0.2, 0.17, 0.22);
   // Face
   const feature = distinct(skin, [look.ink, look.pale], 55);
@@ -484,6 +503,7 @@ function drawPerson(pen: Pen, wear: Wear, pose: Pose, extra: Extras = {}) {
   const { hip, neck, hands, feet, face = 1, nod = 0, mood, point = false } = pose;
   const { skin, top, low, trim, shoe, build, cloth, sleeve } = wear;
   const front = face === 0;
+  const tiny = pixel < TINY;
   const way = face < 0 ? -1 : 1;
   const arms = pose.arms ?? (front ? [1, -1] : [way, way]);
   const legs = pose.legs ?? (front ? [1, -1] : [-way, -way]);
@@ -499,7 +519,7 @@ function drawPerson(pen: Pen, wear: Wear, pose: Pose, extra: Extras = {}) {
     const start = at(0.16, front ? side * 0.074 * build : side * way * 0.026);
     const joint = elbow(start, hands[i], 0.168, 0.162, arms[i]);
     const tone = i || front ? top : deep(look, top, 0.16);
-    pen.limb(skin, [start, joint, hands[i]], [0.036 * thin, 0.03 * thin, 0.022 * thin]);
+    if (!tiny || sleeve <= 0.6) pen.limb(skin, [start, joint, hands[i]], [0.036 * thin, 0.03 * thin, 0.022 * thin]);
     if (sleeve > 0) pen.limb(tone, sleeve > 0.6 ? [start, joint, between(joint, hands[i], sleeve * 0.82)] : [start, between(start, joint, sleeve * 1.7)], [0.046 * thin, 0.038 * thin, 0.034 * thin]);
     pen.ball(skin, hands[i][0], hands[i][1], 0.031);
     const held = extra.held?.[i];
@@ -557,7 +577,7 @@ function drawPerson(pen: Pen, wear: Wear, pose: Pose, extra: Extras = {}) {
   const w = front ? 1 : 0.88;
   const body = [at(0.02, -0.045 * w), at(0.12, -0.094 * build * w), at(0.45, -0.076 * build * w), at(0.78, -0.074 * build ** 1.5 * w), at(1.06, -0.08 * build * w), at(1.14, 0), at(1.06, 0.08 * build * w), at(0.78, 0.074 * build ** 1.5 * w), at(0.45, 0.076 * build * w), at(0.12, 0.094 * build * w), at(0.02, 0.045 * w), at(0.07, 0)];
   const shape = (c: Ctx) => traceSmooth(c, body);
-  if (wear.legs === 'trousers' || wear.legs === 'shorts') {
+  if (!tiny && (wear.legs === 'trousers' || wear.legs === 'shorts')) {
     pen.form(low, shape);
     pen.clip(shape, () => pen.facet(top, at(-0.2, -0.3), at(-0.2, 0.3), at(0.9, 0.3), at(0.9, -0.3)));
   } else pen.form(top, shape);
@@ -618,6 +638,16 @@ function side(c: Ctx, r: number, y0: number, y1: number) {
 /** Beads of cream along the front of an edge */
 function beads(pen: Pen, color: string, r: number, y: number, size: number, from = -FRONT, to = FRONT) {
   const n = Math.max(3, Math.round(((to - from) * r) / (size * 1.9)));
+  if (size * pen.pixel < 2.4) {
+    pen.stroke(deep(pen.look, color, 0.6), size * 1.72 + pen.rim, (c) => c.ellipse(0, y, r, r * TILT, 0, FRONT - to, FRONT - from));
+    pen.form(color, (c) => {
+      for (let i = 0; i <= n; i++) {
+        const [x, py] = onFloor(r, mix(from, to, i / n), y);
+        c.rect(x - size * 0.8, py - size * 0.8, size * 1.6, size * 1.6);
+      }
+    }, 0);
+    return;
+  }
   for (const [grow, tone] of [[pen.rim * 0.5, deep(pen.look, color, 0.6)], [0, color]] as const) {
     pen.form(tone, (c) => {
       for (let i = 0; i <= n; i++) {
@@ -788,14 +818,19 @@ function flight(pen: Pen, h: Hall, r: number, y0: number, y1: number, from: numb
 }
 
 function marzipanRose(pen: Pen, h: Hall, color: string) {
+  const tiny = pen.pixel < 6;
   for (const a of [0.3, 2.84]) pen.form(h.leaf, (c) => c.ellipse(Math.cos(a) * 0.84, Math.sin(a) * 0.7, 0.42, 0.2, a, 0, TAU), 0.05);
   for (const [r, n, from, tone] of [[0.62, 6, 0.1, deep(h.look, color, 0.14)], [0.4, 5, 0.6, color], [0.2, 3, 0.2, light(h.look, color, 0.2)]] as const) {
+    if (tiny) {
+      pen.ball(tone, 0, 0, r * 1.45, r * 1.45, 0, 0.05);
+      continue;
+    }
     for (let i = 0; i < n; i++) {
       const a = from + (i / n) * TAU;
       pen.form(tone, (c) => c.ellipse(Math.cos(a) * r, Math.sin(a) * r, 0.42 * (0.5 + r * 0.8), 0.34 * (0.5 + r * 0.8), a + FRONT, 0, TAU), 0.05);
     }
   }
-  pen.curve(deep(h.look, color, 0.5), 0.06, Array.from({ length: 12 }, (_, i) => polar(0.03 + i * 0.016, i * 0.75)));
+  if (!tiny) pen.curve(deep(h.look, color, 0.5), 0.06, Array.from({ length: 12 }, (_, i) => polar(0.03 + i * 0.016, i * 0.75)));
 }
 
 // ── The guests ─────────
@@ -1042,7 +1077,10 @@ export const weddingCakeBallrooms: PatternGenerator = {
     const offY = (slideY - 0.5) * 0.5 + down * 0.44;
     const stride = [1, 2, 3][Math.floor(coatStep * 3)];
 
-    const cake = (p: Pen, row: number, col: number, luck: readonly number[]) => {
+    /** Whether a box around a place can show in the picture */
+    const shows = (x: number, y: number, rx: number, ry: number) => Math.abs(x) <= halfX + rx && Math.abs(y) <= halfY + ry;
+    const cake = (p: Pen, row: number, col: number, luck: readonly number[], home: Dot) => {
+      const inside = (x: number, y: number, rx: number, ry = rx) => shows(home[0] + x * cakeSize, home[1] + y * cakeSize, rx * cakeSize, ry * cakeSize);
       const kind = wrap(col * stride + row * 2 + Math.floor(firstCoat * COATS.length), COATS.length);
       const first = Math.floor(luck[0] * look.brights.length);
       const hue = (k: number) => look.brights[wrap(first + k, look.brights.length)];
@@ -1060,8 +1098,13 @@ export const weddingCakeBallrooms: PatternGenerator = {
         const extra = rolls(guests, 2);
         return { own, extra };
       });
-      const person: (at: Pen) => Stage['person'] = (at) => (number_, x, y, pose, role = 'guest', extra = {}, mirror = false, size = 1) => {
+      const person: (at: Pen, place: (x: number, y: number) => Dot) => Stage['person'] = (at, place) => (number_, x, y, pose, role = 'guest', extra = {}, mirror = false, size = 1) => {
         const { own, extra: [a, b] } = wears[number_ % wears.length];
+        if (!inside(...place(x, y - 0.5 * size), 0.36)) {
+          // The same numbers are drawn, because the next one with this number goes on from here
+          rolls(own, 13);
+          return;
+        }
         const wear = wearOf(look, own, h.icing);
         if (role === 'elder') Object.assign(wear, { hair: lerpColor(ink, pale, 0.78), style: a < 0.55 ? 2 : a < 0.8 ? 4 : 6, legs: a < 0.7 ? 'skirt' : 'trousers', build: 1.1 + b * 0.3 });
         if (role === 'child') Object.assign(wear, { child: true, build: 1, legs: a < 0.5 ? 'skirt' : 'shorts', style: wear.style === 6 ? 0 : wear.style });
@@ -1071,7 +1114,7 @@ export const weddingCakeBallrooms: PatternGenerator = {
         if (role === 'guest' && b < 0.16) Object.assign(wear, { hat: b < 0.08 ? 'bow' : 'top' });
         at.at(x, y, size, (q) => drawPerson(q, wear, pose, extra), 0, mirror, 0.028);
       };
-      const act = (x: number, y: number, play: Act, size = 0.36, mirror = false) => p.at(x, y, size, (q) => play({ pen: q, h, person: person(q) }), 0, mirror, 0.028);
+      const act = (x: number, y: number, play: Act, size = 0.36, mirror = false) => p.at(x, y, size, (q) => play({ pen: q, h, person: person(q, (px, py) => [x + px * (mirror ? -size : size), y + py * size]) }), 0, mirror, 0.028);
 
       const count = Math.max(2, floors - (luck[2] < 0.28 && floors > 2 ? 1 : 0));
       const radius = (i: number) => 1 - (i * (count === 2 ? 0.34 : count === 3 ? 0.27 : 0.21));
@@ -1090,10 +1133,13 @@ export const weddingCakeBallrooms: PatternGenerator = {
           p.form(deep(look, h.sugar, 0.16), (c) => side(c, r + 0.05, y + 0.03, y), 0.022);
           p.ball(h.sugar, 0, y, r + 0.05, (r + 0.05) * TILT, 0, 0.02);
         }
-        floorOf(p, h, r, y, roof, COATS[coats[i % 2]]);
-        beads(p, h.cream, r, y - 0.01, 0.036);
-        beads(p, i % 2 ? h.second : h.cream, r * 0.985, roof + 0.012, 0.036);
-        if (i === 0) flight(p, h, r, y, roof, luck[3] < 0.5 ? 0.25 : -0.25, luck[3] < 0.5 ? 1.15 : -1.15, true);
+        const drum = inside(0, (y + roof) / 2, r + 0.2, HEIGHTS.drum / 2 + r * TILT + 0.2);
+        if (drum) {
+          floorOf(p, h, r, y, roof, COATS[coats[i % 2]]);
+          beads(p, h.cream, r, y - 0.01, 0.036);
+          beads(p, i % 2 ? h.second : h.cream, r * 0.985, roof + 0.012, 0.036);
+        }
+        if (i === 0 && drum) flight(p, h, r, y, roof, luck[3] < 0.5 ? 0.25 : -0.25, luck[3] < 0.5 ? 1.15 : -1.15, true);
         const lk = rolls(placeAt(row, col, i + 2), 12);
         if (i === count - 1) {
           act(0, roof + 0.02, TOPS[wrap(col * 2 + row + Math.floor(firstTop * TOPS.length), TOPS.length)], 0.38, lk[0] < 0.5);
@@ -1101,9 +1147,10 @@ export const weddingCakeBallrooms: PatternGenerator = {
         }
         const next = radius(i + 1);
         const tall = HEIGHTS.room;
-        for (const turn of [Math.PI - 0.62, Math.PI + 0.62]) p.at(...onFloor(next * 0.86, turn, roof), 1, (q) => post(q, { ...h, sugar: deep(look, h.sugar, 0.16) }, tall));
+        const room = inside(0, roof - tall / 2, next + 0.1, tall / 2 + 0.3);
+        if (room) for (const turn of [Math.PI - 0.62, Math.PI + 0.62]) p.at(...onFloor(next * 0.86, turn, roof), 1, (q) => post(q, { ...h, sugar: deep(look, h.sugar, 0.16) }, tall));
         // Lamps hang from the ceiling
-        for (const x of [-0.3, 0.3]) {
+        if (room) for (const x of [-0.3, 0.3]) {
           p.line(h.line, 0.016, [x * next, roof - tall], [x * next, roof - tall + 0.2]);
           p.disc(withAlpha(h.gold, 0.3), x * next, roof - tall + 0.24, 0.12);
           p.ball(lerpColor(h.gold, h.cream, 0.5), x * next, roof - tall + 0.24, 0.045, 0.045, 0, 0.016);
@@ -1112,15 +1159,15 @@ export const weddingCakeBallrooms: PatternGenerator = {
         const sofa = i > 0 && wrap(col + i, 2) === 0;
         if (i === bandFloor) {
           act(0, floorY - 0.01, BAND);
-          p.at(0.02, roof + r * TILT * 0.72, 0.15, (q) => marzipanRose(q, h, h.rose));
-          p.at(-0.17, roof + r * TILT * 0.76, 0.09, (q) => marzipanRose(q, h, h.gold));
+          if (room) p.at(0.02, roof + r * TILT * 0.72, 0.15, (q) => marzipanRose(q, h, h.rose));
+          if (room) p.at(-0.17, roof + r * TILT * 0.76, 0.09, (q) => marzipanRose(q, h, h.gold));
         } else {
           const spots = i === 0 ? [-0.38, 0.38] : sofa ? [] : [0];
           spots.forEach((x, n) => {
             if (lk[n] < party) act(x * next, floorY + (lk[n + 2] - 0.5) * 0.04, COUPLES[Math.floor(lk[n + 4] * COUPLES.length)], 0.36, lk[n + 6] < 0.5);
           });
         }
-        for (const turn of [-1.02, 1.02]) p.at(...onFloor(next * 0.9, turn, roof), 1, (q) => post(q, h, tall));
+        if (room) for (const turn of [-1.02, 1.02]) p.at(...onFloor(next * 0.9, turn, roof), 1, (q) => post(q, h, tall));
         // Those who stand in front
         const ledge = wrap(col * 3 + row + i * 2 + Math.floor(firstTop * 11), LEDGE.length);
         const ring = (r + next) / 2 + 0.03;
@@ -1154,8 +1201,8 @@ export const weddingCakeBallrooms: PatternGenerator = {
       pen.flat(night ? lerpColor(cloth, bg, 0.4) : deep(look, cloth, 0.22), -halfX - 0.1, y - 0.02, halfX * 2 + 0.2, down + 1);
       for (let col = from; col <= to; col++) {
         const x = offX + col * across;
-        pen.at(x, y, 1, (p) => {
-          const r = 1.235;
+        const r = 1.235;
+        if (shows(x, y + down / 2, r + 0.1, down / 2 + r * TILT + 0.1)) pen.at(x, y, 1, (p) => {
           p.form(cloth, (c) => side(c, r, down + 0.6, 0), 0.026);
           p.clip((c) => side(c, r, down + 0.6, 0), () => {
             for (let i = 0; i < 9; i++) {
@@ -1176,9 +1223,9 @@ export const weddingCakeBallrooms: PatternGenerator = {
       for (let col = from; col <= to; col++) {
         const luck = rolls(placeAt(row, col, 0), 20);
         const x = offX + col * across;
-        pen.at(x, y + 0.02, cakeSize, (p) => cake(p, row, col, luck));
+        pen.at(x, y + 0.02, cakeSize, (p) => cake(p, row, col, luck, [x, y + 0.02]));
         // Crumbs, flowers and small lamps on the cloth
-        pen.at(x, y, 1, (p) => {
+        if (shows(x, y, 1.5, 0.6)) pen.at(x, y, 1, (p) => {
           for (let i = 0; i < 6; i++) {
             const [cx, cy] = onFloor(1.17, mix(-1.2, 1.2, (i + luck[8 + i]) / 6), 0.02);
             if (luck[14] < 0.4 + i * 0.1) p.poly(i % 2 ? hall.gold : cream, [[cx - 0.03, cy], [cx, cy - 0.034], [cx + 0.034, cy + 0.01]], 0.014);
