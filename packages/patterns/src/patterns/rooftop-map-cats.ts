@@ -618,7 +618,7 @@ export const rooftopMapCats: PatternGenerator = {
           for (const [dx, dy] of [[-0.42, -0.12], [-0.22, -0.24], [0.02, -0.16], [0.24, -0.3], [0.42, 0.1], [-0.4, 0.3]]) {
             map.at(x + dx, y + dy, 1, (p) => {
               p.line(line, 0.018, [0, 0.02], [0, -0.2]);
-              p.poly(red, [[0, -0.21], [0.13, -0.16], [0, -0.11]], 0.006, white);
+              p.poly(red, [[0, -0.21], [0.13, -0.16], [0, -0.11]], 0.006);
             }, -lean);
           }
           cat(x + 0.04, foot + 0.03, 0.42, 0, 'sit', under, flip, red);
