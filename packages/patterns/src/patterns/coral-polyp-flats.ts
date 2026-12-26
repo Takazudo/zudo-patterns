@@ -641,7 +641,7 @@ function coralWall(pen: Pen, shape: readonly Dot[], [cx, cy]: Dot, kind: number,
   if (kind === 0) return;
   if (pen.pixel * thick < 3) {
     // Too small for an ornament: only its colour
-    pen.stroke(tone, thick * 0.5, roundCell(shape));
+    pen.stroke(tone, thick * 1.2, roundCell(shape));
     return;
   }
   const n = shape.length;
