@@ -16,9 +16,9 @@ const DEFAULTS: Record<string, ParamMap> = {
 
 const CONTROL_CHANGES: Record<string, ParamMap> = {
   'toaster-cable-rebellion': { machineSize: 0.85, cableLoops: 5, bread: 0.1, granularity: 1.8 },
-  'karaoke-box-balloons': { roomSize: 1.2, singers: 0.4, balloonForms: 2, granularity: 1.8 },
+  'karaoke-box-balloons': { roomSize: 1.2, singers: 0.65, balloonForms: 2, granularity: 1.8 },
   'bonsai-gardener-duels': { treeSize: 0.85, treeForms: 3, gardeners: 0.4, granularity: 1.8 },
-  'sleep-wave-laboratory': { bedSize: 0.85, dreamWaves: 8, sleepers: 0.4, granularity: 1.8 },
+  'sleep-wave-laboratory': { bedSize: 0.85, dreamWaves: 8, sleepers: 0.6, granularity: 1.8 },
   'pinking-shear-birds': { birdSize: 0.85, cutPlans: 3, cloths: 0.4, granularity: 1.8 },
 };
 

@@ -5,7 +5,7 @@ import { granularityParam, setupPatternRender } from '@takazudo/zudo-patterns-sd
 
 const paramDefs: ParamDef[] = [
   { type: 'slider', key: 'roomSize', label: 'Room Size', min: 0.85, max: 1.2, step: 0.05, defaultValue: 1 },
-  { type: 'slider', key: 'singers', label: 'Singers', min: 0.4, max: 1, step: 0.05, defaultValue: 1 },
+  { type: 'slider', key: 'singers', label: 'Singers', min: 0.65, max: 1, step: 0.05, defaultValue: 1 },
   { type: 'slider', key: 'balloonForms', label: 'Balloon Forms', min: 2, max: 10, step: 1, defaultValue: 10 },
   granularityParam({ min: 0.75 }),
 ];
@@ -1369,8 +1369,8 @@ export const karaokeBoxBalloons: PatternGenerator = {
           }],
         }), 0, false, 0.03);
         if (walk[1] < 0.35 + singers * 0.4) later.push(() => {
-          balloon(pen, 'round', papers[1], [gx - 0.36, y + 0.26], 0.15, 0.12, [gx - 0.05, y + 0.25], 0.018);
-          pen.at(gx - 0.36, y + 0.26, 0.085, (p) => noteThing(p, distinct(papers[1], [cloths[1], ink], 80), ink), 0, false, 0.1);
+          balloon(pen, 'round', papers[1], [gx - 0.42, y + 0.22], 0.15, 0.12, [gx - 0.17, y + 0.3], 0.018);
+          pen.at(gx - 0.42, y + 0.22, 0.085, (p) => noteThing(p, distinct(papers[1], [cloths[1], ink], 80), ink), 0, false, 0.1);
         });
         // Doors and lamps of the corridor
         const door = distinct(hall, [toned(look, cloths[wrap(tone + 1, cloths.length)], 0.36), gold], 40);

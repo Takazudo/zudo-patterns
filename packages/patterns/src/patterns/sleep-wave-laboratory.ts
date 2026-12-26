@@ -6,7 +6,7 @@ import { granularityParam, setupPatternRender } from '@takazudo/zudo-patterns-sd
 const paramDefs: ParamDef[] = [
   { type: 'slider', key: 'bedSize', label: 'Bed Size', min: 0.85, max: 1.15, step: 0.05, defaultValue: 1 },
   { type: 'slider', key: 'dreamWaves', label: 'Dream Waves', min: 2, max: 8, step: 1, defaultValue: 4 },
-  { type: 'slider', key: 'sleepers', label: 'Sleepers', min: 0.4, max: 1, step: 0.05, defaultValue: 1 },
+  { type: 'slider', key: 'sleepers', label: 'Sleepers', min: 0.6, max: 1, step: 0.05, defaultValue: 1 },
   granularityParam({ min: 0.75 }),
 ];
 
