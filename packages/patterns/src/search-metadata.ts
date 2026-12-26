@@ -22832,5 +22832,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Lung Tree Breezes",
     "family": "Fractals & L-Systems",
     "kind": "static"
+  },
+  {
+    "id": "bread-crumb-caves",
+    "displayName": "Bread Crumb Caves",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "fountain-mosaic-fish",
+    "displayName": "Fountain Mosaic Fish",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "gourd-rattle-dancers",
+    "displayName": "Gourd Rattle Dancers",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "op-art-dress-dance",
+    "displayName": "Op Art Dress Dance",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "sweater-yoke-singers",
+    "displayName": "Sweater Yoke Singers",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "olive-oil-press",
+    "displayName": "Olive Oil Press",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "radio-tower-gossip",
+    "displayName": "Radio Tower Gossip",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "telescope-mirror-polishers",
+    "displayName": "Telescope Mirror Polishers",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "trampoline-park-cats",
+    "displayName": "Trampoline Park Cats",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "window-pane-spiders",
+    "displayName": "Window Pane Spiders",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "circle-triangle-circus",
+    "displayName": "Circle, Triangle, Circus",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "family-tree-owls",
+    "displayName": "Family Tree Owls",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "pea-shooter-target",
+    "displayName": "Pea Shooter Target",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "plus-sign-gardeners",
+    "displayName": "Plus Sign Gardeners",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "roller-coaster-cats",
+    "displayName": "Roller Coaster Cats",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "breakfast-table-chaos",
+    "displayName": "Breakfast Table Chaos",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "egg-carton-choir",
+    "displayName": "Egg Carton Choir",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "mountain-yodel-shouts",
+    "displayName": "Mountain Yodel Shouts",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "neon-bicycle-night",
+    "displayName": "Neon Bicycle Night",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "tape-robot-family",
+    "displayName": "Tape Robot Family",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "daruma-paint-room",
+    "displayName": "Daruma Paint Room",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "elephant-bath-river",
+    "displayName": "Elephant Bath River",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "geometric-garden-builders",
+    "displayName": "Geometric Garden Builders",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "headphone-cable-snakes",
+    "displayName": "Headphone Cable Snakes",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "underwater-valley-chart",
+    "displayName": "Underwater Valley Chart",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "capybara-spa-friends",
+    "displayName": "Capybara Spa Friends",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "endless-ladder-painters",
+    "displayName": "Endless Ladder Painters",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "hotel-corridor-ghosts",
+    "displayName": "Hotel Corridor Ghosts",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "mole-gardener-war",
+    "displayName": "Mole Gardener War",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "silk-scarf-storm",
+    "displayName": "Silk Scarf Storm",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "dotty-comic-kisses",
+    "displayName": "Dotty Comic Kisses",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "millstone-mouse-bakers",
+    "displayName": "Millstone Mouse Bakers",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "planet-orbit-joggers",
+    "displayName": "Planet Orbit Joggers",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "railway-sleeper-ants",
+    "displayName": "Railway Sleeper Ants",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "volcano-model-school",
+    "displayName": "Volcano Model School",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "bird-and-cloud-tiles",
+    "displayName": "Bird and Cloud Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "button-shop-counter",
+    "displayName": "Button Shop Counter",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "harlequin-diamond-troupe",
+    "displayName": "Harlequin Diamond Troupe",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "pop-up-book-forest",
+    "displayName": "Pop-Up Book Forest",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "quilt-bed-landscape",
+    "displayName": "Quilt Bed Landscape",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "castle-secret-stairs",
+    "displayName": "Castle Secret Stairs",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "crayon-dinosaur-class",
+    "displayName": "Crayon Dinosaur Class",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "elevator-pet-meeting",
+    "displayName": "Elevator Pet Meeting",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "roof-scallop-pigeons",
+    "displayName": "Roof Scallop Pigeons",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "zigzag-stair-llamas",
+    "displayName": "Zigzag Stair Llamas",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "celtic-hair-braiders",
+    "displayName": "Celtic Hair Braiders",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "firefly-river-children",
+    "displayName": "Firefly River Children",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "paper-hole-peepers",
+    "displayName": "Paper Hole Peepers",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "silent-movie-quarrels",
+    "displayName": "Silent Movie Quarrels",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "tree-ring-dancers",
+    "displayName": "Tree Ring Dancers",
+    "family": "Circles & Rings",
+    "kind": "static"
   }
 ] as const;
