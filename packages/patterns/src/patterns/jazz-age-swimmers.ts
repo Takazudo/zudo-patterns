@@ -1182,7 +1182,7 @@ export const jazzAgeSwimmers: PatternGenerator = {
         pen.at(x - 0.46, line - 0.42 - 0.44 * s, s, (p) => drawBather(p, sea.bather(1), body([[-0.12, -0.72], [0.12, -0.72]], [[-0.04, 0.47], [0.05, 0.46]], { face: 0 }), { mood: 'open' }), Math.PI, false, 0.019);
       }
       // Dives in the air
-      const slots: readonly Dot[] = [[-0.93, -0.92], [1.12, -1.0], [-0.88, -0.36], [1.68, -0.98], [0.86, -0.42], [2.02, -0.5]];
+      const slots: readonly Dot[] = [[-0.93, -0.92], [1.12, -1.0], [-0.84, -0.38], [1.72, -1.0], [0.84, -0.46], [1.7, -0.5]];
       for (const col of cells) {
         const x = shift + col * across;
         const sea = seaOf(col);
