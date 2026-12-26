@@ -482,7 +482,46 @@ function drawFist(pen: Pen, skin: string) {
   pen.limb(skin, [[-0.5, -0.5], [0.15, -0.85], [0.6, -0.55]], [0.36, 0.34, 0.28], 0.3);
 }
 
+/** The same person when only a few pixels tall: one outline round everything, then flat colours */
+function drawTinyPerson(pen: Pen, { skin, hair, top, low, hat, hatColor, legs, child }: Wear, { hip, neck, hands, feet }: Pose, extra: Extras) {
+  const { ctx } = pen;
+  const size = child ? 0.15 : 0.125;
+  const [hx, hy] = [neck[0] * 1.3, neck[1] - size];
+  const hem = Math.max(feet[0][1], feet[1][1]) - 0.05;
+  const gown: readonly Dot[] = legs === 'robe' || legs === 'skirt' ? [[neck[0] - 0.09, neck[1]], [neck[0] + 0.09, neck[1]], [Math.max(hip[0] + 0.12, feet[1][0]), hem], [Math.min(hip[0] - 0.12, feet[0][0]), hem]] : [[neck[0] - 0.09, neck[1]], [neck[0] + 0.09, neck[1]], [hip[0] + 0.09, hip[1] + 0.05], [hip[0] - 0.09, hip[1] + 0.05]];
+  const limbs = (c: Ctx) => {
+    for (const hand of hands) {
+      c.moveTo(neck[0], neck[1] + 0.06);
+      c.lineTo(...hand);
+    }
+  };
+  pen.stroke(low, 0.09, (c) => {
+    for (const foot of feet) {
+      c.moveTo(...hip);
+      c.lineTo(...foot);
+    }
+  });
+  pen.poly(top, gown);
+  pen.stroke(top, 0.07, limbs);
+  pen.ball(skin, hx, hy, size);
+  ctx.fillStyle = hat === 'none' ? hair : hatColor;
+  ctx.beginPath();
+  if (hat === 'straw') ctx.ellipse(hx, hy - size * 0.6, size * 1.7, size * 0.6, 0, 0, TAU);
+  else ctx.arc(hx, hy - size * 0.15, size * 1.12, Math.PI, TAU);
+  ctx.fill();
+  if (extra.head) pen.at(hx, hy, size, extra.head, 0, false, 0.13);
+  for (const i of [0, 1] as const) {
+    const held = extra.held?.[i];
+    if (held) pen.at(...hands[i], 1, held);
+  }
+  if (extra.chest) pen.at(neck[0], neck[1], 1, extra.chest);
+}
+
 function drawPerson(pen: Pen, wear: Wear, pose: Pose, extra: Extras = {}) {
+  if (pen.pixel < 14) {
+    drawTinyPerson(pen, wear, pose, extra);
+    return;
+  }
   const { look, pixel } = pen;
   const { hip, neck, hands, feet, face = 1, nod = 0, mood, over = false } = pose;
   const { skin, top, low, trim, shoe, build, cloth, sleeve } = wear;
@@ -731,9 +770,33 @@ function frond(pen: Pen, color: string, rib: string, from: Dot, angle: number, l
   if (pen.pixel * length > 14) pen.curve(rib, length * 0.035, [from, bend, tip]);
 }
 
-function drawPalm(pen: Pen, { leaf, leafDark, wood, date }: Sand, turn: number) {
+/** A palm of a few pixels: all leaves of one colour are one shape */
+function drawTinyPalm(pen: Pen, { leaf, leafDark, wood, date }: Sand, lean: number) {
+  const top = -0.86;
+  pen.line(deep(pen.look, wood, 0.4), 0.13, [0, 0], [lean * 0.35, -0.42], [lean, top]);
+  const crown = (color: string, angles: readonly number[], long: number, rim?: number) => pen.form(color, (c) => {
+    for (const a of angles) {
+      const [cos, sin] = [Math.cos(a), Math.sin(a)];
+      const [x, y] = [lean + cos * long, top + sin * long * 0.72 + Math.abs(cos) * 0.1];
+      c.moveTo(lean, top + 0.04);
+      c.quadraticCurveTo(lean + cos * long * 0.5 - 0.07, top + sin * long * 0.5 - 0.24, x, y);
+      c.quadraticCurveTo(lean + cos * long * 0.5 + 0.07, top + sin * long * 0.5 + 0.14, lean, top + 0.04);
+    }
+  }, rim);
+  crown(leafDark, [-2.9, -2.2, -1.57, -0.9, -0.2, 0.3, 2.84], 0.52);
+  crown(leaf, [0.05, 0.7, 1.4, 2.4, 3.1], 0.5, 0);
+  crown(light(pen.look, leaf, 0.14), [-2.3, -1.5, -0.8], 0.4, 0);
+  for (const side of [-0.11, 0.11]) pen.disc(date, lean + side, top + 0.16, 0.045, 0.065);
+}
+
+function drawPalm(pen: Pen, things: Sand, turn: number) {
   const { look } = pen;
+  const { leaf, leafDark, wood, date } = things;
   const lean = (turn - 0.5) * 0.36;
+  if (pen.pixel < 22) {
+    drawTinyPalm(pen, things, lean);
+    return;
+  }
   const top: Dot = [lean, -0.86];
   pen.limb(wood, [[0, 0], [lean * 0.35, -0.42], top], [0.062, 0.042, 0.038]);
   if (pen.pixel > 44) for (let i = 1; i < 8; i++) {
@@ -850,6 +913,17 @@ function sow(pen: Pen, crop: number, { crops, leafDark, date }: Sand, trace: (c:
   const base = crops[crop % crops.length];
   pen.form(base, trace, 0.012);
   const ink = deep(look, base, 0.42);
+  if (pen.pixel < 60) {
+    // Beds of a few pixels: fewer rows, in one stroke
+    const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+    pen.clip(trace, () => pen.stroke(crop % 3 ? ink : light(look, base, 0.42), 0.034, (c) => {
+      for (let i = -6; i <= 6; i++) {
+        c.moveTo(-sin * i * 0.18 - cos * 1.1, cos * i * 0.18 - sin * 1.1);
+        c.lineTo(-sin * i * 0.18 + cos * 1.1, cos * i * 0.18 + sin * 1.1);
+      }
+    }));
+    return;
+  }
   pen.clip(trace, () => {
     const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
     const rows = pen.pixel > 130 ? 18 : 12;
@@ -1304,7 +1378,9 @@ export const oasisWellGardens: PatternGenerator = {
     }
 
     const crowd = things.cloths;
-    const yardAt = (spot: Pen, place: readonly [number, number], scale: number, shades: (() => void)[], standing: (readonly [number, () => void])[]): Yard => ({
+    /** Whether something that stands at a place of a garden reaches into the picture, with everything it carries */
+    const seenFrom = (x: number, y: number, kx: number, ky: number) => (dx: number, dy: number, size: number) => Math.abs(x + dx * kx) < halfX + size * ky && y + dy * ky > -halfY - size * ky * 0.4 && y + dy * ky < halfY + size * ky * 1.9;
+    const yardAt = (spot: Pen, place: readonly [number, number], scale: number, seen: (x: number, y: number, size: number) => boolean, shades: (() => void)[], standing: (readonly [number, () => void])[]): Yard => ({
       pen: spot,
       look,
       things,
@@ -1312,10 +1388,13 @@ export const oasisWellGardens: PatternGenerator = {
       stand: (y, draw) => standing.push([y, draw]),
       shade: (draw) => shades.push(draw),
       palm: (x, y, size, turn) => {
+        if (!seen(x, y, size)) return;
         shades.push(() => spot.at(x, y, size, (p) => drawPalmShade(p, things)));
         standing.push([y, () => spot.at(x, y, size, (p) => drawPalm(p, things, turn), 0, false, 0.026)]);
       },
       person: (x, y, k, pose, { child = false, mirror = false, size = 1, extra, wear: more } = {}) => {
+        const tall = (child ? 0.22 : 0.29) * size * scale;
+        if (!seen(x, y, tall)) return;
         const own = crowdAt(...place, k);
         const wear = wearOf(look, own, things.crops[0], crowd);
         const [hatRoll, legRoll] = rolls(own, 2);
@@ -1323,7 +1402,6 @@ export const oasisWellGardens: PatternGenerator = {
         wear.hatColor = distinct(wear.top, [hatRoll > 0.68 ? gold : pick([pale, ...crowd], legRoll), pale, gold, ink], 70);
         if (legRoll < 0.62 && pose !== STANCES.squat && pose !== STANCES.sit) wear.legs = 'robe';
         Object.assign(wear, more, { child });
-        const tall = (child ? 0.22 : 0.29) * size * scale;
         spot.at(x, y, tall, (p) => drawPerson(p, wear, pose, extra), 0, mirror, 0.05);
       },
     });
@@ -1338,16 +1416,16 @@ export const oasisWellGardens: PatternGenerator = {
     for (const [x, y, r, own, row, col] of homes) {
       const [nextX] = home(row, col + 1);
       const [ex, ey] = [(x + nextX) / 2 + 0.02, y + 0.02];
-      if (Math.abs(ex) > halfX + 0.7 || Math.abs(ey) > halfY + 0.6 || r < 0) continue;
+      if (Math.abs(ex) > halfX + 0.7 || ey > halfY + 0.6 || ey < -halfY - 0.35 || r < 0) continue;
       pen.at(ex, ey, 0.98, (spot) => {
         const shades: (() => void)[] = [];
         const standing: (readonly [number, () => void])[] = [];
-        EVENTS[wrap(col + row * 2 + Math.floor(firstEvent * 4), EVENTS.length)](yardAt(spot, [row, col + 5000], 0.68, shades, standing), own[3]);
+        EVENTS[wrap(col + row * 2 + Math.floor(firstEvent * 4), EVENTS.length)](yardAt(spot, [row, col + 5000], 0.68, seenFrom(ex, ey, own[4] < 0.4 ? -0.98 : 0.98, 0.98), shades, standing), own[3]);
         show(shades, standing);
       }, 0, own[4] < 0.4);
     }
     for (const [x, y, r, own, row, col] of homes) {
-      if (Math.abs(x) > halfX + r * 1.3 || Math.abs(y) > halfY + r * 1.2) continue;
+      if (Math.abs(x) > halfX + r * 1.3 || y > halfY + r * 1.2 || y < -halfY - r * 0.85) continue;
       pen.at(x, y, r, (spot) => {
         const shades: (() => void)[] = [];
         const standing: (readonly [number, () => void])[] = [];
@@ -1362,7 +1440,7 @@ export const oasisWellGardens: PatternGenerator = {
         spot.ball(lerpColor(things.leafDark, green, 0.55), 0, 0, 0.96, 0.96, 0, 0);
         spot.ball(things.mudLight, 0, 0, 0.82, 0.82, 0, 0.016);
         spot.ctx.restore();
-        GARDENS[wrap(col * stride + row * 2 + Math.floor(firstGarden * 5), GARDENS.length)](yardAt(spot, [row, col], 1, shades, standing), own[5]);
+        GARDENS[wrap(col * stride + row * 2 + Math.floor(firstGarden * 5), GARDENS.length)](yardAt(spot, [row, col], 1, seenFrom(x, y, r, r), shades, standing), own[5]);
         show(shades, standing);
       }, 0, false, 0.014);
     }
