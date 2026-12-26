@@ -56,6 +56,9 @@ function through({ x, y, power }: Lens, px: number, py: number): Dot {
   return [x + (px - x) * k, y + (py - y) * k];
 }
 
+/** Pixels. What is smaller is left out, because nobody can see it. */
+const SPECK = 0.42;
+
 interface Frame {
   x: number;
   y: number;
@@ -130,6 +133,7 @@ class Quill {
     this.ctx.fill();
   }
   disc(color: string, x: number, y: number, rx: number, ry = rx, turn = 0) {
+    if (Math.max(rx, ry) * this.pixel < SPECK) return;
     const n = Math.max(6, Math.min(40, Math.round(4 + Math.sqrt(Math.max(rx, ry) * this.pixel) * 3.4)));
     const [c, s] = [Math.cos(turn), Math.sin(turn)];
     this.path(span(n).map((i): Dot => {
@@ -140,6 +144,7 @@ class Quill {
     this.ctx.fill();
   }
   line(color: string, points: readonly Dot[], width: number) {
+    if (width * this.pixel < SPECK) return;
     const { ctx } = this;
     const all: Dot[] = [points[0]];
     for (const i of span(points.length - 1)) {
@@ -573,14 +578,25 @@ export const magnifyingGlassInsects: PatternGenerator = {
 
     // Leaves do not grow with the glasses
     const LEAF = 0.62 / glassSize;
+    // The same few colours for thousands of leaves
+    const blends = new Map<string, string>();
+    const blend = (a: string, b: string, t: number) => {
+      const key = `${a}${b}${t}`;
+      const known = blends.get(key) ?? lerpColor(a, b, t);
+      blends.set(key, known);
+      return known;
+    };
     const grown = new Map<string, number[]>();
-    const leafAt = (q: Quill, i: number, j: number, pale: number) => {
+    /** Leaf and flower together reach this far */
+    const LEAF_REACH = LEAF * 0.8;
+    const leafAt = (q: Quill, i: number, j: number, pale: number, seen: (x: number, y: number) => boolean) => {
       const key = `${i},${j}`;
       const own = grown.get(key) ?? rolls(placeAt(i, j, 1), 10);
       grown.set(key, own);
       const x = (i + wrapIndex(j, 2) * 0.5 + (own[0] - 0.5) * 0.24) * LEAF;
       const y = (j + (own[1] - 0.5) * 0.24) * LEAF * 0.72;
-      const tint = (color: string) => (pale ? lerpColor(color, light, pale) : color);
+      if (!seen(x, y)) return;
+      const tint = (color: string) => (pale ? blend(color, light, pale) : color);
       const kind = wrapIndex(i + j * 3 + Math.floor(own[2] * 1.4), 7);
       const tone = tones[wrapIndex(i * 2 + j, 3)];
       if (kind === 6 && own[3] < 0.35 + meadow * 0.65) {
@@ -596,8 +612,8 @@ export const magnifyingGlassInsects: PatternGenerator = {
       } else q.at(x, y, LEAF * 0.72, (c) => {
         c.soft(tint(ground), [[-0.98, 0], [-0.45, -0.4], [0.25, -0.38], [1.02, 0], [0.25, 0.4], [-0.45, 0.42]]);
         c.soft(tint(tone), [[-0.92, 0], [-0.44, -0.34], [0.24, -0.32], [0.95, 0], [0.24, 0.32], [-0.44, 0.34]]);
-        c.soft(tint(lerpColor(tone, night ? light : dark, 0.13)), [[-0.92, 0], [-0.4, 0], [0.3, 0], [0.95, 0], [0.24, 0.32], [-0.44, 0.34]]);
-        const vein = tint(lerpColor(tone, light, night ? 0.24 : 0.36));
+        c.soft(tint(blend(tone, night ? light : dark, 0.13)), [[-0.92, 0], [-0.4, 0], [0.3, 0], [0.95, 0], [0.24, 0.32], [-0.44, 0.34]]);
+        const vein = tint(blend(tone, light, night ? 0.24 : 0.36));
         c.line(vein, [[-0.98, 0], [0.76, 0]], 0.045);
         if (c.pixel > 15) for (const k of [-0.42, -0.06, 0.3]) for (const s of [-1, 1]) c.line(vein, [[k, 0], [k + 0.2, s * 0.2]], 0.034);
       }, (wrapIndex(i + j, 2) ? 0.62 : -0.62) + (own[5] - 0.5) * 0.5 + (own[6] < 0.5 ? Math.PI : 0));
@@ -609,8 +625,9 @@ export const magnifyingGlassInsects: PatternGenerator = {
       });
     };
     const leaves = (q: Quill, x: number, y: number, rx: number, ry: number, pale: number) => {
+      const seen = (lx: number, ly: number) => (q.lens ? Math.hypot(lx - x, ly - y) < rx + LEAF_REACH : Math.abs(lx - x) < rx + LEAF_REACH && Math.abs(ly - y) < ry + LEAF_REACH);
       const step = LEAF * 0.72;
-      for (let j = Math.floor((y - ry) / step) - 1; j <= Math.ceil((y + ry) / step) + 1; j++) for (let i = Math.floor((x - rx) / LEAF) - 2; i <= Math.ceil((x + rx) / LEAF) + 1; i++) leafAt(q, i, j, pale);
+      for (let j = Math.floor((y - ry) / step) - 1; j <= Math.ceil((y + ry) / step) + 1; j++) for (let i = Math.floor((x - rx) / LEAF) - 2; i <= Math.ceil((x + rx) / LEAF) + 1; i++) leafAt(q, i, j, pale, seen);
     };
 
     const [offX, offY] = [(slideX - 0.5) * 1.6, (slideY - 0.5) * 1.2];
