@@ -273,7 +273,8 @@ interface Wear {
   style: number;
   /** 0 none, 1 moustache, 2 full, 3 none but the mouth sits lower */
   beard: number;
-  cut: 'trousers' | 'skirt' | 'dress' | 'coat';
+  /** Nobody wears a skirt, because everyone is seen from below */
+  cut: 'trousers' | 'coat';
   /** 0 plain, 1 stripes, 2 dots, 3 waistcoat, 4 one broad stripe */
   cloth: number;
   /** Width of the body, 1 is slim */
@@ -292,7 +293,7 @@ function wearOf(look: Look, rand: Rand, behind: string, colors: readonly string[
   const skin = distinct(behind, [pick(look.skins, own[0]), ...look.skins], 40);
   const top = distinct(skin, [pick(pool, own[1]), pick(pool, own[2]), ...pool, pale, ink], 92);
   const low = distinct(top, [pick(pool, own[3]), clear(ink) ? lerpColor(ink, pale, 0.12) : pale, pick(pool, own[4]), pale, ink], 85);
-  const cut = pick(['trousers', 'trousers', 'skirt', 'dress', 'coat', 'trousers'] as const, own[8]);
+  const cut = pick(['trousers', 'coat', 'trousers'] as const, own[8]);
   const child = own[11] < 0.22;
   return {
     skin,
@@ -557,24 +558,18 @@ function drawBody(pen: Pen, stand: Stand, { wear, kind, own }: Guest, feet: read
     pen.ball(wear.skin, hand[0] + (hand[0] - joint[0]) * 0.2, hand[1] + (hand[1] - joint[1]) * 0.2, 0.026);
     if (i && held) held(pen, hand, hip.scale);
   }
-  // Hem of the coat, with its dark inside, or a skirt over leggings
-  const skirt = wear.cut === 'skirt' || wear.cut === 'dress';
-  const hem = up(0, 0, skirt ? 0.56 : wear.cut === 'coat' ? 0.6 : 0.8);
-  const hemSize = (skirt ? 0.3 : wear.cut === 'coat' ? 0.235 : 0.195) * hem.scale * width;
-  const cloth = wear.cut === 'skirt' ? wear.low : trunk;
-  const legColor = skirt ? distinct(cloth, [deep(look, wear.trim, 0.2), look.ink, look.pale], 80) : wear.low;
-  if (skirt || wear.cut === 'coat') pen.limb(cloth, [hip.at, hem.at], [0.108 * width, hemSize]);
-  if (skirt) {
-    const folds = 11;
-    pen.form(cloth, (c) => traceSmooth(c, Array.from({ length: folds * 2 }, (_, i) => polar(hemSize * (i % 2 ? 1.1 : 0.96), (i / folds / 2) * TAU, ...hem.at))));
-  } else pen.ball(cloth, hem.at[0], hem.at[1], hemSize, hemSize * 0.94);
-  pen.disc(deep(look, cloth, 0.5), hem.at[0], hem.at[1], hemSize * 0.86, hemSize * 0.8);
+  // Hem of the jacket or the coat, with its dark inside
+  const hem = up(0, 0, wear.cut === 'coat' ? 0.6 : 0.8);
+  const hemSize = (wear.cut === 'coat' ? 0.235 : 0.195) * hem.scale * width;
+  if (wear.cut === 'coat') pen.limb(trunk, [hip.at, hem.at], [0.108 * width, hemSize]);
+  pen.ball(trunk, hem.at[0], hem.at[1], hemSize, hemSize * 0.94);
+  pen.disc(deep(look, trunk, 0.5), hem.at[0], hem.at[1], hemSize * 0.86, hemSize * 0.8);
   for (const i of [0, 1] as const) {
     const side = i ? 1 : -1;
     const [thigh, knee] = [up(side * 0.1, 0, 0.76), up((side * 0.1 + feet[i][0]) / 2, 0.05 + feet[i][1] / 2, 0.44)];
     const ankle = up(feet[i][0], feet[i][1] - 0.05, 0.05);
     const w = width * (kind === 'welly' ? 1.1 : 1);
-    pen.limb(legColor, [thigh.at, knee.at, ankle.at], [0.042 * w, 0.048 * w, 0.056 * w]);
+    pen.limb(wear.low, [thigh.at, knee.at, ankle.at], [0.042 * w, 0.048 * w, 0.056 * w]);
     if (kind === 'welly' || kind === 'boot') {
       const top = up(feet[i][0], feet[i][1] - 0.05, 0.3);
       pen.limb(deep(look, pick([wear.trim, look.ink], own[6]), 0.1), [top.at, ankle.at], [0.054 * w, 0.06 * w]);
@@ -635,7 +630,7 @@ const pairOf = (scene: Scene): [Guest, Stand, [Dot, Dot], Guest, Stand, [Dot, Do
   const [c, s] = [Math.cos(stand.facing), Math.sin(stand.facing)];
   const place = (ahead: number, turn: number, shift: number): Stand => ({ base: [stand.base[0] + c * ahead - s * shift, stand.base[1] + s * ahead + c * shift], facing: stand.facing + turn, lean: [stand.lean[0] - c * ahead * 0.5 - s * shift * -0.4, stand.lean[1] - s * ahead * 0.5 + c * shift * -0.4] });
   const lead = scene.guest(own[9], { cut: 'trousers', child: false }, 'leather');
-  const other = scene.guest(own[10], { cut: 'dress', child: false, beard: 0 }, 'heel');
+  const other = scene.guest(own[10], { cut: 'coat', child: false, beard: 0 }, 'heel');
   return [lead, place(-0.17, 0, -0.03), [[-0.09, 0.06], [0.1, -0.05]], other, place(0.17, Math.PI, 0.03), [[-0.08, -0.03], [0.09, 0.07]]];
 };
 
