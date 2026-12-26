@@ -654,16 +654,16 @@ function scarf(p: Pen, kit: Kit, piece: number, points: readonly Dot[], slim: re
   const order = [0, 1, 2, 3, 4, 5].map((k) => wools[wrap(k * (1 + (wrap(piece, 2))) + piece, wools.length)]);
   p.form(order[0], edge(() => -1, 1), 0.026, ink);
   const bands = 5 + wrap(piece, 2);
-  const teeth = [4, 6, 3, 5][wrap(piece, 4)];
+  const teeth = [3, 4, 3, 5][wrap(piece, 4)];
   for (let k = 0; k < bands; k++) {
     const color = order[(k + 1) % order.length] === order[k % order.length] ? look.pale : order[(k + 1) % order.length];
     p.form(color, edge((s) => {
       const wave = Math.abs(wrap(s, teeth * 2) / teeth - 1) * 2 - 1;
-      return -1 + ((k + 0.72) / bands) * 2 + wave * 0.36 * zigzag;
+      return -1 + ((k + 0.72) / bands) * 2 + wave * 0.5 * zigzag;
     }, 1), 0);
     if (k % 2 === wrap(piece, 2)) p.stroke(k % 3 ? look.pale : ink, 0.016, (c) => turned.forEach(({ x, y, nx, ny, w, s }) => {
       const wave = Math.abs(wrap(s + start, teeth * 2) / teeth - 1) * 2 - 1;
-      const v = Math.max(-0.97, Math.min(0.97, -1 + ((k + 0.72) / bands) * 2 + wave * 0.36 * zigzag)) * w;
+      const v = Math.max(-0.97, Math.min(0.97, -1 + ((k + 0.72) / bands) * 2 + wave * 0.5 * zigzag)) * w;
       c.lineTo(x + nx * v, y + ny * v);
     }));
   }
