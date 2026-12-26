@@ -21032,5 +21032,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Piano Key Cats",
     "family": "Stripes & Lines",
     "kind": "static"
+  },
+  {
+    "id": "cracked-mud-frogs",
+    "displayName": "Cracked Mud Frogs",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "dapper-sunday-strollers",
+    "displayName": "Dapper Sunday Strollers",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "nouveau-lamp-garden",
+    "displayName": "Nouveau Lamp Garden",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "patio-tile-painters",
+    "displayName": "Patio Tile Painters",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "wool-spinning-ravens",
+    "displayName": "Wool Spinning Ravens",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "kitchen-floor-mouse-ball",
+    "displayName": "Kitchen Floor Mouse Ball",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "plumbing-band-leaks",
+    "displayName": "Plumbing Band Leaks",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "pumpkin-patch-squeeze",
+    "displayName": "Pumpkin Patch Squeeze",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "star-lamp-lighters",
+    "displayName": "Star Lamp Lighters",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "statue-beauty-salon",
+    "displayName": "Statue Beauty Salon",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "balanced-stone-shapes",
+    "displayName": "Balanced Stone Shapes",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "french-horn-tangle",
+    "displayName": "French Horn Tangle",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "instrument-arguments",
+    "displayName": "Instrument Arguments",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "pea-pod-canteen",
+    "displayName": "Pea Pod Canteen",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "snowmen-of-snowmen",
+    "displayName": "Snowmen of Snowmen",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "advent-door-houses",
+    "displayName": "Advent Door Houses",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "disco-ball-menagerie",
+    "displayName": "Disco Ball Menagerie",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "garden-table-breakfast",
+    "displayName": "Garden Table Breakfast",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "rooftop-kite-battles",
+    "displayName": "Rooftop Kite Battles",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "sticky-note-office",
+    "displayName": "Sticky Note Office",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "astronomer-tower-stars",
+    "displayName": "Astronomer Tower Stars",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "basket-snake-lodgers",
+    "displayName": "Basket Snake Lodgers",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "canal-town-gondolas",
+    "displayName": "Canal Town Gondolas",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "giant-daikon-delivery",
+    "displayName": "Giant Daikon Delivery",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "skating-lake-from-above",
+    "displayName": "Skating Lake from Above",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "anteater-vacuum-day",
+    "displayName": "Anteater Vacuum Day",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "food-chain-dinner-table",
+    "displayName": "Food Chain Dinner Table",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "honey-river-bears",
+    "displayName": "Honey River Bears",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "stencil-wall-animals",
+    "displayName": "Stencil Wall Animals",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "tourist-perspective-tricks",
+    "displayName": "Tourist Perspective Tricks",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "barcode-savanna",
+    "displayName": "Barcode Savanna",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "pebble-tower-balance",
+    "displayName": "Pebble Tower Balance",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "soap-bar-carvings",
+    "displayName": "Soap Bar Carvings",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "sock-drawer-society",
+    "displayName": "Sock Drawer Society",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "swan-and-cloud-tiles",
+    "displayName": "Swan and Cloud Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "accordion-street-players",
+    "displayName": "Accordion Street Players",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "beadwork-lizard-walls",
+    "displayName": "Beadwork Lizard Walls",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "bunting-mouse-walk",
+    "displayName": "Bunting Mouse Walk",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "jelly-wobble-band",
+    "displayName": "Jelly Wobble Band",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "sixties-scooter-outings",
+    "displayName": "Sixties Scooter Outings",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "clock-face-gardeners",
+    "displayName": "Clock Face Gardeners",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "cobblestone-tortoise-crossing",
+    "displayName": "Cobblestone Tortoise Crossing",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "owl-tree-knotwork",
+    "displayName": "Owl Tree Knotwork",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "tea-towel-yacht-race",
+    "displayName": "Tea Towel Yacht Race",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "telegraph-office-frogs",
+    "displayName": "Telegraph Office Frogs",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "olive-harvest-columns",
+    "displayName": "Olive Harvest Columns",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "raindrop-umbrella-dots",
+    "displayName": "Raindrop Umbrella Dots",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "snowflake-postal-service",
+    "displayName": "Snowflake Postal Service",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "three-colours-meet",
+    "displayName": "Three Colours Meet",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "vine-swing-monkeys",
+    "displayName": "Vine Swing Monkeys",
+    "family": "Curves & Spirographs",
+    "kind": "static"
   }
 ] as const;
