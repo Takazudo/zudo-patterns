@@ -22232,5 +22232,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Tent Peak Foxes",
     "family": "Triangles & Diamonds",
     "kind": "static"
+  },
+  {
+    "id": "brick-wall-snails",
+    "displayName": "Brick Wall Snails",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "elk-antler-laundry",
+    "displayName": "Elk Antler Laundry",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "jazz-age-swimmers",
+    "displayName": "Jazz Age Swimmers",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "stool-carver-yard",
+    "displayName": "Stool Carver Yard",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "walnut-shell-rooms",
+    "displayName": "Walnut Shell Rooms",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "bicycle-wheel-workshop",
+    "displayName": "Bicycle Wheel Workshop",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "chicken-coop-flats",
+    "displayName": "Chicken Coop Flats",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "plaid-shopping-trolleys",
+    "displayName": "Plaid Shopping Trolleys",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "tea-stall-rain",
+    "displayName": "Tea Stall Rain",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "tin-can-telephones",
+    "displayName": "Tin Can Telephones",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "gift-ribbon-chaos",
+    "displayName": "Gift Ribbon Chaos",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "octopus-knot-lesson",
+    "displayName": "Octopus Knot Lesson",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "philosopher-staircase",
+    "displayName": "Philosopher Staircase",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "square-family-picnic",
+    "displayName": "Square Family Picnic",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "windmill-sail-cleaners",
+    "displayName": "Windmill Sail Cleaners",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "chocolate-river-boats",
+    "displayName": "Chocolate River Boats",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "firework-factory-frogs",
+    "displayName": "Firework Factory Frogs",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "roof-tile-repair-storks",
+    "displayName": "Roof Tile Repair Storks",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "sleep-talking-fish",
+    "displayName": "Sleep Talking Fish",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "umbrella-in-umbrella",
+    "displayName": "Umbrella in Umbrella",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "floating-cube-cats",
+    "displayName": "Floating Cube Cats",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "garden-ant-map",
+    "displayName": "Garden Ant Map",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "heron-umbrella-shade",
+    "displayName": "Heron Umbrella Shade",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "museum-night-maze",
+    "displayName": "Museum Night Maze",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "rubber-stamp-postmen",
+    "displayName": "Rubber Stamp Postmen",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "candy-stripe-lighthouses",
+    "displayName": "Candy Stripe Lighthouses",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "frog-and-lily-tiles",
+    "displayName": "Frog and Lily Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "ice-palace-builders",
+    "displayName": "Ice Palace Builders",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "skeleton-dance-class",
+    "displayName": "Skeleton Dance Class",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "whipped-duvet-geese",
+    "displayName": "Whipped Duvet Geese",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "box-fort-children",
+    "displayName": "Box Fort Children",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "fan-shell-orchestra",
+    "displayName": "Fan Shell Orchestra",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "mermaid-scale-salon",
+    "displayName": "Mermaid Scale Salon",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "mountain-switchback-cyclists",
+    "displayName": "Mountain Switchback Cyclists",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "pine-triangle-owls",
+    "displayName": "Pine Triangle Owls",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "lost-sock-search",
+    "displayName": "Lost Sock Search",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "nesting-bowl-bakers",
+    "displayName": "Nesting Bowl Bakers",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "pencil-line-builders",
+    "displayName": "Pencil Line Builders",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "polka-dot-elephants",
+    "displayName": "Polka Dot Elephants",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "torn-map-tailor",
+    "displayName": "Torn Map Tailor",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "aurora-curtain-tailors",
+    "displayName": "Aurora Curtain Tailors",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "caravan-carpet-beds",
+    "displayName": "Caravan Carpet Beds",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "ninja-laundry-roofs",
+    "displayName": "Ninja Laundry Roofs",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "spice-boat-harbour",
+    "displayName": "Spice Boat Harbour",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "tanuki-tea-kettle",
+    "displayName": "Tanuki Tea Kettle",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "broken-mirror-birds",
+    "displayName": "Broken Mirror Birds",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "candle-lift-moths",
+    "displayName": "Candle Lift Moths",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "cloud-machine-manual",
+    "displayName": "Cloud Machine Manual",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "corner-hiding-shapes",
+    "displayName": "Corner Hiding Shapes",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "hammock-weaver-beach",
+    "displayName": "Hammock Weaver Beach",
+    "family": "Textiles & Weaves",
+    "kind": "static"
   }
 ] as const;
