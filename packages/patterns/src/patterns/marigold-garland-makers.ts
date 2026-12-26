@@ -491,12 +491,13 @@ interface Extras {
 }
 
 /** Hair and hats behind, face, hair and hats in front. The head has a radius of one. */
-function drawHead(pen: Pen, wear: Pick<Wear, 'skin' | 'hair' | 'style' | 'hat' | 'hatColor' | 'specs' | 'moustache'>, face: number, mood: Mood = 'smile') {
+function drawHead(pen: Pen, wear: Pick<Wear, 'skin' | 'hair' | 'style' | 'hat' | 'hatColor' | 'specs' | 'moustache' | 'child'>, face: number, mood: Mood = 'smile') {
   if (face < 0) {
     pen.at(0, 0, 1, (other) => drawHead(other, wear, 1, mood), 0, true);
     return;
   }
-  const { skin, hair, style, hat, hatColor } = wear;
+  const { skin, hair, hat, hatColor } = wear;
+  const style = wear.child && wear.style === 6 ? 4 : wear.style;
   const { look } = pen;
   const front = face === 0;
   const hatName: string = hat;
