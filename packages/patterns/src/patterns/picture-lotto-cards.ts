@@ -742,7 +742,7 @@ export const pictureLottoCards: PatternGenerator = {
   name: 'picture-lotto-cards',
   displayName: 'Picture Lotto Cards',
   description:
-    'As soon as nobody looks, the pictures of the lotto visit each other: the teapot is at the ship, two hands claim one apple, a pair is sad to be on two cards, and the crocodile has eaten the next field.',
+    'As soon as nobody looks, the pictures of the lotto visit each other: the teapot is at the ship, two hands claim one apple, a pair is sad to be kept apart, and the crocodile has eaten the next field.',
   paramDefs,
 
   generate(ctx, options) {

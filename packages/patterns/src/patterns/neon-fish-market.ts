@@ -1071,7 +1071,7 @@ const TUBES: Record<Sort, readonly [(c: Ctx) => void, (c: Ctx) => void]> = {
     c.lineTo(-0.46, -0.16);
     c.lineTo(-0.46, 0.18);
     c.closePath();
-  }, (c) => { c.moveTo(0.06, -0.27); c.bezierCurveTo(0.1, -0.44, 0.36, -0.46, 0.42, -0.3); ringAt(c, 0.43, -0.24, 0.045); ringAt(c, 0.15, -0.11, 0.045); for (const x of [0.25, 0.32]) { c.moveTo(x - 0.02, 0.065); c.lineTo(x + 0.01, 0.0); c.lineTo(x + 0.035, 0.07); } c.moveTo(-0.08, 0.02); c.quadraticCurveTo(-0.2, 0.08, -0.08, 0.15); }],
+  }, (c) => { c.moveTo(0.06, -0.27); c.bezierCurveTo(0.1, -0.44, 0.36, -0.46, 0.42, -0.3); ringAt(c, 0.43, -0.24, 0.045); ringAt(c, 0.15, -0.11, 0.045); for (const x of [0.29, 0.36]) { c.moveTo(x, 0.06); c.lineTo(x + 0.012, 0.005); } c.moveTo(-0.08, 0.02); c.quadraticCurveTo(-0.2, 0.08, -0.08, 0.15); }],
   seahorse: [(c) => smooth(c, [[0.24, -0.16], [0.08, -0.2], [0.02, -0.34], [-0.12, -0.3], [-0.12, -0.14], [-0.04, -0.03], [-0.08, 0.14], [-0.04, 0.29], [0.1, 0.32], [0.14, 0.21], [0.05, 0.19]]), (c) => {
     smooth(c, [[0.24, -0.12], [0.1, -0.11], [0.13, 0.02], [0.07, 0.13]]);
     ringAt(c, 0.01, -0.24, 0.022);
@@ -1176,7 +1176,7 @@ export const neonFishMarket: PatternGenerator = {
         }
         // The seller
         const seller = wearOf(look, folkAt(row, Math.round(x0 * 10), 0), inside, colors.map((color) => toned(look, color, 0.6)));
-        if (own[4] < nightMarket) pen.at(x0, base - 0.02, 0.64, (p) => drawPerson(p, { ...seller, hat: own[5] < 0.5 ? 'band' : 'cap' }, own[6] < 0.5 ? posed('wave', { mood: 'laugh' }) : posed('stand', { hands: [[-0.26, -0.6], [0.26, -0.6]] })), 0, own[7] < 0.5, 0.018);
+        if (own[4] < nightMarket) pen.at(x0, base - 0.1, 0.64, (p) => drawPerson(p, { ...seller, hat: own[5] < 0.5 ? 'band' : 'cap' }, own[6] < 0.5 ? posed('wave', { mood: 'laugh' }) : posed('stand', { hands: [[-0.26, -0.6], [0.26, -0.6]] })), 0, own[7] < 0.5, 0.018);
         const front = toneAt(serial + 2, 0.4);
         printed(pen, front, (c) => c.rect(x0 - 0.6, base - 0.27, 1.2, 0.27), [x0 - 0.6, base - 0.27, x0 + 0.6, base], own[2] < 0.5 ? 'waves' : 'scales', lerpColor(front, pale, 0.3), 0.13);
         pen.poly(lerpColor(wood, pale, 0.2), [[x0 - 0.66, base - 0.42], [x0 + 0.66, base - 0.42], [x0 + 0.62, base - 0.25], [x0 - 0.62, base - 0.25]]);
