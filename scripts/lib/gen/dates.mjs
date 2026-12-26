@@ -1,3 +1,14 @@
+import baseline from '../../pattern-date-baseline.json' with { type: 'json' };
+
+// Frozen adoption evidence through e315981, independent of the editable ledger.
+const history = new Map();
+for (const row of baseline) {
+  for (const id of row.ids) {
+    if (history.has(id)) throw new Error(`Duplicate date evidence for ${id}`);
+    history.set(id, row);
+  }
+}
+
 // The ledger is author data. Generation fills new rows once, never on a revision change.
 export const tokyoDay = (now) => new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -8,17 +19,32 @@ function valid(day) {
     Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0, 10) === day;
 }
 
-export function collectDates(names, { legacy, registered }, today = tokyoDay(new Date())) {
+export function collectDates(names, { legacy, registered }, today = tokyoDay(new Date()), previous = new Set()) {
+  if (!valid(today)) throw new Error('Invalid Tokyo day');
+  for (const id of Object.keys(legacy)) {
+    if (history.get(id)?.group !== 'legacy') throw new Error(`Ineligible legacy ID: ${id}`);
+  }
   const dates = new Map();
   for (const id of [...names].sort()) {
     const imported = Object.hasOwn(legacy, id);
     const current = Object.hasOwn(registered, id);
     if (imported && current) throw new Error(`Duplicate dates for ${id}`);
+    const evidence = history.get(id);
+    if (!imported && !current && (evidence || previous.has(id))) {
+      throw new Error(`Missing dates for known pattern ${id}`);
+    }
     const pair = imported ? legacy[id] : current ? registered[id] : [today, today];
     if (!Array.isArray(pair) || pair.length !== 2 ||
-        !pair.every((day) => (imported && day === null) || valid(day)) ||
+        !pair.every((day) => (imported && day === null) || (valid(day) && day <= today)) ||
         (pair[0] && pair[1] && pair[1] < pair[0])) {
       throw new Error(`Invalid dates for ${id}: ${JSON.stringify(pair)}`);
+    }
+    if (evidence && (
+      imported !== (evidence.group === 'legacy') ||
+      pair[0] !== evidence.createdDate ||
+      (evidence.updatedDate !== null && (pair[1] === null || pair[1] < evidence.updatedDate))
+    )) {
+      throw new Error(`Dates conflict with adoption evidence for ${id}`);
     }
     dates.set(id, { createdDate: pair[0], updatedDate: pair[1] });
   }

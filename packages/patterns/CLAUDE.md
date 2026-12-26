@@ -46,3 +46,8 @@ initializes both dates to today in Asia/Tokyo. Check the adoption day before
 merge. For design, drawing, semantic or variation changes, set the second
 date to the adoption day and run `pnpm gen`. Keep the pair on a rename.
 Formatting, migrations and regeneration alone leave both dates unchanged.
+
+The adoption evidence in `scripts/pattern-date-baseline.json` is fixed at
+e315981. Do not extend it for new patterns. A missing row for an existing ID
+is an error. Recover the pair from its adoption record. New IDs go in
+`registered`, and neither date may be later than today in Tokyo.
