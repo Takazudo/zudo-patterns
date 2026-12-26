@@ -759,8 +759,14 @@ function drawCap({ pen, look, dots }: Town, coat: Coat, form: CapForm, above: bo
     const gill = lerpColor(look.pale, base, 0.32);
     const under = (c: Ctx) => c.ellipse(0, SAG * 0.3, 0.88, SAG * 0.62, 0, 0, TAU);
     pen.form(gill, under, 0.018);
-    pen.clip(under, () => {
-      for (let i = -11; i <= 11; i++) pen.line(lerpColor(gill, look.ink, 0.35), 0.013, [i * 0.03, -0.06], [i * 0.085, 0.2]);
+    if (pen.pixel > 14) pen.clip(under, () => {
+      const step = pen.pixel > 40 ? 1 : 2;
+      pen.stroke(lerpColor(gill, look.ink, 0.35), 0.013, (c) => {
+        for (let i = -11; i <= 11; i += step) {
+          c.moveTo(i * 0.03, -0.06);
+          c.lineTo(i * 0.085, 0.2);
+        }
+      });
       pen.disc(lerpColor(gill, look.ink, 0.3), 0, 0.02, 0.36, 0.06);
     });
   }
@@ -890,6 +896,24 @@ function snail({ pen, look, line, wood }: Town, x: number, y: number, size: numb
 
 function fern(pen: Pen, color: string, line: string, x: number, y: number, h: number, lean: number) {
   const spine: readonly Dot[] = [[x, y], [x + lean * h * 0.12, y - h * 0.5], [x + lean * h * 0.42, y - h * 0.86], [x + lean * h * 0.72, y - h * 0.9]];
+  if (h * pen.pixel < 36) {
+    // Only some pixels high: all leaves in one outline
+    const few = sampleLimb(spine, [1], 2);
+    pen.form(color, (c) => {
+      for (let i = 1; i < few.length; i++) {
+        const [[ax, ay], [bx, by]] = [few[i - 1], few[i]];
+        const [a, l] = [Math.atan2(by - ay, bx - ax), h * 0.27 * Math.sin((1 - i / (few.length + 1)) * 2.2)];
+        for (const s of [-1, 1]) {
+          c.moveTo(ax, ay);
+          c.lineTo(...polar(l, a + s * 0.9, bx, by));
+          c.lineTo(bx, by);
+          c.closePath();
+        }
+      }
+    }, 0.004, line);
+    pen.line(line, h * 0.022, ...spine);
+    return;
+  }
   const spots = sampleLimb(spine, [1], 4);
   for (let i = 1; i < spots.length; i++) {
     const [[ax, ay], [bx, by]] = [spots[i - 1], spots[i]];
@@ -898,8 +922,20 @@ function fern(pen: Pen, color: string, line: string, x: number, y: number, h: nu
   }
   pen.curve(line, h * 0.022, spine);
 }
+const BLADES = [[-0.3, -0.4, 0.7], [-0.1, -0.12, 1], [0.12, 0.16, 0.9], [0.32, 0.44, 0.65]] as const;
 function grass(pen: Pen, color: string, x: number, y: number, h: number, turn: number) {
-  for (const [dx, a, k] of [[-0.3, -0.4, 0.7], [-0.1, -0.12, 1], [0.12, 0.16, 0.9], [0.32, 0.44, 0.65]]) pen.limb(color, [[x + dx * h * 0.4, y], [x + dx * h * 0.6 + (a + turn) * h * 0.3, y - h * k * 0.6], [x + dx * h * 0.7 + (a + turn) * h * 0.9, y - h * k]], [h * 0.05, h * 0.04, h * 0.004], 0);
+  if (h * pen.pixel < 16) {
+    pen.form(color, (c) => {
+      for (const [dx, a, k] of BLADES) {
+        c.moveTo(x + dx * h * 0.4 - h * 0.05, y);
+        c.lineTo(x + dx * h * 0.7 + (a + turn) * h * 0.9, y - h * k);
+        c.lineTo(x + dx * h * 0.4 + h * 0.05, y);
+        c.closePath();
+      }
+    }, 0);
+    return;
+  }
+  for (const [dx, a, k] of BLADES) pen.limb(color, [[x + dx * h * 0.4, y], [x + dx * h * 0.6 + (a + turn) * h * 0.3, y - h * k * 0.6], [x + dx * h * 0.7 + (a + turn) * h * 0.9, y - h * k]], [h * 0.05, h * 0.04, h * 0.004], 0);
 }
 
 function note(pen: Pen, color: string, x: number, y: number, size: number) {
@@ -1233,8 +1269,9 @@ export const toadstoolCapTown: PatternGenerator = {
         const x = shift + col * across;
         const serial = col + row * 4;
         const story = wrap(serial * stride + Math.floor(firstStory * STORIES.length), STORIES.length);
+        if (ground + 0.12 < -halfY || ground - 1.12 > halfY) continue;
         // A smaller neighbour between two large ones, a little behind
-        pen.at(x + across * (0.47 + (sx - 0.5) * 0.08), ground - 0.075, 1, (spot) => {
+        if (Math.abs(x + across * 0.47) < halfX + 0.4) pen.at(x + across * (0.47 + (sx - 0.5) * 0.08), ground - 0.075, 1, (spot) => {
           const w = 0.165 * capSize * (0.9 + sForm * 0.3);
           const rim = 0.2 + sForm * 0.1;
           const coat = coatOf(col, 5);
@@ -1243,7 +1280,7 @@ export const toadstoolCapTown: PatternGenerator = {
           const passer = pick(['walk', 'carry', 'wave', 'stand'] as const, tall);
           if (story !== 3 && story !== 8) townOf(spot, col).person((kind - 0.5) * 0.12, 0.03, 7, passer, sForm < 0.5, {}, passer === 'carry' ? { held: [null, (h) => h.poly(colors[Math.floor(kind * colors.length)], [[-0.02, 0.02], [0.18, 0.02], [0.15, 0.17], [0.01, 0.17]])] } : {}, 0.165);
         });
-        pen.at(x, ground, 1, (spot) => {
+        if (Math.abs(x) < halfX + 0.75) pen.at(x, ground, 1, (spot) => {
           const coat = coatOf(col, 0);
           const w = 0.33 * capSize * (0.94 + big * 0.12);
           const town = townOf(spot, col);
@@ -1253,6 +1290,7 @@ export const toadstoolCapTown: PatternGenerator = {
         }, 0, side < 0.5);
       }
 
+      if (ground + 0.24 < -halfY || ground - 0.1 > halfY) continue;
       // Ferns and small caps from above in front
       for (let i = Math.floor((-halfX - shift) / 0.27) - 1; i * 0.27 + shift < halfX + 0.3; i++) {
         const [a, b, d, tint] = rolls(landAt(row, i, 6), 4);
