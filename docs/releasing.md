@@ -47,7 +47,7 @@ Repeat it. Every step looks first at what is there and does only the rest.
 | `… is not the file of the GitHub release` | npm has this version with other content. Never replace it. Merge a `fix` for a new version |
 | `… is not on npm yet` | A new package needs [first-publish.md](first-publish.md) once |
 
-Just after a release, `npm view` can show the old version for some minutes. That is no failure when the npm job is green.
+Just after a release, `npm view` can show the old version for some minutes. That is no failure when the npm job is green. The run of the next merge can meet the same delay: when npm refuses a version, the job waits up to 8 minutes for it to appear, and only then fails.
 
 A version on npm cannot be replaced. A bad release is repaired with a new one.
 

@@ -142,6 +142,13 @@ export function releaseOnGithub({ version, sha, notes, files, github }) {
 export const isComplete = (release, version) =>
   tarballNames(version).every((name) => release.assets.some((asset) => asset.name === name));
 
+/** What npm says without its list of packed files, which is thousands of lines long. */
+export const npmProblem = (stderr) =>
+  String(stderr).split('\n').filter((line) => !/^npm notice/.test(line)).join('\n').trim();
+
+/** npm needed 6 minutes to show 0.4.0. 24 pauses of 20 seconds are 8 minutes. */
+const LOOKS_FOR_A_LATE_VERSION = 24;
+
 /**
  * Publishes each package that npm does not have yet.
  *
@@ -149,28 +156,40 @@ export const isComplete = (release, version) =>
  *   integrity: (name: string, version: string) => string | null,
  *   latest: (name: string) => string | null,
  *   publish: (file: string, distTag: string) => void,
+ *   pause: () => void,
  * } }} context
  */
 export function publishToNpm({ version, packages, npm }) {
+  const otherContent = (name) => new Error(`${name}@${version} on npm is not the file of the GitHub release`);
   // Look at all of them first, so that a wrong state is found before anything is published.
   const states = packages.map((entry) => {
     const latest = npm.latest(entry.name);
     if (!latest) throw new Error(`${entry.name} is not on npm yet. Follow docs/first-publish.md.`);
     const present = npm.integrity(entry.name, version);
     if (present && present !== entry.integrity) {
-      throw new Error(`${entry.name}@${version} on npm is not the file of the GitHub release`);
+      throw otherContent(entry.name);
     }
     return { ...entry, latest, present };
   });
-  return states.map(({ name, file, latest, present }) => {
+  /** Until npm shows a version that another run has just sent, it refuses it in more than one way. */
+  const appearsLate = ({ name, integrity }) => {
+    for (let look = 0; look < LOOKS_FOR_A_LATE_VERSION; look++) {
+      npm.pause();
+      const late = npm.integrity(name, version);
+      if (late && late !== integrity) throw otherContent(name);
+      if (late) return true;
+    }
+    return false;
+  };
+  return states.map(({ name, file, integrity, latest, present }) => {
     if (present) return `${name}@${version} is on npm already`;
     // Finishing an old release must not move "latest" back.
     const distTag = compareVersions(latest, version) > 0 ? 'previous' : 'latest';
     try {
       npm.publish(file, distTag);
     } catch (error) {
-      // npm can need minutes to show a new version, so a quick second run does not see it above.
-      if (!/previously published|EPUBLISHCONFLICT/i.test(String(error.stderr ?? error))) throw error;
+      const known = /previously published|EPUBLISHCONFLICT/i.test(String(error));
+      if (!known && !appearsLate({ name, integrity })) throw error;
       return `${name}@${version} is on npm already`;
     }
     return `${name}@${version} published as ${distTag}`;

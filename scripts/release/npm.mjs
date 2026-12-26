@@ -6,7 +6,7 @@
  *   node scripts/release/npm.mjs --version <version> --files <folder>
  */
 import path from 'node:path';
-import { PACKAGES, integrityOf, option, publishToNpm, report, run, tarballName } from './lib.mjs';
+import { PACKAGES, integrityOf, npmProblem, option, publishToNpm, report, run, tarballName } from './lib.mjs';
 
 const version = option('version');
 const packages = PACKAGES.map(({ name }) => {
@@ -34,10 +34,12 @@ const results = publishToNpm({
       try {
         console.log(run('npm', ['publish', file, '--access', 'public', '--provenance', '--tag', distTag]));
       } catch (error) {
-        console.error(error.stderr);
-        throw error;
+        const problem = npmProblem(error.stderr);
+        console.error(problem);
+        throw new Error(problem);
       }
     },
+    pause: () => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20_000),
   },
 });
 report(results.map((line) => `- ${line}`).join('\n'));
