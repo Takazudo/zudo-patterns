@@ -1036,8 +1036,8 @@ export const openWindowInteriors: PatternGenerator = {
       const wall = paints[first];
       const others = [...paints.slice(first + 1), ...paints.slice(0, first)];
       const turned = (roll: number) => [...others.slice(Math.floor(roll * others.length)), ...others];
-      const floor = distinct(wall, turned(k0), 70);
-      const a = distinct(wall, turned(k1).filter((color) => color !== floor), 90);
+      const floor = distinct(wall, [...turned(k0), pale], 70);
+      const a = distinct(wall, [...turned(k1).filter((color) => color !== floor), pale], 90);
       const b = distinct(a, [...turned(k2), pale], 90);
       const kinds = [k1, k2, k3, shade].map((roll, i) => wrap(Math.floor(roll * 3) + col * 5 + row * 7 + i * 3, ORNAMENTS.length));
       const yard: Yard = {

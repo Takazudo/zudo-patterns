@@ -1869,7 +1869,7 @@ export const PATTERN_CATALOG_KINDS: readonly (readonly [id: string, kind: Patter
   ["op-bulge-drift","animated","2.58ef4e1403"],
   ["opal-fire-shift","animated","2.44f87771f8"],
   ["opart-warp-grid","static","2.d812e84893"],
-  ["open-window-interiors","static","2.b27df17bad"],
+  ["open-window-interiors","static","2.1d21a62165"],
   ["opus-reticulatum-wall","static","2.90f415f032"],
   ["opus-sectile","static","2.3e7bf019c8"],
   ["opus-tessellatum","static","2.6ad86f0d7f"],
