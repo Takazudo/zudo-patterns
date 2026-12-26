@@ -576,6 +576,16 @@ import { creative50r10B07 } from './registry/creative50r10-b07.js';
 import { creative50r10B08 } from './registry/creative50r10-b08.js';
 import { creative50r10B09 } from './registry/creative50r10-b09.js';
 import { creative50r10B10 } from './registry/creative50r10-b10.js';
+import { creative50r11B01 } from './registry/creative50r11-b01.js';
+import { creative50r11B02 } from './registry/creative50r11-b02.js';
+import { creative50r11B03 } from './registry/creative50r11-b03.js';
+import { creative50r11B04 } from './registry/creative50r11-b04.js';
+import { creative50r11B05 } from './registry/creative50r11-b05.js';
+import { creative50r11B06 } from './registry/creative50r11-b06.js';
+import { creative50r11B07 } from './registry/creative50r11-b07.js';
+import { creative50r11B08 } from './registry/creative50r11-b08.js';
+import { creative50r11B09 } from './registry/creative50r11-b09.js';
+import { creative50r11B10 } from './registry/creative50r11-b10.js';
 
 /**
  * Registry of all available pattern generators.
@@ -1190,6 +1200,17 @@ export const patternRegistry: PatternGenerator[] = [
   ...creative50r10B08, // Creative patterns, set 10 b08
   ...creative50r10B09, // Creative patterns, set 10 b09
   ...creative50r10B10, // Creative patterns, set 10 b10
+  // --- Creative patterns, set 11 ---
+  ...creative50r11B01, // Creative patterns, set 11 b01
+  ...creative50r11B02, // Creative patterns, set 11 b02
+  ...creative50r11B03, // Creative patterns, set 11 b03
+  ...creative50r11B04, // Creative patterns, set 11 b04
+  ...creative50r11B05, // Creative patterns, set 11 b05
+  ...creative50r11B06, // Creative patterns, set 11 b06
+  ...creative50r11B07, // Creative patterns, set 11 b07
+  ...creative50r11B08, // Creative patterns, set 11 b08
+  ...creative50r11B09, // Creative patterns, set 11 b09
+  ...creative50r11B10, // Creative patterns, set 11 b10
 ];
 
 /**
