@@ -873,17 +873,16 @@ export const whisperChainMixups: PatternGenerator = {
     const look = lookOf(bg, fgColors);
     const { ink, pale, night, brights } = look;
     const { width, height } = enterVisibleFrame(ctx, options);
-    const wanted = unitOf(options, getParam(options, paramDefs, 'granularity'), 0.47, 92);
-    const rows = Math.max(1, Math.round(height / wanted));
-    const tall = height / rows;
+    const tall = unitOf(options, getParam(options, paramDefs, 'granularity'), 0.49, 92);
+    const rows = Math.max(1, Math.round(height / tall));
     const s = tall / 9.1;
+    // What the edges cut off is bench at the top and at the bottom, never the heads
+    const spare = height - rows * tall;
+    const lift = spare > 0 ? Math.min(spare * 0.3, s * 1.2) : spare * 0.35;
     const colors = look.single ? [look.brights[0]] : brights;
     const colorAt = (index: number) => colors[wrap(index + Math.floor(firstColor * 7), colors.length)];
     const margin = Math.max(fullWidth, fullHeight);
-    const walls = Array.from({ length: rows }, (_, row) => {
-      const color = colorAt(row * 2 + 1);
-      return look.single ? lerpColor(bg, look.brights[0], row % 2 ? 0.22 : 0.12) : lerpColor(bg, color, night ? 0.2 : 0.3);
-    });
+    const wallOf = (row: number) => (look.single ? lerpColor(bg, look.brights[0], row % 2 ? 0.22 : 0.12) : lerpColor(bg, colorAt(row * 2 + 1), night ? 0.2 : 0.3));
 
     // Length of the chain, and how far the message may wander
     const perRow = Math.max(2, Math.round((width - s * 1.2) / (s * mix(6.6, 4.1, chain))));
@@ -896,19 +895,20 @@ export const whisperChainMixups: PatternGenerator = {
       return wrap(start + (t < range ? t : range * 2 - 2 - t), RUMOURS.length);
     };
     const step = pick([3, 5, 9, 11], stepRoll);
-    const hose = distinct(walls[0], [colorAt(4), pale, ink], 80);
+    const hose = distinct(wallOf(0), [colorAt(4), pale, ink], 80);
 
-    for (let row = 0; row < rows; row++) {
-      const [top, floor] = [row * tall, (row + 1) * tall];
-      const wall = walls[row];
+    const first = lift > 0 ? -1 : 0;
+    for (let row = first; lift + row * tall < height; row++) {
+      const [top, floor] = [lift + row * tall, lift + (row + 1) * tall];
+      const wall = wallOf(row);
       const seat = distinct(wall, [colorAt(row * 2 + 3), colorAt(row * 2 + 4), look.single ? brights[1] : ink], 80);
       const forward = wrap(row + (turnRoll < 0.5 ? 0 : 1), 2) === 0;
       ctx.fillStyle = wall;
-      ctx.fillRect(-margin, row ? top : -margin, width + margin * 2, row ? tall : tall + margin);
+      ctx.fillRect(-margin, row > first ? top : -margin, width + margin * 2, row > first ? tall : tall + margin);
       // Wallpaper stripes, as quiet as possible
       ctx.fillStyle = lerpColor(wall, night ? pale : ink, 0.035);
       const stripe = s * 1.1;
-      for (let i = -Math.ceil(margin / stripe / 2); i * stripe * 2 < width + margin; i++) ctx.fillRect(i * stripe * 2, row ? top : -margin, stripe, row ? tall : tall + margin);
+      for (let i = -Math.ceil(margin / stripe / 2); i * stripe * 2 < width + margin; i++) ctx.fillRect(i * stripe * 2, row > first ? top : -margin, stripe, row > first ? tall : tall + margin);
       const pen = new Pen(ctx, look, 1, 0.09);
       const bench = floor - s * 1.35;
       const spots = Array.from({ length: perRow }, (_, i) => {
