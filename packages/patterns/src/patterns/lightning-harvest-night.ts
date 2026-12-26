@@ -1061,18 +1061,12 @@ export const lightningHarvestNight: PatternGenerator = {
       const field = soil[wrap(r, 2)];
       pen.form(field, (c) => {
         c.moveTo(-halfX - 0.3, base + 0.9);
-        for (let i = 0; i <= 60; i++) {
-          const x = mix(-halfX - 0.3, halfX + 0.3, i / 60);
-          c.lineTo(x, ground(x));
-        }
+        for (let x = (Math.floor(-halfX / 0.12) - 2) * 0.12; x < halfX + 0.3; x += 0.12) c.lineTo(x, ground(x));
         c.lineTo(halfX + 0.3, base + 0.9);
         c.closePath();
       }, 0.024);
       for (const [k, d] of [0.09, 0.2, 0.33].entries()) pen.stroke(lerpColor(field, k % 2 ? pale : ink, 0.2), 0.03, (c) => {
-        for (let i = 0; i <= 60; i++) {
-          const x = mix(-halfX - 0.3, halfX + 0.3, i / 60);
-          c.lineTo(x, ground(x) + d + Math.sin(x * 9 + k) * 0.012);
-        }
+        for (let x = (Math.floor(-halfX / 0.12) - 2) * 0.12; x < halfX + 0.3; x += 0.12) c.lineTo(x, ground(x) + d + Math.sin(x * 9 + k) * 0.012);
       });
       const yardAt = (col: number, k: number, serial: number): Yard => ({
         look,

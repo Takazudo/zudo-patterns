@@ -1251,8 +1251,8 @@ export const portholeOceanViews: PatternGenerator = {
       const view = zone[wrap(serial * steps + Math.floor(firstView * zone.length), zone.length)];
       const r = (0.62 + size * 0.09) * portholeSize;
       const [px, py] = [x + (dx - 0.5) * 0.08, y + (dy - 0.5) * 0.12];
-      if (px - r * 1.2 > halfX || px + r * 1.2 < -halfX || py - r * 1.2 > halfY || py + r * 1.2 < -halfY) continue;
-      pen.at(px, py, r, (p) => porthole(p, seaAt(y, [row, col, 0]), view, 0.2 * brass, metals[Math.floor(metal * metals.length)], turn, true), (turn - 0.5) * 0.24 * (tilt < 0.5 ? 1 : 0.6), false, 0.022);
+      const hidden = px - r * 1.2 > halfX || px + r * 1.2 < -halfX || py - r * 1.2 > halfY || py + r * 1.2 < -halfY;
+      if (!hidden) pen.at(px, py, r, (p) => porthole(p, seaAt(y, [row, col, 0]), view, 0.2 * brass, metals[Math.floor(metal * metals.length)], turn, true), (turn - 0.5) * 0.24 * (tilt < 0.5 ? 1 : 0.6), false, 0.022);
       // A small one in the gap to the right
       const [gx, gy] = [x + across * 0.5 + (dy - 0.5) * 0.06, y + (dx - 0.5) * 0.16];
       const gap = 0.215 * mix(1.2, 0.95, (portholeSize - 0.8) / 0.35);
