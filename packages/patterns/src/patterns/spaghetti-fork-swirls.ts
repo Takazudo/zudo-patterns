@@ -1178,7 +1178,7 @@ export const spaghettiForkSwirls: PatternGenerator = {
 
     const look = lookOf(bg, fgColors);
     const { ink, pale, single, night } = look;
-    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.185, 34, 0.017);
+    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.185, 37, 0.017);
     const [slideX, slideY, firstTale, taleStep, firstRide] = rolls(forkRand(rand), 5);
     const cellAt = forkPlaces(rand);
     const wearAt = forkPlaces(rand);
@@ -1264,6 +1264,7 @@ export const spaghettiForkSwirls: PatternGenerator = {
       }
       for (let col = c0; col <= c1; col++) {
         const x = shiftOf(row) + col * W;
+        if (x - R - 0.3 > halfX || x + W + R + 0.3 < -halfX) continue;
         const lines = Array.from({ length: strands }, (_, k) => {
           const r = R - k * gap;
           const rNext = R - (strands - 1 - k) * gap;
@@ -1272,7 +1273,7 @@ export const spaghettiForkSwirls: PatternGenerator = {
           const middle = cubic([x, y + r], [x + 1.55, y + r], [x + W - 1.55, y - rNext], [x + W, y - rNext], 14);
           return { path: [...out, ...middle, ...into], middle };
         });
-        for (const { path } of lines) pen.stroke(deep(look, sauce, 0.36), gap * 1.3, (c) => path.forEach(([px, py]) => c.lineTo(px + 0.07, py + 0.11)));
+        for (const { path } of pen.pixel < 45 ? [lines[1]] : lines) pen.stroke(deep(look, sauce, 0.36), gap * (pen.pixel < 45 ? 3.2 : 1.3), (c) => path.forEach(([px, py]) => c.lineTo(px + 0.07, py + 0.11)));
         for (const { path } of lines) noodle(pen, tint, thick, path);
 
         // Who lives here
