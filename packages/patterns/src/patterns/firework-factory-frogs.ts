@@ -777,7 +777,8 @@ export const fireworkFactoryFrogs: PatternGenerator = {
       paper: pale,
       gold: near(look, 46, night ? 0.8 : 0.7),
       line: ink,
-      sparks: colors.map((color, i) => toned(look, color, (night ? 0.68 : 0.46) + [0, 0.1, -0.06][i % 3])),
+      // At least three, in shades of one colour when the palette has no more
+      sparks: (colors.length < 3 ? [...colors, ...colors, ...colors] : colors).map((color, i) => toned(look, color, (night ? 0.68 : 0.46) + [0, 0.1, -0.06][i % 3])),
       greens: [near(look, 130, night ? 0.6 : 0.56), near(look, 100, night ? 0.68 : 0.64), near(look, 150, night ? 0.76 : 0.72)],
     };
     const hot = night ? pale : near(look, 40, 0.72);
