@@ -36,3 +36,13 @@ Every pattern has a revision in `catalog.ts`, made from its source, the files it
 - rename or remove a slug without a breaking-change commit, because apps store it. The commit names the slug: ``BREAKING CHANGE: remove `old-slug` ``. `pnpm guards` compares with the last release
 - edit a generated file
 - import one pattern into another. Shared code belongs in the SDK
+
+## Adoption dates
+
+`scripts/pattern-dates.json` is the editable ledger. Each pair is
+`[createdDate, updatedDate]`. The legacy section is reserved for the initial
+import. Only there may an unknown date be null. For new IDs, `pnpm gen`
+initializes both dates to today in Asia/Tokyo. Check the adoption day before
+merge. For design, drawing, semantic or variation changes, set the second
+date to the adoption day and run `pnpm gen`. Keep the pair on a rename.
+Formatting, migrations and regeneration alone leave both dates unchanged.

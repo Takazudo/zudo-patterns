@@ -20,3 +20,15 @@ describe('PATTERN_CREATED_DATES registry parity (#4184)', () => {
     }
   });
 });
+
+it('publishes independent dates without changing the lookup contract', async () => {
+  const { PATTERN_SEARCH_METADATA } = await import('../search-metadata.js');
+  const { getPatternCreatedDate, getPatternUpdatedDate } = await import('../dates.js');
+  for (const row of PATTERN_SEARCH_METADATA) {
+    expect(row.createdDate).toBe(getPatternCreatedDate(row.id) ?? null);
+    expect(row.updatedDate).toBe(getPatternUpdatedDate(row.id) ?? null);
+  }
+  expect(getPatternUpdatedDate('toString')).toBeUndefined();
+  expect(getPatternUpdatedDate('swiss-cross')).toBe('2026-12-26');
+  expect(getPatternUpdatedDate('layer-cake-architects')).toBe('2026-12-27');
+});

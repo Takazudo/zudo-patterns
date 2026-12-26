@@ -4,16 +4,29 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { readDates, renderDates } from '../lib/gen/dates.mjs';
+import { collectDates, renderLedger, tokyoDay } from '../lib/gen/dates.mjs';
 import { createClosureHasher } from '../lib/pattern-revisions.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-test('dates: a known pattern keeps its date, a new one gets today, a removed one goes', () => {
-  const first = renderDates(['b', 'gone'], new Map([['b', '2026-01-02'], ['gone', '2026-01-01']]), '2026-05-05');
-  const second = renderDates(['b', 'a'], readDates(first), '2026-06-06');
-  assert.deepEqual([...readDates(second)], [['a', '2026-06-06'], ['b', '2026-01-02']]);
-  assert.equal(renderDates(['b', 'a'], readDates(second), '2027-01-01'), second);
+test('dates: keep known days, add in Tokyo, drop removed IDs and round trip', () => {
+  const today = tokyoDay(new Date('2026-05-04T15:00:00Z'));
+  assert.equal(today, '2026-05-05');
+  const ledger = { legacy: { b: ['2024-02-29', null], unknown: [null, null] }, registered: {} };
+  const first = collectDates(['b', 'unknown', 'gone'], ledger, today);
+  const second = collectDates(['b', 'a'], JSON.parse(renderLedger(first, ledger.legacy)), '2026-06-06');
+  assert.deepEqual([...second], [
+    ['a', { createdDate: '2026-06-06', updatedDate: '2026-06-06' }],
+    ['b', { createdDate: '2024-02-29', updatedDate: null }],
+  ]);
+  assert.deepEqual(collectDates(['a', 'b'], JSON.parse(renderLedger(second, ledger.legacy)), '2027-01-01'), second);
+});
+
+test('dates: reject invalid or reversed days and unknown days on new patterns', () => {
+  for (const pair of [[null, null], ['2026-01-02', null], ['2026-01-02', '2026-01-01'],
+    ['2026-02-29', '2026-03-01'], ['2024-2-01', '2026-04-31'], ['2026-01-01'], null]) {
+    assert.throws(() => collectDates(['a'], { legacy: {}, registered: { a: pair } }), /Invalid dates for a/);
+  }
 });
 
 test('revisions: a hash follows helpers, shaders and SDK drawing subpaths, not the SDK entry', async (t) => {

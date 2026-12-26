@@ -2018,6 +2018,7 @@
       grid-area: 1 / 2;
     }
 
+    #grid-order,
     .grid-check {
       grid-column: 1 / -1;
     }
