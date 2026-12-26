@@ -23432,5 +23432,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Toaster Cable Rebellion",
     "family": "Circuits & Networks",
     "kind": "static"
+  },
+  {
+    "id": "bark-cloth-beaters",
+    "displayName": "Bark Cloth Beaters",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "gladiator-gym-class",
+    "displayName": "Gladiator Gym Class",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "rope-net-acrobats",
+    "displayName": "Rope Net Acrobats",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "salt-crystal-miners",
+    "displayName": "Salt Crystal Miners",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "satellite-repair-picnic",
+    "displayName": "Satellite Repair Picnic",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "centaur-dressage-class",
+    "displayName": "Centaur Dressage Class",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
+  },
+  {
+    "id": "jukebox-bubble-dancers",
+    "displayName": "Jukebox Bubble Dancers",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "parking-tower-puzzle",
+    "displayName": "Parking Tower Puzzle",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "rooftop-map-cats",
+    "displayName": "Rooftop Map Cats",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "striped-straw-divers",
+    "displayName": "Striped Straw Divers",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "arcade-cabinet-knights",
+    "displayName": "Arcade Cabinet Knights",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "arrow-sign-confusion",
+    "displayName": "Arrow Sign Confusion",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "carpet-maze-beetles",
+    "displayName": "Carpet Maze Beetles",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "fox-and-grape-tiles",
+    "displayName": "Fox and Grape Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "woven-paper-tigers",
+    "displayName": "Woven Paper Tigers",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "camel-and-dune-tiles",
+    "displayName": "Camel and Dune Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "chalk-menu-chefs",
+    "displayName": "Chalk Menu Chefs",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "flamingo-ballet-lake",
+    "displayName": "Flamingo Ballet Lake",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "swan-neck-ballet",
+    "displayName": "Swan Neck Ballet",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "swimming-pool-tilers",
+    "displayName": "Swimming Pool Tilers",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "beetle-wrestling-logs",
+    "displayName": "Beetle Wrestling Logs",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "coin-fountain-wishes",
+    "displayName": "Coin Fountain Wishes",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "hair-salon-dryers",
+    "displayName": "Hair Salon Dryers",
+    "family": "Illustrated Everyday",
+    "kind": "static"
+  },
+  {
+    "id": "hot-air-balloon-crush",
+    "displayName": "Hot-Air Balloon Crush",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "tapestry-knight-escape",
+    "displayName": "Tapestry Knight Escape",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "butter-churn-trolls",
+    "displayName": "Butter Churn Trolls",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "foghorn-harbour-mist",
+    "displayName": "Foghorn Harbour Mist",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "gift-box-avalanche",
+    "displayName": "Gift Box Avalanche",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "henna-hand-gardens",
+    "displayName": "Henna Hand Gardens",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "snow-dot-owls",
+    "displayName": "Snow Dot Owls",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "dot-and-line-wedding",
+    "displayName": "Dot and Line Wedding",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "harbour-check-containers",
+    "displayName": "Harbour Check Containers",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "shadow-mismatch-street",
+    "displayName": "Shadow Mismatch Street",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "spice-grinder-kitchens",
+    "displayName": "Spice Grinder Kitchens",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "tortilla-chip-beach",
+    "displayName": "Tortilla Chip Beach",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "cactus-arm-towers",
+    "displayName": "Cactus Arm Towers",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "checked-suit-detectives",
+    "displayName": "Checked Suit Detectives",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "fig-tree-scholars",
+    "displayName": "Fig Tree Scholars",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "linocut-wolf-concert",
+    "displayName": "Linocut Wolf Concert",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "witch-hat-shop",
+    "displayName": "Witch Hat Shop",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "engraved-balloon-voyage",
+    "displayName": "Engraved Balloon Voyage",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "fox-wedding-rain",
+    "displayName": "Fox Wedding Rain",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "inflatable-ring-river",
+    "displayName": "Inflatable Ring River",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "lost-tourist-questions",
+    "displayName": "Lost Tourist Questions",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "wave-comb-mermen",
+    "displayName": "Wave Comb Mermen",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "park-bench-spies",
+    "displayName": "Park Bench Spies",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "scarf-tangle-skaters",
+    "displayName": "Scarf Tangle Skaters",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "water-cycle-theatre",
+    "displayName": "Water Cycle Theatre",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "water-wheel-chain",
+    "displayName": "Water Wheel Chain",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "zigzag-queue-airport",
+    "displayName": "Zigzag Queue Airport",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
   }
 ] as const;
