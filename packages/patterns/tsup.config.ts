@@ -22,14 +22,16 @@ const shared: Options = {
 export default defineConfig([
   {
     ...shared,
-    entry: { index: 'src/index.ts', ...data },
+    entry: data,
     splitting: false,
     // scripts/build-declarations.mjs writes the declarations of all entries.
     dts: false,
   },
   {
     ...shared,
-    entry: { loaders: 'src/loaders.ts' },
+    // Both entries share one chunk per pattern. A bundler can then spread the
+    // patterns over several files, because some hosts limit the size of a file.
+    entry: { index: 'src/index.ts', loaders: 'src/loaders.ts' },
     splitting: true,
     dts: false,
     silent: true,
