@@ -796,7 +796,7 @@ function drawBoot(pen: Pen, p: Paints, { leather, second, tongue, sole, thread, 
       // A cap with a ring of holes
       cap(second);
       for (let i = 0; i < 11; i++) pen.disc(leather, ...polar(0.62, Math.PI * (1.08 + i * 0.084), 0, 0.02), 0.036);
-      pen.facet(leather, ...starDots(0, -0.36, 0.17, 0.5, 6));
+      pen.facet(leather, ...starDots(0, -0.36, 0.18, 0.5, 8));
     } else if (way === 1) for (let i = 0; i < 14; i++) pen.flat(i % 2 ? second : leather, -1, -2.7 + i * 0.2, 2, 0.2);
     else if (way === 2) {
       for (let j = 0; j < 14; j++) for (let i = 0; i < 9; i++) (i + j) % 2 && pen.flat(second, -0.95 + i * 0.21, -2.68 + j * 0.2, 0.21, 0.2);
