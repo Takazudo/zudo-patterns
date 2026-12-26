@@ -563,6 +563,54 @@ function mixed<T>(list: readonly T[], rand: Rand): T[] {
   return result;
 }
 
+interface Plate {
+  x: number;
+  y: number;
+  corners: Dot[];
+  /** Radius of the largest circle around the middle */
+  room: number;
+}
+
+/** The part of the plane that is nearer to this seed than to its neighbours, set in by half a gap */
+function plateOf(seedAt: (c: number, r: number) => Dot, col: number, row: number, gap: number): Plate {
+  const [x, y] = seedAt(col, row);
+  let corners: Dot[] = [[-2, -2], [2, -2], [2, 2], [-2, 2]];
+  for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
+    if (!r && !c) continue;
+    const [ox, oy] = seedAt(col + c, row + r);
+    const [dx, dy] = [ox - x, oy - y];
+    const far = Math.hypot(dx, dy);
+    const [nx, ny, limit] = [dx / far, dy / far, far / 2 - gap / 2];
+    const next: Dot[] = [];
+    corners.forEach((p, i) => {
+      const q = corners[(i + 1) % corners.length];
+      const [a, b] = [p[0] * nx + p[1] * ny - limit, q[0] * nx + q[1] * ny - limit];
+      if (a <= 0) next.push(p);
+      if (a < 0 !== b < 0) next.push(between(p, q, a / (a - b)));
+    });
+    corners = next;
+  }
+  let [mx, my] = [0, 0];
+  for (const [px, py] of corners) [mx, my] = [mx + px / corners.length, my + py / corners.length];
+  const room = Math.min(...corners.map((p, i) => {
+    const q = corners[(i + 1) % corners.length];
+    const far = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    return Math.abs((q[0] - p[0]) * (my - p[1]) - (q[1] - p[1]) * (mx - p[0])) / far;
+  }));
+  return { x: x + mx, y: y + my, corners: corners.map(([px, py]): Dot => [px - mx, py - my]), room };
+}
+
+/** Straight edges with soft corners */
+function tracePlate(c: Ctx, corners: readonly Dot[], grow: number, dy = 0, soft = 0.24) {
+  corners.forEach((p, i) => {
+    const [a, b] = [corners[(i + corners.length - 1) % corners.length], corners[(i + 1) % corners.length]];
+    const [q0, q1] = [between(p, a, soft), between(p, b, soft)];
+    c[i ? 'lineTo' : 'moveTo'](q0[0] * grow, q0[1] * grow + dy);
+    c.quadraticCurveTo(p[0] * grow, p[1] * grow + dy, q1[0] * grow, q1[1] * grow + dy);
+  });
+  c.closePath();
+}
+
 // ── Frogs, about one unit tall, sitting on zero ─────────
 
 interface Skin extends Coat {
@@ -807,54 +855,6 @@ for (const [a, b] of [[-2.1, 0.13], [-1.57, 0.17], [-1.04, 0.13]]) pen.limb(any(
 ];
 
 // ── The dry ground ─────────
-
-interface Plate {
-  x: number;
-  y: number;
-  corners: Dot[];
-  /** Radius of the largest circle around the middle */
-  room: number;
-}
-
-/** The part of the plane that is nearer to this seed than to its neighbours, set in by half a gap */
-function plateOf(seedAt: (c: number, r: number) => Dot, col: number, row: number, gap: number): Plate {
-  const [x, y] = seedAt(col, row);
-  let corners: Dot[] = [[-2, -2], [2, -2], [2, 2], [-2, 2]];
-  for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
-    if (!r && !c) continue;
-    const [ox, oy] = seedAt(col + c, row + r);
-    const [dx, dy] = [ox - x, oy - y];
-    const far = Math.hypot(dx, dy);
-    const [nx, ny, limit] = [dx / far, dy / far, far / 2 - gap / 2];
-    const next: Dot[] = [];
-    corners.forEach((p, i) => {
-      const q = corners[(i + 1) % corners.length];
-      const [a, b] = [p[0] * nx + p[1] * ny - limit, q[0] * nx + q[1] * ny - limit];
-      if (a <= 0) next.push(p);
-      if (a < 0 !== b < 0) next.push(between(p, q, a / (a - b)));
-    });
-    corners = next;
-  }
-  let [mx, my] = [0, 0];
-  for (const [px, py] of corners) [mx, my] = [mx + px / corners.length, my + py / corners.length];
-  const room = Math.min(...corners.map((p, i) => {
-    const q = corners[(i + 1) % corners.length];
-    const far = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
-    return Math.abs((q[0] - p[0]) * (my - p[1]) - (q[1] - p[1]) * (mx - p[0])) / far;
-  }));
-  return { x: x + mx, y: y + my, corners: corners.map(([px, py]): Dot => [px - mx, py - my]), room };
-}
-
-/** Straight edges with soft corners */
-function tracePlate(c: Ctx, corners: readonly Dot[], grow: number, dy = 0) {
-  corners.forEach((p, i) => {
-    const [a, b] = [corners[(i + corners.length - 1) % corners.length], corners[(i + 1) % corners.length]];
-    const [q0, q1] = [between(p, a, 0.24), between(p, b, 0.24)];
-    c[i ? 'lineTo' : 'moveTo'](q0[0] * grow, q0[1] * grow + dy);
-    c.quadraticCurveTo(p[0] * grow, p[1] * grow + dy, q1[0] * grow, q1[1] * grow + dy);
-  });
-  c.closePath();
-}
 
 // scheme-mode: semantic — earth tones made from the warm colours, frogs in the bright ones
 export const crackedMudFrogs: PatternGenerator = {
