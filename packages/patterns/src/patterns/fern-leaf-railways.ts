@@ -641,16 +641,21 @@ const spot = (line: Line, t: number) => {
 };
 /** Two rails on sleepers along a line */
 const track = (p: Pen, line: Line, from: number, to: number, w: number, bed: string, wood: string, rail: string, sleepers: number) => {
-  const steps = 18;
+  const bold = w * p.pixel > 3;
+  const steps = bold || sleepers > 24 ? 18 : 6;
   const dots = Array.from({ length: steps + 1 }, (_, k) => line(mix(from, to, k / steps)));
   p.curve(p.look.ink, w * 1.62, dots);
   p.curve(bed, w * 1.62 - p.rim * 1.6, dots);
-  for (let k = 0; k < sleepers; k++) {
-    const { at: [x, y], angle } = spot(line, mix(from, to, (k + 0.5) / sleepers));
-    const [nx, ny] = [-Math.sin(angle) * w * 0.68, Math.cos(angle) * w * 0.68];
-    p.line(wood, w * 0.2, [x - nx, y - ny], [x + nx, y + ny]);
-  }
-  for (const s of [-1, 1]) p.curve(rail, w * 0.13, Array.from({ length: steps + 1 }, (_, k) => {
+  const planks = bold ? sleepers : Math.ceil(sleepers / 2);
+  p.stroke(wood, w * 0.2, (c) => {
+    for (let k = 0; k < planks; k++) {
+      const { at: [x, y], angle } = spot(line, mix(from, to, (k + 0.5) / planks));
+      const [nx, ny] = [-Math.sin(angle) * w * 0.68, Math.cos(angle) * w * 0.68];
+      c.moveTo(x - nx, y - ny);
+      c.lineTo(x + nx, y + ny);
+    }
+  });
+  if (bold) for (const s of [-1, 1]) p.curve(rail, w * 0.13, Array.from({ length: steps + 1 }, (_, k) => {
     const { at: [x, y], angle } = spot(line, mix(from, to, k / steps));
     return [x - Math.sin(angle) * w * 0.4 * s, y + Math.cos(angle) * w * 0.4 * s];
   }));
@@ -759,7 +764,9 @@ export const fernLeafRailways: PatternGenerator = {
       return (q) => [x + (ux * q + fx * q * q * 0.3) * long, y + (uy * q + fy * q * q * 0.3) * long];
     };
     const pairs = 5 + Math.round(branching * 5);
-    const twigs = 3 + Math.round(branching * 4);
+    // Leaflets of a few pixels: fewer, and wider for it
+    const plain = unit < 45;
+    const twigs = Math.ceil((3 + Math.round(branching * 4)) * (plain ? 0.6 : 1));
     const reach = (t: number) => 1.86 * Math.min(1, 0.62 + t * 2.2) * (1 - t) ** 0.72 + 0.12;
 
     const later: (() => void)[] = [];
@@ -773,21 +780,35 @@ export const fernLeafRailways: PatternGenerator = {
         const t = 0.07 + ((k >> 1) + (k % 2) * 0.5) / pairs * 0.86;
         return { k, side, t, line: branch(spine, t, side, reach(t), 1.08 - t * 0.12), long: reach(t) };
       });
+      const lean = frond.tilt * (frond.mirror ? -1 : 1);
+      /** Whether a circle on the leaf touches the picture */
+      const seen = ([x, y]: Dot, r: number) => {
+        const across = frond.mirror ? -x : x;
+        const [px, py] = [frond.x + across * Math.cos(lean) - y * Math.sin(lean), frond.y + across * Math.sin(lean) + y * Math.cos(lean)];
+        return Math.abs(px) < halfX + r && Math.abs(py) < halfY + r;
+      };
       const stand = (p: Pen) => {
         // Leaflets are fields, each on the smallest of the lines
         for (const { k, line, long } of lines) {
+          if (!seen(line(0.5), long)) continue;
           for (let m = twigs * 2 - 1; m >= 0; m--) {
             const side = m % 2 ? 1 : -1;
             const q = 0.16 + ((m >> 1) + (m % 2) * 0.4) / twigs * 0.76;
             const twig = branch(line, q, side, (long * 0.36 * (1 - q * 0.72) * 7) / (twigs + 3.4) + 0.05, 1.1);
             const base = spot(twig, 0.02);
             const size = Math.hypot(twig(1)[0] - twig(0)[0], twig(1)[1] - twig(0)[1]);
+            if (!seen(base.at, size * 1.3)) continue;
             const wide = Math.min(size * 0.42, (long * 0.36) / twigs + 0.02);
             const tone = leafTones[(k + m) % 3];
             p.at(base.at[0], base.at[1], 1, (f) => {
               // Three pairs of lobes make the last level
               f.form(tone, (c) => {
                 c.moveTo(0, 0);
+                if (plain) {
+                  c.quadraticCurveTo(size * 0.4, -wide * 1.9, size * 1.1, 0);
+                  c.quadraticCurveTo(size * 0.4, wide * 1.9, 0, 0);
+                  return;
+                }
                 for (const [a, w] of [[0.3, 1], [0.6, 0.86], [0.86, 0.62]]) c.quadraticCurveTo(size * (a - 0.24), -wide * w * 1.5, size * a, -wide * w * 0.72);
                 c.quadraticCurveTo(size * 1.14, -wide * 0.3, size * 1.14, 0);
                 c.quadraticCurveTo(size * 1.14, wide * 0.3, size * 0.86, wide * 0.45);
@@ -795,26 +816,38 @@ export const fernLeafRailways: PatternGenerator = {
                 c.closePath();
               }, 0.011);
               const furrow = light(look, tone, 0.34);
-              if (unit * size > 12) for (const a of [0.22, 0.46, 0.7]) for (const s of [-1, 1]) f.line(furrow, 0.014, [size * a, 0], [size * (a + 0.14), s * wide * 0.8]);
+              const fine = unit * size > 12;
+              if (fine) f.stroke(furrow, 0.014, (c) => {
+                for (const a of [0.22, 0.46, 0.7]) for (const s of [-1, 1]) {
+                  c.moveTo(size * a, 0);
+                  c.lineTo(size * (a + 0.14), s * wide * 0.8);
+                }
+              });
               f.line(bed, 0.034, [0, 0], [size * 0.94, 0]);
-              if (unit * size > 12) for (let n = 1; n < 6; n++) f.line(wood, 0.012, [size * n * 0.16, -0.03], [size * n * 0.16, 0.03]);
+              if (fine) f.stroke(wood, 0.012, (c) => {
+                for (let n = 1; n < 6; n++) {
+                  c.moveTo(size * n * 0.16, -0.03);
+                  c.lineTo(size * n * 0.16, 0.03);
+                }
+              });
             }, base.angle);
           }
         }
-        for (const { line, long } of lines) track(p, line, 0, 1, 0.088, bed, wood, rail, Math.round(long * 11));
+        for (const { line, long } of lines) if (seen(line(0.5), long * 0.7 + 0.15)) track(p, line, 0, 1, 0.088, bed, wood, rail, Math.round(long * 11));
         track(p, spine, 0, 1, 0.2, bed, wood, rail, 54);
         // The tip rolls up: the timetable
         const [end, before] = [spine(1), spine(0.98)];
         const heading = Math.atan2(end[1] - before[1], end[0] - before[0]);
         const curl: Line = (t) => { const r = 0.46 * (1 - t * 0.6); const a = heading + Math.PI / 2 - t * TAU * 1.4; return [end[0] + Math.cos(heading - Math.PI / 2) * 0.46 + Math.cos(a) * r, end[1] + Math.sin(heading - Math.PI / 2) * 0.46 + Math.sin(a) * r]; };
         const hub: Dot = [end[0] + Math.cos(heading - Math.PI / 2) * 0.46, end[1] + Math.sin(heading - Math.PI / 2) * 0.46];
+        if (!seen(hub, 0.75)) return;
         p.ball(green, hub[0], hub[1], 0.6);
         track(p, curl, 0, 1, 0.11, bed, wood, rail, 26);
         p.ball(pale, hub[0], hub[1], 0.15, 0.15, 0, 0.02);
         for (let n = 0; n < 8; n++) p.disc(ink, ...polar(0.115, (n / 8) * TAU, ...hub), 0.011);
         p.line(ink, 0.022, polar(0.09, -1.9, ...hub), hub, polar(0.07, 0.5, ...hub));
       };
-      pen.at(frond.x, frond.y, 1, stand, frond.tilt * (frond.mirror ? -1 : 1), frond.mirror);
+      pen.at(frond.x, frond.y, 1, stand, lean, frond.mirror);
 
       const ride = (p: Pen) => {
         const [showMain, start, show2] = rolls(lineAt(seedLine, 1), 3);
@@ -833,13 +866,14 @@ export const fernLeafRailways: PatternGenerator = {
           const [show, at, hue, kind, folk] = rolls(lineAt(seedLine, 10 + k), 5);
           const who = forkRand(lineAt(seedLine, 100 + k));
           if (long < 0.85) continue;
-          if (show < trains * 0.4) {
+          const inside = seen(line(0.5), long + 0.8);
+          if (inside && show < trains * 0.4) {
             const head = mix(0.52, 0.86, at);
             const s = 0.3;
             for (let n = 2; n >= 0; n--) place(line, head - (n * 0.31) / long, s, 0.06, (q) => small(q, dyes[wrapIndex(Math.floor(hue * 5) + (n ? 2 : 0), 5)], n ? ink : pale, !n));
             const { at: [x, y] } = spot(line, head);
             steam(p, x - 0.02, y - 0.36, 0.55);
-          } else if (show < trains * 0.75) {
+          } else if (inside && show < trains * 0.75) {
             const twig = branch(line, 0.42, kind < 0.5 ? -1 : 1, long * 0.36, 1.1);
             place(twig, 0.85, 0.2, 0.02, (q) => ant(q, night ? tint(20, 0.3) : ink, { hands: [[-0.2, -0.36], [-0.24, -0.34]] }));
             place(twig, 0.3, 0.17, 0.02, (q) => { small(q, dyes[Math.floor(hue * 5)], pale, false); q.line(ink, 0.05, [0.4, -0.3], [1.3, -0.4]); });
@@ -847,6 +881,7 @@ export const fernLeafRailways: PatternGenerator = {
           // Travellers wait beside the main line
           if (t > 0.1 && t < 0.86 && folk < 0.34 && k % 2 === 0 && Math.abs(t - lead + 0.16) > 0.34) later.push(() => pen.at(frond.x, frond.y, 1, (outer) => {
             const [x, y] = spine(t + 0.035);
+            if (!seen([x, y - 0.5], 1)) return;
             const wear = { ...wearOf(look, who, green), child: false };
             outer.at(x, y - 0.16, 0.8, (q) => {
               q.box(bed, -0.42, -0.02, 0.84, 0.08, 0.01);
@@ -861,12 +896,12 @@ export const fernLeafRailways: PatternGenerator = {
                 q.at(0.26, 0, 0.66, (a) => drawPerson(a, young(look, wearOf(look, who, green)), posed({ hands: [[-0.16, -0.96], [0.16, -0.96]], arms: [-1, 1] }), { mood: 'open' }));
               }
             });
-          }, frond.tilt * (frond.mirror ? -1 : 1), frond.mirror));
+          }, lean, frond.mirror));
         }
         if (!main) return;
         const size = 0.78;
         const cars = 3 + (show2 < trains ? 1 : 0);
-        for (let n = cars; n >= 1; n--) place(spine, lead - (n * 1.06 * size) / (LONG * 0.95), size, 0.12, (q) => wagon(q, color(n), n % 2 ? pale : brass, (r) => {
+        for (let n = cars; n >= 1; n--) if (seen(spine(lead - (n * 1.06 * size) / (LONG * 0.95)), 1.2)) place(spine, lead - (n * 1.06 * size) / (LONG * 0.95), size, 0.12, (q) => wagon(q, color(n), n % 2 ? pale : brass, (r) => {
           const kind = wrapIndex(n + frond.id * 2 + frond.row + Math.floor(turnLoad * 5), 5);
           const sits = (x: number, change: Partial<Pose> = {}, mood: Mood = 'smile', wear = guest({ child: false })) => r.at(x, -0.16, 0.86, (a) => drawPerson(a, wear, { ...posed({ hands: [[-0.12, -0.42], [0.14, -0.4]] }), hip: [0, -0.2], neck: [0, -0.5], feet: [[-0.05, 0], [0.05, 0]], ...change }, { mood }));
           if (kind === 0) { sits(-0.22, { hands: [[-0.14, -0.4], [0.18, -0.72]], arms: [1, 1] }, 'laugh'); sits(0.2, {}, 'smile'); }
@@ -875,13 +910,14 @@ export const fernLeafRailways: PatternGenerator = {
           else if (kind === 3) { r.at(-0.18, -0.36, 0.62, (a) => frog(a, tint(120, 0.6), pale)); r.at(0.22, -0.36, 0.6, (a) => mouse(a, tint(30, 0.6), { dress: dyes[wrapIndex(dye + n + 2, 5)] })); }
           else { sits(-0.2, {}, 'open', young(look, guest())); sits(0.22, { hands: [[-0.14, -0.7], [0.16, -0.72]], arms: [-1, 1] }, 'laugh', young(look, guest())); }
         }));
+        if (!seen(spine(lead), 2.6)) return;
         const driver = guest({ child: false });
         place(spine, lead, size, 0.12, (q) => engine(q, color(0), wrapIndex(dye, 5) === 2 ? tint(4, 0.5) : brass, brass, (d) => drawPerson(d, driver, posed({}), { mood: 'smile', hat: (h) => { h.box(tint(215, 0.34), -0.9, -1.2, 1.8, 0.7, 0.2); h.line(tint(215, 0.34), 0.2, [-0.9, -0.5], [1.3, -0.46]); } })));
         const { at: [ex, ey], angle } = spot(spine, lead);
         const chimney = [ex + 0.38 * size * Math.cos(angle) + 1.05 * size * Math.sin(angle), ey - 0.12 - 1.05 * size * Math.cos(angle) + 0.38 * size * Math.sin(angle)];
         steam(p, chimney[0], chimney[1] - 0.06, 1.25);
       };
-      later.push(() => pen.at(frond.x, frond.y, 1, ride, frond.tilt * (frond.mirror ? -1 : 1), frond.mirror));
+      later.push(() => pen.at(frond.x, frond.y, 1, ride, lean, frond.mirror));
     }
     // Trains push their travellers onto the list while it runs, so count again each time
     for (let n = 0; n < later.length; n++) later[n]();
