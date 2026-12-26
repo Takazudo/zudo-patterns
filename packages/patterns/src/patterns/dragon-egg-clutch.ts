@@ -689,6 +689,8 @@ interface Shell {
   mark: string;
   soft: string;
   own: readonly number[];
+  /** Only a few pixels large: simpler forms do */
+  small: boolean;
 }
 
 const ring = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -700,7 +702,21 @@ const band = ({ pen, on }: Shell, color: string, v0: number, v1: number, wave = 
 
 const SHELLS: readonly ((shell: Shell) => void)[] = [
   // Scales
-  ({ pen, on, r, mark, soft, base }) => {
+  ({ pen, on, r, mark, soft, base, small }) => {
+    if (small) {
+      // The part of each scale that the next row leaves free, a whole row at once
+      pen.flat(lerpColor(base, mark, 0.6), -r * 2, -r * 2, r * 4, r * 4);
+      for (let row = -6; row <= 6; row++) pen.form(row % 2 ? base : soft, (c) => {
+        for (let i = -3; i <= 3; i++) {
+          const [x, y] = on((i + (row % 2 ? 0.5 : 0)) * 0.34, row * 0.18);
+          c.moveTo(x - r * 0.15, y);
+          c.lineTo(x - r * 0.08, y + r * 0.17);
+          c.lineTo(x + r * 0.08, y + r * 0.17);
+          c.lineTo(x + r * 0.15, y);
+        }
+      }, 0);
+      return;
+    }
     for (let row = -6; row <= 6; row++) for (let i = -3; i <= 3; i++) {
       const [x, y] = on((i + (row % 2 ? 0.5 : 0)) * 0.34, row * 0.18);
       pen.form(row % 2 ? base : soft, (c) => {
@@ -723,17 +739,28 @@ const SHELLS: readonly ((shell: Shell) => void)[] = [
     for (const i of ring(6)) band(shell, i % 2 ? shell.soft : shell.mark, -1 + i * 0.36, -0.84 + i * 0.36);
   },
   // Zigzag
-  ({ pen, on, r, mark, soft }) => {
+  ({ pen, on, r, mark, soft, small }) => {
+    if (small) {
+      for (const row of ring(5)) pen.form(row % 2 ? soft : mark, (c) => {
+        const half = r * (row % 2 ? 0.05 : 0.09);
+        const spots = ring(13).map((i) => on(i / 6 - 1, -0.8 + row * 0.4 + (i % 2 ? 0.1 : -0.1)));
+        for (const [x, y] of spots) c.lineTo(x, y - half);
+        for (const [x, y] of spots.reverse()) c.lineTo(x, y + half);
+        c.closePath();
+      }, 0);
+      return;
+    }
     for (const row of ring(5)) pen.stroke(row % 2 ? soft : mark, r * (row % 2 ? 0.07 : 0.13), (c) => {
       for (const i of ring(13)) c.lineTo(...on(i / 6 - 1, -0.8 + row * 0.4 + (i % 2 ? 0.1 : -0.1)));
     });
   },
   // Rolled up snails
-  ({ pen, on, r, mark, soft }) => {
+  ({ pen, on, r, mark, soft, small }) => {
+    const step = small ? 2 : 1;
     for (const [u, v, k] of [[-0.4, -0.5, 0.3], [0.45, -0.3, 0.24], [-0.1, 0.12, 0.34], [0.55, 0.5, 0.3], [-0.65, 0.55, 0.26], [0.1, -0.85, 0.2], [0.0, 0.86, 0.22], [-0.85, -0.05, 0.2]]) {
       const [x, y] = on(u, v);
       pen.stroke(k > 0.25 ? mark : soft, r * 0.07, (c) => {
-        for (const i of ring(22)) c.lineTo(...polar(r * k * (1 - i / 25), i * 0.52 + u * 9, x, y));
+        for (let i = 0; i < 22; i += step) c.lineTo(...polar(r * k * (1 - i / 25), i * 0.52 + u * 9, x, y));
       });
     }
   },
@@ -749,9 +776,17 @@ const SHELLS: readonly ((shell: Shell) => void)[] = [
     void r;
   },
   // Rings like a leopard
-  ({ pen, on, r, mark, soft, own }) => {
+  ({ pen, on, r, base, mark, soft, own, small }) => {
     for (const i of ring(15)) {
       const [x, y] = on(((i % 5) - 2) * 0.44 + (Math.floor(i / 5) % 2) * 0.2, (Math.floor(i / 5) - 1) * 0.62 + ((own[i % own.length] * 3) % 1) * 0.3 - 0.15);
+      if (small) {
+        // A ring with one gap
+        const at = (radius: number, k: number) => polar(radius, i + k * 0.9, x, y);
+        pen.facet(mark, ...ring(7).map((k) => at(r * 0.18, k)));
+        pen.facet(base, ...ring(4).map((k) => at(r * 0.11, k * 1.75)), at(r * 0.2, 6.6));
+        pen.facet(soft, ...ring(4).map((k) => at(r * 0.08, k * 1.75)));
+        continue;
+      }
       pen.disc(soft, x, y, r * 0.08);
       for (const a of [0.2, 2.4, 4.4]) pen.arc(mark, r * 0.075, x, y, r * 0.14, a + i, a + i + 1.4);
     }
@@ -818,24 +853,36 @@ const SHELLS: readonly ((shell: Shell) => void)[] = [
   },
 ];
 
+/** Below this many pixels from the middle to the side an egg is painted in the short way */
+const SMALL_EGG = 18;
+
 function drawEgg(pen: Pen, { outline, rx, ry }: Egg, kind: number, base: string, mark: string, soft: string, glow: string, own: readonly number[]) {
   const { look } = pen;
-  const trace = (c: Ctx) => traceSmooth(c, outline);
+  const small = rx * pen.pixel < SMALL_EGG;
+  const plain = (c: Ctx) => {
+    for (const point of outline) c.lineTo(...point);
+    c.closePath();
+  };
+  const trace = small ? plain : (c: Ctx) => traceSmooth(c, outline);
   pen.form(base, trace);
   pen.clip(trace, () => {
     const on = (u: number, v: number): Dot => {
       const x = Math.sin(Math.max(-1.25, Math.min(1.25, u)) * 1.25);
       return [x * rx * 1.05, v * ry * 1.02 + (0.12 - x * x * 0.2) * ry];
     };
-    SHELLS[kind]({ pen, on, r: rx, base, mark, soft, own });
+    SHELLS[kind]({ pen, on, r: rx, base, mark, soft, own, small });
     // Shade on the right and below, warm light from the gaps, one glint
     pen.form(withAlpha(look.ink, 0.24), (c) => {
       c.rect(-rx * 2, -ry * 2, rx * 4, ry * 4);
       c.ellipse(-rx * 0.24, -ry * 0.2, rx * 1.08, ry * 1.08, 0.3, 0, TAU, true);
     }, 0);
-    pen.stroke(withAlpha(glow, 0.55), rx * 0.11, (c) => traceSmooth(c, outline.slice(0, 16).map(([x, y]): Dot => [x * 0.96, y * 0.96]), false));
+    pen.stroke(withAlpha(glow, 0.55), rx * 0.11, (c) => {
+      const lit = outline.slice(0, 16).map(([x, y]): Dot => [x * 0.96, y * 0.96]);
+      if (small) for (const point of lit) c.lineTo(...point);
+      else traceSmooth(c, lit, false);
+    });
     pen.ball(withAlpha(look.pale, 0.7), -rx * 0.46, -ry * 0.58, rx * 0.17, ry * 0.08, -0.7, 0);
-    pen.disc(withAlpha(look.pale, 0.7), -rx * 0.68, -ry * 0.3, rx * 0.05, ry * 0.05);
+    if (!small) pen.disc(withAlpha(look.pale, 0.7), -rx * 0.68, -ry * 0.3, rx * 0.05, ry * 0.05);
   });
 }
 
@@ -1331,6 +1378,7 @@ export const dragonEggClutch: PatternGenerator = {
     };
     for (const item of eggs) {
       const { egg, col, row } = item;
+      if (Math.abs(egg.x) > halfX + egg.rx * 1.4 || Math.abs(egg.y) > halfY + egg.ry * 1.4) continue;
       const { own, base, mark, soft } = paint(item);
       const kind = wrap(wrap(col * 3 + row * 5, 13) % kinds + Math.floor(firstShell * SHELLS.length), SHELLS.length);
       pen.at(egg.x, egg.y, 1, (p) => drawEgg(p, egg, kind, base, mark, soft, glow, own));
@@ -1346,6 +1394,7 @@ export const dragonEggClutch: PatternGenerator = {
     }
     for (const item of eggs) {
       const { egg, col, row } = item;
+      if (Math.abs(egg.x) > halfX + egg.rx * 2.5 || egg.y > halfY + egg.ry * 4 || egg.y < -halfY - egg.ry * 2.5) continue;
       const roll = eggAt(col, row, 2)();
       const covered = mothers.some(({ x, y, flip }) => {
         const [dx, dy] = [(egg.x - x) * (flip ? -1 : 1), egg.y - y];
