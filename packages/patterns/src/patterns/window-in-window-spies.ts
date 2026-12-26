@@ -659,8 +659,8 @@ export const windowInWindowSpies: PatternGenerator = {
     /** A room of about one by 0.8, with a window to the next */
     const room = (p: Pen, row: number, col: number, step: number, side: number, trace: (c: Ctx) => void, first: Spy, story: number, cats: boolean) => {
       const place = col + row * 2 + Math.floor(firstWall * papers.length);
-      // What is hardly larger than a thumb nail ends the row early
-      if (step >= depth || (step > 0 && p.pixel < 36)) {
+      // What is hardly larger than a finger nail ends the row early
+      if (step >= depth || (step > 0 && p.pixel < 16)) {
         // Night, and the very first spy from behind
         p.form(dusk, trace);
         p.clip(trace, () => {
@@ -672,10 +672,12 @@ export const windowInWindowSpies: PatternGenerator = {
       }
       const [wall, mark] = papers[wrap(place + step, papers.length)];
       const own = rolls(cellAt(row, col, step), 4);
+      // Paper and cats would only be noise here, and they take time
+      const tiny = step > 0 && p.pixel < 36;
       p.form(wall, trace);
       p.clip(trace, () => {
         const kind = [8, 3, 1, 2, 5, 11, 9, 4, 13, 0][wrap(place * 3 + step * 4, 10)];
-        ornament(p, kind, mark, mark, [-0.58, -0.46, 0.58, 0.34], kind === 0 || kind === 8 ? 0.12 : 0.15);
+        if (!tiny) ornament(p, kind, mark, mark, [-0.58, -0.46, 0.58, 0.34], kind === 0 || kind === 8 ? 0.12 : 0.15);
         const floor = lerpColor(wall, line, 0.42);
         p.flat(floor, -0.6, 0.3, 1.2, 0.2);
         p.flat(lerpColor(wall, white, 0.4), -0.6, 0.27, 1.2, 0.035);
@@ -714,7 +716,7 @@ export const windowInWindowSpies: PatternGenerator = {
             q.poly(t.red, [[-0.28, -0.4], [0.28, -0.4], [0.2, 0], [-0.2, 0]]);
           }, 0, false, 0.04);
         }
-        if (cats) p.at(side * (0.3 - (step % 2) * 0.06), 0.385, 0.2, (q) => strayCat(q, coats[wrap(place, 3)], pink), 0, side > 0, 0.035);
+        if (cats && !tiny) p.at(side * (0.3 - (step % 2) * 0.06), 0.385, 0.2, (q) => strayCat(q, coats[wrap(place, 3)], pink), 0, side > 0, 0.035);
       });
     };
 
