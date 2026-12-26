@@ -763,11 +763,26 @@ const WORK: readonly ((night: Night) => void)[] = [
       here.who(-0.36, 0, { ...POSES.sit, hands: [[0.24, -0.24], [0.26, -0.2]], mood: 'shut' }, { y: -0.5, hat: 'cap' });
       p.box(paint, -0.7, -1.28, 0.76, 0.1, [0.08, 0.08, 0.02, 0.02]);
       p.line(look.ink, 0.024, [-0.06, -0.56], [-0.13, -0.72]);
-      p.ball(iron, 0.62, -0.3, 0.3);
-      p.ball(light(look, iron, 0.3), 0.62, -0.3, 0.2);
-      sleepy(p, look, light(look, iron, 0.3), 0.62, -0.32, 0.07);
-      p.box(paint, 0.1, -0.36, 0.54, 0.07, 0.03);
-      wheel(here, -0.4, 0.25, glow);
+      // Broad iron rollers, turned a little towards us, tell it from a tractor
+      const roller = (x: number, r: number, broad: number) => {
+        const drum = (c: Ctx) => {
+          c.moveTo(x, -r * 2);
+          c.lineTo(x + broad, -r * 2 - 0.05);
+          c.ellipse(x + broad, -r - 0.05, r * 0.82, r, 0, -Math.PI / 2, Math.PI / 2);
+          c.lineTo(x, 0);
+          c.closePath();
+        };
+        p.form(deep(look, iron, 0.22), drum);
+        p.clip(drum, () => p.line(light(look, iron, 0.35), 0.05, [x, -r * 2 + 0.05], [x + broad, -r * 2]));
+        p.ball(iron, x, -r, r * 0.84, r);
+        p.disc(light(look, iron, 0.4), x, -r, r * 0.64, r * 0.78);
+      };
+      roller(0.52, 0.32, 0.3);
+      sleepy(p, look, light(look, iron, 0.4), 0.52, -0.34, 0.075);
+      p.box(paint, 0.1, -0.7, 0.5, 0.08, 0.03);
+      p.box(paint, 0.47, -0.7, 0.1, 0.12, 0.02);
+      roller(-0.44, 0.27, 0.16);
+      p.ball(glow, -0.44, -0.27, 0.09, 0.11);
       for (const [x, y, r] of [[0.46, -1.18, 0.06], [0.56, -1.3, 0.08]]) p.ball(lerpColor(look.bg, look.pale, 0.55), x, y, r);
       note(here, 0.74, -1.12, 1.1, true);
       note(here, 0.94, -1.32, 0.9);
