@@ -6,7 +6,7 @@ import { granularityParam, setupPatternRender } from '@takazudo/zudo-patterns-sd
 const paramDefs: ParamDef[] = [
   { type: 'slider', key: 'wreathSize', label: 'Wreath Size', min: 0.75, max: 1.3, step: 0.05, defaultValue: 1 },
   { type: 'slider', key: 'styling', label: 'Styling (plain to fancy)', min: 0.2, max: 1, step: 0.05, defaultValue: 0.75 },
-  { type: 'slider', key: 'guests', label: 'Guests', min: 0.6, max: 1, step: 0.05, defaultValue: 0.95 },
+  { type: 'slider', key: 'guests', label: 'Guests', min: 0.5, max: 1, step: 0.05, defaultValue: 0.95 },
   granularityParam({ min: 0.75 }),
 ];
 
@@ -1491,7 +1491,8 @@ export const laurelWreathBarbers: PatternGenerator = {
         const x = shift + col * across;
         if (Math.abs(x) > halfX + 2) continue;
         const own = nicheAt(row, col);
-        const [there, skinRoll, hairRoll, styleRoll, beardRoll, moodRoll, cloakRoll, trimRoll, flip, leafRoll] = rolls(own, 10);
+        // Empty niches are spread evenly, so that every picture has its share of them
+        const [thereRoll, skinRoll, hairRoll, styleRoll, beardRoll, moodRoll, cloakRoll, trimRoll, flip, leafRoll] = rolls(own, 10);
         const serial = col * 3 + row * 5;
         const scene = SCENES[wrap(serial * stride + Math.floor(firstScene * SCENES.length), SCENES.length)];
         const tone = colors[wrap(col + row * 2 + Math.floor(firstHue * 7), colors.length)];
@@ -1519,7 +1520,7 @@ export const laurelWreathBarbers: PatternGenerator = {
           trim: distinct(cloak, [pick(pool, trimRoll), ...pool, ink], 100),
         };
         pen.at(x, ledge, 1, (p) => {
-          if (there > guests) {
+          if (wrap(thereRoll * 0.1 + firstHue + col * 0.618 + row * 0.414, 1) > guests) {
             // Nobody yet: a vase with branches
             const clay = toned(look, near(look, 18, 0.5), night ? 0.56 : 0.5);
             for (const k of [-0.7, -0.25, 0.25, 0.7]) p.at(0, -1.7, 1, (q) => garland(q, [[0, 0], [0.7, 0.05 * k], [1.4, 0.2 * k]], SPRIGS[wreath], hero.greens, 0.95 * wreathSize, 2), -Math.PI / 2 + k * 0.9);

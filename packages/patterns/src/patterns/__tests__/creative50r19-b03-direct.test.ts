@@ -18,7 +18,7 @@ const CONTROL_CHANGES: Record<string, ParamMap> = {
   'manhole-cover-periscopes': { coverSize: 0.8, reliefs: 0.2, streetLife: 0.35, granularity: 1.8 },
   'jelly-bean-jar-divers': { beanSize: 0.75, squeeze: 0.2, divers: 0.4, granularity: 1.8 },
   'hardware-shop-drawers': { drawerSize: 0.8, stock: 0.15, customers: 0.35, granularity: 1.8 },
-  'laurel-wreath-barbers': { wreathSize: 0.75, styling: 0.2, guests: 0.6, granularity: 1.8 },
+  'laurel-wreath-barbers': { wreathSize: 0.75, styling: 0.2, guests: 0.5, granularity: 1.8 },
   'platypus-puzzle-office': { platypusSize: 0.8, evidence: 0.1, office: 0.2, granularity: 1.8 },
 };
 
