@@ -586,6 +586,11 @@ const roll = (pen: Pen, { look, gauze }: Ward, edge: string) => {
   pen.stroke(edge, 0.036, (c) => c.arc(0, -0.3, 0.27, 0, TAU));
 };
 
+const reddish = (color: string) => {
+  const [r, g, b] = hexToRgb(color);
+  return r > g && r > b;
+};
+
 // scheme-mode: semantic — bg tints the bandage, foregrounds for crosses, boxes and coats
 export const firstAidKitMice: PatternGenerator = {
   name: 'first-aid-kit-mice',
@@ -618,7 +623,8 @@ export const firstAidKitMice: PatternGenerator = {
       at,
       on: (behind, i = 0) => distinct(behind, [at(i), pale, kit.gold, kit.coal], 110),
       gauze: lerpColor(light(look, single ? lerpColor(ink, pale, 0.9) : tint(40, 90, 26), 0.6), bg, night ? 0.06 : 0.2),
-      mark: single ? kit.coal : tint(150, 36, 50),
+      // A red cross on white is a protected emblem, so a palette without green gets a dark one
+      mark: single || reddish(tint(150, 36, 50)) ? kit.coal : tint(150, 36, 50),
     };
     const { gauze, coal, gold } = ward;
 
