@@ -1373,7 +1373,7 @@ export const pinCushionHedgehogs: PatternGenerator = {
 
     const look = lookOf(bg, fgColors);
     const { ink, pale, single, night } = look;
-    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.235, 105, 0.014);
+    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.205, 96, 0.015);
     const [slideX, slideY, firstCloth, firstPlace, firstThing] = rolls(forkRand(rand), 5);
     const padAt = forkPlaces(rand);
     const thingAt = forkPlaces(rand);

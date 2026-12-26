@@ -1146,7 +1146,7 @@ export const lighthouseHerringNets: PatternGenerator = {
 
     const look = lookOf(bg, fgColors);
     const { ink, pale, single, night } = look;
-    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.178, 70, 0.019);
+    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.163, 66, 0.02);
     const [slideX, slideY, firstColor, firstCrew, firstPlan] = rolls(forkRand(rand), 5);
     const coastAt = forkPlaces(rand);
     const fishAt = forkPlaces(rand);

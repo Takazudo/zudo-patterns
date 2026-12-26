@@ -1335,7 +1335,7 @@ export const bambooRaftMusicians: PatternGenerator = {
 
     const look = lookOf(bg, fgColors);
     const { ink, pale, single, night } = look;
-    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.196, 76, 0.017);
+    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.18, 72, 0.018);
     const [slideX, slideY, firstPart, firstCloth, phase] = rolls(forkRand(rand), 5);
     const raftAt = forkPlaces(rand);
     const bankAt = forkPlaces(rand);

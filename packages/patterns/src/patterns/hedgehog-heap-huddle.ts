@@ -891,7 +891,7 @@ export const hedgehogHeapHuddle: PatternGenerator = {
 
     const look = lookOf(bg, fgColors);
     const { ink, pale, single, night } = look;
-    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.37 * hedgehogSize, 120 * hedgehogSize, 0.01);
+    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.32 * hedgehogSize, 110 * hedgehogSize, 0.01);
     const [slideX, slideY, firstGear, firstGuest, firstTone] = rolls(forkRand(rand), 5);
     const hogAt = forkPlaces(rand);
 

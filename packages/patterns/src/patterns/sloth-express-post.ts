@@ -964,7 +964,7 @@ export const slothExpressPost: PatternGenerator = {
 
     const look = lookOf(bg, fgColors);
     const { ink, pale, single, night } = look;
-    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.29, 125, 0.012);
+    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.255, 115, 0.013);
     const [slideX, slideY, firstScene, firstCloth, phase] = rolls(forkRand(rand), 5);
     const slothAt = forkPlaces(rand);
     const leafAt = forkPlaces(rand);

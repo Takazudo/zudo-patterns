@@ -1273,7 +1273,7 @@ export const marbleCakeBakers: PatternGenerator = {
 
     const look = lookOf(bg, fgColors);
     const { ink, pale, single, night } = look;
-    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.205, 76, 0.019);
+    const { pen, halfX, halfY } = stageOf(ctx, options, look, getParam(options, paramDefs, 'granularity'), 0.188, 72, 0.02);
     const [slideX, slideY, firstScene, firstFlow, firstPaint] = rolls(forkRand(rand), 5);
     const cakeAt = forkPlaces(rand);
     const wearAt = forkPlaces(rand);
