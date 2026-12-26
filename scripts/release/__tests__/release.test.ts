@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
-  FIRST_VERSION, PACKAGES, REPOSITORY_URL, compareVersions, levelOf, makePlan, nextVersion, publishToNpm, releaseOnGithub, root, tarballNames,
+  FIRST_VERSION, PACKAGES, REPOSITORY_URL, compareVersions, levelOf, makePlan, nextVersion, npmProblem, publishToNpm, releaseOnGithub, root, tarballNames,
 } from '../lib.mjs';
 
 describe('version choice', () => {
@@ -165,6 +165,7 @@ describe('npm', () => {
     const published: string[] = [];
     return {
       published,
+      pause: () => {},
       latest: () => latest,
       integrity: (name: string) => present[name] ?? null,
       publish: (file: string, distTag: string) => {
@@ -196,8 +197,23 @@ describe('npm', () => {
     expect(npm.published.every((call) => call.endsWith(' previous'))).toBe(true);
   });
   it('accepts that npm shows a new version late, but no other error', () => {
-    expect(publish(fakeNpm('0.1.0', {}, { stderr: 'You cannot publish over the previously published versions' }))[0]).toContain('already');
+    expect(publish(fakeNpm('0.1.0', {}, new Error('You cannot publish over the previously published versions')))[0]).toContain('already');
     expect(() => publish(fakeNpm('0.1.0', {}, new Error('403')))).toThrow('403');
+  });
+  it.each([
+    ['the same file', (name: string) => `sha512-${name}`, null],
+    ['another file', () => 'sha512-other', 'is not the file of the GitHub release'],
+  ])('waits for a version that another run has just sent: %s', (_what, arrives, problem) => {
+    const present: Record<string, string> = {};
+    let pauses = 0;
+    const npm = { ...fakeNpm('0.1.0', present, new Error('409 Conflict')), pause: () => {
+      if (++pauses === 5) for (const { name } of packages) present[name] = arrives(name);
+    } };
+    if (problem) expect(() => publish(npm)).toThrow(problem);
+    else expect(publish(npm).every((line) => line.endsWith('is on npm already'))).toBe(true);
+  });
+  it('shows what npm says without the list of files', () => {
+    expect(npmProblem('npm notice 1kB a.js\nnpm error code E409\nnpm notice\nnpm error 409 Conflict\n')).toBe('npm error code E409\nnpm error 409 Conflict');
   });
   it('explains what to do before the packages exist', () => {
     expect(() => publish(fakeNpm(null))).toThrow('docs/first-publish.md');
