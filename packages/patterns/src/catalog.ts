@@ -347,7 +347,7 @@ export const PATTERN_CATALOG_KINDS: readonly (readonly [id: string, kind: Patter
   ["carousel-horses","static","2.07ce21ba0b"],
   ["carp-streamer-sky","static","2.44fb3c1b92"],
   ["carpet-loom-dreams","static","2.b30acdc89d"],
-  ["carpet-roll-bazaar","static","2.f34c3ab0cc"],
+  ["carpet-roll-bazaar","static","2.a8797cd396"],
   ["carrick-bend-knot","static","2.86b345b301"],
   ["carrick-grid","static","2.c9b063213b"],
   ["carved-beast-doors","static","2.813ef40ccd"],
