@@ -6,7 +6,7 @@ import { granularityParam, setupPatternRender } from '@takazudo/zudo-patterns-sd
 const paramDefs: ParamDef[] = [
   { type: 'slider', key: 'wreathSize', label: 'Wreath Size', min: 0.75, max: 1.3, step: 0.05, defaultValue: 1 },
   { type: 'slider', key: 'styling', label: 'Styling (plain to fancy)', min: 0.2, max: 1, step: 0.05, defaultValue: 0.75 },
-  { type: 'slider', key: 'guests', label: 'Guests', min: 0.4, max: 1, step: 0.05, defaultValue: 0.9 },
+  { type: 'slider', key: 'guests', label: 'Guests', min: 0.6, max: 1, step: 0.05, defaultValue: 0.95 },
   granularityParam({ min: 0.75 }),
 ];
 

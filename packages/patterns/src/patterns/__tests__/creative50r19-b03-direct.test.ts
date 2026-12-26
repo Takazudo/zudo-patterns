@@ -10,7 +10,7 @@ const DEFAULTS: Record<string, ParamMap> = {
   'manhole-cover-periscopes': { coverSize: 1, reliefs: 0.75, streetLife: 0.85, granularity: 1 },
   'jelly-bean-jar-divers': { beanSize: 1, squeeze: 0.6, divers: 0.85, granularity: 1 },
   'hardware-shop-drawers': { drawerSize: 1, stock: 0.65, customers: 0.9, granularity: 1 },
-  'laurel-wreath-barbers': { wreathSize: 1, styling: 0.75, guests: 0.9, granularity: 1 },
+  'laurel-wreath-barbers': { wreathSize: 1, styling: 0.75, guests: 0.95, granularity: 1 },
   'platypus-puzzle-office': { platypusSize: 1, evidence: 0.75, office: 0.8, granularity: 1 },
 };
 
@@ -18,7 +18,7 @@ const CONTROL_CHANGES: Record<string, ParamMap> = {
   'manhole-cover-periscopes': { coverSize: 0.8, reliefs: 0.2, streetLife: 0.35, granularity: 1.8 },
   'jelly-bean-jar-divers': { beanSize: 0.75, squeeze: 0.2, divers: 0.4, granularity: 1.8 },
   'hardware-shop-drawers': { drawerSize: 0.8, stock: 0.15, customers: 0.35, granularity: 1.8 },
-  'laurel-wreath-barbers': { wreathSize: 0.75, styling: 0.2, guests: 0.4, granularity: 1.8 },
+  'laurel-wreath-barbers': { wreathSize: 0.75, styling: 0.2, guests: 0.6, granularity: 1.8 },
   'platypus-puzzle-office': { platypusSize: 0.8, evidence: 0.1, office: 0.2, granularity: 1.8 },
 };
 
