@@ -48,6 +48,13 @@
     <input id="grid-query" type="search" aria-label="Search patterns by name" placeholder="Search by name…" autocomplete="off">
     <select id="grid-family" aria-label="Family"></select>
     <select id="grid-kind" aria-label="Kind"><option value="all">Static and animated</option><option value="static">Static</option><option value="animated">Animated</option></select>
+    <select id="grid-order" aria-label="Sort patterns">
+      <option value="standard">Standard order</option>
+      <option value="created-asc">Created oldest first</option>
+      <option value="created-desc">Created newest first</option>
+      <option value="updated-asc">Updated oldest first</option>
+      <option value="updated-desc">Updated newest first</option>
+    </select>
     <label id="grid-changed-filter" class="grid-check"><input id="grid-changed" type="checkbox"> Changed on this branch</label>
     <span class="grid-look"><label>Seed <input id="grid-seed" type="text" maxlength="512" autocomplete="off" spellcheck="false"></label><button id="grid-reroll" class="quiet">↻ New seed</button><label>Palette <select id="grid-palette"></select></label><label class="grid-size">Size <input id="grid-size" type="range" min="1" max="6" value="4" step="1"></label></span>
     <span id="grid-count" class="grid-count" role="status"></span>

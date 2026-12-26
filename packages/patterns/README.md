@@ -31,3 +31,16 @@ pattern.generate(canvas.getContext('2d'), {
 A pattern may look different after an update. Pin the exact version when a picture must not change.
 
 MIT
+
+### Pattern dates
+
+Every row of `PATTERN_SEARCH_METADATA` includes `createdDate` (first adoption) and
+`updatedDate` (latest substantive change, initially the adoption day). Both are
+Tokyo calendar days (`YYYY-MM-DD`) or `null` for missing historical evidence.
+The `./dates` entry exports `getPatternCreatedDate` and `getPatternUpdatedDate`.
+Both return `undefined` for missing dates or unregistered IDs.
+
+The original 2,954 creation dates come from the ledger at 9bed7a0. Earlier
+updates are unknown. Later additions use the day they reached main, through
+e315981. The palette repairs at 6bf4803 and the drawing change to
+`layer-cake-architects` at 655fbcd count as updates.

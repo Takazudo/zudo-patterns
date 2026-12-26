@@ -10,7 +10,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { run as dates } from './lib/gen/dates.mjs';
 import { run as loaders } from './lib/gen/loaders.mjs';
 import { run as metadata } from './lib/gen/metadata.mjs';
 import { run as patternIndex } from './lib/gen/pattern-index.mjs';
@@ -25,7 +24,6 @@ const STEPS = [
   { name: 'metadata', run: metadata },
   { name: 'loaders', run: loaders },
   { name: 'viewport safety', run: viewportSafety },
-  { name: 'dates', run: dates },
 ];
 
 const fresh = new Map();
