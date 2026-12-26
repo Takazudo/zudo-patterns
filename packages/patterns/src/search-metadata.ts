@@ -18332,5 +18332,305 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "displayName": "Sock Puppet Choir",
     "family": "Stripes & Lines",
     "kind": "static"
+  },
+  {
+    "id": "gusty-day-street",
+    "displayName": "Gusty Day Street",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "pigeon-tower-spirals",
+    "displayName": "Pigeon Tower Spirals",
+    "family": "Islamic & Arabesque",
+    "kind": "static"
+  },
+  {
+    "id": "salmon-leap-bears",
+    "displayName": "Salmon Leap Bears",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "sleeping-giant-hills",
+    "displayName": "Sleeping Giant Hills",
+    "family": "Maps & Terrain",
+    "kind": "static"
+  },
+  {
+    "id": "stepwell-mirror-stairs",
+    "displayName": "Stepwell Mirror Stairs",
+    "family": "Indian & Southeast Asian",
+    "kind": "static"
+  },
+  {
+    "id": "broccoli-forest-hikers",
+    "displayName": "Broccoli Forest Hikers",
+    "family": "Fractals & L-Systems",
+    "kind": "static"
+  },
+  {
+    "id": "cloud-animal-gazers",
+    "displayName": "Cloud Animal Gazers",
+    "family": "Noise, Flow & Marble",
+    "kind": "static"
+  },
+  {
+    "id": "gnome-porridge-barns",
+    "displayName": "Gnome Porridge Barns",
+    "family": "Celtic & Nordic",
+    "kind": "static"
+  },
+  {
+    "id": "hairpin-road-rally",
+    "displayName": "Hairpin Road Rally",
+    "family": "Zigzag & Chevron",
+    "kind": "static"
+  },
+  {
+    "id": "sea-serpent-loops",
+    "displayName": "Sea Serpent Loops",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "cuckoo-clock-quarrels",
+    "displayName": "Cuckoo Clock Quarrels",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "giant-vegetable-show",
+    "displayName": "Giant Vegetable Show",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static"
+  },
+  {
+    "id": "octopus-chef-kitchens",
+    "displayName": "Octopus Chef Kitchens",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "spectacle-shop-lenses",
+    "displayName": "Spectacle Shop Lenses",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "tiny-tailor-workshop",
+    "displayName": "Tiny Tailor Workshop",
+    "family": "Textiles & Weaves",
+    "kind": "static"
+  },
+  {
+    "id": "bubble-tea-pearls",
+    "displayName": "Bubble Tea Pearls",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "moon-phase-workshop",
+    "displayName": "Moon Phase Workshop",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "noren-curtain-alley",
+    "displayName": "Noren Curtain Alley",
+    "family": "Japanese & Manga",
+    "kind": "static"
+  },
+  {
+    "id": "tiled-stove-corners",
+    "displayName": "Tiled Stove Corners",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static"
+  },
+  {
+    "id": "useless-invention-sheets",
+    "displayName": "Useless Invention Sheets",
+    "family": "Science & Diagrams",
+    "kind": "static"
+  },
+  {
+    "id": "cannonball-circus-arcs",
+    "displayName": "Cannonball Circus Arcs",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "chain-swing-flyers",
+    "displayName": "Chain Swing Flyers",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "kitchen-floor-curling",
+    "displayName": "Kitchen Floor Curling",
+    "family": "Checks & Plaids",
+    "kind": "static"
+  },
+  {
+    "id": "rowing-crew-rhythms",
+    "displayName": "Rowing Crew Rhythms",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "tug-of-war-knots",
+    "displayName": "Tug of War Knots",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static"
+  },
+  {
+    "id": "bath-tub-regatta",
+    "displayName": "Bath Tub Regatta",
+    "family": "Waves & Scallops",
+    "kind": "static"
+  },
+  {
+    "id": "friendly-joust-lists",
+    "displayName": "Friendly Joust Lists",
+    "family": "Triangles & Diamonds",
+    "kind": "static"
+  },
+  {
+    "id": "hide-and-seek-park",
+    "displayName": "Hide and Seek Park",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "sandcastle-tide-siege",
+    "displayName": "Sandcastle Tide Siege",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "yo-yo-string-tricks",
+    "displayName": "Yo-Yo String Tricks",
+    "family": "Curves & Spirographs",
+    "kind": "static"
+  },
+  {
+    "id": "ant-picnic-heist",
+    "displayName": "Ant Picnic Heist",
+    "family": "Dots & Spots",
+    "kind": "static"
+  },
+  {
+    "id": "egg-carton-characters",
+    "displayName": "Egg Carton Characters",
+    "family": "Grids & Lattices",
+    "kind": "static"
+  },
+  {
+    "id": "puppy-basket-heap",
+    "displayName": "Puppy Basket Heap",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static"
+  },
+  {
+    "id": "whale-and-ship-tiles",
+    "displayName": "Whale and Ship Tiles",
+    "family": "Tessellations & Tilings",
+    "kind": "static"
+  },
+  {
+    "id": "wire-toy-car-rally",
+    "displayName": "Wire Toy Car Rally",
+    "family": "African & Tribal",
+    "kind": "static"
+  },
+  {
+    "id": "geode-creature-nursery",
+    "displayName": "Geode Creature Nursery",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static"
+  },
+  {
+    "id": "goldfish-scoop-pools",
+    "displayName": "Goldfish Scoop Pools",
+    "family": "Circles & Rings",
+    "kind": "static"
+  },
+  {
+    "id": "mouse-wall-passages",
+    "displayName": "Mouse Wall Passages",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static"
+  },
+  {
+    "id": "robot-gardener-rows",
+    "displayName": "Robot Gardener Rows",
+    "family": "Circuits & Networks",
+    "kind": "static"
+  },
+  {
+    "id": "stilt-walker-parade",
+    "displayName": "Stilt Walker Parade",
+    "family": "Stripes & Lines",
+    "kind": "static"
+  },
+  {
+    "id": "glass-floor-soles",
+    "displayName": "Glass Floor Soles",
+    "family": "Optical Illusions",
+    "kind": "static"
+  },
+  {
+    "id": "halftone-detective-night",
+    "displayName": "Halftone Detective Night",
+    "family": "Print, Halftone & Dither",
+    "kind": "static"
+  },
+  {
+    "id": "squares-learn-to-dance",
+    "displayName": "Squares Learn to Dance",
+    "family": "Foundations",
+    "kind": "static"
+  },
+  {
+    "id": "topsy-turvy-faces",
+    "displayName": "Topsy-Turvy Faces",
+    "family": "Art Movements & Retro",
+    "kind": "static"
+  },
+  {
+    "id": "whisper-chain-mixups",
+    "displayName": "Whisper Chain Mix-ups",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static"
+  },
+  {
+    "id": "evening-long-shadows",
+    "displayName": "Evening Long Shadows",
+    "family": "3D & Dimensional",
+    "kind": "static"
+  },
+  {
+    "id": "holiday-photo-album",
+    "displayName": "Holiday Photo Album",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static"
+  },
+  {
+    "id": "paper-snowflake-cutters",
+    "displayName": "Paper Snowflake Cutters",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static"
+  },
+  {
+    "id": "rainbow-repair-crews",
+    "displayName": "Rainbow Repair Crews",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static"
+  },
+  {
+    "id": "treasure-coin-faces",
+    "displayName": "Treasure Coin Faces",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static"
   }
 ] as const;
