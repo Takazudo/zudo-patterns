@@ -848,7 +848,7 @@ export const cinemaSeatAudience: PatternGenerator = {
       const animal = act !== 'left' && act !== 'right' && act !== 'child' && act !== 'peek' && act !== 'hush' && wrap(col * 2 + row * 3 + Math.floor(firstBeast * 5), 5) === 0;
       const kind = BEASTS[wrap(col + row * 3 + Math.floor(firstBeast * 8), 8)];
       const coat = kind === 'pig' ? (single ? by(0.75) : near(look, 355, 0.72)) : kind === 'fox' ? (single ? by(0.5) : near(look, 20, 0.52)) : pick(coats, roll);
-      const feel: Feel = own[2] < moods || act === 'sleep' ? FEEL[act] : own[3] < 0.5 ? 'smile' : 'awe';
+      const feel = FEEL[act];
       const skin = animal ? coat : wear.skin;
       const lean = act === 'left' ? 0.09 : act === 'right' ? -0.09 : act === 'sleep' ? 0.05 : act === 'bored' ? -0.04 : 0;
       const tilt = act === 'left' ? 0.3 : act === 'right' ? -0.3 : act === 'sleep' ? 0.42 : act === 'bored' ? -0.24 : act === 'laugh' ? -0.14 : (gaze - 0.5) * 0.16;
@@ -1008,7 +1008,8 @@ export const cinemaSeatAudience: PatternGenerator = {
         for (let col = from; col <= to; col++) pen.at(shift + col * across, y, 1, seat);
         for (let col = from; col <= to; col++) {
           const own = rolls(cellAt(row, col), 6);
-          const act = ACTS[wrap(col + row * stagger + Math.floor(firstAct * ACTS.length), ACTS.length)];
+          const plan = ACTS[wrap(col + row * stagger + Math.floor(firstAct * ACTS.length), ACTS.length)];
+          const act: Act = own[2] < moods || plan === 'left' || plan === 'right' ? plan : 'watch';
           const couple = act === 'left' || act === 'right';
           pen.at(shift + col * across, y, 1, (p) => {
             if (own[0] < audience || couple) guest(p, row, col, act, r === 0, own);

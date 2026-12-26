@@ -779,15 +779,15 @@ function dashes(pen: Pen, color: string, points: readonly Dot[]) {
   const { ctx } = pen;
   const unit = Math.max(0.018, 3 / pen.pixel);
   ctx.setLineDash([unit, unit * 0.9]);
-  pen.line(color, 0.008, ...points);
+  pen.line(color, 0.012, ...points);
   ctx.setLineDash([]);
 }
 
 /** A glue tab along an edge */
 function tab(pen: Pen, { white, line, folds }: Paper, a: Dot, b: Dot, out: Dot) {
-  const inset = 0.16;
+  const [inset, depth] = [0.16, mix(0.35, 1.25, folds)];
   const [c, d] = [between(a, b, inset), between(a, b, 1 - inset)];
-  pen.poly(white, [a, b, [d[0] + out[0], d[1] + out[1]], [c[0] + out[0], c[1] + out[1]]], 0.009);
+  pen.poly(white, [a, b, [d[0] + out[0] * depth, d[1] + out[1] * depth], [c[0] + out[0] * depth, c[1] + out[1] * depth]], 0.009);
   if (folds > 0.3) dashes(pen, lerpColor(white, line, 0.6), [a, b]);
 }
 
@@ -839,6 +839,11 @@ function house(pen: Pen, paper: Paper, plan: readonly Block[], hue: number, tabs
         const q = (u: number, v: number) => (side ? p(w, d * (1 - u), h + v) : p(u * w, d, h + v));
         pen.poly(lerpColor(wallTone, look.ink, side ? 0.27 : 0.08), [q(a, 0), q(b, 0), q(b, 0.06), q(a, 0.06)], 0.01);
       }
+    }
+    if (folds > 0.4) {
+      dashes(pen, withAlpha(white, folds), [p(0.01, d, h - 0.045), p(w, d, h - 0.045), p(w, 0.01, h - 0.045)]);
+      if (roof === 'gable') dashes(pen, withAlpha(white, folds), [p(0, d * 0.62, h + top * 0.72), p(w, d * 0.62, h + top * 0.72)]);
+      if (roof === 'cross') dashes(pen, withAlpha(white, folds), [p(w * 0.62, 0, h + top * 0.72), p(w * 0.62, d, h + top * 0.72)]);
     }
     // The fold at the corner
     if (folds > 0.05) dashes(pen, withAlpha(white, 0.35 + folds * 0.65), [p(w, d, 0.01), p(w, d, h - 0.01)]);
