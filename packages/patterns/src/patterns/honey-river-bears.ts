@@ -798,8 +798,9 @@ export const honeyRiverBears: PatternGenerator = {
     const middle = (row: number, x: number) => offY + row * down + bend * Math.sin(x * 1.55 + phaseA * TAU + row * 2.1) + bend * 0.45 * Math.sin(x * 3.4 + phaseB * TAU - row * 1.3);
     const half = (row: number, x: number) => riverSize * (0.27 + 0.055 * Math.sin(x * 1.1 + row * 1.9 + phaseB * 9));
     const xs: number[] = [];
-    for (let x = -halfX - 0.1; x < halfX + 0.16; x += 0.05) xs.push(x);
-    const edge = halfX + 0.1;
+    const stretch = Math.max(0.05, 3.4 / unit);
+    for (let x = -halfX - 0.1; x < halfX + 0.1 + stretch; x += stretch) xs.push(x);
+    const edge = Math.max(...xs);
     const meadow = (row: number) => {
       const green = wood.leaf[wrap(row, wood.leaf.length)];
       return night ? toned(look, lerpColor(bg, green, 0.5), 0.22) : lerpColor(bg, single ? gold : toned(look, green, 0.6), single ? 0.2 : 0.42 + wrap(row, 2) * 0.1);
@@ -829,12 +830,19 @@ export const honeyRiverBears: PatternGenerator = {
         c.closePath();
       }, () => {
         pen.flat(honey[0], -edge, base - down - 0.2, edge * 2, down + 0.4);
+        const cells: [string, Dot[]][] = [[honey[2], []], [honey[3], []], [deep(look, honey[0], 0.45), []]];
         for (let i = h0; i <= h1; i++) for (let j = 0; j < 3; j++) {
           const x = offX + (i + (j % 2) * 0.5) * r * 1.732;
-          const y = lower(x) + 0.01 + j * r * 1.5;
           const [full] = rolls(bankAt(row, i, 40 + j), 1);
-          pen.form(full < 0.55 ? honey[2] : full < 0.8 ? honey[3] : deep(look, honey[0], 0.45), (c) => { for (let k = 0; k < 6; k++) c.lineTo(...polar(r * 0.84, (k / 6) * TAU + Math.PI / 6, x, y)); c.closePath(); }, 0);
+          cells[full < 0.55 ? 0 : full < 0.8 ? 1 : 2][1].push([x, lower(x) + 0.01 + j * r * 1.5]);
         }
+        for (const [color, spots] of cells) pen.form(color, (c) => {
+          for (const [x, y] of spots) {
+            c.moveTo(...polar(r * 0.84, Math.PI / 6, x, y));
+            for (let k = 1; k < 6; k++) c.lineTo(...polar(r * 0.84, (k / 6) * TAU + Math.PI / 6, x, y));
+            c.closePath();
+          }
+        }, 0);
       });
       // Grass, flowers and trees
       const [g0, g1] = span(halfX, shift, 0.17);

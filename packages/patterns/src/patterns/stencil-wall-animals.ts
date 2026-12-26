@@ -497,15 +497,17 @@ function drawPerson(pen: Pen, wear: Wear, pose: Pose, extra: Extras = {}) {
   /** A place on the body: along the back from the neck (0) to the hip (1), and across it */
   const at = (along: number, across: number): Dot => [neck[0] + ux * along + (uy / spine) * across, neck[1] + uy * along - (ux / spine) * across];
   const thin = 0.86 + (build - 1) * 0.6;
+  /** Too small to show cuffs, soles and rims inside the figure */
+  const tiny = pixel < 34;
 
   const arm = (i: 0 | 1) => {
     const side = i ? 1 : -1;
     const start = at(0.16, front ? side * 0.074 * build : side * way * 0.026);
     const joint = elbow(start, hands[i], 0.168, 0.162, arms[i]);
     const tone = i || front ? top : deep(look, top, 0.16);
-    pen.limb(skin, [start, joint, hands[i]], [0.036 * thin, 0.03 * thin, 0.022 * thin]);
+    if (!tiny || sleeve <= 0.6) pen.limb(skin, [start, joint, hands[i]], [0.036 * thin, 0.03 * thin, 0.022 * thin]);
     if (sleeve > 0) pen.limb(tone, sleeve > 0.6 ? [start, joint, between(joint, hands[i], sleeve * 0.82)] : [start, between(start, joint, sleeve * 1.7)], [0.046 * thin, 0.038 * thin, 0.034 * thin]);
-    pen.ball(skin, hands[i][0], hands[i][1], 0.034);
+    pen.ball(skin, hands[i][0], hands[i][1], 0.034, 0.034, 0, tiny ? 0 : undefined);
     const held = extra.held?.[i];
     if (held) pen.at(hands[i][0], hands[i][1], 1, held);
   };
@@ -518,6 +520,10 @@ function drawPerson(pen: Pen, wear: Wear, pose: Pose, extra: Extras = {}) {
     else {
       pen.limb(skin, [start, knee, ankle], [0.052 * thin, 0.04 * thin, 0.028 * thin]);
       if (wear.legs === 'shorts') pen.limb(low, [start, between(start, knee, 0.8)], [0.062 * thin, 0.056 * thin]);
+    }
+    if (tiny) {
+      pen.disc(shoe, ankle[0] + (front ? 0 : way * 0.02), ankle[1] - 0.012, 0.05, 0.03);
+      return;
     }
     const shin = Math.atan2(ankle[1] - knee[1], ankle[0] - knee[0]);
     const toe = front ? (i ? 1 : -1) : way;
