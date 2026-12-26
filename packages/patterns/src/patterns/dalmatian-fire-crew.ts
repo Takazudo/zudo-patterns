@@ -713,12 +713,12 @@ const CALLS: readonly ((pen: Pen, shift: Shift) => void)[] = [
   },
   // Spare spots are kept in a tin
   (pen, { station, dog }) => {
-    const { steel, spot, red, look } = station;
+    const { steel, spot, gold } = station;
     for (const [x, y, r] of [[-0.24, -0.98, 0.13], [0, -1.05, 0.15], [0.22, -0.98, 0.12], [-0.1, -0.92, 0.12], [0.12, -0.92, 0.13]]) pen.ball(spot, x, y, r, r * 0.9, 0, 0.02);
     pen.box(steel, -0.42, -0.88, 0.84, 0.88, 0.05);
-    pen.flat(red, -0.41, -0.7, 0.82, 0.52);
-    pen.ball(look.pale, 0, -0.44, 0.2);
-    for (const [x, y, r] of [[-0.07, -0.5, 0.05], [0.08, -0.46, 0.06], [-0.03, -0.36, 0.055]]) pen.disc(spot, x, y, r);
+    pen.flat(gold, -0.41, -0.7, 0.82, 0.52);
+    for (const [x, y, r] of [[-0.17, -0.47, 0.05], [-0.06, -0.57, 0.055], [0.07, -0.57, 0.055], [0.18, -0.47, 0.05]]) pen.disc(spot, x, y, r);
+    pen.disc(spot, 0, -0.38, 0.13, 0.1);
     pen.ball(steel, 0, -0.88, 0.43, 0.06);
     pen.at(0.52, -0.2, 1, (p) => p.ball(steel, 0, 0, 0.09, 0.3), 0.3);
     // One dog has come out of the wash without any
