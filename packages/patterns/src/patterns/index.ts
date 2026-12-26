@@ -736,6 +736,36 @@ import { creative50r26B07 } from './registry/creative50r26-b07.js';
 import { creative50r26B08 } from './registry/creative50r26-b08.js';
 import { creative50r26B09 } from './registry/creative50r26-b09.js';
 import { creative50r26B10 } from './registry/creative50r26-b10.js';
+import { creative50r27B01 } from './registry/creative50r27-b01.js';
+import { creative50r27B02 } from './registry/creative50r27-b02.js';
+import { creative50r27B03 } from './registry/creative50r27-b03.js';
+import { creative50r27B04 } from './registry/creative50r27-b04.js';
+import { creative50r27B05 } from './registry/creative50r27-b05.js';
+import { creative50r27B06 } from './registry/creative50r27-b06.js';
+import { creative50r27B07 } from './registry/creative50r27-b07.js';
+import { creative50r27B08 } from './registry/creative50r27-b08.js';
+import { creative50r27B09 } from './registry/creative50r27-b09.js';
+import { creative50r27B10 } from './registry/creative50r27-b10.js';
+import { creative50r28B01 } from './registry/creative50r28-b01.js';
+import { creative50r28B02 } from './registry/creative50r28-b02.js';
+import { creative50r28B03 } from './registry/creative50r28-b03.js';
+import { creative50r28B04 } from './registry/creative50r28-b04.js';
+import { creative50r28B05 } from './registry/creative50r28-b05.js';
+import { creative50r28B06 } from './registry/creative50r28-b06.js';
+import { creative50r28B07 } from './registry/creative50r28-b07.js';
+import { creative50r28B08 } from './registry/creative50r28-b08.js';
+import { creative50r28B09 } from './registry/creative50r28-b09.js';
+import { creative50r28B10 } from './registry/creative50r28-b10.js';
+import { creative50r29B01 } from './registry/creative50r29-b01.js';
+import { creative50r29B02 } from './registry/creative50r29-b02.js';
+import { creative50r29B03 } from './registry/creative50r29-b03.js';
+import { creative50r29B04 } from './registry/creative50r29-b04.js';
+import { creative50r29B05 } from './registry/creative50r29-b05.js';
+import { creative50r29B06 } from './registry/creative50r29-b06.js';
+import { creative50r29B07 } from './registry/creative50r29-b07.js';
+import { creative50r29B08 } from './registry/creative50r29-b08.js';
+import { creative50r29B09 } from './registry/creative50r29-b09.js';
+import { creative50r29B10 } from './registry/creative50r29-b10.js';
 
 /**
  * Registry of all available pattern generators.
@@ -1526,6 +1556,39 @@ export const patternRegistry: PatternGenerator[] = [
   ...creative50r26B08, // Creative patterns, set 26 b08
   ...creative50r26B09, // Creative patterns, set 26 b09
   ...creative50r26B10, // Creative patterns, set 26 b10
+  // --- Creative patterns, set 27 ---
+  ...creative50r27B01, // Creative patterns, set 27 b01
+  ...creative50r27B02, // Creative patterns, set 27 b02
+  ...creative50r27B03, // Creative patterns, set 27 b03
+  ...creative50r27B04, // Creative patterns, set 27 b04
+  ...creative50r27B05, // Creative patterns, set 27 b05
+  ...creative50r27B06, // Creative patterns, set 27 b06
+  ...creative50r27B07, // Creative patterns, set 27 b07
+  ...creative50r27B08, // Creative patterns, set 27 b08
+  ...creative50r27B09, // Creative patterns, set 27 b09
+  ...creative50r27B10, // Creative patterns, set 27 b10
+  // --- Creative patterns, set 28 ---
+  ...creative50r28B01, // Creative patterns, set 28 b01
+  ...creative50r28B02, // Creative patterns, set 28 b02
+  ...creative50r28B03, // Creative patterns, set 28 b03
+  ...creative50r28B04, // Creative patterns, set 28 b04
+  ...creative50r28B05, // Creative patterns, set 28 b05
+  ...creative50r28B06, // Creative patterns, set 28 b06
+  ...creative50r28B07, // Creative patterns, set 28 b07
+  ...creative50r28B08, // Creative patterns, set 28 b08
+  ...creative50r28B09, // Creative patterns, set 28 b09
+  ...creative50r28B10, // Creative patterns, set 28 b10
+  // --- Creative patterns, set 29 ---
+  ...creative50r29B01, // Creative patterns, set 29 b01
+  ...creative50r29B02, // Creative patterns, set 29 b02
+  ...creative50r29B03, // Creative patterns, set 29 b03
+  ...creative50r29B04, // Creative patterns, set 29 b04
+  ...creative50r29B05, // Creative patterns, set 29 b05
+  ...creative50r29B06, // Creative patterns, set 29 b06
+  ...creative50r29B07, // Creative patterns, set 29 b07
+  ...creative50r29B08, // Creative patterns, set 29 b08
+  ...creative50r29B09, // Creative patterns, set 29 b09
+  ...creative50r29B10, // Creative patterns, set 29 b10
 ];
 
 /**

@@ -10,7 +10,7 @@ export type DescribeResponse = { value: PatternMeta | SeriesLibrary } | { error:
 
 interface SeriesData {
   PATTERN_FAMILIES: readonly { displayName: string }[];
-  PATTERN_SEARCH_METADATA: readonly { id: string; displayName: string; family: string; kind: string }[];
+  PATTERN_SEARCH_METADATA: readonly { id: string; displayName: string; family: string; kind: string; createdDate?: string | null; updatedDate?: string | null }[];
 }
 
 function describePattern(slug: string, { patternModule }: { patternModule: Record<string, unknown> }): PatternMeta {
@@ -21,8 +21,10 @@ function describePattern(slug: string, { patternModule }: { patternModule: Recor
 function readLibrary({ PATTERN_FAMILIES, PATTERN_SEARCH_METADATA }: SeriesData): SeriesLibrary {
   return {
     families: PATTERN_FAMILIES.map(({ displayName }) => displayName),
-    entries: PATTERN_SEARCH_METADATA.map(({ id, displayName, family, kind }) => ({
+    entries: PATTERN_SEARCH_METADATA.map(({ id, displayName, family, kind, createdDate, updatedDate }) => ({
       slug: id,
+      createdDate,
+      updatedDate,
       displayName,
       family,
       animated: kind === 'animated',
