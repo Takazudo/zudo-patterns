@@ -39,6 +39,7 @@ interface GridState extends GridFilter {
   scrollY: number;
 }
 const INITIAL: GridState = {
+  order: 'standard',
   query: '',
   family: 'all',
   kind: 'all',
@@ -150,6 +151,12 @@ export class PatternGrid {
     const family = $<HTMLSelectElement>('grid-family');
     family.onchange = () => {
       state.family = family.value;
+      refilter();
+    };
+    const order = $<HTMLSelectElement>('grid-order');
+    order.value = state.order ?? 'standard';
+    order.onchange = () => {
+      state.order = order.value as GridState['order'];
       refilter();
     };
     const kind = $<HTMLSelectElement>('grid-kind');
