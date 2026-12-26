@@ -17,9 +17,9 @@ const DEFAULTS: Record<string, ParamMap> = {
 const CONTROL_CHANGES: Record<string, ParamMap> = {
   'hopscotch-tile-children': { courtSize: 0.8, tileDesigns: 1, players: 0.3, granularity: 1.8 },
   'snail-shell-ballrooms': { shellSize: 0.8, spiralTurns: 2, couples: 0.3, granularity: 1.8 },
-  'leaf-print-foxes': { leafSize: 0.8, inkTexture: 0.2, animals: 0.3, granularity: 1.8 },
-  'heron-fishing-school': { birdSize: 0.8, reedShare: 0.2, pupils: 0.3, granularity: 1.8 },
-  'elephant-and-peanut-tiles': { tileSize: 0.8, clothDesigns: 0.1, nutDesigns: 0.1, granularity: 1.8 },
+  'leaf-print-foxes': { leafSize: 0.8, inkTexture: 0.2, animals: 0.5, granularity: 1.8 },
+  'heron-fishing-school': { birdSize: 0.8, reedShare: 0.2, pupils: 0.4, granularity: 1.8 },
+  'elephant-and-peanut-tiles': { tileSize: 0.8, clothDesigns: 2, nutDesigns: 0.1, granularity: 1.8 },
 };
 
 /** These lay out rows from the frame and read the backing scale themselves. */

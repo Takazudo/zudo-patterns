@@ -15,11 +15,11 @@ const DEFAULTS: Record<string, ParamMap> = {
 };
 
 const CONTROL_CHANGES: Record<string, ParamMap> = {
-  'metro-tile-buskers': { tileSize: 0.8, wallDesigns: 1, buskers: 0.3, granularity: 1.8 },
-  'telephone-cord-teenagers': { cordSize: 0.8, curlDensity: 0.6, talkers: 0.3, granularity: 1.8 },
-  'masking-tape-city': { tapeWidth: 0.8, tapeDesigns: 2, traffic: 0.3, granularity: 1.8 },
-  'paint-roller-paths': { bandWidth: 0.8, turnShare: 0.3, rollers: 0.3, granularity: 1.8 },
-  'squirrel-and-acorn-tiles': { tileSize: 0.8, coatDesigns: 0.1, acornDesigns: 0.1, granularity: 1.8 },
+  'metro-tile-buskers': { tileSize: 0.8, wallDesigns: 1, buskers: 0.4, granularity: 1.8 },
+  'telephone-cord-teenagers': { cordSize: 0.8, curlDensity: 0.6, talkers: 0.4, granularity: 1.8 },
+  'masking-tape-city': { tapeWidth: 0.8, tapeDesigns: 0.2, traffic: 0.3, granularity: 1.8 },
+  'paint-roller-paths': { bandWidth: 0.42, turnShare: 0.3, rollers: 0.3, granularity: 1.8 },
+  'squirrel-and-acorn-tiles': { tileSize: 0.8, coatDesigns: 0.1, acornDesigns: 2, granularity: 1.8 },
 };
 
 /** These lay out rows from the frame and read the backing scale themselves. */
