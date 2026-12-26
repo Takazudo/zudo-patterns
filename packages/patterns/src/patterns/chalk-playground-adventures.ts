@@ -781,7 +781,7 @@ class Chalk {
   trace(color: string, trace: (ctx: Ctx) => void, width = this.width) {
     const { pen } = this;
     pen.stroke(withAlpha(color, 0.05 + this.dust * 0.2), width * (1.8 + this.dust * 1.8), trace);
-    this.strands(color, width, trace, pen.pixel * width > 2.4 ? 5 : 3, 0.78);
+    this.strands(color, width, trace, pen.pixel * width > 2.4 ? 5 : pen.pixel * width > 1.2 ? 3 : 2, 0.78);
   }
   line(color: string, ...points: Dot[]) {
     this.trace(color, (c) => traceSmooth(c, points, false));
@@ -808,7 +808,7 @@ class Chalk {
           c.moveTo(cx - sin * u - cos * r, cy + cos * u - sin * r);
           c.lineTo(cx - sin * v + cos * r, cy + cos * v + sin * r);
         });
-      }, 2, 0.6);
+      }, pen.pixel * width > 1.2 ? 2 : 1, 0.6);
     });
   }
   /** Outline and filling from the same points */
@@ -1263,7 +1263,7 @@ export const chalkPlaygroundAdventures: PatternGenerator = {
     }
 
     // Grit of the ground shows through the chalk
-    const gap = Math.max(0.0105, 3.6 / unit);
+    const gap = Math.max(0.0105, 4.4 / unit);
     const grit = Math.max(0.0021, 0.8 / unit);
     const tile = gap * 24;
     const specks = Array.from({ length: 576 }, (_, i) => {
