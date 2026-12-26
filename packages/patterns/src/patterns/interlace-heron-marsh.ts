@@ -546,15 +546,23 @@ export const interlaceHeronMarsh: PatternGenerator = {
         pen.at(x - heading * 0.012, y0 + chestY(i), 0.192, (p) => drawBody(p, dressOf(i), leg, (base - chestY(i)) / 0.192, own[0]), 0, heading < 0, 0.02);
       };
       const wide = (l: number) => HALF * mix(1.16, 0.88, l / LEVELS);
+      // The bow through the places before and after, so that a neck runs on without a bend
+      const bowOf = (way: readonly number[], l: number) => {
+        const [a, b] = [colX(way[l]), colX(way[l + 1])];
+        const [before, after] = [colX(way[Math.max(0, l - 1)]), colX(way[Math.min(LEVELS, l + 2)])];
+        const [m, n] = [l ? (b - before) / 2 : 0, l < LEVELS - 1 ? (after - a) / 2 : 0];
+        // Below the first level the neck comes straight up from the body
+        return (at: number) => {
+          const t = l ? at : Math.max(0, at);
+          return (2 * t ** 3 - 3 * t * t + 1) * a + (t ** 3 - 2 * t * t + t) * m + (3 * t * t - 2 * t ** 3) * b + (t ** 3 - t * t) * n;
+        };
+      };
       const piece = (i: number, l: number) => {
         const way = ways.get(i)!;
         const steps = pen.pixel > 260 ? 12 : pen.pixel > 150 ? 8 : 6;
         const [a, b] = [colX(way[l]), colX(way[l + 1])];
         if (Math.min(Math.abs(a), Math.abs(b)) > w + 0.2) return;
-        // The bow through the places before and after, so that a neck runs on without a bend
-        const [before, after] = [colX(way[Math.max(0, l - 1)]), colX(way[Math.min(LEVELS, l + 2)])];
-        const [m, n] = [l ? (b - before) / 2 : 0, l < LEVELS - 1 ? (after - a) / 2 : 0];
-        const bow = (t: number) => (2 * t ** 3 - 3 * t * t + 1) * a + (t ** 3 - 2 * t * t + t) * m + (3 * t * t - 2 * t ** 3) * b + (t ** 3 - t * t) * n;
+        const bow = bowOf(way, l);
         drawPiece(pen, range(-1, steps + 1).map((k): [number, number, number] => {
           const t = k / steps;
           const y = FOOT - (l + t) * LEVEL;
@@ -592,7 +600,8 @@ export const interlaceHeronMarsh: PatternGenerator = {
         if (Math.abs(x) > w + 0.3) continue;
         const dress = dressOf(i);
         const look2 = own[0] < 0.5 ? -1 : 1;
-        drawPiece(pen, range(-1, 5).map((k): [number, number, number] => [mix(x, x + look2 * 0.006, clamp(k / 5)), y - (k / 5) * rise, HALF * 0.88]), dress, 0);
+        const under = sway(bowOf(ways.get(i)!, LEVELS - 1)(1 - rise / 5 / LEVEL), top + rise / 5);
+        drawPiece(pen, range(-1, 5).map((k): [number, number, number] => [k < 0 ? under : mix(x, x + look2 * 0.006, k / 5), y - (k / 5) * rise, HALF * 0.88]), dress, 0);
         const roll = own[1];
         const hold: Catch = roll < 0.3 ? 'fish' : roll < 0.48 ? 'reed' : roll < 0.58 ? 'case' : roll < 0.68 ? 'flower' : roll < 0.84 ? 'talk' : 'none';
         pen.at(x + look2 * 0.006, y - rise - 0.008, 0.08, (p) => drawHead(p, dress, hold, own[2]), (own[3] - 0.4) * 0.5 * look2, look2 < 0, 0.05);

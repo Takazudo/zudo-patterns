@@ -967,7 +967,9 @@ export const longhouseFeastNight: PatternGenerator = {
             }
             const paint = hall.any(kind + 1);
             q.ball(paint, 0, 0.02, 0.16);
-            for (let k = 0; k < 6; k += 1) if (kind === 0 ? k % 2 : k % 3 === 0) q.form(pale, (c) => { c.moveTo(0, 0.02); c.arc(0, 0.02, 0.145, (k / 6) * TAU, ((k + 1) / 6) * TAU); c.closePath(); }, 0);
+            // Never three painted parts of six: that is the sign for radiation
+            const parts = kind === 0 ? 8 : 6;
+            for (let k = 0; k < parts; k++) if (kind === 0 ? k % 2 : k % 3 === 0) q.form(pale, (c) => { c.moveTo(0, 0.02); c.arc(0, 0.02, 0.145, (k / parts) * TAU, ((k + 1) / parts) * TAU); c.closePath(); }, 0);
             if (kind === 2) q.stroke(hall.gold, 0.022, (c) => c.arc(0, 0.02, 0.095, 0, TAU));
             q.ball(hall.steel, 0, 0.02, 0.045);
             for (let k = 0; k < 8; k++) q.disc(hall.gold, ...polar(0.143, k * 0.785, 0, 0.02), 0.01);
