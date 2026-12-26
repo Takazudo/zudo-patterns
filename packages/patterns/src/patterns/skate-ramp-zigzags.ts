@@ -6,7 +6,7 @@ import { granularityParam, setupPatternRender } from '@takazudo/zudo-patterns-sd
 const paramDefs: ParamDef[] = [
   { type: 'slider', key: 'rampSize', label: 'Ramp Size', min: 0.8, max: 1.15, step: 0.05, defaultValue: 1 },
   { type: 'slider', key: 'tricks', label: 'Tricks', min: 0, max: 1, step: 0.05, defaultValue: 0.65 },
-  { type: 'slider', key: 'skaters', label: 'Skaters', min: 0.2, max: 1, step: 0.05, defaultValue: 0.85 },
+  { type: 'slider', key: 'skaters', label: 'Skaters', min: 0.2, max: 1, step: 0.05, defaultValue: 1 },
   granularityParam({ min: 0.75 }),
 ];
 
@@ -1001,7 +1001,7 @@ export const skateRampZigzags: PatternGenerator = {
     const skaters = getParam(options, paramDefs, 'skaters');
     const look = lookOf(bg, fgColors);
     const { ink, pale, night, single } = look;
-    const unit = unitOf(options, getParam(options, paramDefs, 'granularity'), 0.255, 50);
+    const unit = unitOf(options, getParam(options, paramDefs, 'granularity'), 0.21, 46);
     const place = forkPlaces(rand);
     const [slideX, slideY, firstSky] = rolls(place(0), 3);
 

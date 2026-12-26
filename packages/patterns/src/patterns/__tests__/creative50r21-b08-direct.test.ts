@@ -9,7 +9,7 @@ type ParamMap = Record<string, number>;
 const DEFAULTS: Record<string, ParamMap> = {
   'watermelon-slice-boats': { sliceSize: 1, crews: 0.9, pool: 0.6, granularity: 1 },
   'cloud-sea-ferries': { ferrySize: 1, cloudSea: 0.5, peaks: 0.7, granularity: 1 },
-  'skate-ramp-zigzags': { rampSize: 1, tricks: 0.65, skaters: 0.85, granularity: 1 },
+  'skate-ramp-zigzags': { rampSize: 1, tricks: 0.65, skaters: 1, granularity: 1 },
   'surreal-furniture-beach': { furnitureSize: 1, oddness: 0.75, beach: 0.6, granularity: 1 },
   'gourd-bird-houses': { gourdSize: 1, paintings: 0.9, birds: 0.75, granularity: 1 },
 };
