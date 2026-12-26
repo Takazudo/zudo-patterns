@@ -226,6 +226,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "amphitheatre-comedy-steps": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "anamorphic-stretch": {
     "defaultValue": 1,
     "granularity": true,
@@ -256,6 +264,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Bubble Density",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "animal-shaped-islands": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "animal-speech-chorus": {
@@ -802,6 +818,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "barber-shop-mirrors": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "barberpole-helix-spin": {
     "defaultValue": 1,
     "granularity": true,
@@ -1026,6 +1050,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "bear-hug-heap": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "beat-bands": {
     "defaultValue": 1,
     "granularity": true,
@@ -1240,6 +1272,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "black-hole-odd-socks": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "blink-dot-array": {
@@ -2058,6 +2098,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "camel-library-caravan": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "campfire-tent-circles": {
     "defaultValue": 1,
     "granularity": true,
@@ -2322,6 +2370,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "cats-cradle-hands": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "cats-eye-marbles": {
     "defaultValue": 1,
     "granularity": true,
@@ -2560,6 +2616,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "chandelier-mice-balls": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "charmeuse-satin-sheen-glide": {
@@ -3650,6 +3714,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "conductor-baton-swirls": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "cone-crack-section": {
     "defaultValue": 1,
     "granularity": true,
@@ -3856,6 +3928,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "copy-machine-cats": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "coral-atoll-islands": {
@@ -4290,6 +4370,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "crossword-cat-naps": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.7,
+    "step": 0.05,
+  },
   "crowd-hats-overhead": {
     "defaultValue": 1,
     "granularity": true,
@@ -4490,6 +4578,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.8,
     "step": 0.05,
   },
+  "cutlery-drawer-dances": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "cutout-canyon": {
     "defaultValue": 1,
     "granularity": true,
@@ -4688,6 +4784,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "dazzle-ship-harbour": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "de-jong-attractor": {
@@ -5834,6 +5938,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "dragonfly-pond-patrol": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "dragonfly-wing": {
     "defaultValue": 1,
     "granularity": true,
@@ -5944,6 +6056,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "drystone-wall-sheep": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "dual-radius-dot-field": {
@@ -6152,6 +6272,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "electric-eel-lamps": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.7,
     "step": 0.05,
   },
   "electrostatic-equipotential-drift": {
@@ -6520,6 +6648,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.8,
+    "step": 0.05,
+  },
+  "family-tree-portraits": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "fault-block-mosaic": {
@@ -7224,6 +7360,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.8,
+    "step": 0.05,
+  },
+  "frog-wrestling-ring": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "frond-sway-breeze": {
@@ -8738,6 +8882,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "herbal-drawer-cabinet": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "hering-fan": {
     "defaultValue": 1,
     "granularity": true,
@@ -9002,6 +9154,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.6,
     "step": 0.05,
   },
+  "hippo-yawn-dentists": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "hishi-breathe": {
     "defaultValue": 1,
     "granularity": true,
@@ -9088,6 +9248,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Tooth Size",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "hourglass-tiny-deserts": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "hover-cards": {
@@ -9346,6 +9514,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.8,
     "step": 0.05,
   },
+  "insect-hotel-lodgers": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "interference-dots": {
     "defaultValue": 1,
     "granularity": true,
@@ -9368,6 +9544,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "interlace-heron-marsh": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "interlace-lattice-grid": {
@@ -9504,6 +9688,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "invented-banknote-animals": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "involute-gear-construction": {
@@ -10874,6 +11066,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "lever-net-lagoon": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "levy-c-tessellation": {
     "defaultValue": 1,
     "granularity": true,
@@ -10955,6 +11155,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "lighthouse-beam-coast": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "lightning-harvest-night": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -11130,12 +11338,28 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "long-hair-rivers": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "long-ray-sparkle-field": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Sparkle Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "longhouse-feast-night": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "loom-build-up": {
@@ -12202,6 +12426,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "mole-tunnel-express": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "molecular-lattice-diagram": {
     "defaultValue": 1,
     "granularity": true,
@@ -12384,6 +12616,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "mountain-echo-balloons": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "mountain-trail-map": {
@@ -13098,6 +13338,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.8,
     "step": 0.05,
   },
+  "nudibranch-garden-parade": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "oblique-lattice-mesh": {
     "defaultValue": 1,
     "granularity": true,
@@ -13576,6 +13824,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "packed-suitcase-puzzle": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "packet-burst-mesh": {
@@ -14155,6 +14411,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "pencil-rubbing-finds": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "pencil-shaving-skirts": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -14986,6 +15250,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "pointillist-riverbank": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "poisson-disk-scatter": {
     "defaultValue": 1,
     "granularity": true,
@@ -15184,6 +15456,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "porthole-ocean-views": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "portolan-rhumb-chart": {
@@ -16890,6 +17170,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "roundabout-merry-traffic": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "roundel-carousel": {
     "defaultValue": 1,
     "granularity": true,
@@ -17658,6 +17946,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "scribble-monster-parade": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.7,
+    "step": 0.05,
+  },
   "scroll-rinceau": {
     "defaultValue": 1,
     "granularity": true,
@@ -17728,6 +18024,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "seal-and-penguin-tiles": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.7,
     "step": 0.05,
   },
   "seashell-nautilus-spiral": {
@@ -17920,6 +18224,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "shape-orchestra-pit": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "shape-pile-bottom": {
@@ -18154,6 +18466,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "silkworm-cocoon-looms": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "sine-interference-moire-drift": {
     "defaultValue": 1,
     "granularity": true,
@@ -18232,6 +18552,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "sledge-hill-tracks": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "sleeping-fox-dens": {
@@ -19194,6 +19522,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "starfish-yoga-class": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "starlet-size-ladder": {
     "defaultValue": 1,
     "granularity": true,
@@ -19344,6 +19680,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "still-life-table-mischief": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "stilt-walker-parade": {
@@ -19570,6 +19914,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "submarine-cutaway-crew": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "subpixel-moire-screen": {
     "defaultValue": 1,
     "granularity": true,
@@ -19616,6 +19968,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "sugar-cube-architects": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "suhama-tide": {
@@ -20082,6 +20442,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "tea-hill-pickers": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.7,
+    "step": 0.05,
+  },
   "teacup-sea-storms": {
     "defaultValue": 1,
     "granularity": true,
@@ -20168,6 +20536,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "termite-tower-cities": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "ternary-composition-plot": {
@@ -22538,6 +22914,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "wax-print-dress-shop": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "wax-resist-wash": {
     "defaultValue": 1,
     "granularity": true,
@@ -22754,6 +23138,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "wind-tower-rooftops": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "window-cleaner-tower": {
     "defaultValue": 1,
     "granularity": true,
@@ -22872,6 +23264,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "witch-broom-parking": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "wobble-weak-voice": {
