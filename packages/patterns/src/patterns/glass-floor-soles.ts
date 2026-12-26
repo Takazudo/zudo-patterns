@@ -1060,7 +1060,7 @@ export const glassFloorSoles: PatternGenerator = {
       const turn = away + (own[14] - 0.5) * 1.5 + (own[15] < 0.26 ? Math.PI : 0);
       const stand: Stand = { base: [x - Math.cos(away) * 0.05, y - Math.sin(away) * 0.05], facing: turn, lean: [Math.cos(away) * reach, Math.sin(away) * reach] };
       // Neighbours differ, and a larger canvas shows the same people in the same places
-      const serial = item.tier < 2 ? Math.floor(x / 0.6 + 0.5) + Math.floor(y / 0.52 + 0.5) * 3 : 0;
+      const serial = item.tier === 0 ? Math.floor(x / 0.6 + 0.5) + Math.floor(y / 0.52 + 0.5) * 3 : Math.floor(x / 0.36 + 0.5) + Math.floor(y / 0.36 + 0.5) * 2;
       const color = (index: number) => pool[wrap(index + serial + Math.floor(firstColor * 7), pool.length)];
       const guest = (roll: number, change: Partial<Wear> = {}, kind?: Kind): Guest => {
         const own2 = rolls(details(Math.floor(roll * 4096)), 8);
@@ -1073,7 +1073,7 @@ export const glassFloorSoles: PatternGenerator = {
       };
       const special = item.tier === 0 ? SPECIALS[deck.filter((i) => !small.includes(i))[wrap(serial, deck.length - small.length)]] : SPECIALS[small[wrap(serial, small.length)]];
       const isSpecial = own[12] < (item.tier === 0 ? surprises * 1.25 : surprises * 0.36);
-      return { item, scene: { pen, stand, own, guest, color } satisfies Scene, special: isSpecial ? special : undefined, here: item.tier === 2 || (own[11] * 7) % 1 < footfall };
+      return { item, scene: { pen, stand, own, guest, color } satisfies Scene, special: isSpecial ? special : undefined, here: item.tier === 2 || (own[11] * 7) % 1 < 0.08 + footfall };
     });
     const walkers = cast.filter(({ item, here }) => item.tier < 2 && here);
     const plainStride = (scene: Scene, guest: Guest) => strideOf(scene.own, guest.wear.child);
