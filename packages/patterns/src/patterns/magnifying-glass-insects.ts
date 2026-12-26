@@ -561,7 +561,7 @@ export const magnifyingGlassInsects: PatternGenerator = {
       ? [lerpColor(green, dark, 0.56), lerpColor(green, dark, 0.42), lerpColor(lerpColor(green, blue, 0.45), dark, 0.5)]
       : [lerpColor(green, dark, 0.16), lerpColor(green, light, 0.12), lerpColor(lerpColor(green, gold, 0.3), dark, 0.08)];
 
-    const [slideX, slideY, deckRoll] = rolls(forkRand(rand), 3);
+    const [slideX, slideY, deckRoll, wayRoll, stepRoll] = rolls(forkRand(rand), 5);
     const placeAt = forkPlaces(rand);
     ctx.fillStyle = ground;
     ctx.fillRect(0, 0, width, height);
@@ -615,8 +615,10 @@ export const magnifyingGlassInsects: PatternGenerator = {
 
     const [offX, offY] = [(slideX - 0.5) * 1.6, (slideY - 0.5) * 1.2];
     const start = Math.floor(deckRoll * DECK.length);
+    // Another order of the same stories for another seed
+    const [way, step] = [wayRoll < 0.5 ? 1 : -1, stepRoll < 0.5 ? 5 : 7];
     const storyAt = (col: number, row: number) => {
-      const story = DECK[wrapIndex(col + row * 5 + start, DECK.length)];
+      const story = DECK[wrapIndex(col * way + row * step + start, DECK.length)];
       const up = wrapIndex(col * 2 + wrapIndex(row, 2) + start, 5) === 0;
       // In a column of raised handles there is no room for a body
       return { story: story === child && up ? watcher : story, up };
