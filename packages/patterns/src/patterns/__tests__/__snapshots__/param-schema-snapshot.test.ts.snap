@@ -1386,6 +1386,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.8,
     "step": 0.05,
   },
+  "bathroom-tile-divers": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "bathroom-tile-ducklings": {
     "defaultValue": 1,
     "granularity": true,
@@ -1648,6 +1656,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 1,
+    "step": 0.05,
+  },
+  "bed-sheet-sail-crew": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "bee-jumper-knitters": {
@@ -2938,6 +2954,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.8,
     "step": 0.05,
   },
+  "button-planet-farmers": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "button-shop-counter": {
     "defaultValue": 1,
     "granularity": true,
@@ -3962,6 +3986,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "chameleon-paint-mixups": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
+    "step": 0.05,
+  },
   "chameleon-tongue-arcs": {
     "defaultValue": 1,
     "granularity": true,
@@ -4978,12 +5010,28 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.75,
     "step": 0.05,
   },
+  "clock-tower-camels": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "clockwork-movements": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
     "max": 5,
     "min": 0.75,
+    "step": 0.05,
+  },
+  "clog-dance-barns": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "cloisonne-enamel": {
@@ -5147,6 +5195,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "coat-hanger-bats": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "cobbled-tortoise-crowd": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -5328,6 +5384,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "colour-wheel-riders": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "column-drum-pushers": {
@@ -6704,6 +6768,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "curry-pot-volcano": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "curtain-rail-lizards": {
@@ -8842,6 +8914,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "elephant-in-the-room": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "elephant-trunk-knots": {
     "defaultValue": 1,
     "granularity": true,
@@ -8851,6 +8931,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "elephant-trunk-writing": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "elevator-button-choir": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -8928,6 +9016,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "emoji-face-factory": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "emotion-sweatdrop": {
@@ -9162,6 +9258,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.75,
     "step": 0.05,
   },
+  "etching-moth-ladies": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "eucalyptus-garlands": {
     "defaultValue": 1,
     "granularity": true,
@@ -9320,6 +9424,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "fauve-harbour-swimmers": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "fbm-clouds": {
@@ -10594,6 +10706,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "garden-hose-maze-moles": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "garden-hose-tangles": {
     "defaultValue": 1,
     "granularity": true,
@@ -11498,6 +11618,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.8,
     "step": 0.05,
   },
+  "grandfather-shed-radio": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "granite-grain-speckle": {
     "defaultValue": 1,
     "granularity": true,
@@ -12274,6 +12402,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "harlequin-snake-charmer": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "harmonograph": {
     "defaultValue": 1,
     "granularity": true,
@@ -12506,6 +12642,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.8,
     "step": 0.05,
   },
+  "hercules-housework": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "hering-fan": {
     "defaultValue": 1,
     "granularity": true,
@@ -12680,6 +12824,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Weave Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "hexagon-floor-party": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "hexagon-spiral": {
@@ -12923,6 +13075,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "horseshoe-arch-horses": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "hose-reel-snails": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -16226,6 +16386,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.8,
     "step": 0.05,
   },
+  "magnet-fish-experiment": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "magnet-mishaps-lab": {
     "defaultValue": 1,
     "granularity": true,
@@ -17226,6 +17394,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "milk-cloud-coffee-boats": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "millefleur-tapestry-hunt": {
     "defaultValue": 1,
     "granularity": true,
@@ -17272,6 +17448,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "minotaur-ballet-class": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "minotaur-knitting-maze": {
@@ -17528,6 +17712,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "monkey-and-banana-tiles": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.75,
     "step": 0.05,
   },
   "monkey-fist-cutaway": {
@@ -18514,6 +18706,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.75,
     "step": 0.05,
   },
+  "newspaper-rain-dogs": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "newsprint-flicker": {
     "defaultValue": 1,
     "granularity": true,
@@ -18712,6 +18912,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Star Size (Granularity)",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "nordic-star-bakers": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "nordic-star-flicker": {
@@ -19051,6 +19259,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "onsen-bucket-stack": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "onsen-ghost-towels": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -19563,6 +19779,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "paint-roller-paths": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "painted-canoe-school": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -21354,6 +21578,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.75,
     "step": 0.05,
   },
+  "planet-merry-go-round": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "planet-orbit-joggers": {
     "defaultValue": 1,
     "granularity": true,
@@ -21840,6 +22072,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "pop-up-card-circus": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "pop-up-hotel-lobby": {
@@ -22691,6 +22931,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "rainbow-road-rollers": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "rainbow-snail-slides": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -23810,6 +24058,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "rolling-carpet-surfers": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "rolling-hill-bus": {
     "defaultValue": 1,
     "granularity": true,
@@ -23880,6 +24136,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "romanesque-window-families": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "roof-garden-pavers": {
@@ -25034,6 +25298,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.8,
     "step": 0.05,
   },
+  "scrapbook-cat-burglar": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "scratch-art-reveal": {
     "defaultValue": 1,
     "granularity": true,
@@ -25698,6 +25970,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "shoebox-theatre-wall": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "shoelace-knot-academy": {
     "defaultValue": 1,
     "granularity": true,
@@ -25707,6 +25987,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "shoelace-mouse-race": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "shoelace-spider-school": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -26043,6 +26331,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "ski-lift-labyrinth": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "ski-lift-stripe-scarves": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -27314,6 +27610,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "stacked-circle-people": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "stacked-crate-cats": {
     "defaultValue": 1,
     "granularity": true,
@@ -27344,6 +27648,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "stained-glass-kitchen": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "stained-glass-light-shift": {
@@ -27379,6 +27691,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "stair-block-penguins": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "stair-carpet-snakes": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -28344,6 +28664,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.7,
+    "step": 0.05,
+  },
+  "sunrise-bakery-clouds": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "sunset-temperature-ramp": {
@@ -29674,6 +30002,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "tile-star-astronomers": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "tile-stove-salamanders": {
     "defaultValue": 1,
     "granularity": true,
@@ -30042,6 +30378,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "traffic-jam-shouts": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "traffic-light-gossip": {
     "defaultValue": 1,
     "granularity": true,
@@ -30171,6 +30515,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "step": 0.05,
   },
   "tree-crown-choir": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
+  "tree-house-telephones": {
     "defaultValue": 1,
     "granularity": true,
     "label": "Granularity",
@@ -31122,6 +31474,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "underwear-weather-map": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "undulating-ribbon": {
     "defaultValue": 1,
     "granularity": true,
@@ -31786,6 +32146,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.7,
     "step": 0.05,
   },
+  "waistcoat-penguin-choir": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "walnut-shell-rooms": {
     "defaultValue": 1,
     "granularity": true,
@@ -31824,6 +32192,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "warehouse-lost-penguin": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "warli-figures": {
@@ -32698,6 +33074,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.75,
     "step": 0.05,
   },
+  "witch-hat-mountain-goats": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "witch-hat-shop": {
     "defaultValue": 1,
     "granularity": true,
@@ -33050,6 +33434,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "min": 0.2,
     "step": 0.05,
   },
+  "zebra-barcode-checkout": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
+    "step": 0.05,
+  },
   "zebra-crossing-ducklings": {
     "defaultValue": 1,
     "granularity": true,
@@ -33272,6 +33664,14 @@ exports[`param-schema-snapshot — granularity params > matches baseline snapsho
     "label": "Granularity",
     "max": 5,
     "min": 0.2,
+    "step": 0.05,
+  },
+  "zigzag-tongue-frogs": {
+    "defaultValue": 1,
+    "granularity": true,
+    "label": "Granularity",
+    "max": 5,
+    "min": 0.8,
     "step": 0.05,
   },
   "zigzag-traveling-bump": {
