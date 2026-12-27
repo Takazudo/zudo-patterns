@@ -9,10 +9,10 @@ export default defineConfig(zudoDoc({
   trailingSlash: true,
   favicon: 'data:,',
   headerRightItems: [
+    { type: 'html', html: '<a href="https://zudo-patterns.zudolab.dev/">Viewer</a>' },
     { type: 'component', component: 'theme-toggle' },
     { type: 'component', component: 'search' },
   ],
   headerBrand: false,
   githubUrl: 'https://github.com/Takazudo/zudo-patterns',
-  headerNav: [{ label: 'Pattern viewer', path: 'https://zudo-patterns.zudolab.dev/' }],
 }));
