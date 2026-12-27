@@ -1,4 +1,9 @@
-# zudo-patterns
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/dist/lockup-white.svg">
+    <img src="brand/dist/lockup.svg" alt="zudo-patterns" width="320">
+  </picture>
+</h1>
 
 About 3,000 patterns for a canvas, from plain stripes to octopuses. The same seed always draws the same picture.
 
