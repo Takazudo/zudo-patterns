@@ -62,12 +62,22 @@ async function documentation(dir: string): Promise<string[]> {
   return files;
 }
 
+// Cleanup must neither mask a build error nor turn an already published site into a failed build.
+export async function cleanupDirectory(dir: string): Promise<void> {
+  try {
+    await rm(dir, { recursive: true, force: true });
+  } catch (error) {
+    console.warn(`Cleanup failed for ${dir}: ${messageOf(error)}`);
+  }
+}
+
 /** Writes the viewer as files for a static host. Writes nothing when a single pattern is broken. */
 export async function buildSite({ outDir, docsDir, label, listSlugs, limits = SITE_LIMITS }: BuildSiteOptions): Promise<SiteSummary> {
   await assertReplaceable(outDir);
   await mkdir(path.dirname(outDir), { recursive: true });
   const answers = new LabAnswers({ listSlugs, siteLabel: label });
   const draft = await mkdtemp(`${outDir}-`);
+  let published = false;
   try {
     const { library, patterns: changed, listError } = await answers.catalog();
     if (listError) throw new Error(`The catalogue has an error: ${listError}`);
@@ -116,10 +126,12 @@ export async function buildSite({ outDir, docsDir, label, listSlugs, limits = SI
       if (replacing) await rename(previous, outDir);
       throw error;
     }
-    if (replacing) await rm(previous, { recursive: true, force: true });
+    // The rename committed the replacement. The old tree may now be only partially removable.
+    published = true;
+    if (replacing) await cleanupDirectory(previous);
     return { files: addresses.length, bytes, patterns: slugs.length, changed: changed.length };
   } finally {
-    await rm(draft, { recursive: true, force: true });
-    await answers.close();
+    if (!published) await cleanupDirectory(draft);
+    await answers.close().catch((error) => console.warn(`Worker cleanup failed: ${messageOf(error)}`));
   }
 }

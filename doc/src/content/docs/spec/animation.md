@@ -23,7 +23,16 @@ defaultModulations: {
 },
 ```
 
-Add each source times its depth to the resting value, then clamp to the range without snapping to step. Combine up to three sources (oscillator, looping noise or attack/release envelope). Use integer cycles per loop. A sawtooth at depth 4 jumps by 8 units, so the picture must repeat over that distance. Avoid default granularity motion because it can require a full CPU redraw.
+The SDK resolves each slider in two stages.
+
+1. [`evaluateParamAtTime`](https://github.com/Takazudo/zudo-patterns/blob/main/packages/sdk/src/param-modulation.ts) adds each source value times its depth to the resting value and clamps the sum to the slider range. This calculation preserves fractional values.
+2. `resolveModulatedParams` applies the [slider profile](https://github.com/Takazudo/zudo-patterns/blob/main/packages/sdk/src/modulation-profile.ts). It snaps `stepped` and `structural` values to the nearest step measured from `min`. A `smooth` value stays continuous unless the host includes the key in `steppedParams`. A `granularity` profile stays continuous even with that override.
+
+For example, one eighth of the way through the loop, the sine above adds about 2.828427. With a centre of zero and enough range, a smooth phase slider keeps that value. A structural column count or stepped angle with unit steps and an integer minimum resolves to 3.
+
+Combine up to three sources. Choose an oscillator (`lfo`), looping noise (`noise`), an attack/release envelope (`arEnv`) or a one-shot rise (`ramp`). A ramp waits at the base, rises along a cubic Bézier curve, holds at the top and snaps back to the base. Its `delay`, `ramp` and `stay` are fractions of the loop. Optional `steps` divide the rise into stages before the slider profile is applied.
+
+Check abrupt resets for visible jumps. Use integer oscillator cycles per loop. A sawtooth at depth 4 jumps by 8 units, so the picture must repeat over that distance. Avoid default granularity motion because it can require a full CPU redraw.
 
 ## Cost and fallback
 

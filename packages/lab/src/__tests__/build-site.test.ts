@@ -1,11 +1,17 @@
 import './use-fixture-series.ts';
-import { mkdir, mkdtemp, stat, symlink, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, stat, symlink, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Catalog, PatternInfo, SourceText } from '../../workbench/protocol.ts';
 import { contentType } from '../answers.ts';
 import { SITE_LIMITS, buildSite, checkAddresses, type SiteSummary } from '../build-site.ts';
+
+// Inject filesystem failures deterministically, including when running as root.
+vi.mock(import('node:fs/promises'), async (original) => {
+  const fs = await original();
+  return { ...fs, rename: vi.fn(fs.rename), rm: vi.fn(fs.rm) };
+});
 
 const REGISTERED = ['plain-squares', 'sliding-bands', 'tall-bars', 'wide-bars'];
 let folder: string;
@@ -109,6 +115,35 @@ describe('a build that must not go out', () => {
       expect(await readdir(folder)).toEqual(['site']);
     } finally {
       await rm(dir, { recursive: true, force: true });
+    }
+  });
+  it('restores the previous site if the draft cannot be published', async () => {
+    const before = await read('index.html');
+    const fs = await vi.importActual<typeof import('node:fs/promises')>('node:fs/promises');
+    vi.mocked(rename).mockImplementationOnce(fs.rename).mockRejectedValueOnce(new Error('publish failed'));
+    await expect(build({ label: 'broken' })).rejects.toThrow('publish failed');
+    expect(await read('index.html')).toBe(before);
+    expect(await read('doc/index.html')).toBe('Quick start');
+    expect(await readdir(folder)).toEqual(['site']);
+  });
+  it('reports cleanup separately after publishing the new viewer and docs', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      await writeFile(path.join(docsDir, 'index.html'), 'Updated guide');
+      vi.mocked(rm).mockRejectedValueOnce(new Error('EACCES'));
+      await expect(build({ label: 'updated' })).resolves.toMatchObject({ files: summary.files });
+      expect(await read('index.html')).toContain('data-site="updated"');
+      expect(await read('doc/index.html')).toBe('Updated guide');
+      const previous = (await readdir(folder)).find((name) => name.endsWith('-previous'));
+      expect(previous).toBeDefined();
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining(path.join(folder, previous!)));
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('EACCES'));
+    } finally {
+      warn.mockRestore();
+      await writeFile(path.join(docsDir, 'index.html'), 'Quick start');
+      for (const name of await readdir(folder)) {
+        if (name.endsWith('-previous')) await rm(path.join(folder, name), { recursive: true });
+      }
     }
   });
   it('replaces an older site, but no other folder', async () => {

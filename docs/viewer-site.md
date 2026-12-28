@@ -35,6 +35,9 @@ updates links, canonical URLs, local search and the route manifest. Check
 `pnpm lab:build --out "$RUNNER_TEMP/site" --label "$LABEL"` stages the viewer
 and documentation together. Both count towards the same limits. A failed
 documentation build or an unsafe or duplicate path leaves the previous site intact.
+After the draft replaces the site, cleanup failures produce a warning with the
+remaining path. The new site stays live. A leftover `-previous` directory may
+be incomplete, so check the published site before removing that directory.
 
 The build takes about a minute. It fails, and writes nothing, when a pattern does not load, the catalogue has an error, or the site comes near the limits of Cloudflare: more than 18,000 files, or a file above 25 MiB. Each pattern is three files.
 

@@ -1,10 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { messageOf } from '../answers.ts';
-import { buildSite } from '../build-site.ts';
+import { buildSite, cleanupDirectory } from '../build-site.ts';
 import { REPO_ROOT } from '../series.ts';
 
 const { values } = parseArgs({
@@ -34,5 +34,5 @@ ${patterns} patterns, ${changed} changed on this branch. ${files} files, ${(byte
   console.error(messageOf(error));
   process.exitCode = 1;
 } finally {
-  await rm(docsDir, { recursive: true, force: true });
+  await cleanupDirectory(docsDir);
 }
