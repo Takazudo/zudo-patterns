@@ -21,6 +21,24 @@ pnpm lab:build                                    # writes .pattern-lab/site/
 python3 -m http.server -d .pattern-lab/site 8080  # any file server will do
 ```
 
+The static site includes the English specification at `/doc/`. Edit the Markdown in
+`doc/src/content/docs/`. The author references stay in `docs/`. Run
+`pnpm --dir doc check` for schema and TypeScript checks and `pnpm --dir doc build`
+for a standalone build in `doc/dist/`. Serve that directory at `/doc/`.
+
+The static CLI builds the private workspace once into a temporary directory.
+`doc/build.mjs` moves the framework's `docs/` collection to the mount root and
+updates links, canonical URLs, local search and the route manifest. Check
+`/doc/`, a direct reload of `/doc/spec/rendering/`, search and the link back to
+`/` after framework upgrades. The live lab skips this build.
+
+`pnpm lab:build --out "$RUNNER_TEMP/site" --label "$LABEL"` stages the viewer
+and documentation together. Both count towards the same limits. A failed
+documentation build or an unsafe or duplicate path leaves the previous site intact.
+After the draft replaces the site, cleanup failures produce a warning with the
+remaining path. The new site stays live. A leftover `-previous` directory may
+be incomplete, so check the published site before removing that directory.
+
 The build takes about a minute. It fails, and writes nothing, when a pattern does not load, the catalogue has an error, or the site comes near the limits of Cloudflare: more than 18,000 files, or a file above 25 MiB. Each pattern is three files.
 
 ## Settings

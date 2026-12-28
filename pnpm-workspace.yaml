@@ -1,5 +1,6 @@
 packages:
   - "packages/*"
+  - "doc"
 
 # Fail the install when a dependency brings an install script that is not
 # listed in allowBuilds. pnpm reads project settings from this file only.
