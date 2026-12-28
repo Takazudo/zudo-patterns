@@ -59,8 +59,8 @@ export function createLabServer({ port, listSlugs, watchFiles = true }: LabServe
     return started;
   }
 
-  function send(response: ServerResponse, status: number, type: string, body: string): void {
-    response.writeHead(status, { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store' });
+  function send(response: ServerResponse, status: number, type: string, body: string | Buffer): void {
+    response.writeHead(status, { 'content-type': typeof body === 'string' ? `${type}; charset=utf-8` : type, 'cache-control': 'no-store' });
     response.end(body);
   }
 

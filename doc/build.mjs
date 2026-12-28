@@ -2,11 +2,16 @@
 // Mount that collection directly at /doc/ alongside the stock assets.
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { readdir, readFile, rename, rmdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rename, rmdir, writeFile } from 'node:fs/promises';
 
 const out = process.argv[2] ?? 'dist';
 execFileSync('zfb', ['build', '--outdir', out], { stdio: 'inherit' });
 const root = pathToFileURL(out + '/');
+// zudo-doc prefixes icon paths with /doc/. Keep standalone builds self-contained.
+await mkdir(new URL('img/', root), { recursive: true });
+for (const name of ['mark.svg', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png']) {
+  await copyFile(new URL('../brand/dist/' + name, import.meta.url), new URL('img/' + name, root));
+}
 const pages = new URL('docs/', root);
 const existing = new Set(await readdir(root));
 for (const name of await readdir(pages)) {

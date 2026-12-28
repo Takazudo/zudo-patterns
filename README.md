@@ -9,6 +9,8 @@ About 3,000 patterns for a canvas, from plain stripes to octopuses. The same see
 
 **See them all, drawn live: <https://zudo-patterns.zudolab.dev>**
 
+[Read the documentation](https://zudo-patterns.zudolab.dev/doc/)
+
 ![Twelve patterns from the collection](https://raw.githubusercontent.com/Takazudo/zudo-patterns/main/docs/images/patterns.png)
 
 | Package | Holds |
