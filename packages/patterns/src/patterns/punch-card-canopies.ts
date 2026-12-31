@@ -15,7 +15,7 @@ const paramDefs: ParamDef[] = [
 export const punchCardCanopies: PatternGenerator = {
   name: 'punch-card-canopies',
   displayName: 'Punch Card Canopies',
-  description: 'Punched cards bend into little pitched roofs. Each slot sends a shaft of light to its own patch of soil where pairs of seed leaves are just unfolding.',
+  description: 'Punched cards fold into ridges, wings and long sawtooth canopies. Beams trace each hole down to sprouting kernels, blades and pairs of leaves in communal trays or twin pots.',
   paramDefs,
 
   generate(ctx, options) {
@@ -40,8 +40,9 @@ export const punchCardCanopies: PatternGenerator = {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    const phase = layout() * 100, sun = layout() * 18 - 9;
+    const phase = layout() * 104, sun = layout() * 12 - 6;
     const weight = Math.max(1.45, 70 / unit);
+    ctx.strokeStyle = ink;
     const slab = (color: string, ...p: number[]) => {
       ctx.beginPath();
       for (let k = 0; k < p.length; k += 2) ctx.lineTo(p[k], p[k + 1]);
@@ -49,68 +50,169 @@ export const punchCardCanopies: PatternGenerator = {
       ctx.fillStyle = color;
       ctx.fill();
       ctx.lineWidth = weight;
-      ctx.strokeStyle = ink;
       ctx.stroke();
     };
-    for (let j = Math.floor((-halfH - phase - 50) / 103); j * 103 + phase < halfH + 65; j++) {
-      const slide = place(j)() * 118;
-      for (let i = Math.floor((-halfW - slide - 63) / 119); i * 119 + slide < halfW + 65; i++) {
-        const r = place(i, j);
-        const hue = Math.floor(r() * fgColors.length);
-        const card = paint(hue);
-        const tilt = slatTilt * (0.78 + r() * 0.33);
-        const apex = -18 - tilt;
-        ctx.save();
-        ctx.translate(i * 119 + slide, j * 103 + phase);
-        ctx.fillStyle = ink;
-        for (const x of [-42, 42]) ctx.fillRect(x, apex + 2, 2.5, 33 - apex);
-        slab(lerpColor(bg, card, 0.5), -47, 33, 51, 33, 48, 44, -43, 44);
-        slab(ink, -54, 19, 40, 19, 51, 33, -47, 33);
-        slab(lerpColor(card, ink, 0.45), -54, apex + 13, -42, apex, 42, apex, 32, apex + 13);
-        slab(card, -42, apex, 42, apex, 54, -9, -30, -9);
-        // The narrow feed perforations continue over the fold.
-        ctx.fillStyle = bg;
-        for (let h = 0; h < 10; h++) ctx.fillRect(h * 8 - 38, apex + 2, 3.4, 2.6);
-        const skip = Math.floor(r() * 5);
-        for (let k = 0; k < 5; k++) {
-          const x = k * 16 - 32;
-          if (k === skip) continue;
-          const a = x + (k % 2 ? 4 : -1), y = apex + (k % 2 ? 0.72 : 0.48) * (-9 - apex);
-          const d = holeSpan / 2;
-          const patch = x + sun;
-          ctx.fillStyle = bg;
+    const strut = (x: number, y: number, endX: number, endY: number) => {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(endX, endY);
+      ctx.lineWidth = weight * 1.9;
+      ctx.stroke();
+    };
+    const oval = (x: number, y: number, rx: number, ry: number, color: string, turn = 0) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(x, y, rx, ry, turn, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
+    // The same planting station can hold an unsplit kernel, a pair of
+    // cotyledons, a fan of blades or two tiers of true leaves.
+    const sprout = (x: number, kind: number, height: number, leaf: string) => {
+      if (kind === 0) {
+        oval(x, 22, 5, 3.6, ink, -0.55);
+        oval(x - 1, 21, 3.4, 1.7, bg, -0.55);
+        return;
+      }
+      const tip = 24 - height;
+      ctx.lineWidth = weight;
+      if (kind === 2) {
+        for (const side of [-1, 1, 0]) {
+          const y = tip - (side === 0 ? 8 : 0);
           ctx.beginPath();
-          ctx.ellipse(a, y, d, 3.9, 0, 0, Math.PI * 2);
+          ctx.moveTo(x, 25);
+          ctx.quadraticCurveTo(x + side * 3 - 5, y + 6, x + side * 10, y);
+          ctx.quadraticCurveTo(x + side * 6 + 3, y + 5, x, 25);
+          ctx.fillStyle = leaf;
           ctx.fill();
-          ctx.fillStyle = lerpColor(card, bg, 0.62);
-          ctx.globalAlpha = 0.48;
-          ctx.beginPath();
-          ctx.moveTo(a - d, y);
-          ctx.lineTo(a + d, y);
-          ctx.lineTo(patch + d, 27);
-          ctx.lineTo(patch - d, 27);
-          ctx.fill();
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = bg;
-          ctx.beginPath();
-          ctx.ellipse(patch, 27, d + 1, 2.8, 0, 0, Math.PI * 2);
-          ctx.fill();
-          const top = 19 - r() * 15;
-          ctx.beginPath();
-          ctx.moveTo(patch, 25);
-          ctx.quadraticCurveTo(patch - 2, top + 7, patch, top);
           ctx.stroke();
-          for (const sign of [-1, 1]) {
-            ctx.beginPath();
-            ctx.moveTo(patch, top + 2);
-            ctx.quadraticCurveTo(patch + sign * 8, top + 3, patch + sign * 7, top - 6);
-            ctx.quadraticCurveTo(patch + sign * 1.5, top - 6, patch, top + 2);
-            ctx.fillStyle = paint(hue + k + 1);
-            ctx.fill();
-            ctx.stroke();
-          }
         }
-        ctx.restore();
+        return;
+      }
+      ctx.beginPath();
+      ctx.moveTo(x, 25);
+      ctx.quadraticCurveTo(x - 2, tip + 7, x, tip);
+      ctx.stroke();
+      for (let tier = 0; tier < (kind === 3 ? 2 : 1); tier++) {
+        for (const sign of [-1, 1]) {
+          const y = tip + tier * 10;
+          const reach = kind === 1 ? 10 : 8;
+          ctx.beginPath();
+          ctx.moveTo(x, y + 3);
+          ctx.quadraticCurveTo(x + sign * reach, y + 4, x + sign * reach, y - 6);
+          ctx.quadraticCurveTo(x + sign, y - 6, x, y + 3);
+          ctx.fillStyle = tier ? lerpColor(leaf, bg, 0.4) : leaf;
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+    };
+
+    // Each adjacent pair of bays can share a sawtooth roof, or house
+    // two different folds. Roof sections carry their own punch positions.
+    type Fold = 'ridge' | 'wings' | 'lean' | 'saw';
+    const nursery = (i: number, j: number, fold: Fold) => {
+      const r = place(i, j, 1);
+      const hue = Math.floor(r() * fgColors.length);
+      const card = paint(hue);
+      const shade = lerpColor(card, bg, 0.4);
+      const eave = -8 - r() * 4;
+      const lift = slatTilt * (0.65 + r() * 0.18);
+      const slots: { x: number; y: number; patch: number }[] = [];
+      const bed = (x: number, w: number, taper: number) => {
+        slab(shade, x - w, 27, x + w, 27, x + w - taper, 44, x - w + taper, 44);
+        slab(ink, x - w - 3, 20, x + w - 3, 20, x + w + 2, 30, x - w + 2, 30);
+      };
+      const panel = (x: number, y: number, end: number, to: number, color: string, count: number) => {
+        const depth = 16 + slatTilt * 0.16;
+        slab(color, x - 4, y - depth, end - 4, to - depth, end + 4, to, x + 4, y);
+        // Feed perforations follow the high edge of each fold.
+        ctx.fillStyle = bg;
+        for (let h = 5; h < end - x - 4; h += 8) {
+          ctx.fillRect(x + h - 3, y + (to - y) * h / (end - x) - depth + 2, 3.4, 2.2);
+        }
+        for (let k = 0; k < count; k++) {
+          const t = (k + 0.5) / count;
+          const a = x + (end - x) * t;
+          slots.push({ x: a, y: y + (to - y) * t - depth * 0.4, patch: a + sun });
+        }
+      };
+      if (fold === 'saw') {
+        bed(0, 101, 7);
+        for (const x of [-94, 0, 94]) {
+          strut(x, 24, x, eave - 8);
+          strut(x, 6, x + (x > 0 ? -15 : 15), eave - 6);
+        }
+        for (let x = -105; x < 105; x += 70) {
+          panel(x, eave, x + 47, eave - lift, card, 2);
+          panel(x + 47, eave - lift, x + 70, eave, shade, 1);
+        }
+      } else if (fold === 'wings') {
+        strut(0, 39, 0, eave);
+        for (const side of [-1, 1]) {
+          strut(0, 13, side * 27, eave - lift / 2);
+          strut(0, 37, side * 22, 37);
+          bed(side * 26, 21, 7);
+        }
+        panel(-50, eave - lift, 0, eave, shade, 1);
+        panel(0, eave, 50, eave - lift, card, 1);
+      } else if (fold === 'lean') {
+        strut(-39, 23, -39, eave - lift);
+        strut(-39, 12, 9, eave - lift * 0.36);
+        bed(0, 43, 13);
+        panel(-48, eave - lift, 48, eave, card, 3);
+      } else {
+        strut(-43, 23, -33, eave - 5);
+        strut(43, 23, 33, eave - 5);
+        bed(0, 47, 4);
+        panel(-49, eave, 0, eave - lift, card, 2);
+        panel(0, eave - lift, 49, eave, shade, 2);
+      }
+
+      // Each pool on the soil is the projection of a hole. Paint all the
+      // light first so it cannot wash out a neighbouring plant.
+      const d = holeSpan / 2;
+      for (const { x, y, patch } of slots) {
+        oval(x, y, d, 3.5, bg);
+        ctx.fillStyle = lerpColor(card, bg, 0.5);
+        ctx.globalAlpha = 0.54;
+        ctx.beginPath();
+        ctx.moveTo(x - d, y);
+        ctx.lineTo(x + d, y);
+        ctx.lineTo(patch + d, 26);
+        ctx.lineTo(patch - d, 26);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        oval(patch, 26, d + 1, 2.8, bg);
+      }
+      const first = Math.floor(r() * 3);
+      const bare = slots.length > 2 ? Math.floor(r() * slots.length) : -1;
+      for (const [k, { patch }] of slots.entries()) {
+        const kind = k === bare ? 0 : 1 + (k + first) % 3;
+        sprout(patch, kind, (kind === 3 ? 21 : 12) + r() * 6, paint(hue + k + 1));
+      }
+    };
+
+    const folds: Fold[] = ['ridge', 'wings', 'lean'];
+    const offset = Math.floor(layout() * 4);
+    for (let j = Math.ceil((-halfH - phase - 47) / 108); j * 108 + phase < halfH + 62; j++) {
+      const slide = place(j)() * 232;
+      for (let p = Math.ceil((-halfW - slide - 114) / 232); p * 232 + slide < halfW + 114; p++) {
+        const x = p * 232 + slide;
+        const pick = place(p, j, 2);
+        const joined = wrapIndex(p + j + offset, 4) === 0;
+        const first = Math.floor(pick() * folds.length);
+        const second = (first + 1 + Math.floor(pick() * 2)) % folds.length;
+        for (let b = 0; b < (joined ? 1 : 2); b++) {
+          const center = joined ? x : x + (b ? 58 : -58);
+          const mirrored = pick() < 0.5;
+          if (!joined && Math.abs(center) > halfW + 56) continue;
+          ctx.save();
+          ctx.translate(center, j * 108 + phase);
+          if (mirrored) ctx.scale(-1, 1);
+          nursery(p * 2 + b, j, joined ? 'saw' : folds[b ? second : first]);
+          ctx.restore();
+        }
       }
     }
     ctx.restore();
