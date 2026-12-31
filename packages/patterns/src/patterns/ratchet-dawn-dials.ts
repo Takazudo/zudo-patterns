@@ -85,7 +85,7 @@ export const ratchetDawnDials: PatternGenerator = {
         const radius = 34 + r() * 6;
         ctx.save();
         ctx.translate(x, y);
-        if (r() > 0.5) ctx.scale(-1, 1);
+        if (place(j)() > 0.5) ctx.scale(-1, 1);
         ctx.rotate(gap);
         for (const side of [-1, 1]) {
           poly(rays, 19, 0, 52, side * 3, 49, side * 16);
