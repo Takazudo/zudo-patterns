@@ -15,7 +15,7 @@ const paramDefs: ParamDef[] = [
 export const peaPodFingerprints: PatternGenerator = {
   name: 'pea-pod-fingerprints',
   displayName: 'Pea Pod Fingerprints',
-  description: 'In bowed open pods every pea has its own fingerprint, broken ridges circling off-centre whorls inside the rounded seeds.',
+  description: 'A pea pod springs apart in two curling valves. Fingerprinted peas nest at the hinge and in each rolled lip, with a stray seed bouncing out between them.',
   paramDefs,
 
   generate(ctx, options) {
@@ -25,7 +25,7 @@ export const peaPodFingerprints: PatternGenerator = {
     const podBow = getParam(options, paramDefs, 'podBow');
     const ridgeGap = getParam(options, paramDefs, 'ridgeGap');
     const granularity = getParam(options, paramDefs, 'granularity');
-    const unit = Math.max(0.58, Math.min(width, height) / 260 / granularity);
+    const unit = Math.max(0.49, Math.min(width, height) / 345 / granularity);
     const hx = width / (2 * unit);
     const hy = height / (2 * unit);
     const place = forkPlaces(rand);
@@ -56,68 +56,113 @@ export const peaPodFingerprints: PatternGenerator = {
       fill(color, rim);
     };
 
-    const angle = (scene() < 0.5 ? -1 : 1) * (0.19 + scene() * 0.45);
+    const pea = (x: number, y: number, radius: number, bean: () => number) => {
+      const dye = paint(Math.floor(bean() * colors.length));
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((bean() - 0.5) * 2.4);
+      oval(0, 0, radius + 1.5, radius + 2, 0, bg, ink);
+      const bias = (bean() - 0.5) * radius * 0.71;
+      const hand = bean() < 0.5 ? -1 : 1;
+      // Widen fine ridges together on tiny peas without flattening the control.
+      const gap = ridgeGap + Math.max(0, 1.46 / unit - 1.8);
+      ctx.beginPath();
+      for (let d = radius - 0.5; d > 0.9; d -= gap) {
+        const center = bias * (1 - d / radius);
+        const start = hand * d * 0.25;
+        for (let q = 0; q <= 35; q++) {
+          const a = start + q * 0.166;
+          const rho = d * (1 + 0.07 * Math.sin(a * 3 + bias));
+          const px = center + rho * Math.cos(a);
+          const py = rho * 1.03 * Math.sin(a);
+          if (q === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+      }
+      stroke(lerpColor(dye, ink, 0.64), gap * 0.54);
+      ctx.restore();
+    };
+
+    const angle = (scene() - 0.5) * 0.75;
     const visible = pictureTest(options, { unit, angle });
-    const nx = Math.ceil((hx + Math.abs(Math.sin(angle)) * hy) / 178) + 1;
-    const ny = Math.ceil((hy + Math.abs(Math.sin(angle)) * hx) / 87) + 1;
+    const nx = Math.ceil((hx + Math.abs(Math.sin(angle)) * hy) / 154) + 1;
+    const ny = Math.ceil((hy + Math.abs(Math.sin(angle)) * hx) / 158) + 1;
+    const drift = scene() * 0.44 - 0.22;
     ctx.rotate(angle);
     for (let j = -ny; j <= ny; j++) {
-      const offset = place(j)() - 0.5;
+      const offset = drift + j % 2 * 0.48 + (place(j)() - 0.5) * 0.16;
       for (let i = -nx; i <= nx; i++) {
         const r = place(i, j);
-        const x = (i + offset) * 178;
-        const y = j * 87 + (r() - 0.5) * 11;
-        if (!visible(x, y, 103)) continue;
+        const x = (i + offset) * 154;
+        const y = j * 158 + (r() - 0.5) * 13;
+        if (!visible(x, y, 93)) continue;
         ctx.save();
         ctx.translate(x, y);
-        ctx.rotate((r() - 0.5) * 0.23);
-        ctx.scale(r() < 0.5 ? -1 : 1, j % 2 ? 1 : -1);
+        ctx.rotate((r() - 0.5) * 1.15 + (r() < 0.28 ? Math.PI : 0));
+        if (r() < 0.5) ctx.scale(-1, 1);
         const shell = paint(Math.floor(r() * colors.length));
-        const bow = podBow * (0.84 + r() * 0.24);
-        const rim = -bow * 0.5;
-        const n = 4 + Math.floor(2 * r());
+        const bow = podBow * (0.92 + r() * 0.14);
+        const hinge = 42;
+        const spring = 7 + 12 * r();
+        // The seam opens from one calyx. Each half rolls back on its own seed pocket.
         ctx.beginPath();
-        ctx.moveTo(-70, rim);
-        ctx.bezierCurveTo(-39, rim + 1.4 * bow - 26, 30, rim + 1.4 * bow - 33, 81, rim - 10);
-        ctx.bezierCurveTo(43, rim + 1.4 * bow + 34, -56, rim + 1.4 * bow + 38, -70, rim);
-        fill(shell, ink, 1.9);
-        ctx.beginPath();
-        ctx.moveTo(-66, rim);
-        ctx.quadraticCurveTo(0, rim + 2 * bow + 40, 72, rim - 3);
-        stroke(bg, 2.2);
-        // A small tendril at the calyx curls against the arc of the valves.
-        ctx.beginPath();
-        ctx.moveTo(-64, rim + 2);
-        ctx.bezierCurveTo(-93, rim - 17, -63, rim - 29, -65, rim - 17);
-        ctx.quadraticCurveTo(-68, rim - 11, -72, rim - 16);
+        ctx.moveTo(0, hinge);
+        ctx.bezierCurveTo(-6, 64, 27, 75, 24, 56);
+        ctx.bezierCurveTo(23, 48, 13, 54, 18, 58);
         stroke(ink, 2.7);
-        oval(-64, rim + 7, 14, 5, 0.85, shell, ink);
-        oval(-61, rim - 5, 11, 4, -0.5, shell, ink);
-        for (let p = 0; p < n; p++) {
-          const bean = forkRand(r);
-          const u = 2 * (p + 0.5) / n - 1;
-          const radius = 57 / n * (1.06 - 0.17 * u * u);
-          const dye = paint(Math.floor(bean() * colors.length));
+        for (const side of [-1, 1]) {
+          const valve = forkRand(r);
+          const pocket = 14 + 0.59 * bow;
+          const pocketY = side === 1 ? -10 - spring : -8 + valve() * 5;
+          const tip = pocket + bow * 0.86;
+          const coat = side === 1 ? shell : lerpColor(shell, bg, 0.28);
           ctx.save();
-          ctx.translate(59 * u, rim + bow * (1 - 0.76 * u * u) - 3);
-          ctx.rotate((bean() - 0.5) * 2.4);
-          oval(0, 0, radius + 1.2, radius + 2, 0, bg, ink);
-          const bias = (bean() - 0.5) * radius * 0.63;
-          const hand = bean() < 0.5 ? -1 : 1;
-          const gap = Math.max(ridgeGap, 1.65 / unit);
+          ctx.scale(side, 1);
           ctx.beginPath();
-          for (let d = radius - 0.5; d > 0.9; d -= gap) {
-            const center = bias * (1 - d / radius);
-            const start = hand * d * 0.25;
-            ctx.moveTo(center + d * Math.cos(start), d * Math.sin(start));
-            for (let q = 1; q <= 35; q++) {
-              const a = start + q * 0.166;
-              const rho = d * (1 + 0.07 * Math.sin(a * 3 + bias));
-              ctx.lineTo(center + rho * Math.cos(a), rho * 1.03 * Math.sin(a));
-            }
+          ctx.moveTo(0, hinge + 4);
+          ctx.bezierCurveTo(23, 39, tip + 34, pocketY + 8, tip, pocketY - 24);
+          if (side === 1) {
+            // The pointed tip of the long valve still carries a strand of the seam.
+            ctx.quadraticCurveTo(tip - 7, pocketY - 31, pocket - 10, pocketY - 46);
+            ctx.quadraticCurveTo(pocket - 4, pocketY - 30, pocket - 8, pocketY - 15);
+          } else {
+            ctx.bezierCurveTo(tip - 12, pocketY - 39, pocket - 18, pocketY - 28, pocket - 12, pocketY - 10);
           }
-          stroke(lerpColor(dye, ink, 0.64), gap * 0.56);
+          ctx.bezierCurveTo(pocket + 24, pocketY - 24, pocket + 13, pocketY + 13, pocket - 4, pocketY + 16);
+          ctx.quadraticCurveTo(3, 9, 0, 16);
+          ctx.closePath();
+          fill(coat, ink, 2.4);
+          ctx.beginPath();
+          ctx.moveTo(5, 40);
+          ctx.bezierCurveTo(26, 30, tip + 24, pocketY + 6, tip - 3, pocketY - 19);
+          stroke(bg, 2.4);
+          ctx.beginPath();
+          ctx.moveTo(0, hinge + 4);
+          ctx.quadraticCurveTo(21, hinge + 7, 26, hinge - 14);
+          ctx.quadraticCurveTo(4, hinge - 11, 0, hinge + 4);
+          fill(shell, ink, 1.7);
+          if (unit > 0.6) oval(9, hinge - 2, 8, 0.9, -0.58, bg);
+          if (unit > 0.64) {
+            // Fine seams turn around the seed sockets and meet at the tip.
+            ctx.beginPath();
+            ctx.moveTo(14, 24);
+            ctx.quadraticCurveTo(pocket + 19, pocketY + 8, pocket + 16, pocketY - 4);
+            ctx.quadraticCurveTo(pocket + 15, pocketY - 15, pocket, pocketY - 20);
+            stroke(lerpColor(coat, bg, 0.6), 1.6);
+          }
+          pea(pocket, pocketY, side === 1 ? 16 : 13.7, valve);
           ctx.restore();
+        }
+        pea(0, 20, 14.6, forkRand(r));
+        if (r() < 0.73) {
+          const lift = 41 + r() * 13;
+          ctx.beginPath();
+          ctx.moveTo(-4, -lift + 17);
+          ctx.quadraticCurveTo(-1, -lift + 21, -1, -lift + 28);
+          ctx.moveTo(-10, -lift + 16);
+          ctx.lineTo(-8, -lift + 21);
+          stroke(ink, 1.8);
+          pea(-9, -lift, 9.5, forkRand(r));
         }
         ctx.restore();
       }
