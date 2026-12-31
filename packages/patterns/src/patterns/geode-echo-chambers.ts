@@ -53,21 +53,24 @@ export const geodeEchoChambers: PatternGenerator = {
     }
 
     const bands = Math.round(echoBands);
+    // Leave room for a full length tail on the speaking side of each
+    // chamber. Even with the outline, 0.66 + 0.47 fits inside one pitch.
+    const pitch = 1.18;
     for (let j = Math.floor(-hy - 0.6); j <= hy + 0.6; j++) {
       const phase = place(j)() - 0.5;
       const direction = place(j, 44)() < 0.5 ? 1 : -1;
-      for (let i = Math.floor(-hx - phase - 0.85); i <= hx - phase + 0.85; i++) {
+      for (let i = Math.floor((-hx - phase - 0.7) / pitch); i * pitch <= hx - phase + 0.7; i++) {
         const r = place(i, j);
-        const x = i + phase;
-        const y = j + 0.14 * Math.sin(i * 2.3 + j);
+        const x = i * pitch + phase;
+        const y = j + 0.042 * Math.sin(i * 2.3 + j);
         if (Math.abs(x) > hx + 0.89 || Math.abs(y) > hy + 0.57) continue;
         const rind = lerpColor(color(i + 3 * j), edge, 0.34);
         const core = lerpColor(edge, color(i - j), 0.16);
         const spike = lerpColor(color(i + 1), bg, 0.37);
         ctx.save();
         ctx.translate(x, y);
-        ctx.scale(direction, 0.78 + 0.19 * r());
-        ctx.rotate((r() - 0.5) * 0.42);
+        ctx.scale(direction, 0.8 + 0.12 * r());
+        const slope = (r() - 0.5) * 0.07;
         // A pointed notch in every contour flares into one long crystal.
         const points = 24;
         const phaseAngle = r() * Math.PI * 2;
@@ -78,7 +81,7 @@ export const geodeEchoChambers: PatternGenerator = {
           const radius = radii[wrapIndex(n, points)] * scale;
           return [radius * Math.cos(angle), radius * Math.sin(angle)];
         };
-        const tip: Dot = [0.34 + pointLength, 0.24 + pointLength * 0.36];
+        const tip: Dot = [0.4 + pointLength * 0.65, 0.28 + pointLength * 0.32 + slope];
         for (let k = 0; k <= bands; k++) {
           const scale = 1 - k * 0.35 / bands;
           const ring = radii.map((_, n) => n === 2 ? [tip[0] * scale, tip[1] * scale] as Dot : at(n, scale));
@@ -87,8 +90,10 @@ export const geodeEchoChambers: PatternGenerator = {
         for (let n = 0; n < points; n += 2) {
           const a = at(n - 1, 0.68);
           const b = at(n + 1, 0.68);
-          const point = n === 2 ? tip : at(n, 0.65 - pointLength * (0.5 + 0.9 * r()));
-          const mid = at(n, 0.68);
+          // The ridge runs from the middle of the base to the apex.
+          // Inward points keep a readable depth even with a short tail.
+          const point = n === 2 ? tip : at(n, 0.31 + 0.115 * r() - 0.34 * (pointLength - 0.15));
+          const mid: Dot = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
           poly(spike, [a, point, b]);
           poly(n % 4 ? chalk : ink, [a, mid, point]);
         }
