@@ -85,21 +85,36 @@ export const limpetFunicular: PatternGenerator = {
       paint(fill, edge, t);
     };
 
-    ctx.rotate(0.51);
+    const angle = 0.51;
+    ctx.rotate(angle);
+    const cos = Math.cos(angle),
+      sin = Math.sin(angle);
     const extentX = 0.874 * w + 0.49 * h,
       extentY = 0.49 * w + 0.874 * h;
     // A circle around the roof and car body also contains the counter-rotated windows.
     // Keep the two cars on the parallel portion throughout their travel.
     const radius = Math.hypot(cabinSpan + 3, 22);
     const siding = radius + 3 + (trackBend - 16);
-    const pitch = 186;
+    const pitch = 186,
+      rowHeight = 172;
+    // The rock flecks reach 90 units sideways, and the track reaches 86 vertically.
+    // Project a padded half-cell onto both screen axes, including round caps.
+    const screenX = w + 94 * cos + 90 * sin;
+    const screenY = h + 94 * sin + 90 * cos;
     for (let i = Math.floor(-extentX / pitch); i <= Math.ceil(extentX / pitch); i++) {
-      const shift = place(i)() * 172;
-      for (let row = Math.floor((-extentY - shift) / 172); row <= Math.ceil((extentY - shift) / 172); row++) {
+      const columnX = i * pitch;
+      const shift = place(i)() * rowHeight;
+      // Intersect this column's centre line (x cos - y sin, x sin + y cos)
+      // with the padded viewport before generating any rock or cabin details.
+      const bottom = Math.min((columnX * cos + screenX) / sin, (screenY - columnX * sin) / cos);
+      const top = Math.max((columnX * cos - screenX) / sin, (-screenY - columnX * sin) / cos);
+      const first = Math.max(Math.floor((-extentY - shift) / rowHeight), Math.ceil((top - shift) / rowHeight));
+      const last = Math.min(Math.ceil((extentY - shift) / rowHeight), Math.floor((bottom - shift) / rowHeight));
+      for (let row = first; row <= last; row++) {
         const r = place(i, row),
           travel = (r() - 0.5) * 44;
         ctx.save();
-        ctx.translate(i * pitch, row * 172 + shift);
+        ctx.translate(columnX, row * rowHeight + shift);
         path(wash, '', 0, -38, -86, [38, -86], [68, -36], [64, 38], [38, 86], [-38, 86], [-61, 43], [-70, -29]);
         for (const side of [-1, 1]) {
           const x = side * siding;
@@ -139,7 +154,7 @@ export const limpetFunicular: PatternGenerator = {
             tint = color(Math.floor(r() * 9));
           ctx.save();
           ctx.translate(side * siding, side * travel);
-          ctx.rotate(-0.51);
+          ctx.rotate(-angle);
           path(ink, bg, 1.4, -a, 0, [a, 0], [a - 3, 19], [3 - a, 19]);
           for (const n of [-1, 0, 1]) oval(n * a * 0.54, 10, a * 0.18, 5, bg);
           path(

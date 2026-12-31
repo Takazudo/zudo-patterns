@@ -86,29 +86,49 @@ export const puffinSurveyPoles: PatternGenerator = {
 
     const span = 121,
       facing = place(19, 31)() < 0.5 ? 1 : -1;
+    // A point on the pole has screen x = origin + poleLean * y. Intersect
+    // that line with the horizontal limits expanded for the object it carries.
+    const visibleY = (origin: number, reach: number): [number, number] => {
+      const limit = w + reach;
+      if (poleLean === 0) return Math.abs(origin) <= limit ? [-Infinity, Infinity] : [Infinity, -Infinity];
+      const left = (-limit - origin) / poleLean;
+      const right = (limit - origin) / poleLean;
+      return poleLean > 0 ? [left, right] : [right, left];
+    };
     for (
       let i = Math.floor((-w - h * Math.abs(poleLean)) / span) - 1;
       i <= Math.ceil((w + h * Math.abs(poleLean)) / span) + 1;
       i++
     ) {
-      const offset = (place(i)() - 0.5) * 85,
-        wood = color(i);
-      ctx.save();
-      ctx.translate(i * span + facing * 29, 0);
-      ctx.transform(1, 0, poleLean, 1, 0, 0);
-      path('', ink, 11, 0, -h, [0, h]);
-      for (let tick = Math.floor(-h / 9); tick <= Math.ceil(h / 9); tick++) {
-        path('', tick % 4 ? bg : wood, 3, -4, tick * 9, [tick % 4 ? 0 : 4, tick * 9]);
+      const origin = i * span + facing * 29;
+      const [poleTop, poleBottom] = visibleY(origin, 10);
+      if (poleTop <= h + 9 && poleBottom >= -h - 9) {
+        const wood = color(i);
+        ctx.save();
+        ctx.translate(origin, 0);
+        ctx.transform(1, 0, poleLean, 1, 0, 0);
+        path('', ink, 11, 0, -h, [0, h]);
+        const firstTick = Math.max(Math.floor(-h / 9), Math.ceil(poleTop / 9));
+        const lastTick = Math.min(Math.ceil(h / 9), Math.floor(poleBottom / 9));
+        for (let tick = firstTick; tick <= lastTick; tick++) {
+          path('', tick % 4 ? bg : wood, 3, -4, tick * 9, [tick % 4 ? 0 : 4, tick * 9]);
+        }
+        ctx.restore();
       }
-      ctx.restore();
-      for (let j = Math.floor((-h - offset) / 115); j <= Math.ceil((h - offset) / 115); j++) {
+      // The furthest wing is within one pole spacing of the grip. Include
+      // the full 13-unit downward jitter before sampling the original row.
+      const [top, bottom] = visibleY(origin, span);
+      const offset = (place(i)() - 0.5) * 85;
+      const first = Math.max(Math.floor((-h - offset) / 115), Math.ceil((top - offset - 13) / 115));
+      const last = Math.min(Math.ceil((h - offset) / 115), Math.floor((bottom - offset) / 115));
+      for (let j = first; j <= last; j++) {
         const r = place(i, j),
           y = j * 115 + offset + r() * 13,
           sign = facing;
         const bill = color(Math.floor(r() * 9)),
           plume = color(i + j);
         ctx.save();
-        ctx.translate(i * span + facing * 29 + y * poleLean, y);
+        ctx.translate(origin + y * poleLean, y);
         ctx.scale(sign, 1);
         // Pivot at the beak grip. A diving bird trails its feet, a perched one folds its wing,
         // and a climbing one reaches above the cheek with the outer primaries.
