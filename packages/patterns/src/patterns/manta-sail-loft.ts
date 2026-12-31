@@ -109,30 +109,37 @@ export const mantaSailLoft: PatternGenerator = {
         ctx.rotate(r() * 0.56 - 0.28);
         // Tail, thread behind the port wing, then the needle at the opposite tip.
         path('', ink, 2, 0, 9, [-3, 44, 32, 21, 27, 45]);
-        path('', ink, 2, -45, -5, [-60, -40, 4, -32, 41, -3]);
         const tip = wingSweep - 22;
+        // Both ends of the slack loop travel with the wing tips.
+        const span = 47;
+        path('', ink, 2.2, -span, tip, [-57, tip - 33, 20, -41, span, tip]);
         path(
           ink,
           bg,
           1.6,
-          -47,
+          -span,
           tip,
           [-30, tip - 1, -18, -15, -10, -15],
           [-11, -26, -6, -29, -5, -17],
           [5, -17],
           [6, -29, 11, -26, 10, -15],
-          [18, -15, 30, tip - 1, 47, tip],
+          [18, -15, 30, tip - 1, span, tip],
           [22, tip + 7, 19, 20, 0, 20],
-          [-19, 20, -22, tip + 7, -47, tip],
+          [-19, 20, -22, tip + 7, -span, tip],
         );
         for (const sign of [-1, 1]) {
           oval(sign * 8, -10, 1.8, 1.8, bg);
           path(cloth, '', 0, sign * 11, -5, [sign * 20, -10, sign * 34, tip], [sign * 18, tip + 5, sign * 11, 11]);
           for (let k = 0; k < 3; k++) oval(sign * (4 + k * 2), k * 4, 1.25, 1.25, bg);
         }
-        path('', bg, 3, 11, 24, [42, 18, 39, tip], [45, tip - 10]);
-        path('', ink, 1.3, 11, 24, [42, 18, 39, tip], [45, tip - 10]);
-        oval(40, tip, 2.8, 2.8, bg, ink);
+        // Bring the thread to the front through the starboard eye.
+        const stitch: Segment[] = [
+          [38, 30, span, tip],
+          [span - 6, tip - 14],
+        ];
+        path('', bg, 4.5, 11, 24, ...stitch);
+        path('', ink, 2, 11, 24, ...stitch);
+        for (const x of [-span, span]) oval(x, tip, 2.7, 2.7, bg, ink, 1.7);
         ctx.restore();
       }
     }

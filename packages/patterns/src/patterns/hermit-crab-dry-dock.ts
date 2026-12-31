@@ -103,19 +103,75 @@ export const hermitCrabDryDock: PatternGenerator = {
         for (let k = 0; k < 3; k++)
           path('', deck, 2, -57 + k * 39, 27 + d, [-50 + k * 39, 21 + d, -38 + k * 39, 33 + d, -26 + k * 39, 27 + d]);
         for (const x of [3, 30]) path(deck, ink, 1.6, x - 6, 15, [x, 3], [x + 6, 15]);
-        path('', ink, 4, 47, 10, [47, -45], [14, -45]);
-        path('', ink, 1.6, 48, -23, [27, -45]);
-        oval(15, -45, 5, 5, bg, ink, 2);
-        path('', ink, 1.6, 15, -45, [15, -shellLift]);
+        // Rig, cargo and claw action vary independently. Leave room above the shell
+        // for the sling even at full lift.
+        const rig = Math.floor(r() * 3),
+          cargo = Math.floor(r() * 3),
+          action = Math.floor(r() * 3);
+        const hook = rig === 1 ? 10 : 16;
+        if (rig === 0) {
+          path('', ink, 4, 47, 10, [47, -49], [hook, -49]);
+          path('', ink, 1.6, 48, -26, [27, -49]);
+        } else if (rig === 1) {
+          path('', ink, 4, 49, 11, [hook, -49]);
+          path('', ink, 1.8, 54, 11, [42, -39], [hook, -49]);
+          oval(43, -37, 4, 4, deck, ink);
+        } else {
+          path('', ink, 3.6, -49, 14, [-49, -49], [48, -49], [48, 10]);
+          path(deck, ink, 1.7, -39, -54, [27, -54], [27, -46], [-39, -46]);
+          for (let k = -32; k <= 21; k += 11) path('', ink, 1.6, k, -53, [k + 5, -47]);
+        }
+        oval(hook, -49, 5, 5, bg, ink, 2);
+        const lift = 2 - shellLift;
+        path('', ink, 1.8, hook, -49, [hook, lift]);
         ctx.save();
-        ctx.translate(15, 5 - shellLift);
-        ctx.rotate(0.3 * r() - 0.15);
-        path(shell, ink, 1.8, -19, 12, [-20, -24, 12, -26, 19, -7], [25, 9, 14, 12, 3, 11]);
-        path('', ink, 2.3, -18, 8, [-16, -15, 9, -20, 11, -6], [13, 6, -5, 7, -3, -3], [-1, -7, 4, -5, 3, -2]);
-        oval(-10, 10, 13, 5, ink, bg, 1.4, -0.15);
+        ctx.translate(hook, lift);
+        ctx.rotate(0.24 * r() - 0.12);
+        if (cargo === 0) {
+          path(shell, ink, 1.8, -19, 12, [-20, -24, 12, -26, 19, -7], [25, 9, 14, 12, 3, 11]);
+          path('', ink, 2.3, -18, 8, [-16, -15, 9, -20, 11, -6], [13, 6, -5, 7, -3, 3], [-4, -4, 5, -6, 4, -1]);
+        } else if (cargo === 1) {
+          // A turret shell with stepped whorls.
+          path(
+            shell,
+            ink,
+            1.8,
+            -17,
+            12,
+            [-15, -5],
+            [-7, -11],
+            [0, -10],
+            [4, -16],
+            [11, -13],
+            [23, -15],
+            [15, -3],
+            [16, 3],
+            [7, 5],
+            [2, 11],
+          );
+          for (let k = 0; k < 3; k++)
+            path('', ink, 2, -7 + k * 7, -9 - k * 2, [2 + k * 6, -5 - k * 2, 3 + k * 5, 8 - k * 5]);
+        } else {
+          path(
+            shell,
+            ink,
+            2,
+            -15,
+            11,
+            [-21, -4, -8, -9, -6, -15],
+            [1, -10],
+            [10, -15],
+            [12, -7],
+            [21, -7],
+            [17, 2],
+            [21, 7],
+            [3, 12],
+          );
+          path('', ink, 2, -9, 6, [-12, -11, 12, -10, 12, 0], [12, 9, -3, 9, -1, 1], [0, -3, 6, -3, 6, 1]);
+        }
+        oval(-8, 10, 11, 4.5, ink, bg, 1.4, -0.15);
         ctx.restore();
-        // The bare crab has stalk eyes, jointed legs and one raised chela.
-        ctx.translate(-26, 4);
+        ctx.translate(-27, 4);
         for (const side of [-1, 1]) {
           for (let k = 0; k < 3; k++)
             path('', ink, 2.7, side * 5, 0, [side * (12 + k * 3), k * 3 - 2], [side * (10 + k * 4), 11]);
@@ -124,8 +180,16 @@ export const hermitCrabDryDock: PatternGenerator = {
           oval(side * 7 + 1, -14, 2, 2, ink);
         }
         oval(0, 0, 12, 8, deck, ink);
-        path('', ink, 3, 9, -1, [18, -6], [17, -15]);
-        path(deck, ink, 1.7, 17, -12, [5, -19, 13, -27, 16, -27], [17, -20], [23, -26], [29, -14, 17, -12]);
+        for (const side of action === 0 ? [1] : action === 1 ? [-1] : [-1, 1]) {
+          ctx.save();
+          ctx.scale(side, 1);
+          const raised = action === 1;
+          path('', ink, 3, 9, -1, [17, -7], [16, raised ? -27 : -14]);
+          ctx.translate(16, raised ? -26 : -12);
+          ctx.rotate(raised ? 0.33 : action === 2 ? 0 : 0.6);
+          path(deck, ink, 1.7, 0, 0, [-10, -5, -6, -14, -3, -15], [0, -7], [5, -14], [10, -5, 0, 0]);
+          ctx.restore();
+        }
         path('', bg, 1.5, -4, 1, [0, 4, 4, 1]);
         ctx.restore();
       }
