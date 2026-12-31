@@ -38,7 +38,7 @@ export const umbrellaDrainVortices: PatternGenerator = {
     const colors = fgColors.filter((c) => contrastRatio(c, bg) > 1.35);
     const pick = (i: number) => colors[wrapIndex(i, colors.length)] ?? ink;
     const faint = lerpColor(bg, ink, 0.18),
-      mid = lerpColor(bg, ink, 0.48);
+      stone = lerpColor(bg, ink, 0.06);
     // One hundred drawing units span a motif. Keep its silhouette on tiny canvases.
     const scale = Math.max(
       0.57,
@@ -84,15 +84,20 @@ export const umbrellaDrainVortices: PatternGenerator = {
     };
 
     // The cobble joints stay straight even beside a drain. Only the puddle is warped.
+    // At thumbnail scale the whole reflected hem is only about 36 px wide.
+    // Keep each rib, panel and eddy, sampling the short arcs less densely.
+    const hemSteps = fine ? 24 : 8;
+    const ribSteps = fine ? 32 : 12;
+    const swirlSteps = fine ? 54 : 24;
     const pitch = 87,
       shift = plan() * 98;
-    for (let row = Math.floor((-Y - 43) / pitch); row * pitch < Y + 45; row++) {
+    for (let row = Math.ceil((-Y - 45) / pitch); row * pitch < Y + 45; row++) {
       const y = row * pitch;
       for (let j = -1; j <= 1; j++) {
         const offset = ((row + j) % 2) * 21;
         for (let x = Math.floor((-X - offset) / 42) * 42 + offset; x < X; x += 42) {
           rect(x + 1, y + j * 29 - 14, 40, 27, faint, 5);
-          rect(x + 3, y + j * 29 - 12, 36, 23, lerpColor(bg, ink, 0.06), 4);
+          rect(x + 3, y + j * 29 - 12, 36, 23, stone, 4);
         }
       }
       const origin = shift + at(row)() * 61;
@@ -117,9 +122,10 @@ export const umbrellaDrainVortices: PatternGenerator = {
           dy = 8 + 7 * r(),
           side = r() < 0.5 ? 1 : -1;
         function warp(x: number, y: number): [number, number] {
-          const radius = Math.hypot(x - dx, y - dy);
-          const angle = Math.atan2(y - dy, x - dx) + side * twist * Math.exp((-1.7 * radius) / drainReach);
-          return [dx + Math.cos(angle) * radius, dy + Math.sin(angle) * radius];
+          const u = x - dx, v = y - dy;
+          const angle = side * twist * Math.exp((-1.7 * Math.sqrt(u * u + v * v)) / drainReach);
+          const c = Math.cos(angle), s = Math.sin(angle);
+          return [dx + u * c - v * s, dy + u * s + v * c];
         }
         // Inverted hook and shaft. The ribs converge on a reflected ferrule.
         ctx.beginPath();
@@ -130,15 +136,15 @@ export const umbrellaDrainVortices: PatternGenerator = {
         const panels = r() < 0.5 ? 5 : 6;
         for (let n = 0; n < panels; n++) {
           ctx.beginPath();
-          for (let j = 0; j <= 24; j++) {
-            const t = j / 24,
+          for (let j = 0; j <= hemSteps; j++) {
+            const t = j / hemSteps,
               theta = Math.PI * (1 - (n + t) / panels);
             const p = warp(-10 + 32 * Math.cos(theta), -7 + 31 * Math.sin(theta));
             if (j === 0) ctx.moveTo(...p);
             else ctx.lineTo(...p);
           }
-          for (let j = 24; j >= 0; j--) {
-            const t = j / 24;
+          for (let j = hemSteps; j >= 0; j--) {
+            const t = j / hemSteps;
             const u = (n + t) / panels;
             ctx.lineTo(...warp(-10 - 32 * Math.cos(Math.PI * u), -7 + 4 * Math.sin(t * Math.PI)));
           }
@@ -149,8 +155,8 @@ export const umbrellaDrainVortices: PatternGenerator = {
         for (let n = 1; n < panels; n++) {
           const x = -10 - 32 * Math.cos((Math.PI * n) / panels);
           ctx.beginPath();
-          for (let j = 0; j <= 32; j++) {
-            const t = j / 32;
+          for (let j = 0; j <= ribSteps; j++) {
+            const t = j / ribSteps;
             const p = warp(x * (1 - t) - 10 * t, -7 + 31 * t);
             if (j === 0) ctx.moveTo(...p);
             else ctx.lineTo(...p);
@@ -161,9 +167,9 @@ export const umbrellaDrainVortices: PatternGenerator = {
         line(ink, 2.5, tipX, tipY, tipX, tipY + 4);
         for (let j = 0; j < 3; j++) {
           ctx.beginPath();
-          for (let k = 0; k <= 54; k++) {
-            const rad = 7 + k * 0.48,
-              angle = (j * Math.PI * 2) / 3 + side * twist * (1 - k / 54);
+          for (let k = 0; k <= swirlSteps; k++) {
+            const rad = 7 + (k / swirlSteps) * 25.92,
+              angle = (j * Math.PI * 2) / 3 + side * twist * (1 - k / swirlSteps);
             ctx.lineTo(dx + rad * Math.cos(angle), dy + rad * Math.sin(angle));
           }
           stroke(j === 1 ? water : bg, 1.7);
