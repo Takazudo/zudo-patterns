@@ -15,7 +15,7 @@ const paramDefs: ParamDef[] = [
 export const thermosiphonAttics: PatternGenerator = {
   name: 'thermosiphon-attics',
   displayName: 'Thermosiphon Attics',
-  description: 'A cutaway row of pitched roofs exposes hot and cold risers. Chevrons chase each other round the closed loop between a finned heater and a little header tank.',
+  description: 'Stepped lofts, glazed roof monitors and sloping sheds expose hot and cold risers. Chevrons chase each other round the closed loop between a finned heater and a little header tank.',
   paramDefs,
 
   generate(ctx, options) {
@@ -75,58 +75,89 @@ export const thermosiphonAttics: PatternGenerator = {
     };
 
     const shift = (layout() - 0.5) * 80;
-    const pitch = 124 + layout() * 12;
-    const rows = Math.ceil((halfH + 54) / 102);
+    const skyline = Math.floor((layout() + layout()) * 1.5);
+    const pitch = [126, 160, 136][skyline];
+    const rise = [113, 104, 108][skyline];
+    const rows = Math.ceil((halfH + 95) / rise);
     const cols = Math.ceil(halfW / pitch) + 2;
     for (let j = -rows; j <= rows; j++) {
-      const offset = shift + (place(j)() - 0.5) * pitch;
-      const y = j * 102;
-      line(edge, 4, -halfW, y + 42, halfW, y + 42);
+      const offset = shift + (skyline === 0 ? 0 : (place(j)() - 0.5) * pitch);
       for (let i = -cols; i <= cols; i++) {
         const x = i * pitch + offset;
-        if (Math.abs(x) > halfW + 70 || Math.abs(y) > halfH + 54) continue;
+        // Stack the terraced bays directly above one another. The long sheds
+        // alternate wide boiler rooms and narrow expansion-tank bays.
+        const step = skyline === 0 ? (wrapIndex(i, 3) - 1) * 29 : 0;
+        const y = j * rise + step;
+        if (Math.abs(x) > halfW + 100 || Math.abs(y) > halfH + 61) continue;
         const r = place(i, j);
+        const wide = skyline === 1 && wrapIndex(i + j, 2) === 0;
+        const shape = r() < 0.68 ? skyline : wrapIndex(skyline + (r() < 0.5 ? 1 : 2), 3);
         const hot = paint(i + 2 * j);
         const cold = paint(i + 2 * j + 1);
-        const peak = -43 - r() * 9;
-        const top = 19 - tankRise + (r() - 0.5) * 7;
-        const span = 31 + r() * 7;
+        const peak = -46 - r() * 6;
+        const top = 21 - tankRise + (r() - 0.5) * 5;
+        const span = wide ? 62 : 36 + r() * 5;
         const mid = (top + 26) / 2;
+        const wall = wide ? 90 : skyline === 1 ? 64 : pitch / 2 - 5;
+        const tank = shape === 1 ? -span * 0.45 : shape === 2 ? span * 0.36 : 0;
+        const heater = shape === 1 ? span * 0.32 : shape === 2 ? -span * 0.33 : 0;
         ctx.save();
         ctx.translate(x, y);
         if (r() < 0.5) ctx.scale(-1, 1);
-        // Truss, ridge vent and the exposed ends of the joists.
-        poly(lerpColor(bg, cold, 0.16), -58, 40, -58, -11, 0, peak, 58, -11, 58, 40);
-        line(edge, 4, -58, 40, -58, -11, 0, peak, 58, -11, 58, 40);
-        line(hot, 6, -63, -10, 0, peak - 2, 63, -10);
-        for (const side of [-1, 1]) {
-          line(edge, 3, side * 57, 23, side * 44, 40);
-          if (unit > 1) disc(bg, side * 58, -10, 1.4);
+        const roof = shape === 0 ? [-wall, -10, -27, peak + 10, 0, peak, 27, peak + 10, wall, -10]
+          : shape === 1 ? [-wall, peak, wall, -16]
+          : [-wall, -13, -23, -31, -23, peak, 27, peak, 27, -31, wall, -13];
+        poly(lerpColor(bg, cold, 0.15), -wall, 40, ...roof, wall, 40);
+        line(edge, 4, -wall, 40, ...roof, wall, 40);
+        line(hot, 6, ...roof);
+        line(edge, 5, -wall - 3, 41, wall + 3, 41);
+        if (shape === 1) {
+          poly(cold, -wall + 4, peak + 6, -wall + 4, -21, -wall + 14, -21, -wall + 14, peak + 10);
+        } else if (shape === 2) {
+          for (const vent of [-16, -6, 4, 14]) box(cold, vent, peak + 6, 6, 8, 1);
+        } else {
+          box(edge, -8, peak - 4, 16, 6, 2);
         }
-        if (r() < 0.5) box(edge, -8, peak - 4, 16, 6, 2);
-        else line(edge, 3, -5, peak + 10, 5, peak + 10);
 
+        // The return line on a shed drops one level below the high tank.
+        const drop = shape === 1 ? 10 : 0;
+        const inset = shape === 0 ? span * 0.5 : 0;
+        const neck = span - inset;
+        const bend = Math.min(bendRadius, (26 - top - drop) / (inset ? 3 : 2));
         ctx.beginPath();
-        ctx.roundRect(-span, top, 2 * span, 26 - top, bendRadius);
+        ctx.moveTo(-neck + bend, top);
+        ctx.lineTo(0, top);
+        if (drop) ctx.bezierCurveTo(8, top, 6, top + drop, 15, top + drop);
+        ctx.arcTo(neck, top + drop, span, 26, bend);
+        ctx.arcTo(span, 26, -span, 26, bend);
+        ctx.arcTo(-span, 26, -neck, top, bend);
+        ctx.arcTo(-neck, top, 0, top, bend);
+        ctx.closePath();
         stroke(edge, 8);
         stroke(bg, 4);
         for (const side of [-1, 1]) {
-          const px = side * span;
-          line(side < 0 ? hot : cold, 2, px, mid - 4, px, mid + 4);
-          poly(edge, px - 8, mid - side * 6, px, mid + side * 5, px + 8, mid - side * 6,
-            px + 8, mid, px, mid + side * 11, px - 8, mid);
+          const px = side * (span - inset / 2);
+          ctx.save();
+          ctx.translate(px, mid + (side > 0 ? drop / 2 : 0));
+          ctx.rotate(-side * Math.atan2(inset, 26 - top));
+          line(side < 0 ? hot : cold, 2, 0, -4, 0, 4);
+          poly(edge, -8, -side * 6, 0, side * 5, 8, -side * 6,
+            8, 0, 0, side * 11, -8, 0);
+          ctx.restore();
         }
+        ctx.translate(tank, 0);
         box(edge, -17, top - 9, 34, 18, 8);
         box(bg, -14, top - 6, 28, 12, 6);
         box(cold, -12, top - 2 + r() * 3, 24, 5, 2);
         line(edge, 3, -4, top - 10, -4, top - 13, 3, top - 13);
-        const fins = r() > 0.5 ? 2 : 3;
+        ctx.translate(heater - tank, 0);
+        const fins = wide ? 4 : heater !== 0 || r() > 0.5 ? 2 : 3;
         for (let f = -fins; f <= fins; f++) {
           box(bg, f * 6 - 3.5, 15, 7, 22, 3);
           box(hot, f * 6 - 2.5, 16, 5, 20, 2);
         }
         // Heat rising off the lower bank.
-        if (unit > 0.8) for (const f of [-7, 0, 7]) {
+        if (unit > 0.8 && top + drop < -3) for (const f of [-7, 0, 7]) {
           ctx.beginPath();
           ctx.moveTo(f, 12);
           ctx.bezierCurveTo(f + 5, 9, f - 4, 7, f, 4);
