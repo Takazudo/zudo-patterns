@@ -72,12 +72,11 @@ export const clutchPlateConstellation: PatternGenerator = {
       stroke(tone, w);
     };
     const star = (x: number, y: number, size: number, tone: string) => {
-      if (unit > 0.85) disc(lerpColor(bg, tone, 0.25), x, y, size * 2.6);
       if (size > 3) {
         ctx.beginPath();
         for (let k = 0; k < 16; k++) {
           const angle = k * Math.PI / 8;
-          const d = size * (k % 2 ? 0.76 : k % 4 ? 1.38 : 2.36);
+          const d = size * (k % 2 ? 0.73 : k % 4 ? 1.12 : 2.45);
           ctx.lineTo(x + Math.cos(angle) * d, y + Math.sin(angle) * d);
         }
         ctx.closePath();
@@ -85,7 +84,6 @@ export const clutchPlateConstellation: PatternGenerator = {
         ctx.fill();
       }
       disc(tone, x, y, size);
-      if (unit > 0.85) disc(bg, x, y, size * 0.42);
     };
     for (let j = -rows; j <= rows; j++) {
       const y = j * 130;
@@ -99,11 +97,11 @@ export const clutchPlateConstellation: PatternGenerator = {
         const link = paint(i + 2 * j + 2);
         ctx.save();
         ctx.translate(x, y);
-        if (unit > 0.85) for (let k = 0; k < 11; k++) {
+        for (let k = 0; k < 11; k++) {
           const dust = place(i, j, k);
           const px = dust() * 184 - 92;
           const py = dust() * 120 - 60;
-          if (k < 2 && Math.abs(py) > 38) star(px, py, 3.2, link);
+          if (k < 2 && Math.abs(py) > 38) star(px, py, 3.6, link);
           else disc(link, px, py, dust() * 1.3 + 0.55);
         }
         ctx.rotate(tilt);
@@ -113,34 +111,36 @@ export const clutchPlateConstellation: PatternGenerator = {
           ctx.save();
           ctx.scale(-side, 1);
           ctx.translate(-rimGap / 2 - radius, 0);
-          const glow = lerpColor(bg, color, 0.19);
-          disc(glow, 0, 0, radius + 5);
-          disc(bg, 0, 0, radius - 6);
-          arc(radius - 3, 0, 2 * Math.PI, color, 2);
+          // A dark or light enamel field separates the luminous map from its rim.
+          const field = lerpColor(edge, color, 0.22);
+          disc(lerpColor(bg, color, 0.24), 0, 0, radius + 4);
+          disc(field, 0, 0, radius - 4);
+          arc(radius - 5, 0, 2 * Math.PI, field, 2);
           for (let k = 0; k < count; k++) {
             const a = k * step;
-            arc(radius, a - step * 0.27, a + step * 0.27, color, 4.4);
-            const bend = a + 0.25 * side;
-            line(lerpColor(bg, color, 0.4), 2.4, Math.cos(bend) * 9, Math.sin(bend) * 9,
+            arc(radius, a - step * 0.3, a + step * 0.3, color, 4.8);
+            const bend = a + 0.09 * side;
+            line(lerpColor(field, bg, 0.46), 2.2,
+              Math.cos(bend) * (radius - 11), Math.sin(bend) * (radius - 11),
               Math.cos(a) * (radius - 4), Math.sin(a) * (radius - 4));
           }
-          disc(color, 0, 0, 10);
-          disc(bg, 0, 0, 6);
-          disc(edge, 0, 0, 2.7);
-          // The only point shared with the bridge is the inward-facing rim pad.
+          // A branching asterism reaches just one pad. Keep the brightest
+          // stars inside the clear centre, even on the smallest plate.
           const direction = r() > 0.5 ? 1 : -1;
-          let lastX = radius;
-          let lastY = 0;
-          for (let k = 1; k <= 4; k++) {
-            const a = direction * (0.54 * k + r() * 0.26);
-            const d = radius * (k % 2 ? 0.52 : 0.8);
-            const px = d * Math.cos(a);
-            const py = d * Math.sin(a);
-            line(edge, 2.5, lastX, lastY, px, py);
-            star(px, py, k % 2 ? 2.6 : 4.1, edge);
-            lastX = px;
-            lastY = py;
-          }
+          const pivot = (r() - 0.5) * radius * 0.26;
+          const north = -direction * radius * (0.32 + r() * 0.14);
+          const south = direction * radius * (0.32 + r() * 0.13);
+          const inner = radius * 0.38;
+          const outer = -radius * 0.45;
+          line(bg, 2.3, radius - 4, 0, inner, north, pivot, 2, outer, south);
+          line(bg, 1.9, outer, north * 0.8, pivot, 2);
+          if (r() < 0.5) line(bg, 1.9, inner, south, outer, south);
+          else line(bg, 1.9, inner, south, inner, north);
+          star(inner, north, 4.2, bg);
+          star(outer, south, 3.8, bg);
+          star(pivot, 2, 2.9, bg);
+          star(outer, north * 0.8, 2.5, bg);
+          star(inner, south, 2.1, bg);
           ctx.restore();
         }
         line(link, 4, -rimGap / 2, 0, rimGap / 2, 0);
