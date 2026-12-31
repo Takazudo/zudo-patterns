@@ -85,10 +85,12 @@ export const seagrassCribs: PatternGenerator = {
       paint(fill, edge, t);
     };
 
+    // Leave a thumbnail-sized gap between tails and the braided foliage.
+    ctx.scale(1.33, 1.33);
     // A twisted stem opens out into two broad cradle leaves and a narrow front lip.
-    for (let col = Math.floor(-w / 99); col <= Math.ceil(w / 99); col++) {
+    for (let col = Math.floor(-w / (99 * 1.33)); col <= Math.ceil(w / (99 * 1.33)); col++) {
       const phase = place(col)() * 97;
-      for (let j = Math.floor((-h - phase) / 97); j <= Math.ceil((h - phase) / 97); j++) {
+      for (let j = Math.floor((-h / 1.33 - phase) / 97); j <= Math.ceil((h / 1.33 - phase) / 97); j++) {
         const r = place(col, j),
           hue = Math.floor(r() * 9),
           lean = r() * 0.32 - 0.16;
@@ -112,23 +114,25 @@ export const seagrassCribs: PatternGenerator = {
           path(wash, ink, 1.3, 3, 27, [14, 18, 57, 18, 44, -8], [33, 8, 18, -2, 3, 27]);
           ctx.restore();
         }
+        // Stagger a school in profile. A dark forked tail and an unbroken back
+        // keep each fry legible even when the leaf and body share one hue.
+        const rows = Math.ceil(broodSize / 2),
+          heading = r() < 0.5 ? 1 : -1;
         for (let f = 0; f < broodSize; f++) {
-          const level = Math.floor(f / 2),
-            side = f % 2 === 0 ? 1 : -1;
+          const row = Math.floor(f / 2),
+            alone = f === broodSize - 1 && f % 2 === 0;
+          const x = alone ? 0 : f % 2 === 0 ? -16 : 16;
           ctx.save();
-          ctx.translate(side * (12 + level * 1.5), 10 - level * 15 + r() * 2);
-          ctx.scale(side, 1);
-          ctx.rotate(0.2 + r() * 0.28);
-          const coat = color(hue + f);
-          path(coat, ink, 1.3, 5, 0, [14, -6], [13, 5]);
-          oval(0, 0, 10, 6.7, coat, ink);
-          oval(-3, 1, 6, 5, bg);
-          path('', ink, 1.4, -7, 0, [-4, 3, -2, 0]);
-          path('', bg, 1.5, 4, -4, [6, 0, 4, 3]);
+          ctx.translate(x, 10 - row * 16 + r() * 1.5);
+          ctx.scale(heading * (row % 2 ? -1 : 1), rows === 3 ? 0.89 : 1);
+          ctx.rotate((r() - 0.5) * 0.25);
+          path(ink, bg, 1.5, -15, -7, [-6, -2], [1, -10, 12, -7, 15, 0], [10, 8, 1, 9, -6, 2], [-15, 7], [-13, 0]);
+          path('', bg, 1.8, 6, -1, [8, 2, 11, -1]);
+          path(color(hue + f), '', 0, -4, 0, [3, -3], [0, 4]);
           ctx.restore();
         }
         path(color(hue + 2), ink, 1.5, -27, 11, [-13, 26, 15, 17, 27, 10], [14, 35, -9, 39, -27, 11]);
-        for (let b = 0; b < 3; b++) oval(r() * 41 - 21, -27 - r() * 13, 2, 2, bg, color(hue));
+        for (let b = 0; b < 3; b++) oval(r() * 41 - 21, -33 - r() * 8, 2, 2, bg, color(hue));
         ctx.restore();
       }
     }

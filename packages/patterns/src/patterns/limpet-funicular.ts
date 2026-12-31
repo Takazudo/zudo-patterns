@@ -88,50 +88,57 @@ export const limpetFunicular: PatternGenerator = {
     ctx.rotate(0.51);
     const extentX = 0.874 * w + 0.49 * h,
       extentY = 0.49 * w + 0.874 * h;
-    for (let i = Math.floor(-extentX / 122); i <= Math.ceil(extentX / 122); i++) {
-      const shift = place(i)() * 156;
-      for (let row = Math.floor((-extentY - shift) / 156); row <= Math.ceil((extentY - shift) / 156); row++) {
+    // A circle around the roof and car body also contains the counter-rotated windows.
+    // Keep the two cars on the parallel portion throughout their travel.
+    const radius = Math.hypot(cabinSpan + 3, 22);
+    const siding = radius + 3 + (trackBend - 16);
+    const pitch = 186;
+    for (let i = Math.floor(-extentX / pitch); i <= Math.ceil(extentX / pitch); i++) {
+      const shift = place(i)() * 172;
+      for (let row = Math.floor((-extentY - shift) / 172); row <= Math.ceil((extentY - shift) / 172); row++) {
         const r = place(i, row),
-          progress = 0.26 + r() * 0.48;
+          travel = (r() - 0.5) * 44;
         ctx.save();
-        ctx.translate(i * 122, row * 156 + shift);
-        path(wash, '', 0, -32, -79, [30, -79], [46, -21], [37, 42], [30, 79], [-32, 79], [-45, 9]);
+        ctx.translate(i * pitch, row * 172 + shift);
+        path(wash, '', 0, -38, -86, [38, -86], [68, -36], [64, 38], [38, 86], [-38, 86], [-61, 43], [-70, -29]);
         for (const side of [-1, 1]) {
-          const x = side * trackBend;
+          const x = side * siding;
           path(
             '',
             color(i),
             3,
-            32 * side,
-            -78,
-            [43 * side, -48],
-            [38 * side, -35],
-            [53 * side, 6],
-            [39 * side, 22],
-            [42 * side, 52],
-            [32 * side, 78],
+            38 * side,
+            -86,
+            [59 * side, -51],
+            [55 * side, -44],
+            [76 * side, -28],
+            [69 * side, 6],
+            [78 * side, 28],
+            [55 * side, 53],
+            [38 * side, 86],
           );
-          for (let k = 0; k < 4; k++) oval((48 + r() * 9) * side, r() * 143 - 71, 2, 3 + r() * 4, ink);
+          for (let k = 0; k < 6; k++) oval((70 + r() * 18) * side, r() * 159 - 79, 2, 3 + r() * 4, ink);
           for (const rail of [-3, 3])
             path(
               '',
               ink,
               1.8,
               rail,
-              -78,
-              [rail, -35],
-              [rail + (x * 4) / 3, -30, rail + (x * 4) / 3, 30, rail, 35],
-              [rail, 78],
+              -86,
+              [rail, -68],
+              [rail, -45, rail + x, -51, rail + x, -24],
+              [rail + x, 24],
+              [rail + x, 51, rail, 45, rail, 68],
+              [rail, 86],
             );
         }
-        oval(0, -58, 7, 7, bg, ink, 2);
-        oval(0, -58, 2, 2, ink);
+        oval(0, -74, 7, 7, bg, ink, 2);
+        oval(0, -74, 2, 2, ink);
         for (const side of [-1, 1]) {
-          const t = side === 1 ? progress : 1 - progress;
           const a = cabinSpan,
             tint = color(Math.floor(r() * 9));
           ctx.save();
-          ctx.translate(side * trackBend * 4 * t * (1 - t), 70 * (t - 0.5));
+          ctx.translate(side * siding, side * travel);
           ctx.rotate(-0.51);
           path(ink, bg, 1.4, -a, 0, [a, 0], [a - 3, 19], [3 - a, 19]);
           for (const n of [-1, 0, 1]) oval(n * a * 0.54, 10, a * 0.18, 5, bg);

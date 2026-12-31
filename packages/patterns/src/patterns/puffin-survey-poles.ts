@@ -45,7 +45,6 @@ export const puffinSurveyPoles: PatternGenerator = {
         : contrastRatio(bg, darken(bg, 0.15)) > 3
           ? darken(bg, 0.15)
           : lighten(bg, 0.92);
-    const wash = lerpColor(bg, ink, 0.19);
     const color = (n: number) => {
       const c = fgColors[wrapIndex(n, fgColors.length)];
       return c === ink || contrastRatio(c, bg) < 1.55 ? lerpColor(bg, ink, 0.55) : c;
@@ -85,7 +84,7 @@ export const puffinSurveyPoles: PatternGenerator = {
       paint(fill, edge, t);
     };
 
-    const span = 108,
+    const span = 121,
       facing = place(19, 31)() < 0.5 ? 1 : -1;
     for (
       let i = Math.floor((-w - h * Math.abs(poleLean)) / span) - 1;
@@ -111,12 +110,30 @@ export const puffinSurveyPoles: PatternGenerator = {
         ctx.save();
         ctx.translate(i * span + facing * 29 + y * poleLean, y);
         ctx.scale(sign, 1);
-        // The cheek covers the scale. The upper mandible hooks around it.
+        // Pivot at the beak grip. A diving bird trails its feet, a perched one folds its wing,
+        // and a climbing one reaches above the cheek with the outer primaries.
+        const pose = (((j + Math.floor(place(i, 9, 4)() * 3)) % 3) + 3) % 3;
+        const climbing = pose === 1,
+          diving = pose === 2;
         ctx.translate(7 - beakReach, 0);
-        path(ink, '', 0, -28, 3, [-48, 22, -38, 32, -52, 43], [-30, 45, 2, 53, 3, 22], [0, 3]);
-        oval(-10, 26, 12, 19, bg, ink, 1.5, -0.27);
-        path(plume, ink, 2, -25, 9, [-51, 19, -36, 31, -50, 38], [-18, 39, -16, 22, -25, 9]);
-        for (let k = 0; k < 3; k++) path('', bg, 1.4, -26 - k * 4, 21, [-27 - k * 4, 27, -32 - k * 4, 30]);
+        ctx.save();
+        ctx.translate(-13, 3);
+        ctx.rotate(diving ? 1.03 : climbing ? 0.37 : -0.1);
+        path(ink, '', 0, -15, 0, [-38, 9, -23, 31, -39, 38], [-14, 45, 16, 48, 16, 19], [12, 0]);
+        oval(3, 22, 12, 18, bg, ink, 1.5, -0.27);
+        for (const x of [-7, 4]) path(bill, ink, 1.4, x, 38, [x + 8, 44], [x - 4, 44]);
+        ctx.save();
+        ctx.translate(-12, 9);
+        ctx.rotate(climbing ? 1.75 : diving ? 1.02 : -0.14);
+        const reach = climbing ? 38 : 29;
+        path(plume, ink, 2, 0, -5, [-29, 1, -14, 19, -26, reach], [-4, reach - 1, 11, 12, 0, -5]);
+        for (let k = 0; k < 3; k++) path('', bg, 1.5, -4 - 4 * k, 9, [-6 - 4 * k, 16, -10 - 4 * k, reach - 5]);
+        ctx.restore();
+        ctx.restore();
+        ctx.save();
+        ctx.translate(beakReach - 7, 0);
+        ctx.rotate(diving ? -0.36 : climbing ? 0.24 : 0);
+        ctx.translate(7 - beakReach, 0);
         oval(-13, -3, 24, 24, ink, bg);
         path(bg, '', 0, 2, 10, [-3, 24, -29, 11, -29, -5], [-29, -19, -13, -21, -6, -11], [1, -18, 9, -9, 2, 10]);
         oval(-9, -5, 5, 6, ink);
@@ -126,8 +143,10 @@ export const puffinSurveyPoles: PatternGenerator = {
         path(bill, ink, 1.6, 0, 2, [tip - 6, 6], [tip * 0.36, 17, 0, 10]);
         for (const f of [0.24, 0.44]) path('', bg, 2, f * tip, -10, [f * tip + 3, -4, f * tip, 0]);
         oval(0, 2, 4, 5, plume, ink);
-        for (const x of [-20, -9]) path(bill, ink, 1.4, x, 41, [x + 8, 47], [x - 4, 47]);
-        path('', plume, 2, -43, 49, [-14, 52, 11, 49]);
+        ctx.restore();
+        if (diving) {
+          for (let k = 0; k < 3; k++) path('', plume, 1.7, -47 - k * 5, 13 + k * 6, [-58 - k * 5, 14 + k * 6]);
+        } else if (!climbing) path('', plume, 2, -43, 49, [-14, 52, 11, 49]);
         if (r() < 0.55) for (let k = 0; k < 3; k++) oval(20 + k * 6, -22 - k * 4, 2, 4, plume, '', 0, 0.5);
         ctx.restore();
       }
