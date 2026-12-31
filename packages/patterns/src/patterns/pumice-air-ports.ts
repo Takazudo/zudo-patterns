@@ -63,22 +63,52 @@ export const pumiceAirPorts: PatternGenerator = {
       return { x, y, radius, r };
     };
     const throat = lerpColor(bg, edge, 0.95);
+    const rimWidth = 0.095;
     const holes = [];
+    type Pore = { x: number; y: number; radius: number; path: ReturnType<typeof blobPoints> };
+    // The curved paths pass through all the anchors. A pair closer than
+    // one stroke width is a witness that the two mineral rims touch.
+    function openPort(a: Pore, b: Pore, mineral: string) {
+      const gap = Math.hypot(a.x - b.x, a.y - b.y) - a.radius - b.radius;
+      if (gap < 0 || gap > rimWidth) return;
+      let best = rimWidth * rimWidth;
+      let start: Dot | undefined;
+      let end: Dot | undefined;
+      for (const p of a.path) {
+        if (Math.abs(p.x - b.x) > b.radius * 1.15 + rimWidth ||
+            Math.abs(p.y - b.y) > b.radius * 1.15 + rimWidth) continue;
+        for (const q of b.path) {
+          const d2 = (q.x - p.x) ** 2 + (q.y - p.y) ** 2;
+          if (d2 >= best) continue;
+          best = d2;
+          start = [p.x, p.y];
+          end = [q.x, q.y];
+        }
+      }
+      if (!start || !end) return;
+      const width = Math.min(neckWidth, 1.48 * Math.min(a.radius, b.radius));
+      line(mineral, width + 0.066, start, end);
+      line(throat, width, start, end);
+    }
     const cols = Math.ceil(hx + 1.5);
     const rows = Math.ceil((hy + 1.6) / 0.86);
+    let previous = new Map<number, Pore>();
     for (let j = -rows; j <= rows; j++) {
+      const current = new Map<number, Pore>();
       for (let i = -cols; i <= cols; i++) {
         const a = site(i, j);
         const { r, x, y, radius } = a;
         if (Math.abs(x) > hx + 1.4 || Math.abs(y) > hy + 1.4) continue;
         const join = forkRand(r);
         const mineral = lerpColor(color(i + j), edge, 0.45);
-        const path = blobPoints(r, { x, y, rx: radius, ry: radius * (0.7 + r() * 0.36), irregularity: 0.16 });
-        holes.push({ ...a, mineral, path });
+        const path = blobPoints(r, { x, y, rx: radius, ry: radius * (0.9 + r() * 0.13), irregularity: 0.1, points: 15 });
+        const pore = { x, y, radius, mineral, path };
+        holes.push(pore);
+        current.set(i, pore);
         ctx.beginPath();
         traceClosedPath(ctx, path);
         ctx.strokeStyle = lerpColor(bg, mineral, 0.48);
-        ctx.lineWidth = Math.max(hair, 0.095);
+        ctx.lineWidth = Math.max(hair, rimWidth);
         ctx.stroke();
         for (let n = 0; n < (unit > 44 ? 9 : 2); n++) {
           const dx = x + r() - 0.5;
@@ -88,17 +118,27 @@ export const pumiceAirPorts: PatternGenerator = {
           if (size > 0.04) disc(bg, dx + size * 0.23, dy + size * 0.14, size * 0.54);
         }
 
-        // Only the three forward neighbours can share a channel.
-        const neighbors = [site(i + 1, j), site(i, j + 1), site(i + (j % 2 ? 1 : -1), j + 1)];
-        const clearance = (b: typeof a) => Math.hypot(x - b.x, y - b.y) - radius - b.radius;
-        neighbors.sort((u, v) => clearance(u) - clearance(v));
-        for (const b of neighbors) {
-          if (b !== neighbors[0] && (clearance(b) > 0.48 || join() < 0.59)) continue;
-          const waist: Dot = [(x + b.x) / 2, (y + b.y) / 2 + join() * 0.12 - 0.06];
-          line(mineral, neckWidth + 0.066, [x, y], waist, [b.x, b.y]);
-          line(throat, neckWidth, [x, y], waist, [b.x, b.y]);
+        // Paired vesicles form in the space between the large ones.
+        // Some stay isolated. Only touching mineral rims admit a neck.
+        const angle = Math.PI / 6 + Math.floor(join() * 6) * Math.PI / 3 + 0.36 * (join() - 0.5);
+        const small = (0.12 + join() * 0.073) * poreSpread;
+        const spacing = radius + small + 0.015 + 0.18 * join() ** 2;
+        const sx = x + spacing * Math.cos(angle);
+        const sy = y + spacing * Math.sin(angle);
+        const satellitePath = blobPoints(join, { x: sx, y: sy, rx: small, irregularity: 0.09, points: 12 });
+        const satellite = { x: sx, y: sy, radius: small, mineral, path: satellitePath };
+        holes.push(satellite);
+        ctx.beginPath();
+        traceClosedPath(ctx, satellitePath);
+        ctx.stroke();
+
+        openPort(pore, satellite, mineral);
+        // Each pair of large pores is considered once on the staggered grid.
+        for (const other of [current.get(i - 1), previous.get(i), previous.get(i + (j % 2 ? 1 : -1))]) {
+          if (other) openPort(pore, other, mineral);
         }
       }
+      previous = current;
     }
     for (const { x, y, radius, path, mineral } of holes) {
       if (Math.abs(x) > hx + 0.6 || Math.abs(y) > hy + 0.6) continue;
