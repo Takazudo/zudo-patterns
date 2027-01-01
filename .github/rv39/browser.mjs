@@ -20,7 +20,7 @@ function limit(ms,op){
   await browser?.close({reason:e.message})
  })
 }
-async function launch(){browser=await chromium.launch({channel:pin.channel,headless:false,args:['--enable-automation','--use-gl=angle','--use-angle=gl'],chromiumSandbox:true,ignoreDefaultArgs:['--enable-unsafe-swiftshader'],timeout:30000})}
+async function launch(){browser=await chromium.launch({channel:pin.channel,headless:false,args:['--enable-automation','--use-gl=angle','--use-angle=swiftshader'],chromiumSandbox:true,ignoreDefaultArgs:['--enable-unsafe-swiftshader'],timeout:30000})}
 let count=0
 async function sandbox(){
  assert.equal(browser.version(),pin.browserVersion)
@@ -142,7 +142,7 @@ async function inspect(ctx,port,slug,tag){
    ['en-US',1,p.viewportSize().width,p.viewportSize().height,tag.endsWith('-dark')])
   await p.locator('.grid-cell').first().waitFor()
   const theme=tag.endsWith("-dark")?"dark":"light"
-  await p.locator("#theme-switch input[value="+theme+"] + .theme-switch__label").click()
+  await p.locator("#theme-switch input[value="+theme+"]").check()
   assert.equal(await p.getAttribute("html","data-theme"),theme)
   step=key+'/changed'
   const countText=()=>p.textContent('#grid-count')
