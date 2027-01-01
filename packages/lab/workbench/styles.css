@@ -2022,6 +2022,16 @@
       grid-column: 1 / -1;
     }
 
+    #grid-order:has(+ .grid-check:not([hidden])) {
+      /* Allow long sort labels to use up to half of the 12px column gap. */
+      min-width: min(140px, 100% + 6px);
+      padding-inline: 4px 0;
+    }
+
+    .grid-check {
+      line-height: 1.25;
+    }
+
     #grid-reroll {
       justify-self: start;
     }
