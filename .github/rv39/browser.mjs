@@ -20,7 +20,7 @@ function limit(ms,op){
   await browser?.close({reason:e.message})
  })
 }
-async function launch(){browser=await chromium.launch({channel:pin.channel,headless:false,args:['--use-gl=angle','--use-angle=gl'],chromiumSandbox:true,ignoreDefaultArgs:['--enable-unsafe-swiftshader'],timeout:30000})}
+async function launch(){browser=await chromium.launch({channel:pin.channel,headless:false,args:['--enable-automation','--use-gl=angle','--use-angle=gl'],chromiumSandbox:true,ignoreDefaultArgs:['--enable-unsafe-swiftshader'],timeout:30000})}
 let count=0
 async function sandbox(){
  assert.equal(browser.version(),pin.browserVersion)
