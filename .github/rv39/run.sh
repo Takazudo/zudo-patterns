@@ -76,7 +76,7 @@ cp "$V/slugs" slugs
 mkdir proof/web
 phase lab-base base 15m pnpm lab:build --label "$B"
 phase lab-head head 15m pnpm lab:build --label "$H"
-phase build head 20m pnpm build
+
 stage=servers
 for spec in base:4174 head:4173; do
   python3 -I -B -m http.server "${spec#*:}" --bind 127.0.0.1 --directory "${spec%:*}/.pattern-lab/site" >/dev/null 2>&1 &
@@ -86,6 +86,6 @@ mapfile -t ids < slugs
 test "${#ids[@]}" = 50
 stage=server-health
 for pid in "${pids[@]}"; do kill -0 "$pid"; done
-phase order head 3m node --input-type=module < "$V/order.mjs"
-phase browser . 45m xvfb-run -a -s "-screen 0 1920x1080x24 -nolisten tcp" node "$V/browser.mjs"
+
+phase browser . 45m xvfb-run -a -s "-screen 0 1920x1080x24 -nolisten tcp" node "$V/widths.mjs"
 stage=manual-review-pending

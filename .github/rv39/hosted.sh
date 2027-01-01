@@ -16,9 +16,13 @@ head=0f7e339823480796003dea8969c90e1edf5815da
 fork=2d7792d8149d8cdbde4b4585c608678157057e10
 git init -q base
 git -C base fetch -q --no-tags --depth=64 https://github.com/Takazudo/zudo-patterns.git \
-  refs/heads/main:refs/remotes/origin/main refs/pull/109/head:refs/remotes/origin/set39
+  refs/heads/main:refs/remotes/origin/main refs/pull/109/head:refs/remotes/origin/set39 refs/pull/112/head:refs/remotes/origin/css
 test "$(git -C base rev-parse origin/main)" = "$base"
 test "$(git -C base rev-parse origin/set39)" = "$head"
+test "$(git -C base rev-parse origin/css)" = 56b401f5676acfd512a7712c21404a6840d59d9c
+test "$(git -C base rev-parse 'origin/css^{tree}')" = a1fbf7328852c640e09d8237d60dde576650f282
+test "$(git -C base diff --name-only origin/main origin/css)" = packages/lab/workbench/styles.css
+git -C base show origin/css:packages/lab/workbench/styles.css > candidate.css
 git -C base checkout -q --detach "$base"
 git -C base worktree add --quiet --detach ../head "$head"
 test "$(git -C head merge-base origin/main HEAD)" = "$fork"
@@ -58,17 +62,10 @@ if [[ -f proof/final-stage.tsv ]]; then
     preflight|host|lab-base|lab-head|build|servers|server-health|order|browser|manual-review-pending) echo "::notice::RV39 stage $phase" ;;
   esac
 fi
-# Never forward parser exceptions, runtime diagnostics or raw proof files.
-summary_code=0
-public=$(node verifier/summary.mjs 2>summary.stderr) || summary_code=$?
-if ((summary_code > 1)) || [[ -z "$public" ]]; then
-  echo RV39_SUMMARY_INVALID
-  summary_code=1
+if [[ -f proof/widths.json ]]; then
+  node verifier/width-report.mjs 2>summary.stderr || exit 1
 else
-  printf '%s\n' "$public"
+  echo "::notice::RV112 incomplete"
+  exit 1
 fi
-if [[ "${GITHUB_ACTIONS:-}" == true && "$public" == '{'* && $summary_code -le 1 ]]; then
-  printf '::notice::RV39 %s\n' "$public"
-fi
-if ((code == 0)); then code=$summary_code; fi
 exit "$code"
