@@ -10,7 +10,10 @@ const report=(name,v)=>fs.appendFileSync('proof/'+name+'.jsonl',JSON.stringify(v
 const file=s=>JSON.parse(fs.readFileSync(s))
 import {classify,timed} from './guard.mjs'
 let browser,stage='launch',step='launch'
-function failure(e){report('failures',{stage,step,message:e.message,deadline:!!e.deadline})}
+function failure(e){
+ const line=Number(e.stack?.match(/\/(?:browser|shaders)\.mjs:(\d+):\d+/)?.[1]??0)
+ report('failures',{stage,step,message:e.message,deadline:!!e.deadline,line,kind:e.name})
+}
 function limit(ms,op){
  return timed(ms,op,async e=>{
   failure(e)

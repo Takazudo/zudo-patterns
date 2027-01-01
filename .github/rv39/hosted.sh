@@ -52,6 +52,12 @@ sudo -n /usr/bin/systemd-run --quiet --wait --pipe --collect \
   -p PrivateNetwork=yes -p KillMode=control-group -p RuntimeMaxSec=5400 -p TimeoutStopSec=12s \
   /usr/bin/env -i PATH="$PATH" HOME="$root/empty-home" LANG=C.UTF-8 TZ=UTC \
   CI=true LIBGL_ALWAYS_SOFTWARE=1 /bin/bash verifier/run.sh > isolated.log 2>&1 || code=$?
+if [[ -f proof/final-stage.tsv ]]; then
+  IFS=$'\t' read -r phase status < proof/final-stage.tsv || true
+  case "$phase" in
+    preflight|host|lab-base|lab-head|build|servers|server-health|order|browser|manual-review-pending) echo "::notice::RV39 stage $phase" ;;
+  esac
+fi
 # Never forward parser exceptions, runtime diagnostics or raw proof files.
 summary_code=0
 public=$(node verifier/summary.mjs 2>summary.stderr) || summary_code=$?
@@ -60,6 +66,9 @@ if ((summary_code > 1)) || [[ -z "$public" ]]; then
   summary_code=1
 else
   printf '%s\n' "$public"
+fi
+if [[ "${GITHUB_ACTIONS:-}" == true && "$public" == '{'* && $summary_code -le 1 ]]; then
+  printf '::notice::RV39 %s\n' "$public"
 fi
 if ((code == 0)); then code=$summary_code; fi
 exit "$code"

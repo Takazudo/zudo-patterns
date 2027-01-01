@@ -17,11 +17,12 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0
       - name: Check branch scope
         run: |
-          test "$(git rev-parse HEAD^)" = 0f99996ed52eac8017dabedb8b5d7e00677a8284
-          test -z "$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/rv39/**' ':(exclude).github/workflows/rv39.yml')"
+          base=0f99996ed52eac8017dabedb8b5d7e00677a8284
+          git merge-base --is-ancestor "$base" HEAD
+          test -z "$(git diff --name-only "$base" HEAD -- . ':(exclude).github/rv39/**' ':(exclude).github/workflows/rv39.yml')"
           cd .github/rv39
           sha256sum -c SHA256SUMS
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115

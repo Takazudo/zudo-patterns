@@ -24,7 +24,10 @@ function failure(x){
  check(typeof x.deadline==='boolean')
  if('message' in x)string(x.message)
  const step=string(x.step).split('/')
- return {stage:fixed(stages,x.stage),step:fixed(steps,step[1]??step[0]),deadline:x.deadline}
+ const meta={}
+ if('line' in x)meta.line=count(x.line)
+ if('kind' in x)meta.kind=fixed(['AssertionError','Error','TimeoutError','TypeError'],x.kind)
+ return {...meta,stage:fixed(stages,x.stage),step:fixed(steps,step[1]??step[0]),deadline:x.deadline}
 }
 function collect(){
  const cases=rows('cases'),restored=rows('restoration'),sort=rows('sort')
@@ -70,6 +73,7 @@ function collect(){
   restorations:count(restored.length),sampledWindows:count(sort.length),shaderCount,
   shaderFailures:count(shaderFailures.length),errors:count(errors.length),defects:count(defects.length),
   frameContrastFailures:count(defects.filter(x=>x.msg==='thumbnail frame contrast').length),
+  defectCounts:['focus','caption','canvas width','control border','control text','heading contrast','horizontal overflow','inspect existing geometry/styles'].map(msg=>count(defects.filter(x=>x.msg===msg).length)),
   failures:fail.map(failure),proofIndex:createHash('sha256').update(hashes).digest('hex'),manual:'PENDING'
  }
  const complete=conditions===84&&windows.size===0&&env.length===1&&shaderCount===564&&
