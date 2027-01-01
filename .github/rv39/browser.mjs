@@ -50,12 +50,22 @@ async function pixels(c){
 }
 async function measurements(page,selectors){
  return page.evaluate(sel=>{
-  const lum=c=>{
-   const rgb=c.match(/[\d.]+/g)?.slice(0,3)
-   if(!rgb||rgb.length!==3||!c.startsWith('rgb('))throw Error('unexpected computed color '+c)
-   return rgb.reduce((s,v,i)=>{const x=v/255;return s+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)},.05)
+  const probe=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
+  const lum=(...layers)=>{
+   probe.clearRect(0,0,1,1)
+   for(const value of layers){
+    if(!CSS.supports('color',value))throw Error('unsupported color')
+    probe.fillStyle=value
+    probe.fillRect(0,0,1,1)
+   }
+   const pixel=probe.getImageData(0,0,1,1).data
+   if(pixel[3]!==255)throw Error('unresolved background')
+   return [...pixel.slice(0,3)].reduce((s,v,i)=>{const x=v/255;return s+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)},.05)
   }
-  const ratio=(a,b)=>Math.max(lum(a)/lum(b),lum(b)/lum(a))
+  const ratio=(a,b)=>{
+   const first=lum(bg,b,a),second=lum(bg,b)
+   return Math.max(first,second)/Math.min(first,second)
+  }
   const token=k=>{
    const probe=document.createElement('span')
    probe.style.color='var(--theme-'+k+')'
