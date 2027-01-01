@@ -36042,5 +36042,405 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "kind": "static",
     "createdDate": "2027-01-01",
     "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "buttonhole-viaduct",
+    "displayName": "Buttonhole Viaduct",
+    "family": "Textiles & Weaves",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "bobbin-courtyard",
+    "displayName": "Bobbin Courtyard",
+    "family": "Grids & Lattices",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "dart-fold-topography",
+    "displayName": "Dart Fold Topography",
+    "family": "Maps & Terrain",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "shuttle-lace-junction",
+    "displayName": "Shuttle Lace Junction",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "patch-pocket-orbits",
+    "displayName": "Patch Pocket Orbits",
+    "family": "Circles & Rings",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "hemline-tide-charts",
+    "displayName": "Hemline Tide Charts",
+    "family": "Waves & Scallops",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "selvedge-flight-school",
+    "displayName": "Selvedge Flight School",
+    "family": "Stripes & Lines",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "pleat-shadow-trellis",
+    "displayName": "Pleat Shadow Trellis",
+    "family": "Checks & Plaids",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "tailor-chalk-comets",
+    "displayName": "Tailor Chalk Comets",
+    "family": "Art Movements & Retro",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "zip-pull-fishbones",
+    "displayName": "Zip Pull Fishbones",
+    "family": "Zigzag & Chevron",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "tram-ticket-estuary",
+    "displayName": "Tram Ticket Estuary",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "postbox-periscopes",
+    "displayName": "Postbox Periscopes",
+    "family": "Illustrated Everyday",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "awning-waterfall-block",
+    "displayName": "Awning Waterfall Block",
+    "family": "Stripes & Lines",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "manhole-planetarium",
+    "displayName": "Manhole Planetarium",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "bicycle-spoke-anamorphs",
+    "displayName": "Bicycle Spoke Anamorphs",
+    "family": "Curves & Spirographs",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "lift-door-aqueduct",
+    "displayName": "Lift Door Aqueduct",
+    "family": "3D & Dimensional",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "umbrella-drain-vortices",
+    "displayName": "Umbrella Drain Vortices",
+    "family": "Noise, Flow & Marble",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "curb-ramp-parade",
+    "displayName": "Curb Ramp Parade",
+    "family": "Triangles & Diamonds",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "balcony-wind-socks",
+    "displayName": "Balcony Wind Socks",
+    "family": "Waves & Scallops",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "platform-echo-booths",
+    "displayName": "Platform Echo Booths",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "iris-shutter-herons",
+    "displayName": "Iris Shutter Herons",
+    "family": "Tessellations & Tilings",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "bat-roost-vaults",
+    "displayName": "Bat Roost Vaults",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "mole-window-bulbs",
+    "displayName": "Mole Window Bulbs",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "swallow-scissor-cuts",
+    "displayName": "Swallow Scissor Cuts",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "newt-water-lenses",
+    "displayName": "Newt Water Lenses",
+    "family": "Optical Illusions",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "weevil-winding-keys",
+    "displayName": "Weevil Winding Keys",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "beaver-log-jigsaw",
+    "displayName": "Beaver Log Jigsaw",
+    "family": "Tessellations & Tilings",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "owl-pellet-museum",
+    "displayName": "Owl Pellet Museum",
+    "family": "Science & Diagrams",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "rabbit-warren-umbels",
+    "displayName": "Rabbit Warren Umbels",
+    "family": "Fractals & L-Systems",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "snail-watershed-compass",
+    "displayName": "Snail Watershed Compass",
+    "family": "Maps & Terrain",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "ladle-caustic-fans",
+    "displayName": "Ladle Caustic Fans",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "tea-strainer-islands",
+    "displayName": "Tea Strainer Islands",
+    "family": "Dots & Spots",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "whisk-gear-waltz",
+    "displayName": "Whisk Gear Waltz",
+    "family": "Curves & Spirographs",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "ravioli-pressure-map",
+    "displayName": "Ravioli Pressure Map",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "rice-scoop-terraces",
+    "displayName": "Rice Scoop Terraces",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "bento-shadow-boxes",
+    "displayName": "Bento Shadow Boxes",
+    "family": "Japanese & Manga",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "sugar-cube-sinkholes",
+    "displayName": "Sugar Cube Sinkholes",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "peeler-peel-mobius",
+    "displayName": "Peeler Peel Mobius",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "toast-tong-negative",
+    "displayName": "Toast Tong Negative",
+    "family": "Foundations",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "colander-rain-screen",
+    "displayName": "Colander Rain Screen",
+    "family": "Print, Halftone & Dither",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "sundial-folded-charts",
+    "displayName": "Sundial Folded Charts",
+    "family": "Science & Diagrams",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "astrolabe-harbour-lines",
+    "displayName": "Astrolabe Harbour Lines",
+    "family": "Circuits & Networks",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "parallax-lantern-slits",
+    "displayName": "Parallax Lantern Slits",
+    "family": "Optical Illusions",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "pinhole-roof-flocks",
+    "displayName": "Pinhole Roof Flocks",
+    "family": "Dots & Spots",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "weather-balloon-wakes",
+    "displayName": "Weather Balloon Wakes",
+    "family": "Noise, Flow & Marble",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "pendulum-sand-interrupts",
+    "displayName": "Pendulum Sand Interrupts",
+    "family": "Curves & Spirographs",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "retroreflector-canyons",
+    "displayName": "Retroreflector Canyons",
+    "family": "Triangles & Diamonds",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "planet-transit-ledger",
+    "displayName": "Planet Transit Ledger",
+    "family": "Grids & Lattices",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "telescope-flock-insets",
+    "displayName": "Telescope Flock Insets",
+    "family": "Circles & Rings",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "horizon-mirage-ferries",
+    "displayName": "Horizon Mirage Ferries",
+    "family": "Waves & Scallops",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
   }
 ] as const;
