@@ -35642,5 +35642,405 @@ export const PATTERN_SEARCH_METADATA: readonly PatternSearchMetadataEntry[] = [
     "kind": "static",
     "createdDate": "2026-12-27",
     "updatedDate": "2026-12-27"
+  },
+  {
+    "id": "otter-depth-plumbs",
+    "displayName": "Otter Depth Plumbs",
+    "family": "Maps & Terrain",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "manta-sail-loft",
+    "displayName": "Manta Sail Loft",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "barnacle-bellows",
+    "displayName": "Barnacle Bellows",
+    "family": "Waves & Scallops",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "puffin-survey-poles",
+    "displayName": "Puffin Survey Poles",
+    "family": "Stripes & Lines",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "limpet-funicular",
+    "displayName": "Limpet Funicular",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "seagrass-cribs",
+    "displayName": "Seagrass Cribs",
+    "family": "Nature, Botanical & Animal",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "cuttlefish-shadow-play",
+    "displayName": "Cuttlefish Shadow Play",
+    "family": "Optical Illusions",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "hermit-crab-dry-dock",
+    "displayName": "Hermit Crab Dry Dock",
+    "family": "3D & Dimensional",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "eelgrass-switchboards",
+    "displayName": "Eelgrass Switchboards",
+    "family": "Circuits & Networks",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "oyster-moon-calipers",
+    "displayName": "Oyster Moon Calipers",
+    "family": "Circles & Rings",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "reed-valve-orchard",
+    "displayName": "Reed Valve Orchard",
+    "family": "Fractals & L-Systems",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "ginkgo-frost-eddies",
+    "displayName": "Ginkgo Frost Eddies",
+    "family": "Noise, Flow & Marble",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "burdock-hook-exchange",
+    "displayName": "Burdock Hook Exchange",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "moss-stair-cutaway",
+    "displayName": "Moss Stair Cutaway",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "orchid-luggage-scale",
+    "displayName": "Orchid Luggage Scale",
+    "family": "Illustrated Everyday",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "pea-pod-fingerprints",
+    "displayName": "Pea Pod Fingerprints",
+    "family": "Curves & Spirographs",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "pitcher-plant-funnels",
+    "displayName": "Pitcher Plant Funnels",
+    "family": "Triangles & Diamonds",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "lichen-lease-lines",
+    "displayName": "Lichen Lease Lines",
+    "family": "Maps & Terrain",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "radish-root-loom",
+    "displayName": "Radish Root Loom",
+    "family": "Textiles & Weaves",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "milkweed-signal-flares",
+    "displayName": "Milkweed Signal Flares",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "telescoping-ink-trays",
+    "displayName": "Telescoping Ink Trays",
+    "family": "3D & Dimensional",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "letterpress-squeeze",
+    "displayName": "Letterpress Squeeze",
+    "family": "Print, Halftone & Dither",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "deckle-edge-river",
+    "displayName": "Deckle Edge River",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "punch-card-canopies",
+    "displayName": "Punch Card Canopies",
+    "family": "Grids & Lattices",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "rubbing-brass-hinges",
+    "displayName": "Rubbing Brass Hinges",
+    "family": "Classical & Heritage Ornament",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "inkblot-kite-repair",
+    "displayName": "Inkblot Kite Repair",
+    "family": "Dots & Spots",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "accordion-proof-crowd",
+    "displayName": "Accordion Proof Crowd",
+    "family": "Zigzag & Chevron",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "stencil-sprue-city",
+    "displayName": "Stencil Sprue City",
+    "family": "Foundations",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "litho-roller-eclipse",
+    "displayName": "Litho Roller Eclipse",
+    "family": "Circles & Rings",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "gum-tape-parcels",
+    "displayName": "Gum Tape Parcels",
+    "family": "Checks & Plaids",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "thermosiphon-attics",
+    "displayName": "Thermosiphon Attics",
+    "family": "Circuits & Networks",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "abacus-floodgates",
+    "displayName": "Abacus Floodgates",
+    "family": "Grids & Lattices",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "ratchet-dawn-dials",
+    "displayName": "Ratchet Dawn Dials",
+    "family": "Crosses, Stars & Icons",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "wicket-cam-followers",
+    "displayName": "Wicket Cam Followers",
+    "family": "Curves & Spirographs",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "forklift-nesting-corners",
+    "displayName": "Forklift Nesting Corners",
+    "family": "3D & Dimensional",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "siphon-hourglass-chain",
+    "displayName": "Siphon Hourglass Chain",
+    "family": "Science & Diagrams",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "venturi-ribbon-bundles",
+    "displayName": "Venturi Ribbon Bundles",
+    "family": "Noise, Flow & Marble",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "clutch-plate-constellation",
+    "displayName": "Clutch Plate Constellation",
+    "family": "Glow, Liquid & Cosmic",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "capstan-knot-shelves",
+    "displayName": "Capstan Knot Shelves",
+    "family": "Knots, Braids & Interlace",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "balance-spring-terraces",
+    "displayName": "Balance Spring Terraces",
+    "family": "Stripes & Lines",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "prism-core-samples",
+    "displayName": "Prism Core Samples",
+    "family": "Stone, Crystal & Glass",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "stratigraphic-zipper",
+    "displayName": "Stratigraphic Zipper",
+    "family": "Zigzag & Chevron",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "pumice-air-ports",
+    "displayName": "Pumice Air Ports",
+    "family": "Cells, Voronoi & Packing",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "scree-retaining-fans",
+    "displayName": "Scree Retaining Fans",
+    "family": "Triangles & Diamonds",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "clay-test-cones",
+    "displayName": "Clay Test Cones",
+    "family": "Bricks, Tiles & Mosaic",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "geode-echo-chambers",
+    "displayName": "Geode Echo Chambers",
+    "family": "Fukidashi (Speech Bubbles)",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "ice-floe-tripods",
+    "displayName": "Ice Floe Tripods",
+    "family": "Maps & Terrain",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "moraine-stone-ladders",
+    "displayName": "Moraine Stone Ladders",
+    "family": "Mazes, Truchet & Paths",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "quarry-cut-illusion",
+    "displayName": "Quarry Cut Illusion",
+    "family": "Optical Illusions",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
+  },
+  {
+    "id": "fossil-index-tabs",
+    "displayName": "Fossil Index Tabs",
+    "family": "Hand-Drawn & Collage",
+    "kind": "static",
+    "createdDate": "2027-01-01",
+    "updatedDate": "2027-01-01"
   }
 ] as const;
