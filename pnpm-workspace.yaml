@@ -20,3 +20,6 @@ allowBuilds:
   canvas: true
   esbuild: true
   workerd: false
+
+trustPolicyExclude:
+  - '@takazudo/*'
