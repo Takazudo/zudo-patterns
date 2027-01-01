@@ -102,8 +102,8 @@ async function orders(page,port,key){
    await page.evaluate(f=>scrollTo(0,f*(document.documentElement.scrollHeight-innerHeight)),fraction)
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)))))
    const visible=await grid.locator('.grid-cell').evaluateAll(xs=>xs.map(x=>({
-    slug:x.dataset.slug,x:new DOMMatrix(getComputedStyle(x).transform).m41,
-    y:new DOMMatrix(getComputedStyle(x).transform).m42,w:x.getBoundingClientRect().width
+    slug:x.dataset.slug,x:x.getBoundingClientRect().left-x.parentElement.getBoundingClientRect().left,
+    y:x.getBoundingClientRect().top-x.parentElement.getBoundingClientRect().top,w:x.getBoundingClientRect().width
    })))
    assert(visible.length)
    for(const cell of visible){
