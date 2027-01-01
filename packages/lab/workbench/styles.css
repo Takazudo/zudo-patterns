@@ -593,7 +593,7 @@
     display: block;
     aspect-ratio: 40 / 21;
     overflow: hidden;
-    border: 1px solid var(--theme-border);
+    border: 1px solid var(--theme-control-border);
     border-radius: 4px;
     background: var(--theme-stage-bg);
   }
@@ -2018,9 +2018,18 @@
       grid-area: 1 / 2;
     }
 
-    #grid-order,
-    .grid-check {
+    #grid-order:has(+ .grid-check[hidden]) {
       grid-column: 1 / -1;
+    }
+
+    #grid-order:has(+ .grid-check:not([hidden])) {
+      /* Allow long sort labels to use up to half of the 12px column gap. */
+      min-width: min(140px, 100% + 6px);
+      padding-inline: 4px 0;
+    }
+
+    .grid-check {
+      line-height: 1.25;
     }
 
     #grid-reroll {
