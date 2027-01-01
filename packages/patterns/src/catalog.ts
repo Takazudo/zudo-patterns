@@ -4112,7 +4112,7 @@ export const PATTERN_CATALOG_KINDS: readonly (readonly [id: string, kind: Patter
   ["trailing-orbs","static","2.a5d7e5ac53"],
   ["train-roof-musicians","static","2.5ad8827f0b"],
   ["train-window-views","static","2.765cf53f19"],
-  ["tram-ticket-estuary","static","2.03575ac994"],
+  ["tram-ticket-estuary","static","2.d44ededc36"],
   ["trampoline-net-jumpers","static","2.6f57a23218"],
   ["trampoline-park-cats","static","2.ab65441772"],
   ["translator-parrot-summit","static","2.8c6defc8f9"],
