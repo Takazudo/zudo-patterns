@@ -93,7 +93,7 @@ async function measurements(page,selectors){
  },selectors)
 }
 const widths=[320,360,390,599,600,601,1440]
-const rows=[]
+const rows=[],diagnostics=[]
 let fault=0
 async function inspect(port,patched,colorScheme){
  const ctx=await browser.newContext({viewport:{width:390,height:844},locale:'en-US',deviceScaleFactor:1,colorScheme,serviceWorkers:'block',acceptDownloads:false})
@@ -131,6 +131,13 @@ async function inspect(port,patched,colorScheme){
    await card.waitFor()
    const slug=await card.getAttribute('data-slug')
    await p.locator('.grid-cell[data-slug="'+slug+'"][data-state="drawn"]').waitFor()
+   if(width===601){
+    const sample=()=>p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,...['topbar','grid-toolbar','grid-changed-filter'].map(id=>{const x=document.getElementById(id);return x.scrollWidth-x.clientWidth})])
+    const full=await sample()
+    const short=patched?'PR 112 · 56b401f':port===4173?'PR 109 · 0f7e339':'main · 0f99996'
+    await p.evaluate(label=>document.getElementById('environment').textContent=label,short)
+    diagnostics.push([...full,...await sample()])
+   }
    const pic='.grid-cell[data-slug="'+slug+'"] .grid-picture'
    const m=await measurements(p,[pic,pic+' canvas','#grid-toolbar','#grid-order','#grid-changed-filter'])
    const b=m.boxes,t=b['#grid-toolbar'],o=b['#grid-order'],c=b['#grid-changed-filter']
@@ -160,6 +167,6 @@ try{
  for(const dark of ['light','dark'])for(const patched of [false,true])for(const port of [4174,4173])
   await limit(180000,()=>inspect(port,patched,dark))
 }finally{
- fs.writeFileSync('proof/widths.json',JSON.stringify({rows,fault}))
+ fs.writeFileSync('proof/widths.json',JSON.stringify({rows,fault,diagnostics}))
  await browser?.close()
 }
