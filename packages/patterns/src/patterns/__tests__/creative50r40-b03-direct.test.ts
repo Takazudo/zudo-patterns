@@ -1,6 +1,7 @@
 import { createCanvas } from 'canvas';
 import { describe, expect, it } from 'vitest';
 import {
+  COLOR_SCHEMES,
   contrastRatio,
   createRandom,
   withPatternRenderContext,
@@ -178,5 +179,31 @@ describe('creative50r40-b03 direct pattern contract', () => {
       const expanded = render(pattern, 400, 400, { ...DEFAULTS[pattern.name], granularity }, { oversample: 3 });
       expect(changedShare(direct.data, expanded.data)).toBeLessThan(0.01);
     });
+  });
+});
+
+describe('tram ticket culling on long banners', () => {
+  it.each([42, 137, 2027])('keeps ticket work proportional to visible area for seed %i', (seed) => {
+    const tickets = (width: number, height: number) => {
+      const ctx = createCanvas(width, height).getContext('2d') as unknown as CanvasRenderingContext2D;
+      const translate = ctx.translate.bind(ctx);
+      let count = 0;
+      ctx.translate = (x, y) => {
+        count++;
+        translate(x, y);
+      };
+      creative50r40B03[0].generate(ctx, {
+        width, height, rand: createRandom(seed), colorScheme: COLOR_SCHEMES[0],
+        params: { punchRadius: 7, forkCount: 3, granularity: 4 },
+      });
+      // One translation centers the drawing, then one per detailed ticket.
+      return count - 1;
+    };
+    for (const tall of [false, true]) {
+      const count = (length: number) => tall ? tickets(200, length) : tickets(length, 200);
+      const short = count(3000);
+      expect(short).toBeGreaterThan(0);
+      expect(count(12000)).toBeLessThan(short * 4.5);
+    }
   });
 });

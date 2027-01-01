@@ -8,7 +8,7 @@ import {
   type ParamDef,
   type PatternGenerator,
 } from '@takazudo/zudo-patterns-sdk';
-import { contrastingColor, forkPlaces, forkRand } from '@takazudo/zudo-patterns-sdk/illustration';
+import { contrastingColor, forkPlaces, forkRand, pictureTest } from '@takazudo/zudo-patterns-sdk/illustration';
 import { granularityParam, setupPatternRender, wrapIndex } from '@takazudo/zudo-patterns-sdk/setup';
 
 const paramDefs: ParamDef[] = [
@@ -94,11 +94,28 @@ export const tramTicketEstuary: PatternGenerator = {
     const pitch = 64,
       slant = (plan() - 0.5) * 0.46;
     ctx.rotate(slant);
+    const cos = Math.cos(slant), sin = Math.sin(slant);
+    // The furthest punch is at (47, ±18), radius 10 plus a 1.3 rim.
+    const radius = Math.hypot(47, 18) + 10 + 1.3 + 1;
+    const visible = pictureTest(options, { unit: scale, angle: slant });
     const reach = X + Math.abs(slant) * Y,
       high = Y + Math.abs(slant) * X;
     for (let j = Math.ceil((-high - 32) / pitch); j * pitch < high + 32; j++) {
       const phase = (at(j)() - 0.5) * 99;
-      for (let i = Math.ceil((-reach - phase - 51) / 102); i * 102 + phase < reach + 51; i++) {
+      const rowY = j * pitch;
+      // Intersect the original row with both screen slabs in ticket coordinates.
+      // cos stays positive. Horizontal rows need no second division.
+      let left = Math.max(-reach - 51, (rowY * sin - X - radius) / cos);
+      let right = Math.min(reach + 51, (rowY * sin + X + radius) / cos);
+      if (sin !== 0) {
+        const center = -rowY * cos / sin;
+        const span = (Y + radius) / Math.abs(sin);
+        left = Math.max(left, center - span);
+        right = Math.min(right, center + span);
+      }
+      for (let i = Math.ceil((left - phase) / 102); i * 102 + phase < right; i++) {
+        const columnX = i * 102 + phase;
+        if (!visible(columnX, rowY, radius)) continue;
         const r = at(i, j),
           flip = r() < 0.5 ? -1 : 1;
         const accent = pick(i + j),
@@ -106,7 +123,7 @@ export const tramTicketEstuary: PatternGenerator = {
         const hub = 3 + r() * 10,
           tide = 12 * r() - 6;
         ctx.save();
-        ctx.translate(i * 102 + phase, j * pitch);
+        ctx.translate(columnX, rowY);
         ctx.scale(flip, 1);
         rect(-47, -27, 94, 54, ink, 4);
         rect(-44, -24, 88, 48, lerpColor(bg, accent, 0.13), 2);
