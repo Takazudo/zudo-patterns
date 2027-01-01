@@ -226,7 +226,7 @@ async function inspect(ctx,port,slug,tag){
   assert.equal(log.grid.bg,theme==="dark"?"rgb(36, 38, 41)":"rgb(242, 243, 242)")
   const boxes=log.grid.boxes
   const pic=boxes[cell+' .grid-picture']
-  if(pic.borderBg<3||pic.borderSurface<3)issue('thumbnail frame contrast')
+  if(pic.borderBg<3||pic.borderSurface<3)defects.push({key,msg:'thumbnail frame contrast',ratio:Math.round(pic.borderBg*1000)})
   if(boxes[cell].focus<3||boxes[cell].outline.includes('none'))issue('focus')
   if(boxes[cell+' .grid-name'].text<4.5||boxes[cell+' .grid-family'].text<4.5)issue('caption')
   if(Math.abs(boxes[cell+' canvas'].w+2-pic.w)>1)issue('canvas width')
@@ -332,7 +332,16 @@ async function runCase(slug,width,height,colorScheme){
    for(const k of ['initial','fixed','thumbnail','effects'])assert.deepEqual(head[k],base[k])
    for(const section of ['grid','detail']){
     const canonical=obj=>JSON.stringify(obj,(_,v)=>typeof v==='number'?Math.round(v*100)/100:v)
-    if(canonical(head[section])!==canonical(base[section]))defects.push({tag,section,msg:'inspect existing geometry/styles'})
+    if(canonical(head[section])!==canonical(base[section])){
+     const delta=[]
+     for(const [i,q] of Object.keys(head[section].boxes).entries()){
+      const a=base[section].boxes[q],b=head[section].boxes[q]
+      for(const field of ['x','y','w','h','overflow']){
+       if(canonical(a[field])!==canonical(b[field]))delta.push([i,field,Math.round(a[field]*100),Math.round(b[field]*100)])
+      }
+     }
+     defects.push({tag,section,msg:'inspect existing geometry/styles',delta})
+    }
    }
   }
   count++

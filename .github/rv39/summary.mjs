@@ -68,7 +68,18 @@ function collect(){
  const phase=fixed(phases,read('final-stage.tsv').split('\t')[0])
  const hashes=read('hashes')
  check(hashes.trim().length>0)
- const report={
+ const geometry=defects.filter(x=>x.msg==='inspect existing geometry/styles').map(x=>{
+  const mode=['1440-light','1440-dark','390-light','390-dark'].find(m=>x.tag==='truchet-'+m)
+  check(mode&&['grid','detail'].includes(x.section))
+  const delta=array(x.delta).map(row=>{
+   const [i,field,a,b]=array(row)
+   check(count(i)<8&&['x','y','w','h','overflow'].includes(field)&&[a,b].every(n=>Number.isSafeInteger(n)&&Math.abs(n)<1000000))
+   return [i,field,a,b]
+  })
+  return {mode,section:x.section,delta}
+ })
+ const ratios=[...new Set(defects.filter(x=>x.msg==='thumbnail frame contrast'&&'ratio' in x).map(x=>count(x.ratio)))]
+ const report={geometry,ratios,
   phase,sandboxRecorded:env.length===1,conditions,caseRecords:count(cases.length),
   restorations:count(restored.length),sampledWindows:count(sort.length),shaderCount,
   shaderFailures:count(shaderFailures.length),errors:count(errors.length),defects:count(defects.length),
