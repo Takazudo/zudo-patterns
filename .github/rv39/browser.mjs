@@ -20,7 +20,7 @@ function limit(ms,op){
   await browser?.close({reason:e.message})
  })
 }
-async function launch(){browser=await chromium.launch({channel:pin.channel,headless:false,args:['--enable-automation','--use-gl=angle','--use-angle=swiftshader'],chromiumSandbox:true,ignoreDefaultArgs:['--enable-unsafe-swiftshader'],timeout:30000})}
+async function launch(){browser=await chromium.launch({channel:pin.channel,headless:false,args:['--enable-automation','--disable-accelerated-2d-canvas','--use-gl=angle','--use-angle=swiftshader'],chromiumSandbox:true,ignoreDefaultArgs:['--enable-unsafe-swiftshader'],timeout:30000})}
 let count=0
 async function sandbox(){
  assert.equal(browser.version(),pin.browserVersion)
@@ -238,8 +238,11 @@ async function inspect(ctx,port,slug,tag){
   assert.equal(await p.textContent('#title'),meta.displayName)
   assert.equal(await p.textContent('#kind'),'Static')
   assert.equal(await p.textContent('#registered'),'Registered')
+  const resolvedBefore=await p.textContent('#resolved-json')
   await p.reload()
-  assert.equal(await wait(0),log.initial)
+  const reloaded=await wait(0)
+  assert.equal(await p.textContent('#resolved-json'),resolvedBefore)
+  assert.equal(reloaded,log.initial)
   assert.equal(await p.getAttribute("html","data-theme"),theme)
   assert.equal(await p.textContent('#title'),meta.displayName)
   const modify=(selector,v)=>change(()=>p.fill(selector,v))
@@ -337,7 +340,13 @@ try{
   for(const mode of i%5===0?modes:[modes[0]]){
    stage='case'
    step='context'
-   await limit(slug==='truchet'?180000:90000,()=>runCase(slug,...mode))
+   try{await limit(slug==='truchet'?180000:90000,()=>runCase(slug,...mode))}
+   catch(e){
+    if(e.deadline||!browser.isConnected())throw e
+    failure(e)
+    errors.push(['case',e.name])
+    if(errors.length>=4)throw Error('repeated case failures')
+   }
   }
  }
  stage=step='totals'
