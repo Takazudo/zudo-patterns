@@ -1,0 +1,9 @@
+{
+  "status": "HOSTED_STABLE",
+  "playwrightCore": "1.66.1",
+  "browserName": "chromium",
+  "platform": "linux-x64",
+  "pnpmLockSha256": "dcd77cebaadb0532f1e07e76948ef76021c21e506f1059f20fe1d5e18e7e85f0",
+  "source": "GitHub Ubuntu 24.04 image google-chrome-stable, same binary for both checkouts",
+  "channel": "chrome"
+}

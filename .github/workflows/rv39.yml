@@ -1,0 +1,34 @@
+name: Set 39 isolated viewer checks
+on:
+  push:
+    branches: ['verify/set39-0f7e3398-rv10']
+permissions:
+  contents: read
+jobs:
+  viewer:
+    if: >-
+      github.repository == 'Takazudo/zudo-patterns' &&
+      github.repository_id == '1511385112' &&
+      github.event.repository.visibility == 'public' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Check branch scope
+        run: |
+          test "$(git rev-parse HEAD^)" = 0f99996ed52eac8017dabedb8b5d7e00677a8284
+          test -z "$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/rv39/**' ':(exclude).github/workflows/rv39.yml')"
+          cd .github/rv39
+          sha256sum -c SHA256SUMS
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Stage two immutable public refs and run the isolated checks
+        timeout-minutes: 115
+        run: bash .github/rv39/hosted.sh
