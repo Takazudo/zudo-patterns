@@ -59,7 +59,7 @@ describe('the site as files', () => {
     const module = await read('modules/sliding-bands.js');
     const imported = [...module.matchAll(/from "(\/sdk\/[\w-]+\.js)"/g)].map(([, file]) => file);
     expect(imported.length).toBeGreaterThan(0);
-    for (const file of [...linked, ...imported, 'render-worker.js']) expect(await read(file), file).not.toBe('');
+    for (const file of [...linked, ...imported, 'render-worker.js']) expect(await read(file.endsWith('/') ? file + 'index.html' : file), file).not.toBe('');
   });
   it('gives every file an extension that a static host knows', async () => {
     const entries = await readdir(site, { recursive: true, withFileTypes: true });

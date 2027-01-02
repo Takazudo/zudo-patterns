@@ -16,12 +16,16 @@ import {
 import { REPO_ROOT, SOURCE_CONDITION } from './series.ts';
 
 const WORKBENCH = fileURLToPath(new URL('../workbench/', import.meta.url));
+const BRAND = path.join(REPO_ROOT, 'brand/dist');
+const IMAGES = ['mark.svg', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'social-card.png'];
 const SCRIPTS = ['app', 'render-worker', 'theme'] as const;
 const STYLES = ['tokens', 'styles'] as const;
 const HTML_TAG = '<html lang="en">';
 
 /** A static host knows the type only from the extension, so every address has one of these. */
 const TYPES: Readonly<Record<string, string>> = {
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
   '.html': 'text/html',
   '.css': 'text/css',
   '.js': 'text/javascript',
@@ -71,7 +75,9 @@ export class LabAnswers {
   }
 
   /** The body for an address, or null when there is none. Throws `UnknownPatternError` for an unknown pattern. */
-  async answer(pathname: string): Promise<string | null> {
+  async answer(pathname: string): Promise<string | Buffer | null> {
+    const image = IMAGES.find((file) => pathname === `/img/${file}`);
+    if (image) return readFile(path.join(BRAND, image));
     if (pathname === '/' || pathname === '/index.html') return this.page();
     if (pathname === '/api/catalog.json') return JSON.stringify(await this.catalog());
     const [, name, extension] = /^\/([\w-]+)\.(js|css)$/.exec(pathname) ?? [];
@@ -92,6 +98,7 @@ export class LabAnswers {
   async addresses(slugs: readonly string[]): Promise<string[]> {
     return [
       '/index.html',
+      ...IMAGES.map((file) => `/img/${file}`),
       ...STYLES.map((name) => `/${name}.css`),
       ...SCRIPTS.map((name) => `/${name}.js`),
       ...[...(await this.sdk()).keys()].map((file) => `/sdk/${file}`),
@@ -141,8 +148,10 @@ export class LabAnswers {
   }
 
   private async page(): Promise<string> {
-    const html = await readFile(path.join(WORKBENCH, 'index.html'), 'utf8');
-    if (this.siteLabel === undefined) return html;
+    const mark = await readFile(path.join(BRAND, 'mark.svg'), 'utf8');
+    const html = (await readFile(path.join(WORKBENCH, 'index.html'), 'utf8'))
+      .replace('<!-- mark -->', mark.trim());
+    if (this.siteLabel === undefined) return html.replace('href="/doc/"', 'href="https://zudo-patterns.zudolab.dev/doc/"');
     if (!html.includes(HTML_TAG)) throw new Error(`index.html has no ${HTML_TAG}`);
     const label = escapeAttribute(this.siteLabel);
     return html.replace(HTML_TAG, () => `${HTML_TAG.slice(0, -1)} data-site="${label}">`);

@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>zudo-patterns</title>
-<link rel="icon" href="data:,">
+<title>zudo-patterns | Canvas pattern viewer</title>
+<meta name="description" content="Explore deterministic canvas patterns by name or family, try different seeds and palettes, and inspect the source.">
+<link rel="canonical" href="https://zudo-patterns.zudolab.dev/">
+<meta property="og:url" content="https://zudo-patterns.zudolab.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="zudo-patterns | Canvas pattern viewer">
+<meta property="og:description" content="Explore deterministic canvas patterns by name or family, try different seeds and palettes, and inspect the source.">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<meta property="og:image" content="https://zudo-patterns.zudolab.dev/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The white four-arc zudo-patterns mark and name surrounded by curved tiles on charcoal.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zudo-patterns.zudolab.dev/img/social-card.png">
+<meta name="twitter:image:alt" content="The white four-arc zudo-patterns mark and name surrounded by curved tiles on charcoal.">
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/styles.css">
@@ -13,16 +28,19 @@
 <button class="skip-link" id="skip-main">Skip to content</button>
 <header id="topbar" class="topbar">
   <button id="sidebar-menu" class="menu-button" aria-label="Menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
-  <a class="brand" href="#/"><span class="logo" aria-hidden="true">{p}</span><strong>zudo-patterns</strong><span class="version" data-lab-only>dev</span></a>
+  <a class="brand" href="#/"><span class="logo" aria-hidden="true"><!-- mark --></span><strong>zudo-patterns</strong><span class="version" data-lab-only>dev</span></a>
   <div class="top-actions">
     <span id="environment" class="environment" role="status">Connecting…</span>
-    <fieldset id="theme-switch" class="theme-switch" title="Colours of this page. Patterns keep theirs.">
-      <legend class="sr-only">Page theme</legend>
-      <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="system"><span class="theme-switch__label">System</span></label>
-      <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="light"><span class="theme-switch__label">Light</span></label>
-      <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="dark" checked><span class="theme-switch__label">Dark</span></label>
-    </fieldset>
-    <button id="help" class="quiet" data-lab-only>Commands</button>
+    <div class="top-controls">
+      <a class="docs-link" href="/doc/">Docs</a>
+      <fieldset id="theme-switch" class="theme-switch" title="Colours of this page. Patterns keep theirs.">
+        <legend class="sr-only">Page theme</legend>
+        <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="system"><span class="theme-switch__label">System</span></label>
+        <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="light"><span class="theme-switch__label">Light</span></label>
+        <label class="theme-switch__option"><input class="theme-switch__input" type="radio" name="interface-theme" value="dark" checked><span class="theme-switch__label">Dark</span></label>
+      </fieldset>
+      <button id="help" class="quiet" data-lab-only>Commands</button>
+    </div>
   </div>
 </header>
 <div class="app-shell">
